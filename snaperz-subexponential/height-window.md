@@ -14,8 +14,9 @@ and delays even the first opportunity for a split.
 
 [Section 6](#6-using-the-same-gap-bound-for-all-branches-together)
 bounds the **total** number of cyclic words on all branches by
-2^(t/64+o(t)). It uses the exchange test of Section 3 together
-with stationary entropy. [Section 5](#5-counting-every-cyclic-word)
+2^(t/64+o(t)). [Section 7](#7-a-finite-bound-by-comparing-two-windows)
+makes the error O(t/log t). Both use the exchange test of
+Section 3. [Section 5](#5-counting-every-cyclic-word)
 gives the earlier O(2^(t/45)) bound by finite gap exclusions.
 
 There is an extra case at 50 outside the dyadic tree. For a finite
@@ -501,3 +502,179 @@ is at most 1/q, since the consecutive intervals are disjoint.
 The bit at each marker is still fair given the entire gap
 sequence and lower trajectories, by the conditional statement
 with P. This proves the claimed stationary construction.
+
+## 7. A finite bound by comparing two windows
+
+The same graph calculation gives
+
+    log N_t ≤ t/64 + O(t/log t).
+
+There is a stronger statement for any phase-stationary distribution
+on cyclic T states through level t, including a uniform choice from
+any collection of cycles. Consider the choices i≥2 just above
+saturated levels, as in Section 6. Call a choice **short** if at
+least one of the two bit values admits another saturation at
+distance at most 62 from the old saturation, allowing any further
+lifts. This is decided by L_i, the trajectories strictly below i.
+Include possible continuations past level t in the test. The sum
+of conditional entropies of all short choices is O(t/log t).
+
+All other choices are spaced at least 64 levels apart by the
+parity rule. Each costs at most one bit. This proves the displayed
+bound by the chain rule, since the first positive level also costs
+at most one bit.
+
+### A local bit distinguishing the two children
+
+At any level i read the sequence w_j = X_i(2j), writing ? for
+heights above one. At a choice this is the paired binary word
+of Section 1 up to translation, whichever way phase parity was
+oriented. The other child gives its complement.
+
+Fix a half-gap g from 1 to 31. Use the binary graph G at the
+bottom of the strip in Section 3, before the subset construction.
+At position j test whether the window [j−k,j+k] is the label
+sequence on a path in G, and do the same for its complement.
+A ? in the window fails both tests. Also compute the two sets
+of possible vertices at j by reading just [j−k,j] in the two
+orientations, starting anywhere in G. The two test results and
+the two sets form the record at radius k.
+
+From the record define a symbol as follows.
+
+* If neither orientation passes, write ?.
+* If exactly one passes, write 0 for the given orientation and 1
+  for its complement.
+* If both pass, the pair of sets is a vertex of the opposite-bit
+  product of Section 3, without the length-eight filter. If its
+  strongly connected component differs from the component with
+  coordinates exchanged, write 0 or 1 according to their order
+  in a fixed ordering. Otherwise write w_j.
+
+Complementation interchanges 0 and 1 and fixes ?. Collect the 31
+symbols as a vector Z_i^k(j). At a short choice some g admits one
+of the two whole words on G. For this g the symbol always
+distinguishes the children. Thus the sum we wish to bound is at
+most
+
+    sum_(i=2)^t H(Z_i^k(0) | L_i)                              (2)
+
+for **every** k. Each term costs at most one bit, since the
+entire column has at most two possibilities given L_i.
+
+### Few disagreements across scales
+
+Put p=12k and let δ_(i,k) be the probability that Z_i^k(0)
+differs from Z_i^k(p). Uniformly in i and t,
+
+    sum_(k dyadic) δ_(i,k) = O(1).                            (3)
+
+First work with one g. At a fixed center the tests can only
+change from success to failure as the radius increases, and
+each prefix set can only shrink. Hence the number of changes
+of the record is at most 2+2|G|, with |G| the vertex count.
+Call the comparison bad if the record at either center changes
+between radii k and 13k. A change at a fixed center is charged
+at most four times over dyadic k. The second center moves with k,
+but has the same probabilities as the first by phase stationarity.
+So the sum of bad probabilities is at most 8(2+2|G|).
+
+On a good comparison the two test results at radius k match
+between centers, since each large window contains both small
+ones. If both orientations pass, the two subset pairs are
+joined by a product path of length p. Indeed start reading at
+−k and stop first at 0, then at p. The latter prefix sets at
+radius p+k are unchanged from radius k.
+
+Order the product components topologically, assigning integer
+ranks starting at one. Use rank zero when at least one test
+fails. On good comparisons the rank cannot decrease.
+Equal ranks imply equal symbols. In particular inside a component
+fixed by exchange the path is periodic in labels with period
+dividing 12 by Section 3. The length-eight filter there preserves
+every edge internal to such a component, as each lies on a cycle.
+
+By stationarity the two ranks at radius k have the same mean.
+Their expected positive difference thus equals their expected
+negative difference in magnitude, at most the maximum rank
+times the bad probability. A disagreement on a good comparison
+requires an increase of at least one. This proves (3) after
+summing over g. The bound is effective, for instance one may
+use 4^|G| for the maximum rank.
+
+### Entropy cost of a disagreement
+
+For finite random variables A,B in the same alphabet, write
+d=Pr(A=B). Then
+
+    d H(A | A=B) ≤ 2 I(A;B) + 2(1−d).                       (4)
+
+To see this take p,q as their marginal laws. On their supports
+the function
+
+    f(a,b) = (1 + [a=b]/sqrt(p(a)q(b))) / 2
+
+has mean at most one under the product law by Cauchy-Schwarz.
+Thus E log f(A,B) ≤ I(A;B) by Jensen applied to f times the
+product density divided by the joint density. Off the diagonal
+log f is −1. On the diagonal it is at least
+−(log p(a)+log q(a))/4 by the arithmetic-geometric mean
+inequality. Each conditional mean of −log p or −log q on
+the diagonal is at least H(A | A=B). This proves (4),
+with zero left side when d=0.
+
+Take a block of levels i=j−k+1,...,j with i≥2. Write A_i
+and B_i for the two vectors in (3), and A,B for the blocks.
+Crucially, the event A_i=B_i is known given L_i. At a choice,
+changing the bit applies the same permutation to both vectors.
+Elsewhere the whole trajectory is known. Also all earlier
+A entries are known given L_i. Thus on disagreement we can
+charge one bit, and on agreement we can forget all conditioning
+except the earlier A entries and the agreement event. Applying
+(4) conditionally on the earlier entries gives
+
+    H(A_i | L_i) ≤ 2 I(A_i;B_i | A_(<i)) + 3 δ_(i,k).
+
+By the chain rule the sum over the block is at most
+
+    2 I(A;B) + 3 sum_(i=j−k+1)^j δ_(i,k).                    (5)
+
+### Adjacent windows of one column
+
+The vector A is read from the length-24k window of X_j
+beginning at phase −2k. Indeed to get a clipped entry at
+distance u≤k−1 below j one needs at most 2u+2 consecutive
+heights starting at the requested phase, by the
+[short right windows](height-rows.md#3-short-right-windows).
+An unfinished recovery means the entry exceeds one. The
+requested phases run from −2k to 2k. The vector B is read in
+the same way from the next adjacent window since 2p=24k.
+
+Let h_j(l) denote the entropy of l consecutive heights at
+level j. By stationarity and data processing,
+
+    I(A;B) ≤ 2h_j(24k) − h_j(48k) = D_(j,k).
+
+We have h_j(l) ≤ log(t+1)+2l. The first entry is at most t,
+and each subsequent increment plus one is a nonnegative
+integer of mean one by stationarity. Its entropy is at most
+two by comparison with the geometric law 2^(−m−1), m≥0.
+Consequently, starting with the first dyadic k≥log(t+1),
+the sum of D_(j,k)/k over dyadic k is at most 50 by telescoping.
+
+Sum (5) over j=k+1,...,t and divide by k. All but at most
+2k boundary terms in (2) are covered k times. Thus the
+short-choice entropy is at most
+
+    2k + 2 sum_(j=1)^t D_(j,k)/k + 3 sum_(i=2)^t δ_(i,k).
+
+Sum this over dyadic k from log(t+1) to t. The right side
+sums to O(t) by (3), the telescoping bound and the geometric
+sum of boundary costs. The left side counts the same quantity
+Ω(log t) times. This proves the result.
+
+The argument works for any fixed gap cutoff whenever the
+components fixed by exchange have uniformly periodic labels.
+One can take p/k to be a sufficiently large common multiple of
+the corresponding periods. Proving this criterion for arbitrarily
+large cutoffs would give log N_t=o(t).
