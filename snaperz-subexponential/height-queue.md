@@ -290,3 +290,88 @@ The [implementation](height_rows.py) transports unreduced integer
 cuts and gives (8). Run `python3 -m unittest test_height_rows`.
 The [tests](test_height_rows.py) compare queue words through width
 eight and follow all labels on two branches through level 650.
+
+## 6. Surviving eight ticks in both copies
+
+At a positive doubling, let d be the old cycle length. Call a queue
+label live if its queue is nonempty. The two copies use opposite
+first bits at each old cut. Suppose the following eight ticks,
+counting the doubling tick, fit before the next doubling.
+
+**Theorem.** At most floor(d/6) old labels are still live in
+**both** copies after those ticks. If L is the number of live
+labels before the doubling and L' the number afterwards in the
+two copies combined, then
+
+    L' ≤ L + floor(d/6).
+
+Indeed empty labels stay empty. Thus the live fraction contracts
+towards 1/6 from above by at least a factor two at every such
+doubling. By the [gap theorem](clock-lift-doublings.md) only the
+first few levels can be exceptional. No claim that the live
+fraction tends to zero follows.
+
+### Two forced idle pairs
+
+Immediately before the doubling the column is saturated. A run
+from one zero to the next has even length 2m. Its occupancy in
+(8) is the packed word of width 2m. Its queue is the shallow prime
+
+    P_m = (2) || 1^(2m−2) || (0)
+
+by the [contact formula](cyclic-fuss.md#4-the-binary-box-calculation).
+Thus all intervals between zeros are concatenations of these primes.
+The [paired drive rule](clock-lift-doublings.md) applies, also to
+interior cuts between primes. Indeed from a zero at an odd level
+the first move is zero or one and the phase is initially even.
+The second move must be equal to the first since after two moves
+the phase is again even.
+
+At any such cut a first idle pair 00 forces another idle pair 00.
+Here is a local height proof. Write B for the binary column just
+after the doubling. The next column C takes value 2B at even
+phases and one at odd phases. This follows directly by substituting
+in the [lift rule](height-rows.md#2-forward-lifting). At a lower
+zero s with first input zero we have B_s=1 and B_(s+1)=B_(s+2)=0.
+The cut moves to s+2 in the first two ticks. The heights of C from
+s−1 to s+2 are 1,2,1,0. Hence in the column following C the entry
+at s is positive, stays positive at s+1, and is one at s+2. This
+gives the next idle input by (7).
+
+### A potential for two drives
+
+Use one digit per pair. At a cut order the two four-digit drives
+(a,b) so a starts 00 and b starts 1. Put
+
+    V(a,b) = [a≠0000 and b≠1000] + [(a,b)=(0001,1001)].
+
+Follow both drives through an interval of width 2m. Assume the
+interval remains nonempty on both sides, and order the two output
+drives at the other cut in the same way. The increase in V satisfies
+
+    ΔV ≤ m−3−[m≥4].                                          (9)
+
+For m≥6 this follows from 0≤V≤2. For the other cases try the
+2^(m−1) compositions of m into prime indices and the 32 possible
+drive pairs. Discard deaths and outputs violating the two idle
+pairs. The [calculation](carry_return_survival.py) gives
+
+| m | Cases retained | Maximum ΔV |
+|---:|---:|---:|
+| 1 | 0 | |
+| 2 | 21 | −1 |
+| 3 | 116 | 0 |
+| 4 | 248 | 0 |
+| 5 | 512 | 1 |
+
+Use as cuts the beginnings of the labels which survive on both
+sides. An interval from one to the next still contains the
+surviving first label after eight ticks by queue composition.
+One lap of the old cycle interchanges the copies, restoring the
+ordered pair. Thus (9) telescopes, giving total width at least
+six per selected label. This proves the theorem.
+
+For an open string of k such intervals the same calculation gives
+total width at least 6k−4, plus two for each interval initially
+of width at least eight. The [tests](carry_return_survival_test.py)
+check the table and both copies of actual doublings on two branches.
