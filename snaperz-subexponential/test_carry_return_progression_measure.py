@@ -55,6 +55,40 @@ def expected(word, k, q):
     return [n, k, q, *counts[:5], stride, best], [n, k, q, *counts[5:]]
 
 
+def block_plan(word, k, q, width):
+    known = set()
+    copied = changed = extra = 0
+
+    def trial(begin, end, s):
+        words = set(known)
+        count = 0
+        for a in range(s):
+            lane = [word[i] for i in range(begin, end) if i%s == a]
+            next_free = 0
+            latest = {}
+            for x in range(len(lane)-k+1):
+                key = tuple(lane[x:x+k])
+                if x >= next_free and (key in words or latest.get(key, x+k) <= x):
+                    count += 1
+                    next_free = x+k
+                latest.setdefault(key, x+k)
+            words.update(latest)
+        return count, words
+
+    for begin in range(0, len(word), width):
+        end = min(begin+width, len(word))
+        plans = [trial(begin, end, s) for s in range(1, q+1)]
+        def score(s):
+            return (k-1)*plans[s-1][0]-(s if s > 1 else 0)
+        s = max(range(1, q+1), key=score)
+        count, known = plans[s-1]
+        copied += k*count
+        if s > 1:
+            changed += 1
+            extra += s
+    return [len(word), k, q, width, copied, changed, extra]
+
+
 @unittest.skipUnless(shutil.which('g++'), 'C++17 compiler required')
 class Tests(unittest.TestCase):
     @classmethod
@@ -95,6 +129,22 @@ class Tests(unittest.TestCase):
             for mode, i in [('V', n), ('P', n-1)]:
                 key = i if mode == 'V' else ~i
                 self.verify([int(key in r) for r in rows], 3, 4, mode, n, i)
+
+    def test_blocks(self):
+        rng = random.Random(3912)
+        left = [rng.randrange(10) for _ in range(24)]
+        right = [rng.randrange(10) for _ in range(24)]
+        paired = [x for pair in zip(left, right) for x in pair]
+        inputs = [(left+right+paired, 6, 8, 48), ('123'*80, 65, 5, 135),
+                  ('0'*96, 7, 64, 15), (left, 22, 3, 5)]
+        self.assertEqual(block_plan(*inputs[0])[-2:], [1, 2])
+        for _ in range(50):
+            inputs.append(([rng.randrange(2) for _ in range(120)],
+                           rng.randrange(2, 8), rng.randrange(1, 10), rng.randrange(10, 55)))
+        for text, k, q, width in inputs:
+            args = ['--blocks', str(width), '--word', ''.join(map(str, text)), str(k), str(q)]
+            out = subprocess.check_output([self.binary, *args], text=True)
+            self.assertEqual(list(map(int, out.split())), block_plan(text, k, q, width), args)
 
     def test_invalid(self):
         for args in ('A 4 3 2 3', 'R 4 2 2 3', 'P 4 6 2 3', 'V 4 7 2 3',

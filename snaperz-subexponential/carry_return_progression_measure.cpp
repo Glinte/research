@@ -7,6 +7,7 @@
 #include <limits>
 #include <stdexcept>
 #include <string_view>
+#include <unordered_map>
 #include <vector>
 
 namespace {
@@ -226,12 +227,97 @@ public:
         std::cout << ' ' << stride << ' ' << best << '\n';
     }
 };
+
+// All windows in chosen lanes stay available, including windows crossing
+// earlier copy seams. A trial rolls back its own words after scoring.
+class BlockPlan {
+    const List& text;
+    const int n, k, q;
+    const bool exact;
+    const U64 base;
+    U64 power = 1;
+    using Index = std::unordered_multimap<U64, std::pair<int, int>>;
+    Index index;
+    std::vector<Index::iterator> pending;
+
+    bool same(int x, int s, int y, int t) const {
+        if (exact) return true;
+        for (int j = 0; j < k; ++j)
+            if (text[x+j*s] != text[y+j*t]) return false;
+        return true;
+    }
+
+    int build(int begin, int end, int s, bool trial) {
+        if (std::int64_t(k-1)*s >= end-begin) return 0;
+        int copies = 0;
+        for (int a = 0; a < s; ++a) {
+            int lo = begin+(a-begin%s+s)%s, next = lo;
+            U64 hash = 0;
+            for (int j = lo; j < end; j += s) {
+                hash = base*hash+text[j];
+                int x = j-(k-1)*s;
+                if (x < lo) continue;
+                if (x >= lo+s) hash -= power*text[x-s];
+                auto [it, last] = index.equal_range(hash);
+                while (it != last && !same(x, s, it->second.first, it->second.second)) ++it;
+                if (it == last) {
+                    auto entry = index.emplace(hash, std::make_pair(x, s));
+                    if (trial) pending.push_back(entry);
+                } else {
+                    int y = it->second.first;
+                    if (x >= next && (y < begin || y%s < a || x-y >= k*s)) {
+                        ++copies;
+                        next = x+k*s;
+                    }
+                }
+            }
+        }
+        for (auto it : pending) index.erase(it);
+        pending.clear();
+        return copies;
+    }
+
+public:
+    BlockPlan(const List& word, int length, int bound)
+        : text(word), n(int(text.size())), k(length), q(bound),
+          exact(k <= 64 && *std::max_element(text.begin(), text.end()) <= 1),
+          base(exact ? 2 : 0x9e3779b185ebca87ULL) {
+        for (int j = 0; j < std::min(n, k); ++j) power *= base;
+        // At most one entry per position in all selected and trial lanes
+        // combined, so rollback iterators stay valid across insertions.
+        index.reserve(n);
+    }
+
+    void run(int width) {
+        int copies = 0, changed = 0;
+        std::int64_t extra = 0;
+        for (int begin = 0; begin < n;) {
+            int end = begin+std::min(n-begin, width);
+            int best = 1, score = 0;
+            for (int s = 1; s <= q; ++s) {
+                int gain = (k-1)*build(begin, end, s, true) - (s > 1 ? s : 0);
+                if (gain > score) { best = s; score = gain; }
+            }
+            copies += build(begin, end, best, false);
+            if (best > 1) { ++changed; extra += best; }
+            begin = end;
+        }
+        std::cout << n << ' ' << k << ' ' << q << ' ' << width << ' '
+                  << k*copies << ' ' << changed << ' ' << extra << '\n';
+    }
+};
 } // namespace
 
 int main(int argc, char** argv) {
     try {
         bool prior = argc >= 2 && std::string_view(argv[1]) == "--prior";
+        int width = 0;
         if (prior) { --argc; ++argv; }
+        else if (argc >= 3 && std::string_view(argv[1]) == "--blocks") {
+            width = number(argv[2], 1, std::numeric_limits<int>::max());
+            argc -= 2;
+            argv += 2;
+        }
         List text;
         int arg;
         constexpr int max_size = std::numeric_limits<int>::max()-128;
@@ -248,8 +334,10 @@ int main(int argc, char** argv) {
             int cap = argc == 7 ? number(argv[6], 1, max_size) : 2000000;
             text = history(argv[1], n, i, cap);
             arg = 4;
-        } else throw std::invalid_argument("usage: progressions [--prior] A/R/V/P n i k q [cap] | --word digits k q");
-        Measure(text, number(argv[arg], 2, max_size), number(argv[arg+1], 1, 64)).run(prior);
+        } else throw std::invalid_argument("usage: progressions [--prior | --blocks width] A/R/V/P n i k q [cap] | --word digits k q");
+        int k = number(argv[arg], 2, max_size), q = number(argv[arg+1], 1, 64);
+        if (width) BlockPlan(text, k, q).run(width);
+        else Measure(text, k, q).run(prior);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;
