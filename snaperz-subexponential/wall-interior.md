@@ -278,6 +278,110 @@ of distinct states and the packed membership test at the top
 must still be paid for. Tests compare all schedules through
 width nine to the actual packed head pulls.
 
+## Schedule languages and two branching criteria
+
+Make a layered deterministic automaton for the packed mass
+schedules. At layer h keep exactly the distinct triples
+\((h,M,i)\) of positive delay reached on the lap. All of these
+have a head descendant by (5) and (6). From layer h to
+\(h+1\) use the parent edges, labelled by the **target mass**.
+The lift rule proves determinism. A fresh start has one edge
+per attained head mass and all top states accept. The accepted
+language consists precisely of the physical schedules. Indeed
+every occurrence of a parent has the same ordered child list,
+so any lower path to a state can be concatenated with any
+upper path out of it.
+
+This also gives a grammar for the chronological head word.
+Use one rule for each triple, expanding to its positive children
+in order or to a countdown at layer one. Concatenate the top
+rules in lap order. The root address at the top occurs
+\(n-1\) sweeps before the packed root and has code length
+\(n-1\), so starting with this rule starts at the root.
+Each coordinate of the schedule list in this same order
+has a grammar of polynomial size in n and the number of
+triples. Stop the expansion at that layer and repeat its
+mass once per descendant head pull, by binary doubling.
+
+For membership alone, minimize each layer by grouping identical
+lists of outgoing masses and target classes, beginning at the
+top. These are exactly the nonempty residual languages because
+the graph is deterministic. Without minimization the same graph
+also recognizes reversed schedules unambiguously, meaning there
+is exactly one accepting path per reversed word.
+
+Here are two quantitative criteria. Compute the Strahler number
+of a graph from the top back to the start. Give a leaf zero.
+At each other vertex take the largest successor number, adding
+one if this maximum is attained by two or more edges.
+Equivalently, choose a preferred outgoing edge at every vertex
+to minimize the maximum number of deviations on any path.
+Choosing one largest successor is optimal by induction.
+
+* On the full graph let S be the start number and H the number
+  of accepted schedules. Then
+  \[
+        2^S\le H\le F_n(S),\qquad
+        F_n(b)=\sum_{j=0}^b\binom{n}{j}\binom{n+j}{j}.
+  \]
+  The lower bound follows inductively by counting paths down
+  both tied branches. For the upper bound record just the levels
+  of the deviations and their nondecreasing target masses.
+  Together with the preferred edges this determines the path.
+  Since \(2H\le p_n\le nH\), the period is subexponential
+  exactly when \(S=o(n)\).
+* Retain at each triple just the incoming edge from its first
+  positive child in chronological order, keeping the initial
+  edges. This gives a rooted tree with every triple still
+  reachable. Let B be its start number and V the number of
+  triples. The same proof, additionally recording the stopping
+  layer, gives \(2^B\le V\le nF_n(B)\). Thus the state count
+  is subexponential exactly when \(B=o(n)\).
+
+### Measuring without constructing wall addresses
+
+The [C++ census](wall_schedule_measure.cpp) scans one lap
+backwards. In a reverse gate an input \((a,0)\) with \(a>1\)
+undoes a pull. Its through mass is the total minus the suffix
+already restored. Keep lists of pending positive children.
+A pull at layer one is positive. At other layers a pull is
+positive exactly when its pending list is nonempty. Its
+**mass and first positive child's identifier** then determine
+its identifier by unique lifting, with mass alone at the head.
+On the first occurrence of an identifier add all its child
+edges. Empty the list and send the new or reused identifier
+to the next layer. All siblings are distinct since the W
+chain stops at the first old output and its optional extra
+child has smaller mass.
+
+Use times \([-p_n-h,-h)\) at cut h, with the packed root at
+time zero. The cut h pull at \(-h\) has all digits zero and
+its first child has offset one, so these windows contain
+exactly whole child lists. This needs just \(n-1\) additional
+inverse sweeps beyond one lap. As checks the program recovers
+both the head count and the elapsed period by counting paths.
+It still traverses the actual lap.
+
+| n | Period | Schedules H | States V | Minimized | Max layer | S | B |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 466 | 112 | 115 | 57 | 14 | 4 | 3 |
+| 34 | 8,920 | 2,128 | 288 | 162 | 16 | 7 | 3 |
+| 35 | 201,661 | 48,160 | 3,685 | 2,128 | 310 | 8 | 4 |
+| 43 | 2,232,314 | 533,344 | 58,801 | 38,917 | 4,029 | 10 | 6 |
+| 47 | 21,589,350 | 5,157,600 | 550,939 | 363,922 | 37,380 | 12 | 8 |
+| 50 | 439,822 | 104,832 | 10,882 | 6,279 | 668 | 10 | 5 |
+| 69 | 1,125,011 | 268,128 | 23,012 | 15,532 | 1,146 | 11 | 6 |
+
+    g++ -O3 -std=c++17 wall_schedule_measure.cpp -o /tmp/wall-schedules
+    /tmp/wall-schedules 16 34 35 43 47 50 69
+
+Output columns are n, period, H, V, edges between triples,
+minimized states, maximum layer size before and after
+minimization, S and B. The [tests](test_wall_interior.py)
+compare all columns against direct wall addresses through
+width 22 and at 26, 30 and 34. These measurements do not
+give a uniform bound on either number.
+
 ## Positive digits give a rotation
 
 Suppose \(w=(u_1,\ldots,u_j)\) has positive digits. For
