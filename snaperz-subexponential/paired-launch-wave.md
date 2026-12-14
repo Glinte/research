@@ -203,6 +203,45 @@ The probability is at most
 This concerns one fixed prescription under the comparison law.
 It does not bound its frequency on a packed lap.
 
+### An upper bound allowing every possible bottom tape
+
+At \(K\ge2\) take just d successive singleton attachments, all at
+level K. In one starting phase let M be the highest multiplicity
+in I of this prescription with any one normalized phased bottom
+tape. Maximize over **all** sizes b and choices of that tape.
+Put \(Q=|I|\lambda^{-dK/2}\) and \(b_0=\lceil(dK+1)/2\rceil\).
+For each integer \(s\ge4\), the number of packed phases with
+\(M\ge s\) is at most
+\[
+             8\cdot 8^{b_0}\lambda^m (eQ/s)^s.                 \tag{3}
+\]
+Indeed, for each fixed phased bottom the assembled word is unique.
+Occurrences of that word as nodes cannot nest since they have
+equal size. Thus s occurrences supply s disjoint site intervals,
+with at most \(\binom{|I|}{s}\) choices of their starts.
+For each valid choice the product probability is at most
+\[
+           \left(\lambda^{-dK/2}3^{-(b-b_0)}\right)^s
+\]
+by retaining the extra marks in the preceding calculation.
+There are at most \(2\cdot 8^b\) phased bottoms of size b since
+each is connected and fits in \(3b\) sites. Sum over
+\(b\ge b_0\) using \(8/3^s<1/2\), and allow both ambient
+phases. This gives (3) without fixing a maximum bottom size.
+
+For fixed d and H and \(Q/\sqrt K\) sufficiently large compared
+with K, take \(s=\lceil4eQ\rceil+4\) and combine (3) with
+(1) at r=1. Outside at most
+\(\lambda^m\exp(-c_{d,H} Q/\sqrt K)\) packed phases we get
+\[
+                 c_{d,H} Q/\sqrt K\le M\le C Q.
+\]
+Thus on the retained phases the specified packed bottom is
+within a factor \(O_{d,H}(\sqrt K)\) of the most frequently
+repeated bottom of *any* size for this choice of levels. The
+upper bound only concerns repetitions of a common bottom.
+The total count can include many different bottom tapes.
+
 ## A simultaneous example
 
 At m=25 use H=0, K=2 and d=r=1, giving k=4. Starting at the
