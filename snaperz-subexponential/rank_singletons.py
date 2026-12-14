@@ -22,6 +22,7 @@ def step(tails):
 class _Outside(NamedTuple):
     ordinary: int
     singleton: int
+    silent: int
 
 
 class _Inside(NamedTuple):
@@ -38,18 +39,27 @@ class Verify(PositiveVerify):
         self.scan = Disjoint(words, 1)
 
         @_scan(words, _Outside)
-        def outside(letter, prior):
+        def outside(letter, state):
             # -1 during an episode, 2 after a selected drop, otherwise
             # the preceding ordinary transfer bit (zero at the root).
+            prior, gap = state
             s, nxt, _, p, rise = letter
-            flag = None
+            flag = silent = None
             if s:
                 if prior == 2:
                     flag = int(not nxt)
                 elif prior != -1 and not p:
                     _check(nxt == prior)
                 prior = -1 if nxt else 2 if p else rise
-            return prior, _Outside(s*(1-p)*nxt, flag)
+            # A second test keeps only nonempty groups of singletons
+            # that send nothing. A continuing ordinary run spoils a gap.
+            if p:
+                if gap is not None:
+                    silent = int(gap == 1)
+                gap = None if nxt else 0
+            elif s and gap is not None:
+                gap = -1 if gap < 0 or nxt or rise else 1
+            return (prior, gap), _Outside(s*(1-p)*nxt, flag, silent)
 
         @_scan(words, _Inside)
         def inside(letter, state):
@@ -74,7 +84,7 @@ class Verify(PositiveVerify):
 
     def tick_records(self, x, y):
         w = self.w
-        prior, left = self.outside(x, 0)
+        (prior, gap), left = self.outside(x, (0, None))
         (pending, _), right = self.inside(y, (None, False))
         self.same(left.ordinary, right.ordinary)
         f, r = left.singleton, right.carry
@@ -84,7 +94,13 @@ class Verify(PositiveVerify):
             f = w.join(f, w.letter(0))
         if pending is not None:
             r = w.join(r, w.letter(pending))
-        _check(self.scan.certify(f, r))
+        b = left.silent
+        if gap is not None:
+            b = w.join(b, w.letter(int(gap == 1)))
+        certified = self.scan.certify(b, r)
+        if certified is None:
+            certified = self.scan.certify(f, r)
+        _check(certified)
         return x, right.selected
 
     def supports(self, x, y, right, zeros):

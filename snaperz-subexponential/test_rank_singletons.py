@@ -112,6 +112,45 @@ class SingletonTests(unittest.TestCase):
         self.assertIsNone(verify.prefix(data, 5))
         self.assertIsNone(verify.prefix(data, 8))
 
+    def test_both_gap_queries(self):
+        for n in range(2, 19, 2):
+            tails, tapes, _, _ = lap(n)
+            w, verify, data = verifier(n, tapes)
+            actual = []
+
+            def observe(left, right, w=w, actual=actual):
+                def bits(node):
+                    return [w.at(node, i) for i in range(w.size[node])]
+                actual.append((bits(left), bits(right)))
+                # Also exercise the fallback after an exhausted budget.
+                return None if len(actual) % 2 else True
+
+            verify.scan.certify = observe
+            self.assertIsNotNone(verify.prefix(data, len(tails)-1))
+            self.assertEqual(len(actual), 2*n)
+            for i in range(1, n):
+                groups = []
+                for t in range(1, len(tails)-1):
+                    if tails[t-1][i].x or not tails[t][i].x:
+                        continue
+                    if not tails[t][i-1].x:
+                        groups.append([t])
+                    elif groups:
+                        groups[-1].append(t)
+                f, b, r = [], [], []
+                for group in groups:
+                    start, *inner = group
+                    f.append(int(bool(inner) and not tails[inner[0]+1][i].x))
+                    b.append(int(bool(inner) and all(tails[t][i].x == 1 and
+                                                     not tails[t+1][i].x for t in inner)))
+                    end = next(t for t in range(start+1, len(tails)) if not tails[t][i].x)
+                    r.append(int(not inner and end < len(tails)-1 and i+1 < n and
+                                 tails[end][i+1].x > 0))
+                self.assertEqual(actual[2*i], (b, r))
+                self.assertEqual(actual[2*i+1], (f, r))
+                self.assertEqual(b[:-1], b[-2::-1])
+                self.assertEqual(r[:-1], r[-2::-1])
+
     def test_selected_transfer(self):
         # Site 10 sends at tick 54. At tick 58, denying its first
         # collision with site 11 would pass all but the gap test.
