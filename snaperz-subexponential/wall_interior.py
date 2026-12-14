@@ -16,6 +16,34 @@ def scattering(wall, w):
     return length(w)+length(wall.turn(w))+g+1-b
 
 
+def delay(wall, mass, x):
+    """Stopped-time gain at run end x relative to its proper prefix."""
+    mate, d = wall.outside(mass, x)
+    z = wall.turn(mate)
+    return d+wall.zeros(mass, z)+length(z)-length(x)
+
+
+def delay_terms(wall, mass, name):
+    """Generate the shorter (mass, address) terms for a nonempty address.
+
+    All summands are nonnegative. For the empty address use the mass itself.
+    """
+    x, u = name[:-1], name[-1]
+    if u:
+        if mass-u >= wall.birth(x)[0]:
+            yield mass-u, x
+        return
+    while True:
+        yield mass, x
+        y, _ = wall.outside(mass, x)
+        b, g = wall.birth(y)
+        if b < mass:
+            if not g:
+                yield b, wall.turn(y)
+            return
+        x = wall.turn(y)
+
+
 def turn(wall, x, v, w):
     """Return Q and the birth data for x,v,w when the two sides separate."""
     b, g = wall.birth(x)

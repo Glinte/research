@@ -97,6 +97,92 @@ For example \(x=0^{15},v=317,w=(1,0,0),M=24\) gives 306
 sweeps, 162 positive phases and 18 runs, returning w at digit 11.
 Costs for the smaller wall tables are additional.
 
+## A nonnegative clock at every mass
+
+Put \(j=QW_M i\). The amount subtracted from the **digit** v
+by the smaller wall step from i to j at mass M is
+\[
+       \rho_M(i)=D_M(i)+T_M(j)+m(j)-m(i)\ge0.               \tag{3}
+\]
+This formula uses M for the smaller mass in this section.
+On a whole lap the m terms cancel, so the sum of the clock
+is the period. On the diagonal this is exactly the
+[marginal erasure clock](erasure-marginal-clock.md)
+\(\omega(e_i)\).
+
+Indeed write \(\sigma\) for stopped time. Start a stopped
+marker immediately beyond the entire word \(e_i\). It follows
+ordinary sweeps until the next entry, since all earlier
+outputs at the wall are zero. The first positive output
+is one and is deleted, leaving the entry prefix of code
+\(C_j0^{T_M(j)}\). Consequently
+\[
+ \sigma(e_i)=D_M(i)+T_M(j)+m(j),\qquad
+ \sigma(e_i\text{ without its last pile})=m(i).
+\]
+This proves (3) by [prefix monotonicity](orbit-method-clock.md#two-pruning-tests).
+For mass equal to width the two stopped times are ordinary
+erasure times.
+
+There is a second proof giving a positive sum of clocks on
+**shorter addresses**. First the increment in scattering time
+for one appended digit is
+\[
+ \Delta(x,u)=s(x,u)-s(x)=
+ \begin{cases}
+  0 & u<g_x,\\
+  \rho_{B_x+u-g_x}(Qx)&u\ge g_x.
+ \end{cases}                                                \tag{4}
+\]
+For a low digit the two complementary digits sum to \(g_x-1\).
+For a high digit put \(r=B_x+u-g_x,\ z=QW_r Qx\).
+The birth data are \(r+1,D_r(Qx)-1\), and the reflected
+address is \((z,T_r(z))\). Substituting these into the formula
+for s gives (4).
+
+Start with \(\rho_M(\varnothing)=M\). For \(u>0\),
+\[
+       \rho_M(x,u)=
+       \begin{cases}
+        \rho_{M-u}(x)&u\le M-B_x,\\
+        0&u>M-B_x .
+       \end{cases}                                          \tag{5}
+\]
+In fact for \(j'=W_M i\) one has
+\[
+       \rho_M(i)=D_M(i)+M-1+s(j')-m(j')-m(i).
+\]
+For the short W edge \(i=(x,u),j'=(Qx,T_M(x)-u)\),
+the two code lengths sum to \(M+1+s(x)\). Hence (3) is
+\(\Delta(Qx,T_M(x)-u)\), proving (5).
+
+For \(u=0\), walk at the preceding wall from x using W,
+then Q and W repeatedly until the W output y is old,
+\(B_y<M\). Let \(x_1=x,\ldots,x_t\) be the successive W
+inputs. Then
+\[
+       \rho_M(x,0)=\sum_{a=1}^t \rho_M(x_a)+\Delta(y,0).     \tag{6}
+\]
+Indeed the wider W output is \((y,0)\), and its duration
+is two plus all the inner W and intervening Q durations.
+Summing (3) inside telescopes the code lengths. The last
+positive duration and code correction are
+\(T_M(y)+m(Qy)-m(x)=M-1+s(y)-m(y)-m(x)\).
+The wider formula has exactly \(s(y,0)\) in place of
+\(s(y)\). Use (4) for the extra term. This proves nonnegativity
+inductively. The function `delay_terms` produces the smaller
+queries including that last term. The induced walk itself
+can still be large.
+
+For a fixed prefix x and a fixed right lap of period p,
+all addresses in (1) on this right lap split into **at most
+p paths** following the right successor. Each step decreases
+\(\tau\) strictly and v weakly, so it remains in (1) exactly
+when \(v\ge\rho_R(w)\) for the prescribed independent update.
+There are at most \(\rho_R(w)\) terminal choices of v at w,
+and summing gives p. Equality holds once
+\(g_x\ge\max_w(m(w)+\rho_R(w)-1)\).
+
 ## Positive digits give a rotation
 
 Suppose \(w=(u_1,\ldots,u_j)\) has positive digits. For
