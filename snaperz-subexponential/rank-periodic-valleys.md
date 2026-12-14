@@ -34,7 +34,9 @@ free if it has a stay. Indeed its adjacent stay splits, and a single
 split rules out J on the whole peak by the
 [stay rule](rank-peak-bits.md#the-three-outcomes).
 
-On any chain of duration-two peaks the split bit B is therefore constant.
+On a chain of joined duration-two peaks at one height the split bit B
+is therefore constant. If either end connects to a taller peak by a
+straight descent and ascent, the entire chain has B equal to one.
 If B is one all these peaks are free, and if B is zero no stay splits.
 Hence no two peak stays on such a chain can bear opposite marks in the
 [separation test](rank-separation.md), however many copies of a pattern
