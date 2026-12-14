@@ -125,6 +125,8 @@ class Verify(Check):
 class Colors(BinaryClocks):
     """A color is a function of zero rank from the right and the current stack."""
 
+    verifier = Verify
+
     def frame(self, tape):
         return sweep(tape, self.b, self.color)
 
@@ -140,7 +142,7 @@ class Colors(BinaryClocks):
         self.b, self.color = widths(2*n, b), color
         tape = (1,)*n+(0,)*n
         self.initial, _ = self.frame(tape)
-        self.verify = Verify(self.words, n, self.b, color)
+        self.verify = self.verifier(self.words, n, self.b, color)
         p = self.discover(tape)
         epsilon = 0
         if p % 2 == 0:
