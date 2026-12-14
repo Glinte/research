@@ -446,3 +446,27 @@ This proves the claimed grammar bound on every
 original M. The [positive wait theorem](rank-wait-positive.md)
 now gives F. Neither the summaries nor the restoration
 step require induction through the sites.
+
+## Checks
+
+The [literal checker](rank-wait-rounded.py) verifies both
+parity choices on the packed laps of widths 2 through 36.
+It tests the common deletion, prefix and segment lengths,
+recovery of the W bits, and both sums in (1). It also
+checks the group partitions, telescoping identity and
+all recovered hit lengths against the inverse columns.
+
+At width 35 there are 63,685 silent waits. The even
+choice hides 14,898 of them, including 3,640 at forward
+gaps longer than five where the
+[short-gap rule](rank-flux-sole.md#a-short-gap-rule)
+alone does not give P. The odd choice hides 1,027, all
+at such long gaps. Across the changed edges there are
+66,650 unit marks with p one and gap above two, and
+416 extra W ones at the preceding sites. Only 110 of
+the latter correspond to an actual carry with two
+odd lengths. At this width using the new marks
+everywhere increases the number of marked ones.
+These counts give no comparison of factor ratios.
+
+    python3 rank-wait-rounded.py
