@@ -50,8 +50,6 @@ class Outer(NamedTuple):
     rise: int
     starts: int
     plain_gives: int
-    singleton: int
-    waiting: int
 
 
 class Inner(NamedTuple):
@@ -142,8 +140,7 @@ class Verify(Check):
             after = _OuterState(nxt, s*nxt, p, a, state.parity ^ s)
             return after, Outer(s, nxt, a, (1-s)*nxt, p, p*a, p*(1-nxt),
                                 u, v, s*u, (1-u)*v, p if start else None,
-                                v if s and not p and not nxt else None,
-                                s*(1-state.ongoing)*(1-nxt), s-a)
+                                v if s and not p and not nxt else None)
 
         @_scan(words, Inner)
         def inner(letter, state):
@@ -217,7 +214,10 @@ class Verify(Check):
     def same(self, a, b):
         _check(self.w.equal(a, b))
 
-    def supports(self, site, x, y, right, zeros):
+    def tick_records(self, x, y):
+        return x, y
+
+    def supports(self, x, y, right, zeros):
         s, nxt = (right.s, right.nxt) if right else (zeros, zeros)
         self.add(x.u, y.u, s)
         self.add(x.v, y.v, nxt)
@@ -243,9 +243,10 @@ class Verify(Check):
             ones = self._constant(1, ticks)
             outputs, tails = [], []
             for i in range(n):
-                end, x = self.outer(take(i, 0, ticks), _OuterState(int(i == 0)))
+                xt, yt = self.tick_records(take(i, 0, ticks), take(i, 1, ticks))
+                end, x = self.outer(xt, _OuterState(int(i == 0)))
                 initial = _InnerState() if i else _InnerState(2, n-1)
-                end_y, y = self.inner(take(i, 1, ticks), initial)
+                end_y, y = self.inner(yt, initial)
                 self.same(x.selected, y.selected)
                 self.same(x.selected_hit, y.selected_hit)
                 self.same(x.selected_end, y.selected_end)
@@ -293,7 +294,7 @@ class Verify(Check):
                 else:
                     right, _, cargo, _, _ = outputs[i+1]
                     c, born = right.hit, right.born
-                self.supports(i, x, y, right, zeros)
+                self.supports(x, y, right, zeros)
                 self.add(x.c, y.c, c)
                 tagged = self.add(x.rise, y.rise, born)
                 self.same(self.image(tagged, _sender), cargo.sender)

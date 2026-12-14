@@ -24,7 +24,7 @@ def lap(n):
             v = int(i+1 < n and tails[t+1][i+1].x > 0)
             birth = int(not u and v)
             x.append((s, nxt, hit, selected, 0 if selected else birth))
-            y.append((1, hit, u, birth) if selected else (0, 0, 0, 0))
+            y.append((selected, selected*hit, s*u, selected*birth))
         tapes[i, 0], tapes[i, 1] = x, y
     return tails, tapes, counts, parity
 
@@ -93,10 +93,11 @@ class SingletonTests(unittest.TestCase):
     def test_false_singleton_loop(self):
         # Suppress the contact between the middle sites at the all-one row.
         # The alleged row (2,0,2,0) rejoins the true lap one tick later.
-        # Site one's singleton mask 01010 meets the waiting mask 00111.
+        # Site one's ordinary drop sends, ruling out the fake singleton locally.
         tails, tapes, counts, _ = lap(4)
         fake = {k: tape[:counts[4][k]] for k, tape in tapes.items()}
         fake[1, 0][3] = (1, 0, 1, 0, 0)
+        fake[1, 1][3] = (0, 0, 0, 0)
         fake[2, 0][3] = (1, 1, 0, 1, 0)
         fake[2, 1][3] = (1, 0, 1, 0)
         after, records = step((Site(2), Site(0), Site(2, 2), Site(0)))
@@ -110,6 +111,21 @@ class SingletonTests(unittest.TestCase):
         self.assertIsNone(verify.prefix(data, 4))
         self.assertIsNone(verify.prefix(data, 5))
         self.assertIsNone(verify.prefix(data, 8))
+
+    def test_selected_transfer(self):
+        # Site 10 sends at tick 54. At tick 58, denying its first
+        # collision with site 11 would pass all but the gap test.
+        _, tapes, counts, _ = lap(14)
+        fake = {k: tape[:counts[59][k]] for k, tape in tapes.items()}
+        fake[10, 0][58] = (1, 0, 1, 0, 0)
+        fake[10, 1][58] = (0, 0, 0, 0)
+        fake[11, 0][58] = (1, 1, 0, 1, 0)
+        fake[11, 1][58] = (1, 0, 1, 0)
+        _, verify, data = verifier(14, fake)
+        self.assertIsNotNone(verify.prefix(data, 58))
+        self.assertIsNone(verify.prefix(data, 59))
+        verify.scan.certify = lambda f, r: True
+        self.assertIsNotNone(verify.prefix(data, 59))
 
     def test_compressed_repetitions(self):
         n = 4
