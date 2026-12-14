@@ -183,3 +183,41 @@ term of spatial length below \(u/2\) or above \(n-u/2\) by zero.
 If a prescribed sublinear distance is to be ignored for
 fixed B, increase u in the choice following (2) to at
 least twice that distance. This does not affect the conclusion.
+
+## Measurements at sixteen-zero visits
+
+The [scanner](rank_block_snapshots.cpp) follows the whole
+inverse lap, saving prefix masses at each sample. It numbers
+the observed gaps and uses a cyclic suffix scan on each interval
+separately. The [small checks](test_rank_block_snapshot_scan.py)
+compare every score with direct factor enumeration. For example,
+
+```sh
+g++ -std=c++17 -O3 rank_block_snapshots.cpp -o /tmp/snapshots
+/tmp/snapshots 42 932
+```
+
+Here B = 932 throughout. The interval shown maximizes E.
+The last column gives the number of distinct factors and
+their length k as the unreduced ratio defining that score.
+
+| n | Period | Samples | Mean log₂(2E) | Interval | E |
+|--:|--:|--:|--:|:--|--:|
+| 31 | 115318 | 246 | 7.277 | [19,24) | 223/2 |
+| 37 | 386156 | 824 | 8.863 | [18,25) | 678/2 |
+| 42 | 185444 | 395 | 7.490 | [20,32) | 322/2 |
+| 45 | 729889 | 1557 | 9.780 | [18,26) | 1205/2 |
+| 49 | 94695837 | 201981 | 16.231 | [22,37) | 196051/4 |
+| 50 | 439822 | 936 | 8.646 | [24,42) | 712/2 |
+| 52 | 1527300 | 3250 | 10.382 | [26,46) | 3069/3 |
+| 56 | 926640 | 1972 | 9.245 | [24,46) | 1911/3 |
+| 63 | 209109131 | 445970 | 17.403 | [24,42) | 434217/4 |
+| 69 | 1125011 | 2394 | 9.782 | [24,57) | 1600/2 |
+| 72 | 3778640 | 8042 | 11.550 | [26,68) | 7355/3 |
+
+At width 63 the [full collision strings](rank-mask-head.md#how-many-strings-occur-between-visits)
+distinguish 401,821 letters on edge 24. The smaller alphabet
+here still distinguishes 434,217 four-sample records on one
+interval. The table measures the observations only. All these
+widths are below the range \(n\ge64(B+1)\) of (1), and the
+measurements do not settle the asymptotic growth in (2).
