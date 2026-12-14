@@ -42,11 +42,13 @@ def trailing(v):
 
 def charges(v):
     """All possible endpoints at a single time join after v."""
+    if v.cut == 1:
+        return {v.row}
     orbit = cycle(v.row)
     p = len(orbit)
     h = -trailing(v)
     n = len(v.row)
-    result = {v.row}
+    result = set()
     for j in range(1, n):
         t = next(u for u in range(h+1, h+p+1)
                  if contacts(orbit[u % p]) >> j & 1)
@@ -146,6 +148,6 @@ class FiniteTests(unittest.TestCase):
             for v in alphabet:
                 self.assertIn(v.row, whole)
                 extra = charges(v)
-                self.assertLessEqual(len(extra), 1+(len(v.row)-1)**2)
+                self.assertLessEqual(len(extra), (len(v.row)-1)**2)
                 covered.update(extra)
             self.assertTrue(whole <= covered, (n, whole-covered))

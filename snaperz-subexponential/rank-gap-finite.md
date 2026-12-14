@@ -206,3 +206,165 @@ laps through width 17 and the recursive measurements at width 25.
 
     python3 rank_gap_finite.py 25 31 35 50 69
     python3 -m unittest rank_gap_finite_tests rank_gap_tapes_tests
+
+## A pooled alphabet with polynomial overhead
+
+A second version selects subproblems by decreasing width. It
+keeps one **true mark** \((a,y)\) globally, forgetting location,
+the first-contact tag and the enclosing input. Final queues carry
+no true marks. Let Y be the number of different true marks selected
+by the following rules. Then
+\[
+       Y\le(n-1)J,\qquad
+       J\le\sum_{(a,y)} (|y|-1)^2\le(n-1)^2 Y .              \tag{5}
+\]
+In particular the merge counter takes \(\operatorname{poly}(n)Y\)
+bit work. The pooled alphabet and the separate counts in (1)
+give different ways to study the growth question.
+
+### The last leaf survives left clipping
+
+For a true occurrence at t, call the difference between t and
+its last leaf its age. The age is fixed by \((a,y)\) even across
+inputs with different left boundaries. For cut one it is zero.
+Otherwise look at the queues **just before** t. Queue a is nonempty
+and the age is one plus the number of leaves still at ranks below a.
+
+Compare two occurrences with the same mark, aligning their t.
+Call the later of their two previous contacts h, using the
+appropriate initial boundary for each missing previous contact.
+Their first \(b=|y|\) particle positions agree over \((h,t]\)
+by isolated inverse recovery. Cut a is free on \((h,t)\).
+Every cut below a meets there because at least one child reached
+a there in the occurrence with the shorter interval.
+
+Track the leaf born at any time in \((h,t)\). The paths in the
+two scans agree below a while each move there uses a previous
+contact strictly after h. In particular all comparisons at cuts
+below a have the same outcome, even if a move to a higher rank
+could land at different destinations beyond a. If a move uses a
+previous contact at or before h in one scan, it does in both.
+**Such a leaf reaches at least a before t in both scans.** Indeed
+any destination still below a has had no contact since h, and
+must meet before t. That next move has the same property and
+strictly increases rank.
+
+Thus the leaves in this common interval that are still below
+a agree exactly. In the shorter scan at least one leaf from this
+interval is already at a. In the other scan the same leaf has
+reached at least a. By queue order no earlier leaf in either
+scan can still be below a. This proves the age assertion.
+Equivalently one can count the trailing lower queues on the
+isolated b-particle orbit, starting fresh just after the preceding
+contact at a. The same comparison applies since this interval
+extends at least as far back as the actual free outputs.
+
+Consequently all occurrences with a fixed mark give **nested
+suffixes** of a single word of b-particle rows on their leaf
+intervals. They end at the same phase of the isolated orbit.
+The longest available word represents them all.
+
+### Selecting the problems
+
+Start with the packed root. Use two changes to the earlier finite
+scan. First, keep \(\min(T,2p)\) outputs so a witness crossing
+a period boundary is present in full. Every witness has length
+at most p, so all endpoint types are preserved. Repeated sink
+occurrences are allowed here.
+
+Second, write \(a_1>\cdots>a_k\) for the nonempty pending ranks
+below w at the right boundary. Put \(a_0=w\), and let \(s_i\)
+be the first leaf of the queue at \(a_i\). Take the ranks
+\[
+                        a_i+1,\ldots,a_{i-1}
+\]
+from \(s_i\) **through the end of the scan**. Both exteriors
+stay free there. Indeed the queue at \(a_i\) has accumulated
+since its last contact and the preceding higher queue started
+even earlier. Split each strip further wherever a cut stays
+free throughout. Send its nonsingleton components on as new
+problems. The sum of their widths is at most w.
+
+Process input widths in decreasing order. Retain the longest
+leaf interval seen so far per true mark. At the end of width b
+all marks of width b are settled, since a narrower problem
+cannot contain one. For each such mark on cut \(a>1\), send
+on just the right pieces of its longest interval as in the
+[original partition](rank-gap-tapes.md#partition-the-rank-and-time-rectangle).
+These pieces have width at most \(b-a\). Terminal strips also
+have strictly smaller width than their input, so this is a
+finite prescription.
+
+There are at most \(n^2Y\) additional inputs. For each retained
+mark the initial right pieces have total width at most n.
+Follow only terminal steps after that. Total width never rises
+from one generation to the next and there are at most n such
+generations. The packed root has no pending queues. All inputs
+are genuine isolated subintervals of the packed lap after
+translation. In particular y at every selected true mark is a
+global endpoint, giving the first inequality of (5).
+
+### One charge for a seam in any enclosing problem
+
+Follow any endpoint witness, starting at its first output. At
+the top of a scan this output lies in a true full-width block
+or in a pending queue.
+
+* Inside a pending queue \(a_i\), cut \(a_i\) remains free
+  through the end. On its right the witness must lie in one
+  of the selected terminal strips with index at most i, since
+  all those cuts remain free. Descend to its component there.
+  On its left the first \(a_i\) particle positions evolve in
+  isolation through the end. Choose the true child block in
+  this queue containing the first output.
+* For a true block of width b containing the first output, the
+  range in question lies within b. If the witness **ends after**
+  the block, charge it to the seam after this mark. The first
+  b particles evolve in isolation throughout the witness. At
+  the top level this follows from full width or the pending
+  queue rule. Inside a true parent it follows from the free
+  cut separating its children from its right pieces.
+* Otherwise the witness is wholly inside the true block.
+  Move it to the corresponding suffix of the longest retained
+  block of this type. Its rows and internal contacts are
+  unchanged. At cut one charge the single output to the mark.
+  At a larger cut split spatially. On the right descend to a
+  selected piece. On the left choose the child containing the
+  first output and continue the true block rule.
+
+Every descent reduces width, apart from moving from the top of
+a scan to a block or substituting its longest representative.
+Such substitutions are followed immediately by a charge or
+a width reduction.
+
+At a seam the last b-particle row before the seam is fixed by
+the age assertion. As in the
+[time join argument](rank-gap-tapes.md#two-bounds-for-the-same-partition),
+a cut whose first contact ends the witness determines the
+end phase by its first contact strictly after this seam. For
+each such cut the possible ranges are nested as the start
+moves back on the same isolated orbit. This gives at most
+\((b-1)^2\) rows per mark across **all** enclosing scans.
+A cut-one mark cannot receive a seam charge because every cut
+below b already meets at its single output. Only its whole
+row can qualify there. This proves (5).
+
+### Checks for pooling
+
+The [tests](rank_gap_finite_tests.py) also compare clipped ages
+with the isolated trailing queues through width 7, and use the
+pooled marks alone to cover every packed endpoint through width
+17. The last column below omits the root and counts distinct
+normalized input rows with requested lengths. The measurement
+program scans each chosen input literally.
+
+| n | Root M | Y | Further inputs |
+|---:|---:|---:|---:|
+| 19 | 179 | 276 | 93 |
+| 25 | 239 | 444 | 172 |
+| 31 | 1785 | 18864 | 6186 |
+| 35 | 2538 | 39203 | 11929 |
+| 50 | 4862 | 70702 | 26057 |
+| 69 | 8821 | 183109 | 62165 |
+
+    python3 rank_gap_finite.py --pool 19 25 31 35 50 69
