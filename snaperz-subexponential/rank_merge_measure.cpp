@@ -44,15 +44,21 @@ struct Local {
 // The measured prefix and the enclosing width must lie in the same band.
 struct Rectangle {
     Time since = 0;
+    Time ticks = 0, latest = 0;
     std::unordered_set<std::string> rows;
 
-    Time insert(Time begin, const std::string& row) {
+    Time insert(Time begin, Time tick, const std::string& row) {
         if (since != begin) {
             since = begin;
+            ticks = 0;
             if (rows.bucket_count() > 256)
                 std::unordered_set<std::string>().swap(rows);
             else
                 rows.clear();
+        }
+        if (latest != tick) {
+            ++ticks;
+            latest = tick;
         }
         rows.insert(row);
         return rows.size();
@@ -80,6 +86,7 @@ void measure(int n, Time cap, bool prefix, Time minimum, int band, Time length) 
     std::vector<Event> events;
     std::vector<Rectangle> rectangles(band ? n*(n+1) : 0);
     std::vector<Peak> peaks(band ? (n+band-1)/band : 0);
+    std::vector<Time> root(peaks.size());
     std::string gaps(n - 1, '\0');
     x[n] = n;
     Time tick = 0;
@@ -159,7 +166,9 @@ void measure(int n, Time cap, bool prefix, Time minimum, int band, Time length) 
                 if (last[h] >= e.level || tick-last[h] < length) continue;
                 Time since = std::max(last[c], last[h])+1;
                 auto& slot = rectangles[c*(n+1)+h];
-                Time count = slot.insert(since, row);
+                Time count = slot.insert(since, tick, row);
+                if (!c)
+                    root[j] = std::max(root[j], slot.ticks);
                 if (count > peaks[j].count)
                     peaks[j] = {count, c, h, since, tick};
             }
@@ -170,12 +179,12 @@ void measure(int n, Time cap, bool prefix, Time minimum, int band, Time length) 
     if (band) {
         std::cout << "lap " << tick << " band " << band << " minimum " << length
                   << " full " << names[n].size() << '\n'
-                  << "lower upper peak left right start tick\n";
+                  << "lower upper peak left right start tick root_ticks\n";
         for (int lo = 1; lo <= n; lo += band) {
             auto p = peaks[(lo-1)/band];
             std::cout << lo << ' ' << std::min(n, lo+band-1) << ' ' << p.count
                       << ' ' << p.left << ' ' << p.right << ' ' << p.start
-                      << ' ' << p.tick << '\n';
+                      << ' ' << p.tick << ' ' << root[(lo-1)/band] << '\n';
         }
         return;
     }
