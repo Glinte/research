@@ -21,6 +21,13 @@ class Cell(NamedTuple):
         return self.pile + self.incoming - self.flow()
 
 
+class Port(NamedTuple):
+    support: int
+    flux: int
+    label: int
+    former: int
+
+
 class Frame(NamedTuple):
     row: tuple
     labels: tuple
@@ -35,9 +42,10 @@ def adjacent(labels, i):
 class SiteStacks:
     """A finite automaton at each site chooses the stack for the current tick."""
 
-    def __init__(self, size, state):
+    def __init__(self, size, state, wire=None):
         self.size = size
         self.state = state
+        self.wire = wire
         self.words = Words()
         self.histories = {}
         self.work = Work()
@@ -57,20 +65,62 @@ class SiteStacks:
 
         return cls(size, state)
 
+    def ports(self, wire):
+        """Use independent copies of one edge machine at the two endpoints."""
+        return SiteStacks(self.size, self.state, wire)
+
+    def nodes(self, n):
+        return n if self.wire is None else 3 * n - 2
+
+    def neighbors(self, labels, i, n):
+        if self.wire is None:
+            return adjacent(labels, i)
+        left = labels[n + 2 * i - 1] if i else -1
+        right = labels[n + 2 * i] if i + 1 < n else -1
+        return left, right
+
     def record(self, recorders, previous, row):
         right = tuple(int(x > 0) for x in row[1:] + (0,))
         flows = tuple(x * (1 - b) - (x > 0) for x, b in zip(row, right))
         labels = tuple(self.state(p, i, x, right[i], flows[i - 1] if i else 0)
                        for i, (p, x) in enumerate(zip(previous, row)))
+        n = len(row)
+        if self.wire is not None:
+            labels += tuple(self.wire(previous[n + 2 * j + side], j, right[j], flows[j])
+                            for j in range(n - 1) for side in range(2))
         data = {}
         for i, v in enumerate(labels):
-            cell = Cell(row[i], right[i], flows[i - 1] if i else 0,
-                        adjacent(labels, i), adjacent(previous, i))
+            if i < n:
+                cell = Cell(row[i], right[i], flows[i - 1] if i else 0,
+                            self.neighbors(labels, i, n), self.neighbors(previous, i, n))
+            else:
+                j, side = divmod(i - n, 2)
+                cell = Port(right[j], flows[j], labels[j + side], previous[j + side])
             for (u, k), c in recorders[i].put(v, cell).items():
                 data[i, u, k] = c
         return labels, data
 
+    def port_channels(self, n, i, v, now, following):
+        j, side = divmod(i - n, 2)
+        old, nxt = now.previous[-1], following.delayed[-1]
+        support, flux, a, pa = now.value
+        require(v == self.wire(old, j, support, flux))
+        if old < 0:
+            require(pa == -1)
+        else:
+            yield ("time", i, old, v, 1), pa
+        if nxt >= 0:
+            yield ("time", i, v, nxt, 0), a
+        if side:
+            yield ("edge", i, v, a, 0), ((old, pa), support, flux)
+        else:
+            yield ("edge", i, a, v, 1), ((pa, old), support, flux)
+        yield ("wire", j, v, side), (old, support, flux)
+
     def channels(self, n, start, i, v, now, following):
+        if i >= n:
+            yield from self.port_channels(n, i, v, now, following)
+            return
         cell = now.value
         x, right, incoming, (a, b), (pa, pb) = cell
         old, nxt = now.previous[-1], following.delayed[-1]
@@ -83,11 +133,13 @@ class SiteStacks:
         if nxt >= 0:
             yield ("time", i, v, nxt, 0), (cell.update(), (a, b))
         if i:
-            yield ("edge", i - 1, a, v, 1), ((pa, old), int(x > 0), incoming)
+            link = i - 1 if self.wire is None else n + 2 * i - 1
+            yield ("edge", link, a, v, 1), ((pa, old), int(x > 0), incoming)
         else:
             require(a == -1 and incoming == 0 and x < n)
         if i + 1 < n:
-            yield ("edge", i, v, b, 0), ((old, pb), right, cell.flow())
+            link = i if self.wire is None else n + 2 * i
+            yield ("edge", link, v, b, 0), ((old, pb), right, cell.flow())
         else:
             require(b == -1 and right == 0 and x <= 1)
 
@@ -97,7 +149,7 @@ class SiteStacks:
             raise ValueError("a nonempty prefix is required")
         w = self.words
         start = inverse((n,) + (0,) * (n - 1))
-        offers = [{} for _ in range(n)]
+        offers = [{} for _ in firsts]
         for (i, v, k), name in streams.items():
             offers[i][v, k] = name
         labels, row, recorders, counts, groups = [], [], [], {}, {}
@@ -109,7 +161,8 @@ class SiteStacks:
                 counts.update({(i, v, k): c for (v, k), c in view.selection.lengths.items()})
                 end = rec.last[rec.height, 0]
                 labels.append(end)
-                row.append(w.at(view.rows[end], counts[i, end, 0] - 1).value.pile)
+                if i < n:
+                    row.append(w.at(view.rows[end], counts[i, end, 0] - 1).value.pile)
                 for v, word in view.rows.items():
                     def project(now, following):
                         return self.channels(n, start, i, v, now, following)
@@ -123,7 +176,7 @@ class SiteStacks:
     def offer(self, n, firsts, trials, ticks):
         """Longest valid extension, given agreement at the first new tick."""
         streams = {}
-        lengths = [0] * n
+        lengths = [0] * len(firsts)
         w = self.words
         for key, history in self.histories.items():
             data = history.data
@@ -159,8 +212,8 @@ class SiteStacks:
         self.histories = {}
         self.work = work = Work()
         root = (n,) + (0,) * (n - 1)
-        recorders = tuple(Recorder(self.size) for _ in root)
-        row, labels, ticks = root, (-1,) * n, 0
+        recorders = tuple(Recorder(self.size) for _ in range(self.nodes(n)))
+        row, labels, ticks = root, (-1,) * len(recorders), 0
         while True:
             new = inverse(row)
             if new == root:

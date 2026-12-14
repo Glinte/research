@@ -12,9 +12,9 @@ from snaperz import reference_count
 def trace(counter, n, ticks):
     w = counter.words
     data = {}
-    rec = tuple(Recorder(counter.size) for _ in range(n))
+    rec = tuple(Recorder(counter.size) for _ in range(counter.nodes(n)))
     path = []
-    x, previous = (n,) + (0,) * (n - 1), (-1,) * n
+    x, previous = (n,) + (0,) * (n - 1), (-1,) * len(rec)
     for _ in range(ticks):
         x = inverse(x)
         previous, event = counter.record(rec, previous, x)
@@ -67,6 +67,31 @@ class SiteStackTest(unittest.TestCase):
                 streams[key] = new
                 self.assertIsNone(counter.prefix(n, first, streams, ticks))
             streams[key] = word
+
+    def test_ports(self):
+        def wire(old, edge, support, flux):
+            return ((old + 1) * 2 + support - flux) % 4
+
+        counter = SiteStacks.piles(3).ports(wire)
+        n, ticks = 7, 24
+        first, streams, path = trace(counter, n, ticks)
+        frame = counter.prefix(n, first, streams, ticks - 1)
+        self.assertEqual(frame.row, path[-2][0])
+        self.assertEqual(counter.record(frame.recorders, frame.labels, path[-1][0]),
+                         path[-1][1:])
+        w = counter.words
+        for key, word in streams.items():
+            if key[0] < n or key[2]:
+                continue
+            actual = w.at(word, 0)
+            cell = actual.value
+            bad = cell._replace(flux=cell.flux + 4)
+            test = streams.copy()
+            test[key] = w.join(w.letter(actual._replace(value=bad)),
+                               w.slice(word, 1, w.size[word]))
+            self.assertIsNone(counter.prefix(n, first, test, ticks))
+        for n in range(1, 13):
+            self.assertEqual(counter.packed(n), reference_count(n))
 
     def test_discovery(self):
         for counter in (SiteStacks.piles(0), SiteStacks.piles(3), SiteStacks.contexts(2)):

@@ -277,3 +277,60 @@ come from projections on consecutive letters. For larger alphabets
 the neighbor labels are extra information and could substantially
 increase the complexity. A counter can run several choices, including
 the one-state case, in parallel until one finishes.
+
+## 5. Splitting a link into two copies
+
+It is possible to choose arbitrary site machines while keeping
+separate grammars for adjacent sites. Give each edge i a deterministic
+machine of at most m states on the shared message
+
+    M_i = (s_(i+1), f_i).
+
+Put a copy at each of its ends. At a physical site use the labels of
+its own edge copies as the neighbors in Section 4. At each edge copy
+use the same visit and exit encoding. Its payload is M_i and the
+current and previous labels of its attached physical site.
+
+    def link(old, edge, support, flux):
+        return ((old + 1) * 2 + support - flux) % 4
+
+    counter = SiteStacks.piles(3).ports(link)
+    print(counter.packed(11))
+
+Check consistency within each edge copy just like one physical site,
+including the transition of its machine and continuity of the reported
+physical label. Check the physical site against its own copies by the
+same label pair projections as in Section 4. Across the two copies,
+for each edge machine label compare the list of predecessor labels
+and shared messages. This forces the same chronological label path and
+hence the same message sequence. This proves correctness with the
+same complexity bound as Section 4, using the largest ratio over both
+types of visit lists. Each literal step can compute all labels from
+the previous ones and the new physical row.
+
+**Comparison.** Suppose each individual site occupancy history has a
+grammar of size at most G. Then the new visit lists have grammars of
+size at most
+
+    poly(n,G) (m+1)^O(log(m+1)).
+
+Indeed [the individual site decoder](local-history.md) adjoins right
+support. A single site's grammar now supplies its pile and both incident
+messages, since the incoming flux is the next pile minus the current one
+plus the outgoing flux. This works even at the last tick by supplying the
+final root. Thus it supplies the input to all three machines at this
+site, without consulting the histories at other physical sites.
+
+To emit one fixed label's visit list, track the state of each of the
+three machines and just the ancestors of that label in the relevant
+tree. At each ancestor store the most recent label, two crossing pairs
+and the pending or completed exit from the chosen label. This is
+O(log(m+1)) fields from alphabets of size O(m+1). The resulting
+finite transducer is applied to a grammar by tabulating the output
+and final state at each rule separately for each input state. At a
+concatenation the first child's final state chooses the second child's
+table entry. The outputs at each leaf have length at most one. This
+proves the bound.
+
+For log(m+1)=o(sqrt(n)) any such choices preserve a subexponential
+ordinary site size bound. The converse is not known on packed laps.
