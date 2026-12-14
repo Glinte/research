@@ -98,8 +98,8 @@ def repeated(w, ticks, bit):
     return x
 
 
-class BinaryClocks:
-    """Discover binary histories given frame, verify and return_keys."""
+class SparseClocks:
+    """Discover histories with implicit zeros given frame, verify and return_keys."""
 
     def reset(self):
         self.work = Work()
@@ -107,7 +107,7 @@ class BinaryClocks:
         self.histories = {}
 
     def put(self, first, ticks):
-        for key in first.difference(self.histories):
+        for key in first.keys()-self.histories.keys():
             h = self.histories[key] = Predictor(self.words)
             if ticks:
                 # Every factor in the all-zero prefix has a copy ending here.
@@ -115,7 +115,7 @@ class BinaryClocks:
                 h.base = ticks
                 h.data = repeated(self.words, ticks, 0)
         for key, h in self.histories.items():
-            h.put(int(key in first))
+            h.put(first.get(key, 0))
         self.work.literals += 1
 
     def advance(self, tape, ticks, horizon):
@@ -163,6 +163,13 @@ class BinaryClocks:
             if p is not None:
                 return p
             ticks, half = 2*half, 2*half
+
+
+class BinaryClocks(SparseClocks):
+    """For binary histories each frame lists only keys whose bit is one."""
+
+    def put(self, first, ticks):
+        super().put(dict.fromkeys(first, 1), ticks)
 
 
 class Patterns(BinaryClocks):
