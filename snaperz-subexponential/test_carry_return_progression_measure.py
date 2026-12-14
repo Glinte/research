@@ -1,0 +1,101 @@
+"""Check arithmetic-progression reuse against literal pairs of occurrences."""
+
+from math import gcd
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+from snaperz import reference_count
+from test_carry_return_parity import trace as parity_trace
+from test_carry_return_ties import trace as ties_trace
+
+
+def expected(word, k, q):
+    n = len(word)
+    groups = {}
+    for s in range(1, q+1):
+        for x in range(n-(k-1)*s):
+            groups.setdefault(tuple(word[x:x+k*s:s]), []).append((x, s))
+    cover = [set() for _ in range(5)]
+    sources = [set() for _ in range(q+1)]
+    for group in groups.values():
+        for x, s in group:
+            pts = range(x, x+k*s, s)
+            for y, t in group:
+                if x == y and s == t:
+                    continue
+                past = y+(k-1)*t < x
+                separate = past or x+(k-1)*s < y
+                compatible = separate or (x-y) % gcd(s, t)
+                one = separate or (s == t and (x-y) % s)
+                plain = separate and s == t == 1
+                for marked, valid in zip(cover, (True, compatible, one, past, plain)):
+                    if valid:
+                        marked.update(pts)
+                if s == t and (y%s < x%s or (y%s == x%s and y+k*s <= x)):
+                    sources[s].add(x)
+    best = stride = 0
+    for s in range(1, q+1):
+        occupied = set()
+        for x in sorted(sources[s]):
+            pts = range(x, x+k*s, s)
+            if occupied.isdisjoint(pts):
+                occupied.update(pts)
+        if s == 1 or len(occupied) > best:
+            best, stride = len(occupied), s
+    return [n, k, q, *(n-len(c) for c in cover), stride, best]
+
+
+@unittest.skipUnless(shutil.which('g++'), 'C++17 compiler required')
+class Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.binary = Path(tmp.name)/'progressions'
+        subprocess.run(['g++', '-std=c++17', '-O2',
+                        Path(__file__).with_name('carry_return_progression_measure.cpp'),
+                        '-o', cls.binary], check=True)
+
+    def verify(self, word, k, q, *args):
+        if not args:
+            args = ('--word', ''.join(map(str, word)))
+        out = subprocess.check_output([self.binary, *map(str, (*args, k, q))], text=True)
+        self.assertEqual(list(map(int, out.split())), expected(word, k, q),
+                         (args, word, k, q))
+
+    def test_literal(self):
+        rng = random.Random(384)
+        for _ in range(90):
+            a = rng.choice((2, 3, 7))
+            word = [rng.randrange(a) for _ in range(rng.randrange(1, 46))]
+            self.verify(word, rng.randrange(2, 8), rng.randrange(1, 9))
+        for word, k, q in [('0'*55, 3, 9), ('01234567'*18, 3, 64),
+                           ('010'*75, 64, 5), ('001'*75, 65, 5),
+                           ('003'*75, 65, 5), ('01234'*19, 110, 64)]:
+            self.verify(word, k, q)
+
+    def test_circuits(self):
+        for n in range(3, 13):
+            p = reference_count(n)['period']
+            rows, _ = ties_trace(n, p)
+            for mode, i in [('A', n-2), ('R', (n-3)//2)]:
+                self.verify([r.get((mode, i), 0) for r in rows], 4, 5, mode, n, i)
+            rows, _ = parity_trace(n, p)
+            for mode, i in [('V', n), ('P', n-1)]:
+                key = i if mode == 'V' else ~i
+                self.verify([int(key in r) for r in rows], 3, 4, mode, n, i)
+
+    def test_invalid(self):
+        for args in ('A 4 3 2 3', 'R 4 2 2 3', 'P 4 6 2 3', 'V 4 7 2 3',
+                     'V 4 1 1 3', 'P 4 1 2 65', 'A 4 1 2 2 1',
+                     '--word xyz 2 1', '--word 000 2 0'):
+            p = subprocess.run([self.binary, *args.split()], capture_output=True)
+            self.assertNotEqual(p.returncode, 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
