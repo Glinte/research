@@ -7,7 +7,8 @@ import tempfile
 import unittest
 
 from payload_records import WalkSummary,summarize,describe_cycle
-from payload_record_audit import audit_width,huge_control,physical_step
+from mass_kernel_tape import encode, inverse_bits
+from payload_record_audit import audit_width,huge_control,physical_step,project
 
 
 def position_step(r,s,j):
@@ -59,6 +60,22 @@ class PayloadRecordTests(unittest.TestCase):
     def test_direct_physical_graphs(self):
         for n in range(1,7):
             audit_width(n)
+
+    def test_recount_94(self):
+        sample = Path(__file__).with_name("data")/"recount-94.json"
+        data = json.loads(sample.read_text())
+        self.assertEqual(data["pulses"], 2_723_605_247)
+        row = tuple(data["cells"])
+        pistons, last = project(row)
+        self.assertEqual((last, data["last"], row[0]), (90, 90, 2))
+        root = (95,)+(0,)*94
+        tape = ((1 << 94)-1) << 94
+        for _ in range(1_010):
+            self.assertNotEqual(row, root)
+            row = physical_step(row)
+            tape = inverse_bits(tape)
+        self.assertEqual(row, root)
+        self.assertEqual(tape, int(encode(pistons), 2))
 
     @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
     def test_direct_pulse_recount(self):

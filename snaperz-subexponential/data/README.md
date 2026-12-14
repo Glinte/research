@@ -34,6 +34,10 @@ integer values. Counts at lengths 1–40 independently agree with
 and were not independently recomputed during this import. No floating-point
 conversion was used.
 
+A later layer-clock audit checked all lengths 1–69 and the even
+lengths 70–98. Of the 84 entries checked, 83 agree. Length 94 is
+the only discrepancy in that range.
+
 The CSV export represents one worksheet and does not preserve spreadsheet
 formulas, cell formatting, comments, or other worksheets.
 
@@ -42,19 +46,29 @@ formulas, cell formatting, comments, or other worksheets.
 | 12 gt pulses at length 94 | Count |
 |---|---:|
 | [Worksheet export, cell B95](pulse-table.csv#L95) and [extract](pulses-12gt.csv#L95) | 2,723,605,247 |
-| Recomputed from the packed orbit | 2,723,606,257 |
+| Recomputed from the physical sweep and the packed orbit | 2,723,606,257 |
 | Recomputed minus supplied | +1,010 |
 
-Two independent implementations find an ordinary period of
+The [direct physical sweep](../payload_record_audit.cpp) starts
+with all 95 cells occupied and keeps the payload in the row. At
+the supplied count the payload is still in **cell 90** (numbered
+from zero). Cell 0 contains only two units. Exactly 1,010 further
+pulses bring all 95 units to cell 0 for the first time.
+
+Two independent period implementations find an ordinary period of
 2,723,606,350. The [inverse sweep audit](../prefix-lift.md#independent-audit)
 counts 383,059,652 terminal visits, so the parity bit is zero.
 The [layer clock](../layer_clock.cpp) also reports zero and takes
 1,361,803,175 paired steps. The pulse count is therefore
 2,723,606,350 − 94 + 1 = **2,723,606,257**.
 
-To reproduce both counts, run from this directory.
+To reproduce the counts, run from this directory. The physical
+replay is the slowest. Its second argument caps the pulse count
+and its third requests the row at the supplied measurement.
 
 ```sh
+g++ -O3 -std=c++17 ../payload_record_audit.cpp -o /tmp/snaperz-data-direct
+/tmp/snaperz-data-direct 94 2800000000 2723605247
 g++ -O3 -std=c++17 ../layer_clock.cpp -o /tmp/snaperz-data-layer
 /tmp/snaperz-data-layer 94
 g++ -O3 -std=c++17 ../prefix_lift_audit.cpp -o /tmp/snaperz-data-audit
@@ -63,5 +77,16 @@ g++ -O3 -std=c++17 ../prefix_lift_audit.cpp -o /tmp/snaperz-data-audit
 
 The audit prints width, period, terminal visits and phases ending in
 `4000`, in that order. Its last argument caps the number of sweeps.
+
+For a quick check, [recount-94.json](recount-94.json) saves the
+first line of the physical replay. The following test runs the last
+1,010 pulses from that row in Python and independently recovers the
+pistons by reversing 1,010 ordinary sweeps from the packed root.
+It relies on the saved checkpoint for the initial part of the lap.
+
+```sh
+(cd .. && python3 -m unittest test_payload_records.PayloadRecordTests.test_recount_94)
+```
+
 The two source files agree on the supplied value. The cause of the
 difference from the packed model is unknown.
