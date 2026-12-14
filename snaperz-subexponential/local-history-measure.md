@@ -18,6 +18,26 @@ bounds on the full-word maxima. The program accepts widths 1 through
 32768 and stores at most 2^31−2 rows per site with 32-bit indices.
 Use a cap that fits available memory for large widths.
 
+## Collision masks on a complete lap
+
+    /tmp/local-history --opposite 15
+    /tmp/local-history --positive 16
+    /tmp/local-history --positive 16 465 6
+
+Both modes include the root at tick zero and omit its first return.
+The first line reports the period p. The optional cap still counts
+nonroot rows, so a cap below \(p-1\) gives an error before any output.
+The last command measures only site 6. Reflection and adjacency use
+the whole lap. Counted substrings never wrap.
+
+* At any width, [opposite](rank-clock-opposite.md) reports V for
+  the joint word \((M_j(t), M_{j+1}(-t \bmod p))\) at each site j.
+* At even widths, [positive](rank-positive.md) reports the sparse
+  A marking of \(M_j\) and sole-discharge C marking of \(M_{j+1}\)
+  separately at site j. The final A and C lines maximize each
+  column. The P line gives \(D_+\), the maximum over both columns.
+  At the head the right mask is unmarked. Exterior masks are zero.
+
 ## What is measured
 
 Take the inverse physical sweep from the packed root until its first
