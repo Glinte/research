@@ -183,6 +183,101 @@ There are at most \(\rho_R(w)\) terminal choices of v at w,
 and summing gives p. Equality holds once
 \(g_x\ge\max_w(m(w)+\rho_R(w)-1)\).
 
+## Indexing the physical head pulls
+
+The terms of (5) and (6) occur in their displayed order on
+the physical lap. At a pull on cut h, take M to be the mass
+through h and i its address. Between this pull and the next
+on the same cut, the list `children(M,i)` is exactly the list
+of pulls on cut \(h-1\), including their physical offsets.
+Use \(h\ge2\). This holds with an arbitrary suffix beyond h.
+It follows from the [physical cut rule](wall-cut.md), as follows.
+
+Write \(i=(x,u)\). At offset one the upper site h clears and
+the narrower wall is u ticks before the end of the run x at
+mass M. The next u code zeros describe this run.
+
+* If \(0<u\le M-B_x\), all u ticks send a unit to the upper
+  site. The lower pull x occurs at offset \(u+1\), mass
+  \(M-u\). The first lower reentry then pulls the upper pile,
+  so there is no further lower pull in the interval.
+* If \(u>M-B_x\), after the \(M-B_x\) transfers the next
+  lower singleton pulls the upper pile before a lower pull
+  can occur. Here \(M-B_x\ge1\).
+* For \(u=0\) the first lower pull is at offset one. Follow
+  the W chain in (6). Every new run stays at a singleton
+  and sends nothing above it. For each such run first add
+  the outside clock and then the new run's g to the offset.
+  At the first old W output y, add the outside clock to get
+  the reentry time. Starting there \(M-B_y\) consecutive
+  transfers go to the upper site. If \(g_y>0\) the upper
+  pull comes next. If \(g_y=0\) there is one more lower
+  pull \(Qy\) at mass \(B_y\), exactly the term in (4), and
+  the next lower reentry pulls the upper pile.
+
+For any child at offset t, mass r, put \(a=M-r\) and let Z
+be the suffix strictly after h at the parent pull. Its new
+suffix strictly after \(h-1\) has [right code](prefix-carrier.md#the-right-hand-schedule)
+\[
+               0^a1\,C_R(A^{t-a-1}Z).
+\]
+Indeed, first the upper site remains zero, then a ticks
+inject one unit each at the head of the new suffix. The
+right code reverses the injections, removes the zero head
+and takes one inverse sweep.
+
+At any pull at physical time t assign the half-open interval
+\[
+             [t+m(i),\ t+m(i)+\rho_M(i)).
+\]
+By (3) and the cut rule it ends exactly where the next one
+starts. The first child's interval begins at the parent's
+start since \(m(i)=m(x)+u+1\). All child intervals concatenate
+to the parent by (5) and (6), including empty intervals.
+At cut one the address is empty and the shift is one. The
+interval is the literal head countdown \(M,M-1,\ldots,1\)
+after the pull. Thus `head_blocks` gives the actual head word
+on the assigned interval of any pull at any cut.
+
+### Unique lifting from a mass schedule
+
+At packed width n, assign each head pull its successive
+ancestor through masses \(M_1\le\cdots\le M_{n-1}=n\).
+One has \(M_h\ge h+1\) by the prefix inequalities. Every such
+schedule identifies **at most one head pull**. The following
+rule `parent` recovers the next address from child x at r
+and prescribed parent mass \(M\ge r\).
+
+* For \(r<M,\ T_r(x)>0\) the parent is \((x,M-r)\)
+  by (5).
+* For \(r=M\) go backwards by \((QW_M)^{-1}\) to the
+  first old address z, including x itself. If the cycle has
+  no old address there is no parent. Otherwise the parent
+  is \((z,0)\), by the W chain in (6).
+* For \(r<M,\ T_r(x)=0\), necessarily \(r=B_x,\ g_x=0\).
+  Again go backwards from x, this time taking at least
+  one step. The first old address z gives \((z,0)\), since
+  x is precisely the extra term in (6).
+
+In the last two cases the offset is one plus the ordinary
+elapsed time from z to x in this walk at mass M. In the last
+case that calculation includes \(T_M(x)=M-r\) transfers.
+Each rule is also sufficient at the level of addresses.
+Starting with the empty address at \(M_1\), `locate` gives
+the top address and total physical offset or reports a missing
+lift. The schedule occurs on the packed lap exactly when the
+top address occurs there. A top pull with a specified address
+has a unique state at mass n. Conversely each head pull
+belongs to just one chain of parents since adjacent cuts
+cannot pull simultaneously.
+
+The period is therefore the sum of \(M_1\) over the accepted
+schedules. Paths that reach the same \((h,M_h,i)\) can share
+all further acceptance decisions. The induced W walks, number
+of distinct states and the packed membership test at the top
+must still be paid for. Tests compare all schedules through
+width nine to the actual packed head pulls.
+
 ## Positive digits give a rotation
 
 Suppose \(w=(u_1,\ldots,u_j)\) has positive digits. For
