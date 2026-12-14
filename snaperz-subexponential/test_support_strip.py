@@ -33,15 +33,19 @@ class Strip(unittest.TestCase):
         self.assertEqual(list(map(min, d)), [0]*4)
         increments = [[y-x for x, y in turns(col)] for col in d]
         bits = [support(col) for col in increments]
-        valid = []
+        valid, cells = [], []
         for j in range(3):
             piles = [1+y-x for x, y in zip(d[j], d[j+1])]
+            cells.append(piles)
             self.assertGreaterEqual(min(piles), 0)
             self.assertEqual([int(y > 0) for y in piles], bits[j])
             valid.append(all(v == s-x*(1-u)
                              for v, s, x, u in zip(increments[j+1], bits[j],
                                                    piles, bits[j+1])))
         self.assertEqual(valid, [True, not any(x*y for x, y in zip(a, b)), True])
+        for t, (left, center, right) in enumerate(zip(*cells)):
+            u, v = (left, center) if t % 2 else (center, right)
+            self.assertTrue((not u and not v % 2) or (u % 2 and v % 2))
 
         # Reflect each edge using only that edge's own proposed increments.
         for j in (0, 1):
