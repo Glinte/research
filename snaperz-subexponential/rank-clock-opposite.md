@@ -21,9 +21,13 @@ over positive k without wrapping. Set
 \[
         \max_j g(M_j,M_{j+1},N_{j+1})=O((n+1)^3 V).
 \]
-At even width we also have
+For all four readings at one site we have
 \[
-  \max_j g(M_j,N_j,M_{j+1},N_{j+1})=O((n+1)^3 V).
+  \max_j g(M_j,N_j,M_{j+1},N_{j+1})=
+    \begin{cases}
+        O((n+1)^3 V)&n\text{ even},\\
+        \operatorname{poly}(n,V)&n\text{ odd}.
+    \end{cases}
 \]
 Consequently the [two-mask counter](rank-local-pairs.md) finds
 the period and pulse count from n alone in deterministic
@@ -253,6 +257,120 @@ n choices of h for a zero gap whose start s lies beyond the
 right endpoint. Thus \(O((n+1)^2)\) choices per padded opposite
 pair recover C. Charging boundary starts separately proves
 the first bound, using the head argument above for \(j=0\).
-The scan here leaves the reflected left mask undetermined on
-some local blocks. This proof makes no claim about the full
-four-reading bound at odd width.
+
+## All four readings using the preceding site
+
+Put \(B=N_j\). The three fields \(A,B,(C,D)\) have **all
+three pair projections** bounded in factor ratio by
+\(O((n+1)^3 V)\).
+
+* The scan gives \((A,C,D)\).
+* Reversing the packed word and cutting at the root gives
+  \((B,D,C)\) by the same bound.
+* The scan at site \(j-1\) gives \((M_{j-1},A,B)\).
+  At \(j=0\) the pair \((A,B)\) is constant.
+
+Thus the [three-pair consequence of addition](rank-gap-odd.md#synchronizing-the-lengths)
+and the factor-to-grammar bound there give the polynomial
+four-reading bound. This uses all sites to pass from V to
+the four readings, avoiding any need to locate the start
+of an invisible run from one site's two masks.
+
+## Opposite shifts for difficult intervals at every width
+
+Take F for the original four annotated readings at j, at
+any fixed arithmetic budget. For the shift test only, include
+the preceding **ordinary** reading \(X=M_{j-1}\), using a
+constant at the head. All five readings carry their usual
+[annotations](rank-mask-clock.md#a-bounded-clock-comparison).
+Use the [jointly witnessed shift test](rank-disjoint-offset.md#more-than-two-words)
+with the following restrictions.
+
+* The anchor and distinguished moving reading are one of
+  \((A,D),(B,C),(X,B)\), in either order. The other three
+  coordinates may move.
+* The five words together must occur. Test difficulty only
+  on the original four, at j.
+
+Let H be the maximum list length with minimum one. Then
+\[
+                     F\le\operatorname{poly}(n)E^5 H^2 .
+\]
+This only uses shifts between opposite time directions on
+neighboring cuts. The extra witness tape enters the proof
+when the left reflected reading has the longer local period.
+Neither F nor H has a known subexponential growth bound.
+
+### Keeping a recovered phase
+
+Fix dyadic k and group starts of difficult k-words by the
+[template construction](rank-offsets.md#a-linear-number-of-templates-at-one-scale)
+on the five annotated readings. Use windows of length \(70k\)
+and bins of k starts. Apart from \(O(k)\) boundary starts
+there are \(O((n^2 E)^5)\) groups. Within a group every tape
+has a template on \([-34k,34k)\). A target starts there
+at some \(u\in[0,k)\).
+
+Use two scales \(q=k,2k\). At scale q let p be a template's
+least period on \([-8q,8q)\) and call \(u\bmod p\) its phase.
+This fixes the word on \([-7q,7q)\) relative to the target.
+For each allowed pair, given the phase on the tape of
+larger period, there are at most \(2H\) choices on the other
+tape. Ties can use either order.
+
+Here are details of this use of the
+[residue argument](rank-disjoint-offset.md#proof-of-2).
+For the anchor l and moving tape i take \(p_l\ge p_i\).
+If \(p_l\ge q\), put \(z_l=u_l,z_i=u_i\) and use the larger
+test radii. Otherwise use their phases as z and the smaller
+radii. Keep \(z_j=u_j\) on all untested tapes. With center
+at the target minus \(z_l\), tape j has template coordinate
+\(v-e_j\) at local tick v, where \(e_j=z_l-z_j\). This holds
+on the test interval J with two extra q-tick margins by the
+periods on the two reduced tapes and directly on the others.
+The difficult target is inside \([0,2q)\) at both scales.
+
+Within either sign of \(e_i\), keep one occurrence per
+residue modulo \(p_i\). From the largest selected \(e_i\)
+use the differences of offset vectors as shifts. These give
+the required joint occurrences. Distinct selected differences
+on tape i have magnitude below \(\min(q,p_l)\) and are
+nonzero modulo \(p_i\). Such a difference is a period of
+neither tested tape on I. With the larger radii I contains
+the period windows, and with the smaller radii it contains
+at least two full periods of each tape inside its window.
+A period below q on either such repeated block must respect
+the primitive rotation. Hence each sign costs at most H
+residues. Since the anchor phase fixes \(z_l\), this proves
+the claim.
+
+### Two choices of pair
+
+For \(k<8n\) charge all \(k^5\) coordinate vectors in the
+group. Otherwise the phases of any one allowed pair
+at scale \(2k\) cost at most \(2kH\) choices. They give both
+words on \([-14k,14k)\). By the opposite scan they also give
+the remaining right reading of their two cuts on
+\([-10k,10k)\) at polynomial cost in n. This includes the
+lookahead and initial residues for annotations. At the head
+use the head scan or the known constant.
+
+Any reading known on \([-10k,10k)\) fixes its phase at
+scale k. Indeed two offsets giving this same word have
+absolute difference below k, and if positive that difference
+is a period on \([-8k,8k)\). Thus it is a multiple of the
+least period by distinctness of the primitive rotations.
+
+Now compare the periods at scale k.
+
+* If \(p_C\ge p_B\), first choose \((A,D)\) at scale \(2k\).
+  Recover C and hence its phase. This gives at most \(2H\)
+  phases of B at scale k, finishing the target.
+* If \(p_B>p_C\), first choose \((X,B)\) at scale \(2k\).
+  Recover A. The known phase of B gives at most \(2H\)
+  phases of C at scale k. On \([-7k,7k)\) use B and C in
+  reversed order of time to recover D on the target, with
+  fresh boundary data as in the even-width argument.
+
+Either case costs \(\operatorname{poly}(n)kH^2\) per group.
+Summing and dividing by k gives the bound.
