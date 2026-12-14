@@ -1,0 +1,191 @@
+# Two neighboring collision masks suffice at every width
+
+On the inverse packed lap of width n write
+\[
+ M_j(t)=[x_{j-1}(t)>0][x_j(t)>0],\qquad 0\le t<p,
+\]
+using exterior zeros. Take D to be the maximum of one and the
+number of distinct length-k factors divided by k over all
+**pairs** \((M_j,M_{j+1})\) and all positive k, without wrapping.
+
+**Theorem.** From n alone the existing counter finds the packed
+period, midpoint bit and physical pulse count in deterministic
+\(\operatorname{poly}(n,D)\) bit work. This includes odd widths.
+There is no extra ambiguity parameter or transfer list in the
+bound. Proving \(D=\exp(o(n))\) remains open.
+
+The key is to use three readings of the same sequence of runs.
+One contains two shared fields. Each other reading contains
+one of those fields and enough data to finish the reconstruction
+given the other field. Many ways of aligning either reading
+force periodicity of the corresponding shared field. If both
+alignments vary a lot, the two periods must fit together since
+the shared fields are already jointly compressed.
+
+## A lemma on three compressed readings
+
+Consider five words of equal length, written B, K, U, X, Y.
+Suppose
+\[
+              (B,K),\qquad (B,X),\qquad (K,Y)
+\]
+each have binary concatenation grammars of size at most g,
+counting terminal rules. Suppose also, over all occurrences
+of any fixed-length interval, that
+
+* the three fields \((B,K,X)\) on that interval allow at most c
+  different U words there, and
+* the same holds using \((B,K,Y)\).
+
+Then \((B,K,U)\) has factor ratio \(O(cg^4)\), with an absolute
+implied constant. No alignment algorithm is required for this
+size bound.
+
+### Group the factors
+
+Fix a length m. Ignore \(O(m)\) starts near the ends, so that
+the interval \([-2m,3m)\) relative to a factor's start fits.
+In each grammar descend to the lowest rule occurrence containing
+that interval. Its seam lies strictly inside. Record the rule
+and the bin containing the factor start in the rule, using bins
+of m positions. There are at most seven relevant bins per rule
+by the seam condition. Group the starts by these three records,
+giving \(O(g^3)\) groups.
+
+In one group use the left end of each bin as the origin of its
+rule word. A member has three offsets \(a,b,d\) in \([0,m)\),
+in the order displayed above. Write
+\[
+                      s=b-a,\qquad t=d-a .
+\]
+If there are at most \(2g+1\) different s, then choosing a and s
+fixes the first two factors and allows at most c outputs. This
+costs \(O(cgm)\) factors. The same bound holds with t in place
+of s, using the first and third factors.
+
+### Many shifts force compatible periods
+
+Otherwise both sets of shifts have more than \(2g+1\) members.
+In the first rule the interval \(I=[-m,3m)\) lies inside every
+member's enlarged interval and contains every central factor.
+Throughout I the B field agrees with the second rule's B field
+shifted by s for every occurring s. Thus every positive difference
+of two such shifts is a period of B on I. Indeed at two positions
+in I differing by this amount the two readings can use the same
+position of the second rule. The same holds for K using t.
+
+Let p and q be the respective least periods of B and K on I.
+All shifts have magnitude below m. Taking the smallest positive
+spacing in each set shows
+\[
+                           h=\max(p,q)\le m/g .
+\]
+All s agree modulo p, and all t agree modulo q. To see the first
+claim, a shift difference below \(2m\) gives two equal length-p
+factors in I with that spacing. The repeated p-letter block is
+primitive by minimality. Its p rotations are different, so the
+spacing is a multiple of p. The argument for q is identical.
+
+In the first rule, length-h factors in I determine both starting
+residues by the same rotation argument. They therefore number
+at least
+\[
+                     \min(4m-h+1,\operatorname{lcm}(p,q)).
+\]
+They number at most gh by the grammar seam bound, since this
+rule occurs in the first word. But \(gh\le m\). Consequently
+\[
+          \min\left(\frac p{\gcd(p,q)},\frac q{\gcd(p,q)}\right)
+          =\frac{\operatorname{lcm}(p,q)}h\le g .
+\]
+
+### Counting phases in the other rule
+
+Suppose first \(q/\gcd(p,q)\le g\). Since s is fixed modulo p,
+it takes at most g residues modulo q. Fix b and that residue of s.
+The second factor supplies B and X. Also \(a=b-s\) is fixed
+modulo q, so the first rule supplies a unique K factor on I.
+These choices allow at most c outputs. This costs at most cgm
+factors in the group. When \(p/\gcd(p,q)\le g\), instead fix d
+and the residue of t modulo p. The third factor supplies K and Y
+and the first supplies B by periodicity. Multiplication by the
+number of groups proves the lemma.
+
+## Application to collision histories
+
+Use the [local gain notation and synchronization](rank-local-gains.md)
+at a fixed site j from 1 to n−2. Number the runs of \(M_j\)
+ones in order from zero. On run i write
+
+* \(R_i\) for the length of the preceding gap of \(M_j\) zeros, including any
+  trailing zeros in the first gap, and \(b_i\) for the run length,
+* \(w_i\) for the \(M_{j+1}\) bits in that gap, \(g_i\) for the
+  presence of a one, and \(K_i\) for the string from the first
+  through last one, empty if none,
+* \(a_i\) for the initial duration of the associated positive
+  run of site j before \(M_j\) becomes one,
+* \(d_i\) for the number of gap ticks strictly after the last
+  \(M_{j-1}\) one in that gap, zero if none,
+* \(u_i\) for the positive transfer bit from j to its right at
+  the end of the **preceding** \(M_j\) run.
+
+Use cyclic indices in the identities below, writing
+\(\bar i=r-1-i\) for r runs. Set
+\[
+   Q_i=[b_i>1](1-[a_i=1]),\quad
+   T_i=\begin{cases}\text{last bit of }w_i&g_i=1,\\
+                        [b_i=1]&g_i=0,\end{cases}
+   \quad V_i=T_{\bar i}.
+\]
+In the lemma use these cores as K and take
+\[
+    B_i=(R_i,b_i,Q_i),\quad U_i=u_i,
+    \qquad X_i=d_i,\quad Y_i=V_i.
+\]
+Here B denotes a run record, separate from the tick mask called
+B in the local gain calculation. All three required grammars
+have size polynomial in n and D.
+
+1. The [addition in the local gain proof](rank-local-gains.md#the-synchronization)
+   gives \((R,b,Q,K)\) jointly, **before** its ambiguity test.
+2. The preceding mask pair \((M_{j-1},M_j)\) supplies
+   \((R,b,Q,d)\) since \([a_i=1]=[d_i=1]\) by the
+   [short gap decoder](rank-gain.md#which-part-of-the-gap-is-occupied).
+   At site one a and d vanish. The distance d can be counted
+   at grammar joins just like R, retaining the distance after
+   the last one on an unfinished gap.
+3. Reversal of the run word of \((M_j,M_{j+1})\) supplies
+   \((K,V)\) since \(K_i\) is the reversal of \(K_{\bar i}\).
+
+To check both decoding conditions, at a run with no gain use
+\(u_i=Q_i\). At a run with a gain one can simply use
+\(u_i=V_i\) if the third reading is available. If instead
+using the second, observe that
+\[
+                 u_i+u_{i+1}=|K_i|+2-d_i
+                        \qquad(g_i=1).
+\]
+Indeed a gain implies \(a_i>0\), so \(a_i=d_i\) by the same
+gap decoder. The time from first gain through first \(M_j\)
+hit inclusive equals \(a_i+u_i\). It also equals
+\(|K_i|+2-T_i\), since there is at most one trailing zero
+after gains. And \(T_i=u_{i+1}\) on a gain. This proves the
+formula. Scan backward from the single bit immediately after
+the interval. Thus c equal to two suffices on every interval.
+
+The lemma and the [factor-to-grammar bound](local-history.md#4-bounding-the-number-of-phrases)
+give a polynomial-size grammar of \((R,b,Q,K,u)\). On gains
+read \(T_i=u_{i+1}\) by one-letter lookahead. Recover w by
+appending \(1-T_i\) zeros to K and padding on the left to R.
+Off the gains w is all zeros. Thus the original run names and
+all final transfer bits are available jointly. Each K name has
+a polynomial-size expansion from the original mask grammar.
+Expand the records back to ticks with the transfer bit at each
+run end, rotating to the lap origin.
+
+The [transfer decoder](rank-gain.md#resolving-marks-with-transfers-in-the-preceding-column)
+now supplies the missing support at every site from two onward.
+The head is always positive and site one's support is \(M_1\).
+The [separate support and collision criterion](rank-gap-odd.md#when-the-support-word-is-already-available)
+gives the claimed cost, including discovery of all predictions.
+The proof uses the true histories only to bound their size.
