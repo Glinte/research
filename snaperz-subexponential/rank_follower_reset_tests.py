@@ -6,7 +6,8 @@ from unittest import TestCase
 
 from pruned_forest import positions
 from rank_follower_chain_tests import diagonals
-from rank_follower_reset import Strip, census, descents, initialize, read
+from rank_follower_reset import Strip, approach, canonical, census, descents, initialize, read
+from rank_fringes import plateaus
 
 
 class ResetTest(TestCase):
@@ -64,3 +65,33 @@ class ResetTest(TestCase):
             strip = strip.advance(head)
             self.assertEqual(len(strip.known), 4)
             self.assertEqual(strip.floor, 13)
+
+    def test_inverse_profiles(self):
+        kinds = set()
+        for n in range(3, 26):
+            p = positions(n)
+            for i in range(2, n+1):
+                y = p[i][:-1]
+                for s, e in plateaus(y):
+                    h = y[s]
+                    if p[i-1][s+1] == h:
+                        continue
+                    profile = bytes(all(path[t] != h+1 for path in p.values())
+                                    for t in reversed(range(s+1, e)))
+                    for t, direction in ((s, -1), (e-1, 1)):
+                        spec = approach(y, t, direction)
+                        if spec is None:
+                            continue
+                        d, b = spec
+                        self.assertLessEqual(2*min(d, b), n)
+                        bits = canonical(d, b, len(profile))
+                        self.assertTrue(profile[::direction].startswith(bits))
+                        kinds.add((direction, d >= b))
+        self.assertEqual(kinds, {(sign, mode) for sign in (-1, 1)
+                                 for mode in (False, True)})
+
+    def test_erasure_horizon(self):
+        self.assertEqual(canonical(1, 2, 20), bytes((1, 0)))
+        self.assertEqual(canonical(1, 1, 20), bytes([1])*20)
+        self.assertEqual(len(canonical(8, 9, 100)), 24)
+        self.assertEqual(len(canonical(16, 17, 1000)), 452)

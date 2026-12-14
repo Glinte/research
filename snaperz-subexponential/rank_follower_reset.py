@@ -89,6 +89,56 @@ def read(y, valley):
         strip = strip.advance(y[t])
 
 
+def approach(y, t, direction):
+    """Look outward from a plateau end on a cyclic path without duplicate root.
+
+    Return (net drop, bottom visits) or None. Use -1 at the first
+    plateau visit and +1 at its last visit.
+    """
+    if direction not in (-1, 1):
+        raise ValueError("the reading direction must be +1 or -1")
+    p = len(y)
+    h = y[t % p]
+    if y[(t+direction) % p] >= h:
+        return None
+    while y[(t+direction) % p] < y[t % p]:
+        t += direction
+    count = 1
+    while y[(t+direction) % p] == y[t % p]:
+        t += direction
+        count += 1
+    while y[(t+direction) % p] > y[t % p]:
+        t += direction
+    drop = y[t % p]-h
+    return (drop, count) if drop > 0 else None
+
+
+def canonical(drop, count, limit):
+    """Guaranteed input split bits from one end, capped at limit.
+
+    This literal check stops at the proven erasure horizon and does
+    not assume an erasure-time bound.
+    """
+    from eroding_prefix import erase_step
+    from snaperz import sweep
+
+    if min(drop, count) < 1 or limit < 0:
+        raise ValueError("positive drop and count and nonnegative limit required")
+    if drop < count and drop == 1:
+        return bytes((1, 0))[:limit]
+    row = (1,)*min(drop, count)
+    prefix = row
+    bits = bytearray()
+    for _ in range(limit):
+        bits.append(row[0] == 1)
+        if not prefix:
+            break
+        if drop < count:
+            prefix = erase_step(prefix)
+        row = sweep(row)
+    return bytes(bits)
+
+
 def census(paths):
     """Collect predictions on free stays. Skip fixed and even native ranks."""
     n = len(paths)
