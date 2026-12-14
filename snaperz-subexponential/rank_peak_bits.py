@@ -1,4 +1,4 @@
-"""An even-width counter with one auxiliary bit on short completed peaks."""
+"""Count from adjacent position paths with one bit on short completed peaks."""
 
 from typing import NamedTuple
 
@@ -26,8 +26,7 @@ class Run(NamedTuple):
 
 class Strip(NamedTuple):
     left: Run
-    center: int
-    right: Run | None
+    right: Run
 
 
 class Record(NamedTuple):
@@ -36,8 +35,12 @@ class Record(NamedTuple):
 
 
 def root(n):
-    return tuple(Strip(Run(0), 0, Run(0) if i+2 < n else None)
-                 for i in range(0, n, 2))
+    return (Strip(Run(0), Run(0)),)*(n-1)
+
+
+def cuts(n):
+    """Zero-based indices of strips whose right particle could have either stay."""
+    return range(1, n-2, 1 if n % 2 else 2)
 
 
 def peak(old, new, n):
@@ -46,23 +49,22 @@ def peak(old, new, n):
 
 
 def advance(row, radius=0):
-    """Stop at a packed return. Each overlap has two copies of an odd rank."""
-    positions = tuple(v for a in row for v in (a.left.site, a.center))
+    """Stop at a packed return. Adjacent strips share one rank."""
+    positions = (0,)+tuple(a.right.site for a in row)
     after, _ = sweep(positions)
     n = len(after)
     if not after[-1]:
         return root(n), {}
     out, records = [], {}
+    active = cuts(n)
     for j, a in enumerate(row):
-        i = 2*j+1
-        left = a.left.update(after[i-1], a.center > a.left.site, n, radius)
-        right = None
-        if a.right is not None:
-            right = a.right.update(after[i+1], after[i] == a.right.site, n, radius)
+        left = a.left.update(after[j], a.right.site > a.left.site, n, radius)
+        right = a.right.update(after[j+1], after[j] == a.right.site, n, radius)
+        if j in active:
             key = peak(a.right, right, n)
             if key is not None:
                 records[j, *key] = int(not (a.right.marked or row[j+1].left.marked))
-        b = Strip(left, after[i], right)
+        b = Strip(left, right)
         out.append(b)
         records[j] = Record(a, b)
     return tuple(out), records
@@ -128,7 +130,7 @@ class Verify(Check):
     def prefix(self, first, offers, ticks):
         w = self.w
         size = sum(type(key) is int for key in first)
-        n = 2*size
+        n = size+1
         row, counts, words = [], {}, []
         for j in range(size):
             word = offers.get(j, 0)
@@ -141,10 +143,13 @@ class Verify(Check):
             row.append(w.at(x, ticks-1).new)
             counts[j] = ticks
 
+        active = cuts(n)
         for j in range(size-1):
             x, z = words[j:j+2]
             if not w.equal(self.image(x, right_run), self.image(z, left_run)):
                 return None
+            if j not in active:
+                continue
             # The last run may still be open. It includes the prefix
             # before this offer, because the records carry the two flags.
             if row[j].right.marked and row[j+1].left.marked:
@@ -171,12 +176,14 @@ class PeakBits(Clocks):
         return advance(row, self.radius)
 
     def packed(self, n, radius=0):
-        if type(n) is not int or n < 2 or n % 2:
-            raise ValueError("positive even width required")
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
         if type(radius) is not int or radius < 0:
             raise ValueError("nonnegative integer radius required")
         self.radius = radius
         p = self.discover(root(n))
-        last = self.histories[n//2-1].data
-        epsilon = int(self.words.at(last, p//2-1).new.center == n-1)
+        epsilon = 0
+        if p % 2 == 0:
+            last = self.histories[n-2].data
+            epsilon = int(self.words.at(last, p//2-1).new.right.site == n-1)
         return dict(period=p, epsilon=epsilon, pulses=(1+epsilon)*p-n+1)

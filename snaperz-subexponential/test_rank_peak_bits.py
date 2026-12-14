@@ -28,19 +28,20 @@ def encode(w, events):
 
 class PeakBitTests(unittest.TestCase):
     def test_strips_and_bits(self):
-        for n in range(2, 25, 2):
+        for n in range(2, 25):
             paths = positions(n)
             events = trace(n)
             self.assertEqual(len(events), len(paths[n])-2)
             predicted = [{} for _ in events]
-            for i in range(2, n, 2):
+            for i in range(2, n-1, 1 if n % 2 else 2):
                 x, y, z = (paths[r] for r in range(i, i+3))
-                j = i//2-1
+                j = i-1
                 for t, tick in enumerate(events, 1):
                     strip = tick[j].new
-                    self.assertEqual(strip.center, x[t])
+                    self.assertEqual(strip.left.site, x[t])
                     self.assertEqual(strip.right.site, y[t])
-                    self.assertEqual(strip.left.site, paths[i-1][t])
+                    if n % 2:
+                        continue
                     # Ties to the right survive U. The first non-U step
                     # after t determines whether the tie is present now.
                     u = t
@@ -63,7 +64,7 @@ class PeakBitTests(unittest.TestCase):
         for start, end in [(0, 465), (11, 45), (24, 58), (37, 202)]:
             data = encode(w, events[start:end])
             counts = {key: w.size[x] for key, x in data.items()}
-            row = tuple(events[end-1][i].new for i in range(8))
+            row = tuple(events[end-1][i].new for i in range(15))
             self.assertEqual(checker.prefix(events[start], data, end-start), Frame(row, counts))
             for key, x in data.items():
                 if isinstance(key, tuple):
@@ -73,7 +74,7 @@ class PeakBitTests(unittest.TestCase):
                         self.assertIsNone(checker.prefix(events[start], {**data, key: y}, end-start))
 
     def test_count(self):
-        for n in range(2, 19, 2):
+        for n in range(1, 19):
             c = PeakBits()
             self.assertEqual(c.packed(n), reference_count(n))
             expected = encode(c.words, trace(n))
@@ -81,7 +82,7 @@ class PeakBitTests(unittest.TestCase):
             for key, h in c.histories.items():
                 self.assertTrue(c.words.equal(h.data, expected[key]))
         self.assertGreater(c.work.copied, 0)
-        for n in (0, 1, 3, 4.0):
+        for n in (0, -1, 4.0):
             with self.assertRaises(ValueError):
                 PeakBits().packed(n)
 
@@ -93,10 +94,10 @@ class PeakBitTests(unittest.TestCase):
             for i in range(2, n, 2):
                 for s, e, kind in outcomes(paths, i):
                     past = tuple(paths[i+1][max(0, s-radius):s])
-                    self.assertEqual(events[e-1][i//2-1, paths[i+1][s], e-s-1, past],
+                    self.assertEqual(events[e-1][i-1, paths[i+1][s], e-s-1, past],
                                      int(kind == 'hidden'))
             c = PeakBits()
             self.assertEqual(c.packed(n, radius), reference_count(n))
-            self.assertEqual(len(c.histories)-n//2, census(paths, radius)[3])
+            self.assertEqual(len(c.histories)-(n-1), census(paths, radius)[3])
         self.assertEqual(census(paths, 0)[-2:], (1, 8))
         self.assertEqual(census(paths, 8)[-2:], (0, 0))

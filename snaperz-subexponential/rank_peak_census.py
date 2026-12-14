@@ -2,11 +2,12 @@
 
 from collections import Counter, defaultdict
 
-from pruned_forest import packed, peaks
+from pruned_forest import positions, peaks
+from rank_peak_bits import cuts
 
 
 def outcomes(paths, i):
-    """Report the completed short peaks of odd rank i+1, omitting the return."""
+    """Report the completed short peaks of rank i+1, omitting the return."""
     n = len(paths)
     x, y, z = (paths[r] for r in range(i, i+3))
     for s, e in peaks(y):
@@ -24,7 +25,8 @@ def census(paths, radius):
     """Return totals for each outcome, used keys, three-outcome keys and edits."""
     totals = Counter()
     keys = mixed = edits = 0
-    for i in range(2, len(paths), 2):
+    for j in cuts(len(paths)):
+        i = j+1
         groups = defaultdict(Counter)
         y = paths[i+1]
         for s, e, kind in outcomes(paths, i):
@@ -43,6 +45,6 @@ if __name__ == "__main__":
     import sys
 
     for n in map(int, sys.argv[1:]):
-        paths = packed(n)
+        paths = positions(n)
         for radius in (0, n, 4*n):
             print(n, radius, *census(paths, radius), flush=True)
