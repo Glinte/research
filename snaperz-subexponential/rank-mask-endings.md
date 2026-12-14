@@ -176,12 +176,13 @@ Fix h attaining D. Choose \(\eta<1/8\) so small that
 By (2) all but \(o(n^2)\) ordered mask pairs have score at
 most a common \(F=2^{o(n)}\), taking the threshold to zero
 on the normalized log scale sufficiently slowly. All but
-\(o(n)\) individual masks have score at most F. If \(h<w/2\),
+\(o(n)\) individual masks have score at most F. If \(h<3w/5\),
 take a good right edge between \(h+1\) and \(h+w/3\).
 A prefix of length at most w at the start and this right mask
 replay the target using zero left flux by
 [ordinary strip replay](rank-spread-edges.md#the-two-exterior-edges-of-a-strip).
-This contradicts the choice of h. Thus \(h\ge w/2\).
+This contradicts the choice of h. Thus \(h\ge3w/5\), which
+leaves room for the entire left band at large n.
 
 Choose two left cuts independently and uniformly in the integer
 intervals
@@ -220,3 +221,31 @@ and w. By a union bound the probability of hitting a pair in
 (4) is at most \(81(4b+11)/w^2\) times the number of such pairs
 at those distances. Since this probability tends to one, (3)
 follows.
+
+## Predicting the last site
+
+One can take a minimum in (4) and (5) over the following
+replacements of \(Z_l\), **separately for each pair** \(l,i\).
+On any tick outside the case of a positive entry with
+\(a,d\ge b\), allow an arbitrary symbol. On the other ticks
+take a prediction \(\widehat Z\in[0,w]\) and read
+\[
+                        Z_l-\widehat Z\pmod{w+1}
+\]
+instead. The prediction can be an arbitrary function of the
+ordinary mask band in (6) on a window of radius \(2n+2\) about
+that tick, together with the center mask \(M_i\) there. Use
+one function for all ticks of the pair. For instance one can
+choose the most frequent code separately for every such context
+among the ticks requiring a reading.
+
+Indeed the replay consults this extra word only in the third
+case, where it knows it needs an answer. At that point all the
+inputs to the predictor have already been supplied as ordinary
+mask words. The conditional bound permits a separate extra word
+for each possible center. It also permits different choices
+when several graphs use the same pair. In particular any
+prediction rule determined by the rest of the lap can be used
+provided its evaluation at a tick uses only the stated context.
+This test can ignore every endpoint correctly predicted by
+local masks, keeping zeros in those positions.
