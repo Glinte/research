@@ -300,7 +300,7 @@
 
 ## [Column restrictions near a prefix contact at even width](../../rank-column-even.md)
 
-- Code · [`rank-column-even.py`](../../rank-column-even.py)
+- Code · [`rank-column-even.py`](../../rank-column-even.py), [`rank-column-left-check.py`](../../rank-column-left-check.py)
 
 ## [Independent phases through eleven neighboring columns](../../rank-column-left.md)
 

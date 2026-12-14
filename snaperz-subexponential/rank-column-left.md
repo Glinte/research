@@ -200,3 +200,8 @@ its own left. That neighbor persists throughout the remaining
 overlap and y cannot gain at all. It cannot supply the next
 birth of eight. Thus going farther left would require different
 choices or a different construction.
+
+In fact one must change data closer to the center too. The
+[eleven-tick gap test](rank-column-even.md#forced-singleton-hits-in-an-eleven-tick-gap)
+shows that keeping the data at site \(-1\) would force four
+extra hits per piece at site \(-2\) in any full extension.
