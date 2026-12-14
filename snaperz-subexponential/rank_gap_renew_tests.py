@@ -42,6 +42,13 @@ class RenewalTests(unittest.TestCase):
             self.assertEqual(len(heads), 1)
             self.assertEqual(len(words), len(times))
             self.assertEqual(branching(words), (len(times), {(), (17,)}))
+            if n == 31:
+                # This time the isolated prefix ends before the last particle.
+                t = 14116
+                block = rows[t-r:t+r+1]
+                self.assertTrue(all(x[30]-x[29] >= 2 for x in block))
+                head, codes = profiles([x[:30] for x in block], n, k)
+                self.assertEqual(recover(head, codes, n, k), rows[t][:30])
 
     def test_binary_schedules(self):
         # Exhaust all subfamilies of the three-level binary tree.
