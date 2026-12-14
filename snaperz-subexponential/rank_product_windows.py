@@ -38,8 +38,7 @@ class WindowProduct(ProductSum):
 
     def _align(self, left, right, free):
         w = self.w
-        f = 1
-        while f <= self.scale:
+        for f in range(1, self.scale + 1):
             if f == 1:
                 x, y = left, right
             else:
@@ -48,7 +47,6 @@ class WindowProduct(ProductSum):
             result = product(w, x, y, free, self.scale)
             if result is not None:
                 return result
-            f *= 2
         return None
 
     def certify(self, a, b, d, c, *views):
@@ -72,10 +70,11 @@ class WindowProduct(ProductSum):
                 continue
             if u + k <= n:
                 pieces = tuple(w.slice(x, u, u + k) for x in words)
-                # Search both sides of each earlier split at this size.
+                # Search both sides of each earlier split at this size
+                # and the preceding k-1 starts of the current block.
                 # No assumption about subintervals of certified leaves.
                 ends = charged[k]
-                source = self._earlier(words, pieces, [e for e in ends if e], k)
+                source = self._earlier(words, pieces, [e for e in (*ends, u) if e], k)
                 if source is not None:
                     if not self._copy_matches(words, pieces, source, k):
                         return False

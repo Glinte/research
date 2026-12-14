@@ -78,6 +78,26 @@ class ProductWindowTests(unittest.TestCase):
         bad = w.join(w.slice(c, 0, w.size[c] - 1), w.letter(4))
         self.assertFalse(check.certify(x, y, d, bad))
 
+    def test_odd_modulus(self):
+        w = Words()
+        a = [i.bit_count() % 2 for i in range(1024)]
+        b = a[::-1]
+        d = [0] * len(a)
+        c = [x * y for x, y in zip(a, b, strict=True)]
+        schedule = view(w, [0] * len(a), a, b, d)
+        attempts = []
+
+        def trial(w, x, y, free, scale):
+            key = w.at(x, 0)[0]
+            f = next(i for i in range(1, 4) if w.at(x, i)[0] == key)
+            attempts.append(f)
+            return True if f == 3 else None
+
+        check = WindowProduct(w, 3)
+        with patch("rank_product_windows.product", side_effect=trial):
+            self.assertTrue(check.certify(*map(w.build, (a, b, d, c)), schedule))
+        self.assertEqual(attempts, [1, 2, 3])
+
     def test_budget_and_overlap(self):
         w = Words()
         rng = Random(6322)
@@ -102,9 +122,9 @@ class ProductWindowTests(unittest.TestCase):
         def track(words, pieces, ends, k):
             source = earlier(words, pieces, ends, k)
             if source is not None:
-                seen.append((source, k))
+                seen.append((source, k, ends[-1]))
             return source
 
         with patch.object(check, "_earlier", side_effect=track):
             self.assertTrue(check.certify(x, y, zeros, zeros))
-        self.assertTrue(any(0 < s < k for s, k in seen))
+        self.assertTrue(any(s < u < s + k for s, k, u in seen))
