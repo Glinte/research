@@ -31,8 +31,11 @@ For i>=2 even **m_j-m_i+1 paired bits** suffice, sampling the
 starting phase uniformly among odd phases.
 
 [Section 11](#11-saving-two-paired-bits-per-gap) saves two
-paired bits per intervening gap. The corresponding entropy
-bound in (4) improves to 1/(2(g−2)).
+paired bits per intervening gap. In the stationary law
+[Section 13](#13-recovering-older-phases-through-several-markers)
+also recovers earlier phases at an average of one phase per
+marker. Together these improve the entropy bound in (4) to
+1/(2g−5).
 
 This is an information requirement on the columns at a closely
 spaced series of doublings. For instance, suppose that along a
@@ -961,3 +964,112 @@ lower **past**. Repeating at every phase gives the whole
 unsaturated lift. At a saturation the single bit and L_i
 give the whole lift by the flips, proving the conditional
 entropy identity by the chain rule.
+
+## 13. Recovering older phases through several markers
+
+The ambiguity test in Section 9 also controls dependence
+on the **left** of the phase window from Section 11.
+Use the marked law of Section 5 with D supplied and choose
+the phase parity so that the odd phases are as in Section 4.
+Write
+
+    B_j(s) = X_(M_j)(s),
+    F_j(s) = information in X_i(s) for i≤M_j, together with D.
+
+By Section 5 this is also the information in B_j from phase
+s onward, together with D. At phase one use the row through
+marker k. For each integer l≥1 let U consist of the l earlier
+paired bits of marker zero at phases 1−2l, 3−2l, ..., −1.
+
+**Theorem.** The probability that the observed row leaves
+more than one possibility for U is at most
+
+    Pr(Binomial(k,1/2) < l).                                 (15)
+
+In particular one can go back (1−δ)k phases up to rounding
+with exponentially small probability of ambiguity for each
+fixed 0<δ<1. If h denotes the phase entropy rate in (4),
+and η the level entropy per marker of the phase-one row given
+D, then
+
+    η ≥ 1+h,                h ≥ 1/(2g−5).                    (16)
+
+The first inequality requires information even beyond all
+the independent marker choices.
+
+### Choosing the phases upwards
+
+Suppose s is odd. The following sufficient condition allows
+going backwards two phases while descending one marker.
+
+    B_j(s−3)=1    implies    F_(j+1)(s+2) determines F_j(s).
+
+Indeed take phase s+1 as the old phase in (9). The old bit
+at marker j must be the same in all histories compatible with
+the observation at s+2, since even a single history satisfying
+the condition rules out disagreement. The gap supplies the
+22 sites required by (9). Apply (5) to recover the preceding
+row through marker j. The bit at s agrees with the bit at
+s+1 by pairing. Thus (5) recovers the row through that marker
+one further phase back. Without the sufficient condition we
+always have F_j(s) contained in F_(j+1)(s).
+
+Start at s=1−2l. For j from zero to k−1 increase s by two
+when the sufficient condition holds and otherwise leave it
+alone. Each trial is fair conditional on D and all previous
+trials. The phase tested is a function of the lower trajectories,
+and the parity choice preserves fairness by Section 10.
+If at least l trials succeed, the final s is at least one.
+Its row is known through marker k by forward iteration of T.
+Use the chosen steps in reverse. This proves unique recovery
+in every successful history, without needing to know which
+steps succeeded to test for ambiguity. The independent trials
+prove (15).
+
+### Two entropy estimates for the row
+
+By stationarity under recentering,
+
+    H(F_k(1) | F_0(1)) = kη.
+
+This is finite by the finite-mean block estimate of Section 7.
+In F_k(1) the k new marker bits are independent and fair even
+given U and F_0(1). The conditional entropy of U given F_0(1)
+is 2lh by the reverse chain rule for the paired process. Its
+remaining entropy given F_k(1) is at most l times (15). Take
+l=floor((1−δ)k/2), let k increase and then send δ to zero.
+This proves the first inequality in (16).
+
+For an upper bound take the following number of paired bits at
+marker k starting at phase one.
+
+    N = 3 + sum_(j=0)^(k−1) (D_j−2).
+
+These give the whole row interval from marker zero through
+marker k. At one gap d, having d+1 paired bits is enough for
+the interval. Indeed an entry r levels above its lower endpoint
+is at most r+1 and needs at most 2(d−r)+r+2 ordinary bits by
+Section 3. Section 11 then supplies the next paired window
+with loss d−2, proving the assertion inductively.
+
+For clarity, let h(D) be the per-phase entropy rate at fixed
+gaps before pairing, with E h(D)=h. This rate is the same at
+successive markers almost surely. It cannot increase on going
+to the lower one, by the finite window rule, and the two
+rates have the same distribution by recentering. At fixed D
+the paired block entropy per bit converges to 2h(D). We may
+use this convergence also for random N in the averaged bound
+after dividing by k. Indeed after recentering on marker k the
+length still tends to infinity, and N/k is uniformly integrable.
+For the latter claim truncate the gaps at a fixed constant.
+The discarded terms in N/k have expectation bounded by the
+one-gap tail expectation, uniformly in k. Consequently
+
+    1+h ≤ η ≤ 2 E ((D_0−2) h(D)).
+
+The entire argument also applies after reweighting by any
+bounded positive function of h(D), with normalization. This
+preserves recentering, phase stationarity and the independent
+choices given D. Use weight 1/(h(D)+δ) and cancel the
+normalization. The upper side is at most 2(g−2). Letting δ
+decrease to zero gives E(1/h(D))≤2g−5. Convexity proves (16).
