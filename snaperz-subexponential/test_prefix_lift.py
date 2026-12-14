@@ -1,6 +1,10 @@
 """Verify physical lifts by individual ordinary sweeps."""
 
 from collections import Counter
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 import unittest
 
 from local_score_obstruction import sector
@@ -39,6 +43,24 @@ def two_hidden(x, edge):
 
 
 class PrefixLiftTest(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
+    def test_inverse_audit(self):
+        source = Path(__file__).with_name("prefix_lift_audit.cpp")
+        with tempfile.TemporaryDirectory() as tmp:
+            exe = Path(tmp)/"audit"
+            subprocess.run(["g++", "-std=c++17", "-O3", source, "-o", exe], check=True)
+            for n, p, visits, fours in [
+                (4, 6, 1, 1), (20, 470, 73, 73), (24, 942, 58, 58),
+                (30, 4702, 108, 72), (50, 439822, 71672, 8),
+                (66, 74828050, 204914, 26878),
+            ]:
+                row = subprocess.check_output([exe, str(n), str(p)], text=True)
+                self.assertEqual(row.strip(), f"{n},{p},{visits},{fours}")
+            for n, cap, status in [(4, 5, 1), (3, 5, 2), (96, 5, 2), (4, 0, 2)]:
+                result = subprocess.run([exe, str(n), str(cap)], capture_output=True)
+                self.assertEqual(result.returncode, status)
+                self.assertFalse(result.stdout)
+
     def test_passages(self):
         for n in range(2, 10):
             for x in states(n):

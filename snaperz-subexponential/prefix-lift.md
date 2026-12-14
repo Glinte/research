@@ -339,3 +339,31 @@ width nine and the packed counts at every cut through width 25.
 They also check (3) through width ten, (4) on all erodible
 sector laps through width twelve, the even component formulas
 through width 26 and (5) through width 32.
+
+### Independent audit
+
+The [inverse sweep audit](prefix_lift_audit.cpp) counts both
+suffixes directly on the [binary tape](mass_kernel_tape.py).
+The final bit pair 10 detects a terminal one. The final eight
+bits 11110000 detect 4000, since the four last cells have total
+mass at most four. The implementation uses three 64-bit limbs
+and reserves four bits for temporary carries. It iterates once
+per ordinary tick. For example, from this directory run
+
+~~~sh
+g++ -O3 -std=c++17 prefix_lift_audit.cpp -o /tmp/prefix-lift-audit
+/tmp/prefix-lift-audit 94 2800000000
+~~~
+
+| n | period | terminal visits | 4000 phases |
+|---:|---:|---:|---:|
+| 50 | 439822 | 71672 | 8 |
+| 66 | 74828050 | 204914 | 26878 |
+| 80 | 55206952 | 8750910 | 2923584 |
+| 94 | 2723606350 | 383059652 | 127691274 |
+
+At width 94 both suffix counts are even. The pulse formula
+therefore gives **2723606257**, 1010 above the supplied
+[data](data/pulses-12gt.csv). The independent
+[layer clock](layer_clock.cpp) also returns half-period
+1361803175 and terminal bit zero.
