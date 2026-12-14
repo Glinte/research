@@ -228,6 +228,22 @@ every width from 2 through 43. The asymptotic question
 can be restricted further to [two long repetitions of
 the same pattern](rank-wait-powers.md).
 
+There is a [test using one marked mask](rank-wait-phases.md#a-test-using-only-one-marked-mask)
+and its reversal. Among occurrences with matching surroundings
+count the different ways the optional entries appear on
+each list. Only the smaller count matters. With surroundings
+nine times the central length, the maximum was one through
+width 40 and three at width 42.
+
+At odd widths the two marks themselves can be read from
+[nearby ends of collision runs](rank-mask-marks.md).
+The wait test looks two ticks earlier and two edges to the
+left. The visibility test looks at the edge immediately to
+the right. The [ambiguity bound](rank-mask-ambiguity.md)
+charges positions where repeated stretches of plain masks
+leave these answers uncertain. This still requires a bound
+on the plain masks themselves.
+
 ### Separating the gap check
 
 Another sufficient route trades some labels for
@@ -559,6 +575,17 @@ entering the strip. Its rightmost pile and the right reading
 give the amounts leaving it. For strips of width \(\sqrt n\)
 there are only \(\exp(o(n))\) initial choices. This lets us
 study just the edges on a grid with that spacing.
+
+Exponential growth of the pair score would give a
+[common list of disjoint windows](rank-spread-code.md)
+on a whole interval of linearly many edges. Choose one
+direction of time at each edge. At each of them the single
+collision bit must distinguish all the windows even after
+exponentially many edits. If the large score already occurs
+at a length proportional to n, the same argument gives
+linear edit distance on linear windows and
+[positive temporal entropy](rank-spread-code.md#a-stationary-limit-of-packed-windows)
+in a stationary limit sampled from the packed laps.
 
 Suppose all but \(o(n)\) edges have subexponential individual
 ratios. If \(D_{\rm pair}\) still grows exponentially along a
@@ -1425,6 +1452,14 @@ counting only new occurrences at a site. At width 29
 there are [twelve copies](rank-strip-density.md#finite-checks)
 inside the same parent with a different motion of the
 last thirteen particles on each copy.
+
+The [next ranks beyond a repeated excursion](rank-strip-clocks.md)
+give another restriction. Under the same small graph
+hypothesis either a whole neighboring block can stay fixed
+across many copies or a small subset of its collision edges
+must distinguish many different phases. Only sufficiently
+large prime powers in the periods of these blocks contribute
+to the second possibility.
 
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase

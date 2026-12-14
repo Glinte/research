@@ -115,4 +115,3 @@ class CommonWindows(TestCase):
         self.assertEqual(len(result), 35)
         self.assertEqual(sum(bool(slots) for slots in result.values()), 27)
         self.assertEqual(sum(len(slots) >= 2 for slots in result.values()), 13)
-

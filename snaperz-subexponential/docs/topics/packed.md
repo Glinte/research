@@ -645,10 +645,18 @@
 
 ## [Two neighboring collision masks suffice at every width](../../rank-local-pairs.md)
 
+## [How to compare the marked and plain collision scores at odd widths](../../rank-mask-ambiguity.md)
+
+- Code · [`rank-mask-ambiguity.cpp`](../../rank-mask-ambiguity.cpp)
+
 ## [Predicting only single collision bits in both directions](../../rank-mask-clock.md)
 
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
 - Tests · [`test_rank_mask_clock.py`](../../test_rank_mask_clock.py), [`test_rank_relation.py`](../../test_rank_relation.py)
+
+## [Two shifted drops supply the marks on one collision mask](../../rank-mask-marks.md)
+
+- Code · [`rank-mask-marks.py`](../../rank-mask-marks.py)
 
 ## [Counting with one mass history per cut](../../rank-mass-cuts.md)
 
@@ -818,6 +826,10 @@
 
 - Tests · [`rank_source_steering_tests.py`](../../rank_source_steering_tests.py)
 
+## [Distinguishing the same windows on a whole interval of edges](../../rank-spread-code.md)
+
+- Tests · [`test_rank_spread_code.py`](../../test_rank_spread_code.py)
+
 ## [How far can a complicated collision history be confined?](../../rank-spread-edges.md)
 
 - Code · [`rank-spread-edges.py`](../../rank-spread-edges.py)
@@ -843,6 +855,11 @@
 ## [Independent visits at both ends of a fixed time delay](../../rank-spread-visit.md)
 
 - Code · [`rank-spread-visit.py`](../../rank-spread-visit.py)
+
+## [Synchronizing the next ranks at repeated excursions](../../rank-strip-clocks.md)
+
+- Code · [`rank_strip_clocks.py`](../../rank_strip_clocks.py)
+- Tests · [`test_rank_strip_clocks.py`](../../test_rank_strip_clocks.py)
 
 ## [Repeated whole excursions and their spacing on a chosen set of outputs](../../rank-strip-density.md)
 
@@ -904,6 +921,10 @@
 
 - Code · [`rank_wait_context.py`](../../rank_wait_context.py)
 - Tests · [`test_rank_wait_context.py`](../../test_rank_wait_context.py)
+
+## [Three simultaneous repetitions are necessary for a large prediction cost](../../rank-wait-phases.md)
+
+- Code · [`rank-wait-phases.py`](../../rank-wait-phases.py)
 
 ## [Positive wait lengths alone suffice alongside the collision masks](../../rank-wait-positive.md)
 
