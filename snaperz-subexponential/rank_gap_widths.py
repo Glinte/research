@@ -73,6 +73,21 @@ def period(x):
     return next(d for d in range(1, len(x)+1) if x[d:]+x[:d] == x)
 
 
+def spacing(width):
+    """Furthest observable scale from (w-1) prior or later marks of width w."""
+    def previous(text):
+        hits = {}
+        out = []
+        for i, w in enumerate(text, 1):
+            times = hits.setdefault(w, [])
+            earlier = times[1-w] if w > 1 and len(times) >= w-1 else 0
+            out.append(i-earlier)
+            times.append(i)
+        return out
+
+    return list(map(max, previous(width), reversed(previous(reversed(width)))))
+
+
 def observations(rows):
     """Return full letters, their widths and all prefix ages with head sizes."""
     z = orbit_word(rows[0])

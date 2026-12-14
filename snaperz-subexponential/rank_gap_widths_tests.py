@@ -4,7 +4,7 @@ from itertools import product
 import unittest
 
 from rank_gap_widths import (CASES, Period26, Period64, ages, continuation_ages,
-                             isolate, observations, period, prefix, radius)
+                             isolate, observations, period, prefix, radius, spacing)
 from rank_gap_word import word
 
 
@@ -56,6 +56,13 @@ class Widths(unittest.TestCase):
             raw = word([rows[i % p] for i in range(case.length)])
             self.assertNotEqual(raw[mid], raw[other])
             self.assertEqual((raw[mid], raw[other]), (z[mid % p], z[other % p]))
+            widths = [width[i % p] for i in range(case.length)]
+            for i, (w, d) in enumerate(zip(widths, spacing(widths))):
+                if w == 1:
+                    continue
+                self.assertGreaterEqual(d, min(i+1, 1+full[(i-1) % p][0][w-1]))
+                self.assertLess(min(widths[max(0, i-d+1):i+1].count(w),
+                                    widths[i:i+d].count(w)), w)
 
     def test_fixed_prefixes(self):
         for cls, guard, bound in ((Period26, '1'*25, (24,)),
