@@ -9,6 +9,7 @@ import unittest
 from snaperz import reference_count
 from test_carry_return_parity import trace as parity_trace
 from test_carry_return_patterns import trace
+from test_carry_return_ties import trace as ties_trace
 from test_local_history_measure import peak
 
 
@@ -76,6 +77,21 @@ class Tests(unittest.TestCase):
                         winner = i+1 if kind == 'prefix' else i
                 answer.extend((d, k, winner))
             out = subprocess.check_output([self.binary, '--parity', str(n)], text=True)
+            self.assertEqual(list(map(int, out.split())), answer)
+
+    def test_ties(self):
+        for n in range(2, 17):
+            ticks = reference_count(n)['period']
+            frames, _ = ties_trace(n, ticks)
+            answer = [n, ticks]
+            for kind in ('A', 'R'):
+                d, k, winner = 0, 1, 0
+                for i in range(n-1-(kind == 'R')):
+                    a, b = peak(tuple(frame.get((kind, i), 0) for frame in frames))
+                    if a*k > d*b:
+                        d, k, winner = a, b, i
+                answer.extend((d, k, winner))
+            out = subprocess.check_output([self.binary, '--ties', str(n)], text=True)
             self.assertEqual(list(map(int, out.split())), answer)
 
     def test_dense_and_sparse(self):

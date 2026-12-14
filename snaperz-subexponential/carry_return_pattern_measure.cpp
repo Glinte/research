@@ -123,18 +123,50 @@ void report_parity(const Lap& lap, int n) {
     std::cout << n << ' ' << lap.p << ' ' << v.d << ' ' << v.k << ' ' << v.site
               << ' ' << r.d << ' ' << r.k << ' ' << r.site << '\n';
 }
+
+void report_ties(const Lap& lap, int n) {
+    Peak a{0}, r{0};
+    List left(lap.p), right(lap.p), text(lap.p+1);
+    for (int j = 0; j < n-1; ++j) {
+        // Tape coordinate of particle j is j+P_j. Count the zeros up to
+        // the next particle, then use the following tape bit for a tie.
+        for (int t = 0; t < lap.p; ++t) {
+            int i = left[t]+1;
+            while (!lap.at(i, t)) ++i;
+            right[t] = i;
+        }
+        for (int t = 0; t < lap.p; ++t) {
+            int s = (t+1)%lap.p;
+            text[t] = right[s]-left[s];
+        }
+        a = std::max(a, peak(text, j));
+        if (j < n-2) {
+            for (int t = 0; t < lap.p; ++t) {
+                bool c_zero = right[t] == left[(t+1)%lap.p]+1;
+                bool b_zero = lap.at(right[t]+1, t);
+                text[t] = 1+(c_zero != b_zero);
+            }
+            r = std::max(r, peak(text, j));
+        }
+        std::swap(left, right);
+    }
+    std::cout << n << ' ' << lap.p << ' ' << a.d << ' ' << a.k << ' ' << a.site
+              << ' ' << r.d << ' ' << r.k << ' ' << r.site << '\n';
+}
 } // namespace
 
 int main(int argc, char** argv) {
     try {
-        if ((argc == 3 || argc == 4) && std::string_view(argv[1]) == "--parity") {
+        if ((argc == 3 || argc == 4) && (std::string_view(argv[1]) == "--parity"
+                                      || std::string_view(argv[1]) == "--ties")) {
             int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
             int cap = argc == 4 ? number(argv[3], 1, std::numeric_limits<int>::max()-2) : 2000000;
-            report_parity(Lap(n, cap), n);
+            if (std::string_view(argv[1]) == "--parity") report_parity(Lap(n, cap), n);
+            else report_ties(Lap(n, cap), n);
             return 0;
         }
         if (argc < 3 || argc > 5)
-            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity n [cap]");
+            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity/--ties n [cap]");
         int n = number(argv[1], 2, std::numeric_limits<int>::max()/2);
         int b = number(argv[2], 3, std::min(64, 2*n));
         int cap = argc >= 4 ? number(argv[3], 1, std::numeric_limits<int>::max()-2) : 2000000;
