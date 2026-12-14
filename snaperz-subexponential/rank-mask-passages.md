@@ -261,7 +261,8 @@ maps the ordinary zero at \(t_q\) to the reflected zero at
               \qquad P_l=\sum_{i<l}x_i.
 \]
 Successive ordinary zeros give successive reflected zeros, so
-for a constant integer \(s_w\) depending on the window,
+for a constant integer \(s_w\) depending on the window, wherever
+the reflected emission fits in I,
 \[
                      F_l(u+t_q)=V(q+s_w).                      \tag{8}
 \]
@@ -289,6 +290,43 @@ at a differs from that in w at d. But the current in C at a
 equals the current in A at d since \(a+s_C=d+s_A\).
 Thus at least one of a and d belongs to S. This proves (7)
 and the separation follows from the spacing of the chosen slots.
+
+## Short repetitions cannot account for the differences
+
+The same selection can require **exponential least periods**
+in both ordinary time and the list of noncollision ticks. More
+precisely, for each selected slot j put
+\[
+  I_j=[(j-1)L,(j+3)L),\qquad H_j=[(j-2)L,(j+4)L).
+\]
+The common reflected word on \(I_j\) has least period greater
+than \((n+1)Q\). In **every** selected window the current word
+on \(H_j\) has least period greater than Q. This last assertion
+also holds after deleting all collision ticks from that word.
+In particular there are exponentially many disjoint such
+intervals, by taking every eighth marked slot in one window.
+
+To prove the reflected requirement, discard some windows just
+after (6). If the common reflected word has a period
+\(p\le(n+1)Q\) on \(I_j\), the current on slot j of length
+\(2L\) has at most \(p(n+1)\) possibilities. Give the residue
+of \(u-v\) modulo p and the initial prefix mass at l. This
+determines the reflected data needed for the slot, since the
+common ordinary mask is given and the reflected clock and its
+lookahead fit within \(I_j\). Therefore at most \(p(n+1)Q\)
+windows have a mark in slot j by the same strip replay bound.
+Discard those windows for every such j, losing at most
+\((n+1)^2Q^3\) windows in total. This is negligible in (6).
+
+Now the emission from each current letter f is empty for
+\(f=-1\), and \(0\,1^f\) otherwise. The concatenated emissions
+from \(H_j\) cover \(I_j\), since the clock differs from relative
+time by at most \(L/64+n\). A period at most Q in either version
+of the current word would give a repetition of the emissions
+from one period, possibly with a partial last copy. The repeated
+block is nonempty because the emissions cover \(I_j\), and its
+length is at most \((n+1)Q\). This contradicts the reflected
+requirement.
 
 ## Finite checks
 
