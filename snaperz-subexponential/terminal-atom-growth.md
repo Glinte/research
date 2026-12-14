@@ -12,7 +12,7 @@ at most h+1.
 **Theorem.** The number a_n of directed [N atoms](terminal-atoms.md)
 of width n on the full domain satisfies
 
-    lim_n a_n^(1/n) = β,              2.47 < β ≤ 4.
+    lim_n a_n^(1/n) = β,              2.5125 < β ≤ 4.
 
 Each of the four classes given by internal or external, top or
 lower has this same limit. In particular an algorithm constructing
@@ -162,8 +162,9 @@ To compute K_(m,u) for m≤n from (1), a term t^j D_(j+u−1)
 only needs coefficients of degree at most min(n−j,j+u).
 Hence the maximum required enumeration width is at most
 min(n,floor((n+u)/2)). For fixed u this gives O(2^n poly(n))
-bit work. This algorithm counts diagonal covers, not packed
-orbits.
+bit work. The [deletion record recurrence](erasure-polynomials.md#a-triangular-truncation)
+improves this to O(1.47^n poly(n)) for fixed u. Both algorithms
+count diagonal covers. Selection of the packed orbit is open.
 
 For a reproducible lower bound the coefficients of D_16,
 constant first, are
@@ -172,7 +173,9 @@ constant first, are
     −111, −114, −87, −53, −33, −11.
 
 The polynomial is negative at 100/247, so V_16 has radius
-strictly below 100/247. This proves β>2.47. The Catalan bound
+strictly below 100/247. This proves β>2.47. The
+[degree-21 calculation](erasure-polynomials.md#improving-the-atom-lower-bound)
+uses D_20 to give the stronger β>2.5125. The Catalan bound
 gives β≤4. Although the numerator counts before division by C
 are nonnegative, **the differences of D need not be**. At degree
 eleven D_(h−1)−D_h has coefficient −1 for h=242,...,245.
