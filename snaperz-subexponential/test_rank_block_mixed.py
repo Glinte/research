@@ -74,4 +74,3 @@ class MixedTests(TestCase):
                 cuts = sorted(rng.sample(range(n+1), 3))
                 start = rng.randrange(len(rows))
                 self.check_replay(rows, prefix, *cuts, start, len(rows)+2)
-
