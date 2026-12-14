@@ -112,6 +112,20 @@ class VerificationTest(unittest.TestCase):
                     with self.assertRaises(Inconsistent, msg=(key, i, old, replacement)):
                         verify(w, 4, first, test, len(path))
 
+    def test_three_run_paths(self):
+        for q in (4, 7):
+            periods = (q, q + 1, 2 * q + 1)
+            rec = Recorder(3)
+            words = defaultdict(list)
+            for turn in range(1, periods[0] * periods[1] * periods[2] + 1):
+                for v, r in enumerate(periods):
+                    for duplicate in range(1 + (turn % r == 0)):
+                        record = rec.put(v, v)[v, 0]
+                        if turn > 2:
+                            words[v, duplicate].append(record)
+            self.assertEqual(len(words), 6)
+            self.assertTrue(all(len(set(records)) == 1 for records in words.values()))
+
     def test_compressed_repetition(self):
         path = (3, 4, 1, 2, 0, 1, 2, 3, 1, 3, 4, 0)
         w, rec = Words(), Recorder(5)

@@ -366,3 +366,39 @@ The transducer proving Section 5 now keeps only two levels at once.
 This applies throughout the permitted range log(m+1)=o(n/log(n+1)).
 No comparison of the joint histories of neighboring site machines is
 needed. The tests include altered fields in a lower level.
+
+## 7. A separation for abstract paths
+
+Consider any q>=4 and three pairwise coprime numbers
+
+    r_0=q,    r_1=q+1,    r_2=2q+1,    Q=r_0 r_1 r_2.
+
+At each round j=1,...,Q visit 0,1,2 in order, repeating label i
+once extra if r_i divides j. The payload is the label. With three
+separate states every annotated visit list of Section 1 has substring
+ratio O(1). Even the lists with all levels together have this bound.
+With **any** assignment of these three symbols to two states, keeping
+the original payload, some list has ratio Omega(q).
+
+Indeed, at every internal node the same ordered set of labels is
+present in every round. Repetitions add no crossings. After two
+initial rounds, all annotations at i depend only on whether this is
+the first or second visit to i in the round. In particular the
+delayed exit at a first visit is from the final visit of i in the
+previous round. So the list has a bounded initial part and thereafter
+a constant letter with one extra letter every r_i rounds. A factor
+of length b either avoids the extra letter or starts within b visits
+of one. Periodicity bounds its possibilities by O(b), also counting
+the initial part.
+
+For two states choose a,b assigned the same state. At the start of
+each of the first r_a r_b rounds read 6(2q+2) letters of that state's
+list. There is room because at least two labels occur per round and
+Q>=q r_a r_b. The payload identifies the beginnings of rounds by
+the fixed order of the retained labels. In particular the first
+2q+1 rounds show both residues modulo r_a and r_b. Thus all these
+factors differ, giving the asserted lower bound.
+
+This is an exponential separation in log Q for general paths. The
+example concerns fixed assignments from individual symbols to states,
+and does not assert such a separation on a Snaperz orbit.
