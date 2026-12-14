@@ -552,11 +552,35 @@ std::uint64_t triple(int a, int b, int c) {
     return (std::uint64_t(a) << 30) | (std::uint64_t(b) << 15) | c;
 }
 
+// A threshold word filters out the earlier colors, retaining just
+// the motion and whether this color hits the threshold itself.
+RankPeak mask_peak(List& raw, int i, int n) {
+    RankPeak top{{i}, -1};
+    List text;
+    for (int k = i+2; k <= n+1 && !raw.empty(); ++k) {
+        if (k == n) continue;
+        text.clear();
+        int kept = 0;
+        for (int tag : raw) {
+            const bool hit = (tag-1)/3 == k;
+            text.push_back(1+(tag-1)%3+3*hit);
+            if (!hit) raw[kept++] = tag;
+        }
+        raw.resize(kept);
+        text.push_back(0);
+        auto p = peak(text, i);
+        if (top.best < p) top = {p, k};
+    }
+    return top;
+}
+
 // These words include the initial root. As in other modes the cap counts
 // additional nonroot rows. Report the actual number of input ticks here.
-void idle(int n, int cap, int first, int stop, bool gaps) {
+void idle(int n, int cap, int first, int stop, std::string_view mode) {
     constexpr int batch = 6;
     constexpr int fields = 6;
+    const bool masks = mode == "--masks", gaps = masks || mode == "--gaps";
+    RankPeak top{{first}, -1};
     const char* names = gaps ? "DCRAHW" : "VTEFKB";
     std::array<Peak, fields> best;
     best.fill(Peak{first});
@@ -583,14 +607,16 @@ void idle(int n, int cap, int first, int stop, bool gaps) {
                         int k = i+2;
                         while (k < n && !x[k]) ++k;
                         if (k >= n) k = n+1;
+                        const bool give = x[i] > 1;
+                        w[4].push_back(2+3*k+(give ? 1 : -int(l)));
+                        if (masks) continue;
                         // Each of x-1, c, h and k-i-2 fits in 15 bits.
                         const auto d = (triple(x[i]-1, c[j], h[j]) << 16) | ((k-i-2) << 1) | l;
                         w[0].push_back(codes[j].try_emplace(d, int(codes[j].size())+1).first->second);
-                        const bool give = x[i] > 1;
                         w[2].push_back(1+4*k+2*give+l);
                         w[3].push_back(1+2*give+l);
-                        w[4].push_back(2+3*k+(give ? 1 : -int(l)));
                     }
+                    if (masks) continue;
                     // Store the permanent color in a separate column at site 0.
                     if (!i || (!l && s)) {
                         int q = !i ? n-1 : i-2;
@@ -620,12 +646,23 @@ void idle(int n, int cap, int first, int stop, bool gaps) {
         } while (x[0] != n && ticks <= cap);
         if (base == first) {
             std::cout << (x[0] == n ? "lap " : "cap ") << ticks << "\nsite";
-            for (int k = 0; k < fields; ++k)
-                std::cout << " " << names[k] << "_d " << names[k] << "_k";
+            if (masks) {
+                std::cout << " threshold d k";
+            } else {
+                for (int k = 0; k < fields; ++k)
+                    std::cout << " " << names[k] << "_d " << names[k] << "_k";
+            }
             std::cout << '\n';
         }
         for (int j = 0; j < size; ++j) {
             std::cout << base+j;
+            if (masks) {
+                auto local = mask_peak(data[j][4], base+j, n);
+                std::cout << ' ' << local.position << ' ' << local.best.d << ' '
+                          << local.best.k << '\n';
+                if (top.best < local.best) top = local;
+                continue;
+            }
             for (int k = 0; k < fields; ++k) {
                 auto& text = data[j][k];
                 text.push_back(0);
@@ -636,6 +673,7 @@ void idle(int n, int cap, int first, int stop, bool gaps) {
             std::cout << '\n';
         }
     }
+    if (masks) return top.print("masks");
     for (int k = 0; k < fields; ++k) {
         auto [site, d, length] = best[k];
         std::cout << names[k] << ' ' << site << ' ' << d << ' ' << length << ' '
@@ -788,7 +826,7 @@ int main(int argc, char** argv) {
         const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active";
-        const bool hidden = opt == "--idle" || opt == "--gaps";
+        const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks";
         if (levels || particles || binary || active || hidden) {
             --argc;
             ++argv;
@@ -796,7 +834,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
@@ -808,7 +846,7 @@ int main(int argc, char** argv) {
         if (first < 0 || first >= indices)
             throw std::invalid_argument("site, rank or index out of range");
         const int stop = argc == 4+sampled ? first+1 : indices;
-        if (hidden) idle(width, cap, first, stop, opt == "--gaps");
+        if (hidden) idle(width, cap, first, stop, opt);
         else if (active) gates(width, cap, first+1, stop+1, opt == "--active");
         else if (binary) paths(width, cap, first, stop);
         else if (sampled) profiles(width, step, cap, first, stop, stars);

@@ -290,6 +290,24 @@ class LocalHistory(unittest.TestCase):
                     h.append((move, k))
             expected = [(i, *(z for word in words[i] for z in peak(tuple(word)))) for i in sites]
             self.check_six(out, expected, "DCRAHW")
+            cmd[1] = "--masks"
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[0], f"{status} {len(rows)}")
+            expected = []
+            for i in sites:
+                top = (i, -1, 0, 1)
+                for k in [*range(i+2, n), n+1]:
+                    mask = tuple((m, j == k) for m, j in words[i][4] if j >= k)
+                    d, length = peak(mask)
+                    if d*top[-1] > length*top[-2]:
+                        top = (i, k, d, length)
+                expected.append(top)
+            self.assertEqual([tuple(map(int, a.split())) for a in out[2:-1]], expected)
+            best = max(expected, key=lambda a: Fraction(a[-2], a[-1]))
+            label, *values, ratio = out[-1].split()
+            self.assertEqual(label, "masks")
+            self.assertEqual(tuple(map(int, values)), best)
+            self.assertAlmostEqual(float(ratio), best[-2]/best[-1], places=7)
 
     def test_level_clocks(self):
         for n in range(1, 21):
