@@ -83,6 +83,20 @@ def test_long_witness(scanner):
     assert seen[0] != seen[p] and seen[-1] != seen[-1-p]
 
 
+def test_head_template():
+    fixed = [row[0] for row in lap(17)[1:451]]
+    assert max(fixed) == 14
+    assert brute(fixed + list(range(1, 17))) == (4, 0, 128, 32)
+    for n in range(17, 32):
+        rows = lap(n)
+        heads = [x[0] for x in rows]
+        visits = [i for i, x in enumerate(rows) if x[0] >= 17 and not any(x[1:17])]
+        assert visits == [i for i, h in enumerate(heads) if h >= 17 and heads[(i+1) % len(rows)] == 1]
+        heads.append(n)
+        for i, j in zip(visits, visits[1:]+[len(rows)], strict=True):
+            assert heads[i+1:j+1] == fixed + list(range(1, heads[j]+1))
+
+
 @pytest.mark.parametrize("args", [
     [], ["3"], ["0", "0"], ["3", "4"], ["3", "-1"], ["3", "1a"],
     ["--prefix", "3"], ["--prefix", "3", "4"], ["--other", "3", "1"],
