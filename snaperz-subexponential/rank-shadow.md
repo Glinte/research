@@ -301,7 +301,10 @@ The [tests](rank_shadow_tests.py) compare forecasts on every
 Catalan row through width seven, test the binary transition
 on every even-sector row through ten and check the period
 and pulse count at every retained width through 18. They
-also evaluate a repeated input of length \(2^{60}+13\)
+check the key bound through width 16 by enumerating the
+truncated endpoints directly. Each cached input tail must
+occur on the real lap. The tests also evaluate a repeated
+input of length \(2^{60}+13\)
 using fewer than 300 grammar nodes.
 
 | n | m | Period | Faults Q | Longest accepted prefix | Merge keys | Grammar rules | Cached replies |

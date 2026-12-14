@@ -9,6 +9,7 @@ import unittest
 from carry_return_activation import piles, positions
 from defect_front import front
 from rank_cover import step
+from rank_release_images import Lap, links
 from rank_shadow import Reply, Shadow, letter, project
 from snaperz import reference_count, states
 
@@ -37,6 +38,46 @@ def naive(row, m, cap, stop_at_root, binary=False):
                 stop = 'root'
                 break
     return Reply(len(signal), row, parity, stop), signal, changed, longest
+
+
+def endpoints(lap, b):
+    """First covers retained on the true lap when cuts b onward are ignored."""
+    masks = [mask & ((1 << b)-1) for mask in lap.masks]
+    rows = lap.rows + [lap.rows[0]]
+    out = set()
+    for stop in range(2, b+1):
+        for start in range(stop-1):
+            for t in set(links(masks, start, stop, 1)) - {-1}:
+                row = rows[t][start:stop]
+                out.add(tuple(p-row[0] for p in row))
+    return out
+
+
+def birth_rows(prefixes, n):
+    """Extend a retained endpoint either immediately or at a new record high."""
+    out = prefixes | {(0, 0), (0, 1)}
+    for row in prefixes:
+        out.update(row+(y,) for y in range(row[-1], n))
+        peak = row[-1]
+        x = row
+        seen = set()
+        while x not in seen:
+            seen.add(x)
+            x = step(x)
+            if x[-1] > peak:
+                peak = x[-1]
+                out.add(x+(peak,))
+    return out
+
+
+class Trace(Shadow):
+    def __init__(self):
+        super().__init__()
+        self.starts = set()
+
+    def forecast(self, row, m, cap, **kwargs):
+        self.starts.add(row[:m])
+        return super().forecast(row, m, cap, **kwargs)
 
 
 class ShadowTests(unittest.TestCase):
@@ -92,6 +133,23 @@ class ShadowTests(unittest.TestCase):
             expected = reference_count(n)
             for m in range(2, n+1):
                 self.assertEqual(Shadow().packed(n, m), expected, (n, m))
+
+    def test_merge_charge(self):
+        for n in range(2, 17):
+            lap = Lap(n)
+            full = endpoints(lap, n)
+            crops = {tuple(p-x[i] for p in x[i:j])
+                     for x in full for i in range(len(x)) for j in range(i+2, len(x)+1)}
+            for m in range(2, n+1):
+                prefixes = endpoints(lap, m-1)
+                self.assertLessEqual(prefixes, crops)
+                table = Trace()
+                table.packed(n, m)
+                self.assertLessEqual(len(table.starts), table.failures+1)
+                self.assertLessEqual(set(table.frames)-table.starts, birth_rows(prefixes, n))
+                tails = {row[m-1:] for row in lap.rows}
+                for _, tail, _, _ in table.replies:
+                    self.assertIn(tail[1:], tails)
 
     def test_large_power(self):
         # The second particle of width 2 has a formal missing right neighbor.
