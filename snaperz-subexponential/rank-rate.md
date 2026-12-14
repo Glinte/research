@@ -191,3 +191,52 @@ exponentially many pairs with exponentially many qualifying
 words even after division by k and a constant overlap bound.
 The same proof allows any fixed positive power of k in place
 of its square root by increasing the initial dyadic threshold K.
+
+## Exact scan for the fresh version
+
+The [scanner](rank-rate.py) uses the earliest representatives.
+It generates the entire packed lap. This is a measurement of H
+and is unnecessary for running the support counter.
+
+Fix the site, k, rank range, overlap h and a quota of fresh words
+on each side. Intersect the free intervals at the two exterior
+cuts to obtain maximal free rectangles. Each pair belongs to just
+one such rectangle. Process its outputs in order, writing intervals
+as half-open here. For a starting boundary s let
+
+* \(f(s)\) be the earliest end boundary covering all internal cuts,
+* \(g(s)\) be the earliest end boundary enclosing the quota of
+  complete fresh words.
+
+Both functions are nondecreasing. Count only sites between the
+first position in the range and the first outside position on
+its right, excluding the latter. These heads stay fixed. A
+nonconstant word must visit the site, so a counted word here
+observes this range whenever all internal cuts have met.
+
+Starting at r, the earliest feasible second start v and final
+end t obey
+\[
+             v=\max(g(r),f(r)-h),\qquad
+             t=\max(g(v+h),f(v)).
+\]
+Indeed the two covers are \([r,v+h)\) and \([v,t)\), with the
+fresh words confined to \([r,v)\) and \([v+h,t)\). Taking a later
+r or v cannot improve the finish. Repeat from t while the pair
+fits. This earliest-finish rule maximizes the number of disjoint
+pairs. Binary search m with quota mk.
+
+The checker compares **every** range, site, dyadic k and overlap
+on widths 2 through 12 at quotas 1, k and \(2k\). It enumerates
+all possible covers and uses interval scheduling on their unions.
+
+    python3 rank-rate.py --check $(seq 2 12)
+    python3 rank-rate.py 19 25 26 29 31
+
+| Width | Period | Fresh H |
+|---:|---:|---:|
+| 19 | 936 | 2 |
+| 25 | 3753 | 2 |
+| 26 | 4692 | 2 |
+| 29 | 11279 | 5 |
+| 31 | 115318 | 22 |
