@@ -251,3 +251,188 @@ tested was 13. This small-window observation is empirical.
 The asymptotic K-row conclusion uses the proof above.
 
     python3 rank-clock-bursts.py
+
+## Birth times along consecutive occupied sites
+
+There is a way to control the second outcome of the local
+dichotomy. At time t suppose sites \(j-1,\ldots,j+R-1\)
+are all occupied. Use \(j-1\ge1\) for the moment.
+At each of these sites i let \(g_i\le t\) be the start
+of its present occupied episode. Adjacent starts are
+different, since a birth requires an occupied sender on
+the preceding tick.
+
+On \(j,\ldots,j+R-2\) retain i when \(g_i>g_{i+1}\).
+The following properties hold.
+
+1. No two consecutive sites are omitted.
+2. On the retained subsequence, start times are
+   nonincreasing to the right. Across any subinterval
+   their total decrease is at most the sum of the
+   current piles in that subinterval.
+3. At each retained i, its birth pile \(h_i\) is at most
+   \(x_i(t)\) and \(g_i>t-2n\).
+
+Indeed if \(g_i<g_{i+1}\) then i remained positive while
+sending into \(i+1\), so \(i-1\) was empty at
+\(g_{i+1}-1\). Hence \(g_{i-1}\ge g_{i+1}\), proving
+the first claim. For two neighboring retained entries
+u and v in the subsequence there are only two possibilities.
+
+* If \(v=u+1\), then \(g_u>g_v\). Until the start of u
+  it must have been empty from \(g_v\) onward. A positive
+  u could not drop while v was occupied. Also \(v+1\)
+  is positive from \(g_v\) onward by retention. Hence
+  \(x_v(t)=h_v+g_u-g_v\).
+* If \(v=u+2\), the skipped site w sent into v while
+  remaining occupied, as above. It held one at \(g_v\).
+  The same absence and persistence argument gives
+  \(x_w(t)=1+g_u-g_v\).
+
+These bounds on decreases use distinct sites. A retained i
+never faced a vacant right neighbor before t in this
+episode. Its pile has therefore never decreased. Its
+collisions began at \(\max(g_{i-1},g_i)\) and have
+numbered at most n, since each increases \(P_i\). If its
+left neighbor arrived later, the difference
+\(g_{i-1}-g_i\) is at most \(x_i(t)-1\), by the same
+gain calculation. This proves the third claim.
+
+When the left end \(j-1\) is the permanently occupied
+head, take its start to be \(-\infty\). The same
+arguments hold since the head cannot be absent.
+
+On the packed samples above the checker compared 158,231
+successive retained starts. Of 387,312 retained sites
+it verified 319,994 forced marks using just the current
+pile and the remaining number of collisions.
+
+### A mass test for a chain
+
+Let U be b consecutive sites among \(j,\ldots,j+R-2\)
+with last site u. Write \(\mu=\sum_{i\in U}x_i(t)\).
+If
+\[
+                  \mu<\min(K-1,j+R-u),                    \tag{5}
+\]
+then U is a chain in some K-row window containing births
+between \(t-2n\) and t. Indeed each retained site in U has
+at least \(j+R-u\) collisions in its current episode.
+The consecutive positive block to its right shortens by
+at most one site per tick while the left hits persist.
+In particular its birth pile is strictly below its
+collision count. All the retained starts fit in at most
+\(\mu+1\) successive ticks, and one preceding row suffices
+to include the birth transitions. There is a retained
+entry in every two successive sites.
+
+The last observation also works for a block larger than b.
+For instance any row containing \(\Omega(n)\) consecutive
+occupied sites forces a chain of **linear width** with
+a charge in every two successive sites somewhere in the
+preceding \(2n+1\) rows. Partition the first half of the
+occupied block into a sufficiently large constant number
+of equal pieces and choose the one of smallest mass. Its
+mass is less than the half-length for large n.
+
+## Reaching a linear range in sublinear time
+
+Take a packed interval I with at least \(2^{\epsilon n}\)
+rows without a repeated phase, for fixed \(\epsilon>0\).
+Choose constants
+\[
+ \tfrac12<\alpha\le1,\quad 1-\alpha<\beta<1,\quad
+ 0<c<\alpha+\beta-1 .
+\]
+Set
+\[
+ K=\lceil n^\alpha\rceil,\quad H=\lceil n^\beta\rceil,\quad
+ b=\left\lfloor c\,\frac{\log n}{\log\log n}\right\rfloor .
+\]
+There are \(\Omega_\epsilon(n)\) consecutive sites i such
+that for each i a b-chain meets \([i,i+H]\) in a single
+K-row window inside I. The window and the chain may
+vary with i. Thus the
+[linear range result](rank-clock-return.md#short-windows-must-reach-a-whole-linear-range-of-sites)
+extends to sublinear windows. The same region can serve
+in exponentially many disjoint subintervals by applying
+the result at rate \(\epsilon/2\) and pigeonholing the
+endpoints.
+
+### Bounding collision runs in an uncovered region
+
+Call i uncovered when no chain as above meets \([i,i+H]\).
+For every such i and every receiving cut
+\(i-b\le j\le i+\lfloor H/2\rfloor\) we claim
+\[
+                     \ell_j(t)\le B=\lfloor n^\gamma\rfloor
+                         \quad\text{for }
+        \max(1/2,1-\beta)<\gamma<\alpha,                     \tag{6}
+\]
+after trimming \(2n+K\) rows from both ends of I.
+Indeed a longer run forces occupied sites from \(j-1\)
+through \(j+B\) on the first row. Pack disjoint b-site
+blocks U inside \([j,j+\lfloor B/2\rfloor]\cap[i,i+H]\).
+There are \(\Omega(\min(B,H)/b)\) such blocks. Each must
+have mass at least \(B/2\) by (5), since otherwise the
+observed births could be included in a K-row window of I.
+This contradicts total mass n because \(2\gamma>1\) and
+\(\gamma+\beta>1\). The argument also covers truncated
+ranges near the right exterior, since the assumed occupied
+sites would all have to exist.
+
+### Periodic readings on uncovered cuts
+
+Take any K consecutive rows inside the trimmed interval.
+On the cuts of (6), each unmarked seven supplies a source
+after trimming \(4(B+2)=o(K)\) rows on either side.
+Use these cuts and both exteriors. Near i there is one
+at least every b sites. More precisely, every block of b
+receiving cuts in the range of (6) that meets \([i,i+H]\)
+contains a source, since it cannot be a chain. If i is
+not itself a source, the strip enclosing it therefore has
+width at most b.
+
+Any source period \(p>2b+2\) bounding that strip must
+continue unchanged across successive strips to the right
+while still in the range of (6). In fact the same argument
+as in (3) works when both source periods are at most \(B+2\).
+A crossing takes only \(b(B+b)=o(K)\) ticks by (1), so two
+pulses still reach the next source inside the common core.
+If the period reaches cut n this is impossible, as the exterior
+has period one. Otherwise there are \(\Omega(H/b)\) copies
+of p before leaving the range of (6).
+
+The sum of these periods is \(O(n)\). Indeed the
+[mean pile bound](rank-clock-quiet.md#a-common-subexponential-period-on-most-of-a-row)
+pays for each source at a site in its seven, and each
+site belongs to at most seven selected blocks. There is
+room for many complete cycles since \(B=o(K)\). Thus
+both periods bounding the strip are at most \(O(nb/H)\).
+For their least common multiple Q the
+[two-phase alignment](rank-clock-return.md#the-two-phases-cost-just-one-large-period)
+now gives
+\[
+                    Q\le (b+2)O(nb/H)=n^{1-\beta+o(1)} .
+\]
+Here alignment only requires the same two short crossings
+when the left period exceeds the strip width by more
+than two. The [pulse encoding](rank-clock-return.md#encoding-a-row-by-the-pulses-it-reaches)
+uses these same local bounds. All large piles on the
+first half of the core reach the right cut in at most
+\(b(B+b)\) ticks. It costs at most
+\(2^{2b+1}(b+2)!=n^{c+o(1)}\) possible strip rows per phase.
+The number of keys is \(n^{1-\beta+c+o(1)}=o(K)\). By
+repetition, \(P_i,S_i\) therefore have a period at most
+a quarter of the core length. For i itself a source its
+bound \(B+2\) suffices directly.
+
+Slide the K-row window through the trimmed interval.
+The [overlap argument](rank-clock-return.md#keeping-one-set-of-cuts-in-time)
+gives a single period at most K at each uncovered cut
+on the common long core. Include **all** uncovered cuts
+and both exteriors. By the strip injection one strip
+must distinguish exponentially many times with at most
+\(K^2\) phases. The mass binomial bound in that theorem
+forces this strip to have linear width. Its interior
+consists entirely of covered sites, as claimed.

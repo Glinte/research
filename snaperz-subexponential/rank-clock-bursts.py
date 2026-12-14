@@ -95,6 +95,42 @@ def check_piles(rows, changes, counts):
             counts["longest_wait"] = max(counts["longest_wait"], wait)
 
 
+def starts(rows, changes, runs, counts):
+    """Track births through one lap and compare neighboring retained sites."""
+    n = len(rows[0])
+    born = [0] * n
+    for t, row in enumerate(rows):
+        for i in range(1, n):
+            if row[i] and not rows[t - 1][i]:
+                born[i] = t
+        last = None
+        for i in range(1, n):
+            if not runs[i][t]:
+                last = None
+                continue
+            assert runs[i][t] == 1 + runs[i + 1][t]
+            if not runs[i + 1][t]:
+                continue
+            assert born[i] != born[i + 1]
+            if born[i] < born[i + 1]:
+                assert i > 1 and born[i - 1] >= born[i + 1]
+                continue
+            h = rows[born[i]][i]
+            assert t - born[i] < 2 * n and h <= row[i]
+            if row[i] < runs[i][t]:
+                assert born[i] in changes[i]
+                counts["forced"] += 1
+            if last:
+                interval = i - last
+                assert 1 <= interval <= 2
+                delta = born[last] - born[i]
+                assert delta >= 0
+                assert row[last + 1] == (h if interval == 1 else 1) + delta
+                counts["drops"] += 1
+            last = i
+            counts["retained"] += 1
+
+
 def check(n, counts):
     rows = quiet["cycle"]((n,) + (0,) * (n - 1))
     runs = [bytes(len(rows))]
@@ -109,6 +145,7 @@ def check(n, counts):
         counts["adjacent"] += len(rows)
     local_windows(rows, changes, runs, counts)
     check_piles(rows, changes, counts)
+    starts(rows, changes, runs, counts)
 
 
 if __name__ == "__main__":
