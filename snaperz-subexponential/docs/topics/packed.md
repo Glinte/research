@@ -27,6 +27,11 @@
 - Code · [`phase_layout.py`](../../phase_layout.py), [`phase_measure.cpp`](../../phase_measure.cpp), [`phase_rows.py`](../../phase_rows.py), [`phase_trees.py`](../../phase_trees.py)
 - Tests · [`test_phase_layout.py`](../../test_phase_layout.py), [`test_phase_measure.py`](../../test_phase_measure.py), [`test_phase_rows.py`](../../test_phase_rows.py), [`test_phase_trees.py`](../../test_phase_trees.py)
 
+## [Learning visit times by ranks of monomial matrices](../../phase-series.md)
+
+- Code · [`phase_measure.cpp`](../../phase_measure.cpp), [`phase_minors.py`](../../phase_minors.py), [`phase_series.py`](../../phase_series.py)
+- Tests · [`test_phase_minors.py`](../../test_phase_minors.py), [`test_phase_series.py`](../../test_phase_series.py)
+
 ## [Recovering a full lap from individual site periods](../../site-periods.md)
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`site_periods.py`](../../site_periods.py)
@@ -230,6 +235,11 @@
 
 - Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)
 - Tests · [`carry_return_layers_test.py`](../../carry_return_layers_test.py)
+
+## [Matching and sparse row reduction for phase determinants](../../carry-return-minors.md)
+
+- Code · [`carry_return_minors.py`](../../carry_return_minors.py), [`phase_minors.py`](../../phase_minors.py)
+- Tests · [`test_carry_return_minors.py`](../../test_carry_return_minors.py), [`test_phase_minors.py`](../../test_phase_minors.py)
 
 ## [All opening labels survive a change of scan](../../carry-return-openings.md)
 
