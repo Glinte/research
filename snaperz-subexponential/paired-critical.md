@@ -14,10 +14,11 @@ of the packed lap, \(H(\mu)=\log p_{2m}\).
 The joint Shannon entropy of the histories of any b consecutive
 tape sites or any b consecutive marks is at most
 \[
-          C\left(b+\log(2m)+\sqrt{TA}\,B_{T/A}\right).          \tag{1}
+          C\left(b+\log(2m)+\min\{A B_T,\sqrt{TA}\,B_{T/A}\}\right). \tag{1}
 \]
 For tape sites omit the logarithm. The bound also holds for b
-consecutive ordinary particle ranks on a uniform packed lap.
+consecutive ordinary particle ranks on a uniform packed lap
+when \(b\le T\). For \(b>T\) one may just use \(O(b+\log(2m))\).
 
 Thus if \(\log p_{2m}=m\log(27/4)-o(m)\), **every** interval of
 \(o(m)\) ranks has history entropy \(o(m)\) through any fixed
@@ -27,6 +28,11 @@ entropy would force a strictly smaller exponential base along the
 same widths. This leaves open high global entropy with low local
 entropy. Shannon entropy gives no upper bound on the number of
 very rare words.
+
+At the stronger hypothesis \(\Delta=m^{o(1)}\), there is a second
+consequence. With probability tending to one over the packed phase,
+**all** marks stay within \(m^{o(1)}\) of their initial sites for
+\(\exp(o(\log^2 m))\) ticks. The same holds for all ordinary ranks.
 
 We use the short time strategy of [trace capacity](rank-trace-capacity.md)
 and a critical law as in [launches](mass-kernel-launch.md).
@@ -101,6 +107,16 @@ For instance the tail sum before enlargement is bounded by
 \(\min(1,C B_q^2 e^{-c r/B_q})\) at threshold r, so replacing
 \(B_q\) by a constant times \(B_q^2\) suffices.
 
+For the simultaneous displacement claim apply (2) to all marks
+using \(q=T+2m\) and the site law on the whole tape. Here one may
+equivalently take a union over all initial sites. The uniform
+packed law has likelihood ratio at most \(e^\Delta\) relative
+to this phased product law. Except with probability \(O(1/m)\),
+all component sizes are \(O(B_q(\Delta+\log(2m)))\). Each mark's
+range is at most three times that bound. The ordinary positions
+follow by retiming, shifting the common start back by m ticks
+and allowing one more site for rounding.
+
 The site's bit history or the mark's q displacements have a
 prefix code of length \(O(1+K)\). For marks give the normalized
 component word padded to \(3K\), the local phase and index.
@@ -160,10 +176,17 @@ by the same entropy inequality, and unary coding suffices.
 Include the phase. The boundaries and the initial interval determine
 the interior by iteration. Taking
 \(q=\lfloor\sqrt{T/A}\rfloor,\ r=\lceil qA\rceil\)
-proves (1).
+proves the square-root term. Alternatively take one chunk of
+length T and the immediate boundaries. Each such coordinate
+has \(D\le\Delta+\log 2\) by projection, giving the \(A B_T\) term.
 
 For ordinary ranks the [retiming formulas](paired-history.md#the-binary-walks)
 use \(O(b+1)\) consecutive marks over \(T+O(b+1)\) updates
 with a common shift of the start. Uniform orbit phase allows that
 shift. When \(b>T\), apply the mark bound with the enlarged duration
 and use \(\sqrt{u}B_u=O(u)\) for \(u\ge1\). This finishes the proof.
+
+[Exhaustive tests](test_paired_critical.py) check isolation and the
+span bound for all ten-bit inputs in both phases over six updates.
+They compare the indicated contact times with ordinary sweeps on
+normalized inputs of at most five marks in those ten sites.
