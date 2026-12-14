@@ -6,7 +6,7 @@ from unittest import TestCase
 from unittest import skipUnless
 
 from erasure_intervals import split
-from erasure_join import changes, correction, join
+from erasure_join import changes, correction, join, propagate
 from erasure_polynomials import levels
 from snaperz import states
 
@@ -36,6 +36,9 @@ class JoinTest(TestCase):
             for n in range(9):
                 for x in states(n):
                     self.assertEqual(active.get(x, 0), correction(x, k))
+
+    def test_propagation(self):
+        self.assertEqual(sorted(propagate(11)), sorted(changes(11)))
 
     def test_both_ends(self):
         direct = [layer[(0,)*h] for h, layer in enumerate(levels(11))]

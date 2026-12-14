@@ -5,7 +5,7 @@ from collections import Counter
 from cut_reflection import inverse_sweep
 from erasure_polynomials import records
 from queue_cycles import drive
-from snaperz import states
+from snaperz import states, sweep
 
 
 def tail(row):
@@ -45,11 +45,30 @@ def changes(k):
                     yield b+1, x, 1
 
 
+def propagate(k):
+    """Generate the same changes by three signed transitions per word."""
+    layer = {(1,): -1}
+    for j in range(1, k+1):
+        following = Counter()
+        for x, weight in layer.items():
+            yield j, x, weight
+            if j == k:
+                continue
+            y = sweep(x)
+            if not y[-1]:
+                following[y] += weight
+                following[(1,)+y] -= weight
+            z = sweep((1,)+x)
+            if not z[-1]:
+                following[z] += weight
+        layer = {x: c for x, c in following.items() if c}
+
+
 def join(h, k):
     """Return delta_h through delta_(h+k), ascending coefficients."""
     q = records(h)
     rows = [Counter() for _ in range(k+1)]
-    for j, x, weight in changes(k):
+    for j, x, weight in propagate(k):
         for v, poly in q.items():
             if not any(drive(x, v)):
                 for degree, coeff in enumerate(poly, len(x)):
