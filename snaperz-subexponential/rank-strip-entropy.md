@@ -469,3 +469,111 @@ with the desired label at the resulting offset on each
 selected strip and use its path. Every assignment thus has
 at least \(2^{\sigma n/2}\) different realizing paths,
 as required.
+
+## Recovering the exponential rate of an arbitrary set of phases
+
+For this bound only, take any \(1\le d\le n\),
+\(L\ge\max(4^d,4d+1)\) and integer \(r\ge0\). The latter
+is an error budget in bits. Set \(b=\lceil n/d\rceil\).
+Use the bin count
+\(R_d\le(1+M/b)^{2b}\)
+from the [repeated-prefix bound](rank-gap-ladder.md#a-pair-without-an-exterior-requirement).
+Put
+\[
+  V(n,k)=\sum_{j=0}^{\min(k,n)}\binom nj\binom{n+j}j,\qquad
+  B=M L R_d\binom{n+2b}{2b} V(n,2r).
+\]
+
+Take any nonempty subset A of the outputs of the lap.
+Choose a family of at most b disjoint intervals of sites,
+fixed throughout this test. Also choose one orientation,
+beginning or ending. At each \(t\in A\) keep the following
+record, if eligible.
+
+* Take the \(2d+1\) successive ordinary outputs beginning
+  or ending at t, according to the chosen orientation.
+* Require that this window fit in a common stretch of
+  at least L outputs during which each site interval
+  holds at most d particles, with both exterior rank
+  cuts free. Require a periodic isolated extension of
+  period at most \(4^d\) within each site interval.
+  More explicitly, on the stretch each chosen interval
+  contains a fixed nonempty range of ranks, separated
+  by at least one empty site from any outside particles.
+  Its positions throughout are given by the corresponding
+  part of the isolated orbit. Rank ranges and the
+  enclosing stretch may depend on t.
+* On every interval record all the internal collision
+  bits on the window and U on its **first** output.
+  At even widths U can again be omitted. Concatenate
+  the bits in fixed order.
+
+Take the smallest number of records required to cover
+the attained records to Hamming distance r. Use actual
+records as centers. Maximize over the site intervals
+and orientation, taking at least one. Call this Q.
+
+**Theorem.** Uniformly in A,
+\[
+                     Q\le |A|\le B Q .                          \tag{3}
+\]
+If A lies within the leaf interval of one occurrence of
+a vertex v, the upper bound works even requiring the
+entire enclosing stretch to lie inside that interval
+and the observed strips to consist of ranks **at or below
+the cut of v**.
+
+For the proof use the path from the leaf at t to its
+sink. In the restricted case with v a nonleaf, stop
+**just before** the edge to v. Then every vertex
+on the path has width at most the cut of v. The last
+vertex determines its position in v's list since the
+children have distinct types. If v is a leaf the
+subset has size one and the bound is immediate.
+
+Record the last vertex y with span less than L and the leaf's
+offset inside y. This costs at most \(M L\) choices.
+The remaining path, if any, starts at x with span at
+least L. For this part record the first and last vertex
+in each occupied bin and empty markers as before. This
+costs \(R_d\) choices and fixes x and the edge from y to x.
+These records determine the offset of t in the x copy.
+If the remaining part is empty the records already
+distinguish the leaves.
+
+Take the strips between the two recorded vertices in
+each bin having different endpoints. Fix their site
+intervals by recording the first position and the
+position just beyond the strip as before. Their ordered
+list uses at most \(\binom{n+2b}{2b}\) choices. The x
+copy supplies the required enclosing stretch and its
+entire position relative to t is known. Pick the beginning
+orientation if it fits, otherwise the ending orientation.
+One fits since \(L\ge4d+1\). This choice is common to
+all paths with the same records.
+
+The tuple of strip rows on the **first** output of the
+observation window distinguishes all paths within the
+class, since this is still a common offset into x.
+The first differing bin argument applies as before.
+
+For each fixed class cover the observation records by
+Q centers. By (2) each center covers tuples differing
+at at most \(2r\) sites from its own decoded first rows.
+All tuples together use at most n sites and total mass
+at most n. The number of choices of differing sites
+and replacement pile sizes is at most \(V(n,2r)\).
+This proves (3). The lower bound on \(|A|\) is immediate
+since there is at most one observation record per time
+for each fixed family and orientation.
+
+If \(\log M=o(n)\), choose d tending to infinity with
+\(d=o(n)\) and \(\log(2+M/n)=o(d)\), and let
+\(\log L=o(n),\ r=o(n)\). Then \(\log B=o(n)\) by
+the bin estimate and the elementary binomial bounds.
+Thus the logarithms of Q and \(|A|\) agree up to
+\(o(n)\) **for every subset of phases**, with the
+same choice of parameters. In particular at the
+full-lap level only the records on these periodic
+pieces need carry the exponential rate, even after
+the stated bit errors.
