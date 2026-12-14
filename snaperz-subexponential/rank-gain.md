@@ -141,3 +141,177 @@ constant. The following counts sum over all receiving sites.
 | 29 | 38050 | 3431 | 1532 |
 
     python3 rank-gain-check.py
+
+## Resolving marks with transfers in the preceding column
+
+The two masks themselves often suffice to decide the extra bit.
+On the width-29 lap only **53 corrections** are needed by the rule
+below. Write \(D_0\) for the factor ratio of the original unmarked
+pairs and N for the largest number of corrections on any one
+pair of masks. Then the counting cost is
+\(\operatorname{poly}(n,D_0+N)\). Alternatively use the factor
+ratio of the pair with the corrections attached, which can still
+be small with many corrections.
+
+### A clock of B runs
+
+Take \(j\ge2\), since site one already has \(S=C\).
+Study site \(j-1\), so its left and right collision masks are B
+and C. Each B run is the final part of a positive run of L.
+List them in order from the packed root. Write
+
+* \(t_i\) for the final tick of the i-th B run, \(b_i\) for
+  its length, and \(R_i\) for its preceding gap of B zeros,
+* \(w_i\) for the C bits in this preceding gap,
+* \(\eta_i\) for the bit saying that the pile at \(j-1\)
+  at \(t_i\) exceeds one, sending a positive amount to site j.
+
+The gap in the first item is measured in ticks. Read cyclically
+when looking at neighboring runs. On each interval after \(t_i\)
+through the start of the next B run, the C bits are
+\[
+                     q=w_{i+1}\Vert[b_{i+1}>1].
+\]
+Indeed when B is one, C is one up to but excluding the last tick
+of the B run. If q lacks a one, then \(\eta_i=0\). A positive
+transfer would leave S occupied until at least the first tick of
+the next B run.
+
+Otherwise let d be the number of zeros before the first one in q,
+and let k count the remaining bits after it. The first one is
+a C start at \(h=t_i+d+1\). This is exactly the d of the first
+decoder, since \(B(t_i)=1\), \(C(t_i)=0\), and B then stays zero
+through \(h-1\). Thus
+\[
+          \eta_i=[a=d],\qquad F(h)=1-\eta_i\quad(d\ge6),
+\]
+where the second formula applies only for the indicated d.
+Here \(d\ge1\) since L is empty just after \(t_i\). If the transfer
+succeeds L first reappears at h. Otherwise it comes one tick
+earlier. Consequently the initial L-positive length with U
+absent in the next run of L is exactly \(k+1-\eta_i\).
+Every F decision needed by the earlier decoder occurs this way.
+
+### Decisions available from B and C
+
+Apply the following rules whenever applicable.
+
+1. With no one in q set \(\eta_i=0\). With a one and
+   \(d<6\), take \(\eta_i=d\bmod2\) by the earlier table.
+2. With a one and \(1\le k\le4\), take \(\eta_i=k\bmod2\),
+   since \(k+1-\eta_i\) cannot equal 2 or 4.
+3. If \(w_i\) contains a one, take its last bit as \(\eta_i\).
+   A one means a gain before the B run. On the final tick
+   before B a gain gives a pile of at least two, and a zero
+   resets it to one. The pile stays constant through all
+   subsequent triple-positive ticks up to the discharge.
+4. If \(w_i\) has only zeros and \(R_i\) is 2 or 4 then
+   \(\eta_i=0\). The preceding empty interval of L cannot have
+   length \(R_i\), so at least one initial L tick with U absent
+   occurred. Without gains the pile then resets to one.
+5. For \(R_i=1\) and \(d\ge6\) take \(\eta_i=[b_{i-1}>1]\).
+   The only gap tick must have L empty, so this run of L
+   starts with its B run, with no gains.
+
+For the last rule the next empty length of L is at least five
+by the d formula. Use the
+[neighbor restrictions](gap-transfer.md#restrictions-from-the-preceding-cell)
+on the current and preceding L runs. The current arrival amount
+H is at least \(b_{i-1}\), with equality if the previous L run
+also started with B. In the remaining case the length of the
+current U-positive stretch through the birth tick, capped at five,
+is \(\min(5,b_{i-1}+1)\). Since the next L gap exceeds one this
+cannot be two. Thus \(b_{i-1}=1\) forces \(H=1\), and larger
+values force \(H>1\). The final pile equals H.
+
+### One possible drop per block
+
+Start a new block at index zero and at every index i with
+\(b_i=1\) or a one in \(w_i\). Within each block the bits
+\(\eta_i\) are nonincreasing. Indeed for any noninitial index
+we have no gains and C positive at the start of the B run.
+If \(\eta_{i-1}=0\), the preceding q has its first one at that
+start, so \(k=0\) and the initial L-positive part has length
+one. It resets the pile to one and gives \(\eta_i=0\).
+
+In each block mark all bits through the last known one as ones,
+and all bits from the first known zero as zeros. The unresolved
+bits form one interval, possibly empty. A **correction** is the
+first zero in that interval, if one exists. Place its bit at the
+corresponding \(t_i\) in the pair word. This suffices to recover
+the entire interval. Equivalently mark only a failed transfer at
+that position. Its corresponding C start is an eligible F query,
+since every other case has already been resolved.
+
+These steps take a fixed number of finite-state scans in either
+direction. For instance one can locate the last and first
+known bits in each block by a backwards and forwards scan.
+All tests on gap lengths and positions need only capped counters.
+A cyclic scan may use its state at the seam. Attach decisions
+at the corresponding B ends and propagate them to the first
+C one through the next B start. Thus the original marked factor
+bound applies with polynomial loss by running each grammar
+rule from each possible state. Adding N marks to a pair word
+introduces at most Nk new length-k factors. This proves the
+stated cost bound. The corrections are used to bound the actual
+words, without being supplied to the counter.
+
+### A difference from two readings of the same word
+
+There is a second formula for the transfer bits. Use all r
+runs of B, with \(\bar i=r-1-i\). On this clock form
+\[
+ T_i=\begin{cases}
+     \text{last bit of }w_i&\text{if }w_i\text{ contains a one},\\
+     [b_i=1]&\text{otherwise}.
+ \end{cases}
+\]
+Then
+\[
+                       \eta_i-\eta_{i-1}=T_i-T_{\bar i}.
+\]
+In particular the unmarked pair of masks determines all these
+differences by reversal, even where the local rules leave choices.
+
+To see this, write \(w_i=0^{z_i}v_i\) with \(z_i\) the preceding
+empty length of L. The
+[reflection on units](rank-gap-odd.md#an-erased-clock) gives
+\(v_{\bar i}=\operatorname{rev}(v_i)\), and the
+[reflected arrivals](support-constant.md#a-decoder-for-14-using-the-reflected-left-pair)
+give arrival amount \(b_{\bar i}\). When v contains a one,
+its final bit is \(\eta_i\) by rule 3 and its initial bit is
+\(\eta_{i-1}\) by persistence of S during L zeros. If v is empty
+then \(\eta_{i-1}=[b_i>1]\) and \(\eta_i=[b_{\bar i}>1]\).
+For nonempty all-zero v both transfers are zero. Here
+\(b_i>1\) is equivalent to \(b_{\bar i}>1\). A unit incoming
+pile leaves S empty throughout, and a larger one sends a
+positive transfer on the first v tick, forcing that tick to
+be the last of v and C to be positive on B entry.
+
+Equivalently define \(e_i\) to count ticks from the first C one
+in \(w_i\) through the first B tick inclusive, using \([b_i>1]\)
+when there is no such one. Then
+\[
+ e_i-e_{\bar i}=\eta_{i-1}-\eta_i .
+\]
+Indeed \(e_i+T_i\) is one in the absence of gains. With gains
+it is two plus the length from the first gain through the last,
+inclusive. This uses that v cannot end with two zeros if a
+gain occurred, by the [gain contraction](rank-gap-odd.md#contracting-the-gains).
+
+The two readings may each be inexpensive without a bound on
+their joint alignment. This identity alone does not provide
+a fast construction of the marked words.
+
+### Checks of the transfer rule
+
+The same [checker](rank-gain-check.py) verifies both difference
+identities, every decided transfer, and reconstruction of all
+F marks using only the indicated corrections on packed laps
+through 29. The counts below sum over sites.
+
+| Width | Unresolved bits after propagation | Blocks with unresolved bits | Corrections |
+|---:|---:|---:|---:|
+| 21 | 64 | 64 | 4 |
+| 25 | 169 | 169 | 17 |
+| 29 | 590 | 575 | 53 |

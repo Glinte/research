@@ -58,12 +58,115 @@ def decode(b, c, extra, initial):
     return out
 
 
+def run_data(b, c):
+    """At each end of a B run keep its length and the preceding C string."""
+    records = []
+    for end, hit in enumerate(b):
+        if hit and not b[(end+1) % len(b)]:
+            start = end
+            while b[start-1]:
+                start -= 1
+            r = 1
+            while not b[start-r-1]:
+                r += 1
+            v = tuple(c[t] for t in range(start-r, start))
+            records.append((end, end-start+1, v))
+    return records
+
+
+def seed(records):
+    """Use only the two masks to predict terminal transfer bits."""
+    votes = []
+    for i, (_, length, v) in enumerate(records):
+        _, width, w = records[(i+1) % len(records)]
+        q = w+(int(width > 1),)
+        if not any(q):
+            votes.append(0)
+            continue
+        d = q.index(1)
+        k = len(w)-d
+        if d < 6:
+            votes.append(d % 2)
+        elif 1 <= k <= 4:
+            votes.append(k % 2)
+        elif any(v):
+            votes.append(v[-1])
+        elif len(v) in (2, 4):
+            votes.append(0)
+        elif len(v) == 1:
+            votes.append(int(records[i-1][1] > 1))
+        else:
+            votes.append(None)
+    return votes
+
+
+def blocks(records):
+    """The transfer bits in each returned slice are nonincreasing."""
+    left = 0
+    for i, (_, b, v) in enumerate(records):
+        if i and (b == 1 or any(v)):
+            yield left, i
+            left = i
+    yield left, len(records)
+
+
+def open_intervals(records):
+    votes = seed(records)
+    for left, right in blocks(records):
+        while left < right and votes[left] == 1:
+            left += 1
+        lo = max((i+1 for i in range(left, right) if votes[i] == 1),
+                 default=left)
+        hi = min((i for i in range(left, right) if votes[i] == 0),
+                 default=right)
+        if lo > hi:
+            raise AssertionError('inconsistent seeds')
+        yield lo, hi
+
+
+def check_transfers(rows, j, b, c, extra, result):
+    records = run_data(b, c)
+    eta = [int(rows[end][j-1] > 1) for end, _, _ in records]
+    t = [v[-1] if any(v) else int(length == 1) for _, length, v in records]
+    e = [len(v)+1-v.index(1) if any(v) else int(length > 1)
+         for _, length, v in records]
+    for i, bit in enumerate(eta):
+        if bit-eta[i-1] != t[i]-t[-1-i]:
+            raise AssertionError((j, i, bit, t[i], t[-1-i]))
+        if e[i]-e[-1-i] != eta[i-1]-bit:
+            raise AssertionError('reflected lengths disagree')
+    for i, expected in enumerate(seed(records)):
+        if expected is not None and eta[i] != expected:
+            raise AssertionError((j, i, eta[i], expected))
+    out = [None]*len(records)
+    for (left, right), (lo, hi) in zip(blocks(records), open_intervals(records),
+                                      strict=True):
+        # The only extra advice is the first unresolved zero, if present.
+        mark = next((i for i in range(lo, hi) if not eta[i]), hi)
+        result['unresolved'] += hi-lo
+        result['open blocks'] += int(hi > lo)
+        result['corrections'] += int(mark < hi)
+        out[left:right] = [1]*(mark-left)+[0]*(right-mark)
+    if out != eta:
+        raise AssertionError('failed reconstruction')
+    decoded = [0]*len(b)
+    for i, (end, _, _) in enumerate(records):
+        _, width, w = records[(i+1) % len(records)]
+        q = w+(int(width > 1),)
+        if any(q) and (d := q.index(1)) >= 6:
+            decoded[(end+d+1) % len(b)] = 1-out[i]
+    if decoded != extra:
+        raise AssertionError('failed mark recovery')
+
+
 def check(rows, result=None):
     n = len(rows[0])
     a = b = edge(rows, 0)
     for j in range(1, n):
         c = edge(rows, j)
         extra = marks(a, b, c)
+        if result is not None and j > 1:
+            check_transfers(rows, j, b, c, extra, result)
         s = [int(bool(x[j])) for x in rows]
         if decode(b, c, extra, s[0]) != s:
             raise AssertionError((rows[0], j))
