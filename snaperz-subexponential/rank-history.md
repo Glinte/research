@@ -506,6 +506,7 @@ enumerate sets of substrings.
     /tmp/snaperz-words --close 69
     /tmp/snaperz-words --before 69
     /tmp/snaperz-words --arcs 69
+    /tmp/snaperz-words --blanks 69
 
 The maxima below are over complete nonreturning prefixes, without
 the cap. Compare with [occupancy](local-history-measure.md) and
@@ -525,19 +526,21 @@ the cap. Compare with [occupancy](local-history-measure.md) and
 | 78 | 34 | 25 | 875004/17 |
 
 For the variants each entry gives the maximizing (rank, position)
-and d/k. The last two columns are separate maxima in the same run
-of `--arcs`. Take the larger of those two ratios for its bound.
+and d/k. The two excursion variants share the visits column. Take
+the larger ratio between that column and the corresponding auxiliary
+column. In these examples the four-symbol words always have their
+maximum below the ordinary visit maximum.
 
-| n | close | before | arcs visits | arcs excursions |
-|---:|---:|---:|---:|---:|
-| 21 | (16,13) 18/1 | (16,13) 18/1 | (10,8) 162/11 | (16,14) 332/17 |
-| 28 | (17,16) 561/26 | (20,17) 277/12 | (17,16) 561/26 | (16,14) 332/17 |
-| 31 | (25,21) 7846/10 | (25,21) 7222/9 | (26,22) 7535/10 | (30,27) 7045/19 |
-| 35 | (26,22) 12312/10 | (26,22) 12457/10 | (26,22) 12857/11 | (30,26) 9534/19 |
-| 40 | (30,24) 997/8 | (30,24) 924/7 | (30,24) 1080/10 | (38,33) 2529/19 |
-| 50 | (32,24) 24169/13 | (30,23) 26576/14 | (30,23) 27238/16 | (40,33) 40394/30 |
-| 69 | (32,24) 43310/14 | (32,24) 43834/14 | (18,16) 223016/79 | (36,28) 39768/26 |
-| 72 | (34,25) 229999/16 | (34,25) 235792/16 | (32,24) 250732/19 | (38,29) 204833/30 |
+| n | close | before | visits | arcs | blanks |
+|---:|---:|---:|---:|---:|---:|
+| 21 | (16,13) 18/1 | (16,13) 18/1 | (10,8) 162/11 | (16,14) 332/17 | (16,13) 263/18 |
+| 28 | (17,16) 561/26 | (20,17) 277/12 | (17,16) 561/26 | (16,14) 332/17 | (16,13) 263/18 |
+| 31 | (25,21) 7846/10 | (25,21) 7222/9 | (26,22) 7535/10 | (30,27) 7045/19 | (29,25) 7800/26 |
+| 35 | (26,22) 12312/10 | (26,22) 12457/10 | (26,22) 12857/11 | (30,26) 9534/19 | (31,27) 9133/23 |
+| 40 | (30,24) 997/8 | (30,24) 924/7 | (30,24) 1080/10 | (38,33) 2529/19 | (38,32) 2506/28 |
+| 50 | (32,24) 24169/13 | (30,23) 26576/14 | (30,23) 27238/16 | (40,33) 40394/30 | (36,28) 25661/28 |
+| 69 | (32,24) 43310/14 | (32,24) 43834/14 | (18,16) 223016/79 | (36,28) 39768/26 | (34,26) 39115/30 |
+| 72 | (34,25) 229999/16 | (34,25) 235792/16 | (32,24) 250732/19 | (38,29) 204833/30 | (36,27) 192881/33 |
 
 These are finite examples. A smaller measured ratio leaves the
 asymptotic question unresolved.

@@ -264,7 +264,7 @@ class LocalHistory(unittest.TestCase):
     def test_rank_visits(self):
         from test_rank_history import trace
 
-        for mode in ("ranks", "close", "before", "arcs"):
+        for mode in ("ranks", "close", "before", "arcs", "blanks"):
             for n in range(1, 21):
                 length = len(forward_lap(n))
                 for cap, rank in ((0, None), (11, n), (length, None)):
@@ -276,9 +276,9 @@ class LocalHistory(unittest.TestCase):
                     status = "lap" if steps == length else "cap"
                     header = "rank position d k"
                     labels = [mode]
-                    if mode == "arcs":
+                    if mode in ("arcs", "blanks"):
                         header = "rank position visit_d visit_k arc_d arc_k"
-                        labels = ["visits", "arcs"]
+                        labels = ["visits", mode]
                     self.assertEqual(out[:2], [f"{status} {steps}", header])
                     _, records = trace(n, steps, "both" if mode == "ranks" else mode)
                     expected = []
@@ -287,7 +287,7 @@ class LocalHistory(unittest.TestCase):
                             continue
                         i, j = key
                         row = (i+1, j, *peak(tuple(stack)))
-                        if mode == "arcs":
+                        if mode in ("arcs", "blanks"):
                             row += peak(tuple(records.get((i, j, "arc"), ())))
                         expected.append(row)
                     self.assertEqual([tuple(map(int, a.split())) for a in out[2:-len(labels)]], expected)
