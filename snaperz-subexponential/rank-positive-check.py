@@ -5,6 +5,7 @@ selects episodes with start < hit. Gap lists are cyclic.
 """
 
 import argparse
+from itertools import pairwise
 from typing import NamedTuple
 
 from snaperz import sweep
@@ -82,6 +83,40 @@ def read_right(j, right, mark):
     return visible
 
 
+def sole_discharges(right, mark, visible):
+    """Keep only C marks in episodes whose sole discharge is the drop."""
+    reduced = bytearray(len(right))
+    for g, s, e in visible:
+        if s > g and right.count(0, g, e) == 1:
+            reduced[s] = 1
+    records = []
+    for g, _, e in visible:
+        mid = [t for t in range(g, e - 1) if not right[t]]
+        if mid:
+            # Elapsed time through the last nonfinal discharge, first
+            # gain and the list of gains internal to the two endpoints.
+            records.append(
+                (
+                    g,
+                    mid[-1] - g + 1,
+                    mid[0] - g,
+                    tuple(y - x - 1 for x, y in pairwise(mid)),
+                )
+            )
+        elif (s := reduced.find(1, g, e)) >= 0:
+            records.append((g, s - g, 0, None))
+    restored = bytearray(len(right))
+    for (g, elapsed, _, inside), (_, _, gain, opposite) in zip(
+        records, reversed(records)
+    ):
+        assert (inside is None and opposite is None) or (
+            inside is not None and opposite is not None and inside[::-1] == opposite
+        )
+        restored[g + elapsed + gain] = 1
+    assert restored == mark
+    return sum(reduced)
+
+
 def between(selected, size):
     """For each P, list interior indices up to the following P, cyclically."""
     for i, start in enumerate(selected):
@@ -128,7 +163,7 @@ def sparse_marks(left_mark, right, visible, actual, b, h, u):
     """Keep A marks only between consecutive selected episodes."""
     sparse = bytearray(len(left_mark))
     for i, (g, s, _) in enumerate(actual):
-        if g < s and b[i-1] % 2 == 0:
+        if g < s and b[i - 1] % 2 == 0:
             sparse[s] = left_mark[s]
     chosen = [i for i, (g, s, _) in enumerate(actual) if g < s]
     kept = [i for i, (g, s, _) in enumerate(visible) if g < s]
@@ -181,7 +216,7 @@ def check(n):
     previous = bytes(period)
     selected = b"\1" * period
     fresh = set()
-    count = positive = marked = flagged = gaps = sparse = 0
+    count = positive = marked = flagged = gaps = sparse = sole = 0
     for j in range(1, n):
         neighbor = bytes(j + 1 < n and row[j + 1] > 0 for row in rows)
         right = bytes(x and y for x, y in zip(support, neighbor))
@@ -200,6 +235,7 @@ def check(n):
         ]
         h = [x for x, _, _ in incoming]
         visible = read_right(j, right, right_mark)
+        sole += sole_discharges(right, right_mark, visible)
         assert visible == [v for v in actual if v.end - v.start > 1]
         totals = list(right_gaps(visible, period))
         z, a = decode_gaps(r, b, h, totals)
@@ -234,13 +270,15 @@ def check(n):
         )
         previous, left, support = right_mark, right, neighbor
     assert not any(previous) and not any(left)
-    return n, period, count, positive, marked, flagged, gaps, sparse
+    return n, period, count, positive, marked, flagged, gaps, sparse, sole
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("widths", nargs="*", type=int)
-    print("n period episodes P A_marks fresh_P_births gaps_w_ge_2 sparse_A_marks")
+    print(
+        "n period episodes P A_marks fresh_P_births gaps_w_ge_2 sparse_A_marks sole_C_marks"
+    )
     for width in parser.parse_args().widths or range(2, 37, 2):
         if width < 2 or width % 2:
             parser.error("expected positive even widths")
