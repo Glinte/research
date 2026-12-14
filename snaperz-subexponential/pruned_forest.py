@@ -16,6 +16,13 @@ def packed(n):
     """Zero-based positions per one-based rank. Include the final packed row."""
     if n < 2 or n % 2:
         raise ValueError("positive even width required")
+    return positions(n)
+
+
+def positions(n):
+    """Literal forward lap for either parity, including both packed endpoints."""
+    if n < 1:
+        raise ValueError("positive width required")
     paths = {i: array("I", [0]) for i in range(1, n+1)}
     x = (n,)+(0,)*(n-1)
     while True:
