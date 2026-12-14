@@ -337,3 +337,114 @@ It gives necessary conditions only. The
 eight digits on staggered queues through width eight starting with
 a shallow prime, including the actual reset positions and packed
 prefixes.
+
+## Two saturation intervals determine the mass
+
+There is a consequence for the [support masks](ring-support.md) of
+the [ring histories](queue-cycles.md) in the singleton tree. Use three
+positive saturated levels \(a<b<c\) on one branch, allowing intervening
+saturations. Repeat the tiles to the circumference of the last one.
+Take the inverse ring history from level c to a. Observe one support
+mask before each of the c−a ticks, with the final row unobserved.
+
+**Theorem.** These masks determine the entire starting row, even among
+rings of *arbitrary mass* on this circumference. A single interval
+need not suffice. The masks from level 5 back to level 1 allow an
+arbitrary extra at the head of \(P_2\).
+
+The [support composition algorithm](ring-support.md#counting-and-composing)
+thus recovers the row directly, also on compressed mask histories. It
+needs no mass test or enumeration of possibilities for the extra values.
+This does not bound the number of different histories.
+
+### Which sites can carry an extra?
+
+Consider one interval with upper tile V, lower tile W and distance D.
+Here upper means a larger level, hence **earlier** in inverse ring time.
+Both V and W are concatenations of shallow even primes. Let S be the
+saturated height column for V. Each \(P_l\) corresponds in S to the
+run \(0,2l-1,2l-2,\ldots,1\), by the
+[queue formula](height-queue.md#6-surviving-eight-ticks-in-both-copies).
+
+D is even and at least four. Indeed the column two steps above a
+positive saturation has [form C(y)](height-window.md) with nonconstant
+y. Saturation there would force every odd-phase one to be followed
+by zero, so y would vanish. The first column above W is binary
+and a lift increases heights by at most one. Thus
+
+    max S ≤ D,          max H² S ≤ D−2,
+
+where H is the [column predecessor](height-rows.md). In particular
+every prime in V has even width at most D.
+
+Use integer positions on the periodic line, with a cut at j just
+after site j. Let h be the physical height at these cuts, normalized
+to minimum zero. At each nonconstant inverse ring step
+
+    h'_j = h_j − x_j [x_(j+1)=0] + [x_j>0]
+
+by [parking](ring-parking.md). A free extra in the mask calculation
+follows positive sites, moving one step right when the next site is
+empty and staying otherwise. The last output site may be empty.
+At every tick \(2j+h_j\) at the moving site increases by one, by the
+displayed rule and \(h_{j+1}=h_j-1\) on a move. The starting and
+ending heights are in \(\{0,1\}\). Thus over D ticks the extra moves
+**exactly D/2 sites**, with equal heights at its endpoints.
+A positive starting site has height one, so the endpoint in W is
+positive too.
+
+An interior one of \(P_l\) in V cannot carry a free extra. While the
+sites from the prime head through this one remain positive, each
+singleton with a positive right neighbor stays a singleton. The
+terminal zero moves left through the ones, one site per tick. When
+it reaches the selected singleton, the extra moves right onto an
+empty site. This takes at most \(2l-2<D\) ticks.
+
+Even the head of \(P_1\) cannot carry an extra. From that head write
+the initial pattern as \(P_1^r P_l\), with \(r≥1\) and \(l≥2\).
+Such an l exists since a ring of just \(P_1\)'s reaches all ones
+in one inverse tick. Starting at the cut before this pattern,
+\(HS\) begins with \(2r\) zeros and then \(2l-2\). Hence
+
+    (H² S) at this cut = 2r+2l−4,         2r+2l−2 ≤ D.
+
+After one inverse tick the same sites begin with
+
+    1^(2r) || (3) || 1^(2l−3) || (0).
+
+The extra has moved to the second one. The displayed zero moves
+left through the positive run to this second site, including through
+the three. Indeed a positive site with positive left neighbor
+becomes zero exactly when its right neighbor is zero. At tick
+\(2r+2l-2\) the extra lands at an empty site. Even equality with D
+is impossible by the endpoint height calculation.
+
+### A free path cannot pass a transported cut
+
+It remains to consider the heads of \(P_l\) for \(l≥2\). Suppose
+the endpoint in W is itself such a head, at site j. Transport the
+cut just before it from W up to V. In the fixed physical coordinates
+the cut moves left by one per arrival and stays on each idle tick.
+It remains a zero of physical height throughout. In fact (7) of the
+[zero transport proof](height-queue.md#5-queue-boundaries-as-paths-of-zeros)
+gives motion \(1-d\) in the phase coordinate on drive bit d, and
+the physical coordinate subtracts one per lift. Equivalently, on
+a closed queue pass at this cut the extra incoming singleton, if
+present, occupies the site immediately to its left. The contact
+conjugator preserves the zero cuts.
+
+The paired drive has strictly more idles than arrivals by the
+[last-stage argument](#the-last-reset-between-saturations). Equality would
+require the initial prime in W to be \(P_1\). Thus the cut in V is
+at least \(j-1-(D/2-1)=j-D/2\), at or to the right of the extra.
+In inverse time the cut moves weakly right. An extra at a site
+weakly to its left cannot pass it, since at a zero cut the next
+site is positive. Yet in W the extra ends strictly to its right.
+This is a contradiction.
+
+Consequently any free path across one interval must start at a
+head of index at least two and end **outside** this set. It cannot
+continue across another interval. With no free sites the support
+summary has just one possible source, proving the theorem.
+The [tests](mass_kernel_carrier_test.py) check the site restrictions
+and the two-interval recovery on both branches through level 650.

@@ -3,11 +3,14 @@ from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
 from eroding_prefix import ErasureClassifier
+from height_rows import branch, saturated
 from local_score_obstruction import sector
 from mass_kernel_carrier import (
     complete, language, schedule, shallow_stage, suffix, transfer, undo, witness,
 )
 from queue_cycles import drive, step
+from ring_dynamics import ring_inverse
+from ring_support import Support
 from snaperz import states
 
 
@@ -145,6 +148,43 @@ class CarrierTest(TestCase):
         self.assertEqual(len(seen), 5)
         self.assertIsNone(shallow_stage((1, 0, 1, 0), 2))
         self.assertIsNone(shallow_stage((1, 0, 0, 0), 2))
+
+    def test_saturated_support(self):
+        def tile(column):
+            starts = [i for i, v in enumerate(column) if not v]
+            ends = starts[1:]+[starts[0]+len(column)]
+            return sum(((2,)+(1,)*(j-i-2)+(0,) for i, j in zip(starts, ends)), ())
+
+        def interval(x, ticks):
+            masks = []
+            for _ in range(ticks):
+                masks.append(tuple(int(v > 0) for v in x))
+                x = ring_inverse(x)
+            return x, Support.word(masks)
+
+        for choices in (0, 1):
+            levels = [(i, tile(y)) for i, y in enumerate(branch(650, choices))
+                      if i and saturated(y)]
+            self.assertEqual(len(levels), 5)
+            for k, (t, x) in enumerate(levels[1:]):
+                b, w = levels[k]
+                d = t-b
+                y, block = interval(x, d)
+                self.assertEqual(block.advance(x), y)
+                w *= len(x)//len(w)
+                self.assertIn(y, [w[i:]+w[:i] for i in range(len(x))])
+                for i, j in enumerate(block.destination):
+                    if j >= 0:
+                        self.assertEqual((x[i], x[i+1]), (2, 1))
+                        self.assertEqual(j, (i+d//2) % len(x))
+                        self.assertTrue(y[j] == 1 or y[j] == 2 and not y[(j+1) % len(y)])
+                if not k:
+                    self.assertEqual(x, (2, 1, 1, 0))
+                    self.assertEqual(block.destination, (2, -1, -1, -1))
+                else:
+                    _, second = interval(y, b-levels[k-1][0])
+                    self.assertEqual((block+second).destination, (-1,)*len(x))
+                    self.assertEqual((block+second).source, x)
 
     def test_schedule(self):
         erasure = ErasureClassifier()
