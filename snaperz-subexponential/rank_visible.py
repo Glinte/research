@@ -1,0 +1,317 @@
+"""Even-width counting on the episodes visible in the outgoing flux."""
+
+from functools import cache
+from typing import NamedTuple
+
+from idle_history import Frame, _check, _Wrong
+from level_history import Check
+from local_history import inverse
+from rank_disjoint import Disjoint
+from rank_positive import Positive, _scan
+from rank_relation import Relation
+
+
+class Site(NamedTuple):
+    x: int
+    birth: int = 0
+    age: int = 0
+    absence: int = 0
+    paid: int = 0
+
+
+def step(tails):
+    row = tuple(t.x for t in tails)
+    out = inverse(row)
+    states, records = [Site(out[0])], {(0, 0): (1, 1, 0, 0)}
+    for j in range(1, len(row)):
+        x = row[j]
+        s, nxt = int(x > 0), int(out[j] > 0)
+        a = int(s and row[j-1] > 0)
+        records[j, 0] = (s, nxt, a, int(not s and out[j] > 1))
+        if not s:
+            if nxt:
+                records[j, 1] = out[j]
+            states.append(Site(out[j], out[j]))
+            continue
+        _, h, age, absence, paid = tails[j]
+        absence += 1-a
+        visible = int(h > 1 or age > 0 or nxt)
+        if visible and (j+1 == len(row) or not row[j+1]):
+            records[j, 2] = (x-1, 1-paid, 1-nxt)
+            paid = 1
+        if not nxt:
+            records[j, 3] = (absence, h, visible)
+        states.append(Site(out[j], h, age+1, absence, paid) if nxt else Site(0))
+    return tuple(states), records
+
+
+class _Left(NamedTuple):
+    s: int = 0
+    continuing: int = 0
+    big: int = 0
+    hits: int = 0
+    hidden: int = 0
+    parity: int = 0
+
+
+class _Incoming(NamedTuple):
+    visible: int
+    drops: int
+    big: int
+    lengths: int
+    tags: int
+    hits: int
+    gaps: int
+
+
+class _Right(NamedTuple):
+    active: int = 0
+    paid: int = 0
+    gamma: int = 0
+
+
+class _Outgoing(NamedTuple):
+    visible: int
+    drops: int
+    labels: int
+    initial: int
+    interior: int
+    last: int
+    sends: int
+
+
+class _Amounts(NamedTuple):
+    labels: int
+    initial: int
+    interior: int
+    last: int
+    weights: int
+    sent: int
+
+
+class _Episodes(NamedTuple):
+    amounts: int
+    tags: int
+    absence: int
+    reflected: int
+
+
+class _Head(NamedTuple):
+    sent: int
+
+
+def _links(letter, after):
+    u, nxt, hit, _ = letter
+    return u, nxt, hit, after[2]
+
+
+def _big(h):
+    return int(h > 1)
+
+
+def _last_discharge(b, gamma, q):
+    # The sole discharge is checked by the episode total alone.
+    return gamma == q == -1 or gamma >= 0 and q >= 0 and gamma == b-1+q
+
+
+class Verify(Check):
+    def __init__(self, words, n):
+        if n < 2 or n % 2:
+            raise ValueError('positive even width required')
+        super().__init__(words)
+        self.n = n
+        self.scale = 0
+        self.refine()
+
+        @_scan(words, _Incoming)
+        def incoming(letter, state):
+            s, nxt, a, big = letter
+            _check(all(x in (0, 1) for x in letter))
+            born = (1-s)*nxt
+            _check(s == state.s and a <= s and big <= born)
+            _check(not state.hits or a)
+            hits = state.hits+a
+            _check(hits < n)
+            drop = s*(1-nxt)
+            _check(drop <= a)
+            visible = int(s and (state.big or state.continuing or nxt))
+            start = visible and not state.continuing
+            hidden = 0 if start else int(state.hidden or (s and not visible))
+            end = _Left(nxt, s*nxt, state.big*nxt if s else big,
+                        hits*nxt, hidden, state.parity ^ s)
+            return end, _Incoming(visible, visible*drop, big if born else None,
+                                  (s-a, drop), visible if drop else None,
+                                  hits if visible and drop else None,
+                                  state.hidden if start else None)
+
+        @_scan(words, _Outgoing)
+        def outgoing(letter, state):
+            u, nxt, c, after = letter
+            send = (1-u)*nxt
+            v = int(c or send or state.gamma)
+            _check(v or not state.active)
+            if c:
+                _check(u and state.gamma+1 < n)
+                return _Right(1, state.paid, state.gamma+1), _Outgoing(1, 0, *([None]*5))
+            if not v:
+                return _Right(), _Outgoing(0, 0, *([None]*5))
+            _check(not u)
+            fresh, drop = 1-state.paid, 1-after
+            _check(drop or send)
+            end = _Right() if drop else _Right(1, 1)
+            g = state.gamma
+            return end, _Outgoing(1, drop, (fresh, drop, send), g if fresh else None,
+                                  g if not fresh and not drop else None,
+                                  (-1 if fresh else g) if drop else None,
+                                  send if drop else None)
+
+        @_scan(words, _Amounts)
+        def amounts(letter, state):
+            q, fresh, drop = letter
+            _check(0 <= q < n and fresh in (0, 1) and drop in (0, 1))
+            return state, _Amounts((fresh, drop, int(q > 0)), q if fresh else None,
+                                   q if not fresh and not drop else None,
+                                   (-1 if fresh else q) if drop else None,
+                                   (q+1, drop), q or None)
+
+        @_scan(words, _Episodes)
+        def episodes(letter, state):
+            a, h, v = letter
+            _check(a >= 0 and 1 <= h < n and v in (0, 1))
+            return state, _Episodes(h, v, a, (a+h) if v else None)
+
+        @_scan(words, _Head)
+        def head(letter, state):
+            x, first, unique = state
+            u, nxt, c, _ = letter
+            _check(c == u and (first or not unique or x < n))
+            after = 1+u*x
+            _check(after <= n and (u or nxt == int(x > 1)))
+            return (after, False, unique), _Head(x-1 if not u and x > 1 else None)
+
+        @cache
+        def sums(node):
+            # Return the weight through the first end, all subsequent
+            # complete sums, and the remaining weight. A join completes
+            # at most one sum, even for an exponentially long episode.
+            if not node:
+                return None, 0, 0
+            if not words.children[node]:
+                value, stop = words.value[node]
+                return (value, 0, 0) if stop else (None, 0, value)
+            l, r = words.children[node]
+            first, a, left = sums(l)
+            other, b, right = sums(r)
+            if other is None:
+                return first, a, left+right
+            if first is None:
+                return left+other, b, right
+            return first, words.join(words.join(a, words.letter(left+other)), b), right
+
+        self.incoming, self.outgoing = incoming, outgoing
+        self.amounts, self.episodes, self.head, self.sums = amounts, episodes, head, sums
+
+    def refine(self):
+        self.scale = max(1, 2*self.scale)
+        self.gaps = Disjoint(self.w, self.scale)
+        self.last = Relation(self.w, self.scale, _last_discharge)
+
+    def totals(self, node):
+        first, rest, tail = self.sums(node)
+        if first is None:
+            return 0, tail
+        return self.w.join(self.w.letter(first), rest), tail
+
+    def same(self, a, b):
+        _check(self.w.equal(a, b))
+
+    def constant(self, symbol, size):
+        w = self.w
+        unit, result = w.letter(symbol), 0
+        while size:
+            if size & 1:
+                result = w.join(result, unit)
+            size //= 2
+            unit = w.join(unit, unit)
+        return result
+
+    def prefix(self, data, ticks, *, unique=True):
+        if type(ticks) is not int or ticks < 0:
+            raise ValueError('nonnegative number of ticks required')
+        n, w = self.n, self.w
+        counts = dict.fromkeys(((j, k) for j in range(n) for k in range(4)), 0)
+        if not ticks:
+            return Frame((Site(n),)+(Site(0),)*(n-1), counts, 0)
+
+        def take(j, k, length):
+            node = data.get((j, k), 0)
+            _check(w.size[node] >= length)
+            counts[j, k] = length
+            return w.slice(node, 0, length)
+
+        try:
+            tapes = [take(j, 0, ticks) for j in range(n)]
+            tapes.append(self.constant((0, 0, 0, 0), ticks))
+            self.same(tapes[0], self.constant((1, 1, 0, 0), ticks))
+            (x, _, _), outputs = self.head(tapes[1], (n, True, unique))
+            states = [Site(x)]
+            sent = outputs.sent
+            for j in range(1, n):
+                end, left = self.incoming(tapes[j], _Left())
+                boundary = w.letter((0, 0, end.continuing, 0))
+                links = self.image(w.join(tapes[j+1], boundary), _links, pairs=True)
+                trail, right = self.outgoing(links, _Right())
+                self.same(left.visible, right.visible)
+                self.same(left.drops, right.drops)
+                _check(end.continuing == trail.active)
+                # Compare the leading gap too, with no transfer from the root.
+                gaps = left.gaps
+                if not end.continuing:
+                    gaps = w.join(gaps, w.letter(end.hidden))
+                _check(self.gaps.certify(gaps, w.join(w.letter(0), right.sends)))
+
+                h = take(j, 1, w.size[left.big])
+                self.same(sent, h)
+                self.same(self.image(h, _big), left.big)
+                q = self.amounts(take(j, 2, w.size[right.labels]))[1]
+                sent = q.sent
+                self.same(q.labels, right.labels)
+                self.same(q.interior, right.interior)
+                _check(self.last.certify(left.hits, right.last, q.last))
+
+                d = self.episodes(take(j, 3, w.size[left.tags]))[1]
+                self.same(d.tags, left.tags)
+                absence, a = self.totals(left.lengths)
+                self.same(d.absence, absence)
+                _check(w.size[h] == w.size[left.tags]+end.s)
+                self.same(d.amounts, w.slice(h, 0, w.size[left.tags]))
+                reflected, _ = self.totals(q.weights)
+                self.same(d.reflected, reflected)
+
+                if not end.s:
+                    states.append(Site(0))
+                    continue
+                birth = w.at(h, w.size[h]-1)
+                _check(1 <= birth < n and trail.gamma >= end.hits)
+                if trail.paid:
+                    first_q = w.at(q.initial, w.size[q.initial]-1)
+                    first_c = w.at(right.initial, w.size[right.initial]-1)
+                    _check(first_q == birth-1+first_c)
+                pile = (1 if trail.paid else birth)+trail.gamma-end.hits
+                _check(1 <= pile <= n)
+                states.append(Site(pile, birth, a+end.hits, a, trail.paid))
+            _check(not sent)
+            return Frame(tuple(states), counts, end.parity)
+        except _Wrong:
+            return None
+
+
+class Visible(Positive):
+    tapes = 4
+    verifier = Verify
+    advance = staticmethod(step)
+
+    @staticmethod
+    def horizon(words, data, time, base):
+        return min(words.size[node] for (_, k), node in data.items() if not k)
+
