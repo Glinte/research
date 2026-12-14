@@ -5,9 +5,49 @@ import subprocess
 import tempfile
 import unittest
 
+from prime_slices import unpack
+from snaperz import sweep
 from terminal_atoms import factor, size
 from terminal_component import Vertex
+from terminal_passage import one
+from terminal_table import origin, row
 from terminal_turns import enter
+from terminal_word import front
+
+
+def complexity(letters):
+    p, q = 0, 1
+    for k in range(1, len(letters)+1):
+        if (len(letters)-k+1)*q <= p*k:
+            break
+        d = len({tuple(letters[i:i+k]) for i in range(len(letters)-k+1)})
+        if d*q > p*k:
+            p, q = d, k
+    return p, q
+
+
+def histories(n):
+    keys = "atoms located left paired front prefix ticks cuts".split()
+    words = {k: [] for k in keys}
+    v = root = origin(n)
+    while True:
+        a = factor(v)
+        p = one(v)
+        w = front(a.atom)
+        words["atoms"].append(a.atom)
+        words["located"].append((a.atom, len(a.left)))
+        words["left"].append(a.atom.turn.z)
+        words["paired"].append((w, front(v.cross(v.turn.read()))))
+        words["front"].append(w)
+        words["prefix"].append(len(v.turn.z))
+        words["ticks"].append(p.ticks)
+        x = row(v)
+        for _ in range(p.ticks):
+            words["cuts"].append((x[-1], len(unpack(x[:n-x[-1]])[0])))
+            x = sweep(x)
+        v = p.end
+        if v == root:
+            return {k: complexity(word) for k, word in words.items()}
 
 
 def literal(n):
@@ -60,3 +100,14 @@ class AtomMeasureTest(unittest.TestCase):
         capped = subprocess.run([self.binary, "35", "201660"], capture_output=True)
         self.assertNotEqual(capped.returncode, 0)
         self.assertIn(b"cap reached", capped.stderr)
+
+    def test_histories(self):
+        for n in range(2, 22):
+            text = subprocess.check_output(
+                [self.binary, str(n), "5000", "--words"], text=True
+            )
+            result = {}
+            for line in text.splitlines()[1:]:
+                key, d, k = line.split()
+                result[key] = (int(d), int(k))
+            self.assertEqual(result, histories(n))

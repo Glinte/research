@@ -11,6 +11,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
+#include "local_history_measure.h"
 
 namespace {
 using Word = std::vector<int>;
@@ -87,6 +88,50 @@ std::string atom(const Word& x, int z, int q, int k, int& mass) {
     return key;
 }
 
+struct Words {
+    Names zwords, fronts;
+    Word atoms, located, zfield, code, lengths, ticks, cuts;
+
+    void record(const std::string& key, int id, int location, int z,
+                int duration, bool outside) {
+        atoms.push_back(id+1);
+        located.push_back(location+1);
+        std::size_t split = 2+static_cast<unsigned char>(key[1]);
+        zfield.push_back(1+name(zwords, key.substr(2, split-2)));
+        code.push_back(1+name(fronts, key.substr(0, 1)+char(outside)+key.substr(split)));
+        lengths.push_back(z+1);
+        ticks.push_back(duration);
+    }
+
+    static void report(const char* label, Word& word) {
+        // The inverse scan ends with the packed root. It is the first
+        // letter of the corresponding ordinary forward lap.
+        std::reverse(word.begin(), word.end());
+        word.push_back(0);
+        auto best = snaperz::complexity::peak(word, 0);
+        std::cout << label << ' ' << best.d << ' ' << best.k << '\n';
+        Word().swap(word);
+    }
+
+    void print() {
+        report("atoms", atoms);
+        report("located", located);
+        report("left", zfield);
+        // The F-fixed packed start makes N send index i to -1-i.
+        std::unordered_map<Key, int> names;
+        Word paired;
+        for (std::size_t j = 0; j < code.size(); ++j) {
+            Key pair = (Key(code[j])<<32) | Key(code[code.size()-1-j]);
+            paired.push_back(names.emplace(pair, int(names.size())+1).first->second);
+        }
+        report("paired", paired);
+        report("front", code);
+        report("prefix", lengths);
+        report("ticks", ticks);
+        report("cuts", cuts);
+    }
+};
+
 struct Counts {
     Names atoms, located;
     std::unordered_set<Key> pairs;
@@ -95,7 +140,8 @@ struct Counts {
 
     explicit Counts(int n) : histogram(n+1), seen(n+1) {}
 
-    void record(std::string key, int width, int left) {
+    void record(std::string key, int width, int left, int z, int duration,
+                bool outside, Words* words) {
         ++moves;
         if (width == int(histogram.size())-1) ++full;
         ++histogram[width];
@@ -107,6 +153,10 @@ struct Counts {
         ++frequency[id];
         key.push_back(char(left));
         const int next = name(located, key);
+        if (words) {
+            key.pop_back();
+            words->record(key, id, next, z, duration, outside);
+        }
         if (previous != -1) pairs.insert((Key(next)<<32) | Key(previous));
         else first = next;
         previous = next;
@@ -125,10 +175,11 @@ struct Counts {
     }
 };
 
-void measure(int n, int cap, bool detail) {
+void measure(int n, int cap, bool detail, bool measure_words) {
     Word x(n), last(n, -4*n);
     x[0] = n;
     Counts counts(n);
+    Words words;
     int prior = 0, f_prior = n-1, largest = 0;
     bool external = false;
     for (int t = 1; t <= cap; ++t) {
@@ -137,6 +188,7 @@ void measure(int n, int cap, bool detail) {
         inverse(x);
         external |= x.back() != old;
         int h = n-x.back(), z = prefix(x, h);
+        if (measure_words) words.cuts.push_back(1+2*z+x.back());
         largest = std::max(largest, z);
         if (x[h-1] || x[z+1]) continue;
         int a = x[z]-2;
@@ -147,9 +199,11 @@ void measure(int n, int cap, bool detail) {
         while (q && last[q-1] >= t-(deadline-q)) --q;
         int mass;
         auto key = atom(x, z, q, external ? -1 : largest-z, mass);
-        counts.record(key, z-q+mass+2+x.back(), q);
+        counts.record(key, z-q+mass+2+x.back(), q, z, t-prior, external,
+                      measure_words ? &words : nullptr);
         if (x[0] == n) {
             counts.print(n, t, detail);
+            if (measure_words) words.print();
             return;
         }
         prior = t;
@@ -164,11 +218,12 @@ void measure(int n, int cap, bool detail) {
 int main(int argc, char** argv) {
     try {
         bool detail = argc == 4 && std::string_view(argv[3]) == "--detail";
-        if (argc != 3 && !detail)
-            throw std::invalid_argument("usage: measure WIDTH TICK_CAP [--detail]");
+        bool words = argc == 4 && std::string_view(argv[3]) == "--words";
+        if (argc != 3 && !detail && !words)
+            throw std::invalid_argument("usage: measure WIDTH TICK_CAP [--detail|--words]");
         int n = number(argv[1], 2, 255);
         int cap = number(argv[2], 1, std::numeric_limits<int>::max()-4*n);
-        measure(n, cap, detail);
+        measure(n, cap, detail, words);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;
