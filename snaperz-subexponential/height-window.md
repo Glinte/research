@@ -12,6 +12,10 @@ later. In particular successive doublings are separated by at least
 64 levels from then on. This strengthens the [34-level bound](clock-lift-doublings.md)
 and delays even the first opportunity for a split.
 
+[Section 5](#5-counting-every-cyclic-word) bounds the **total**
+number of cyclic words on all branches by O(2^(t/45)). It uses
+simultaneous tests at successive saturations and across siblings.
+
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
 
@@ -179,3 +183,173 @@ on all binary words of lengths up to eight with direct lifts, rerun
 the product calculation with a shorter filter, and verify the first
 14 regenerated graphs. The proof uses the full finite construction,
 not an extrapolation from small circumferences.
+
+## 5. Counting every cyclic word
+
+**Theorem.** Let N_t be the number of t-bit words lying on cycles
+of singleton insertion, summed over all cycles and all their phases.
+Then
+
+    N_t = O(2^(t/45)).
+
+The [queue constructor](queue-cycles.md) can enumerate the full tree
+through depth t in O(2^(t/45)) coordinate operations, plus the cost
+of writing any explicit bit strings. On each individual branch, at
+most t/37 + O(1) levels through depth t are saturated. Both estimates
+allow all choices at splits. Neither gives a subexponential bound.
+
+### Joint exclusions
+
+Consider a saturated column of primitive period d>=32. Regard its
+two binary lifts as two choices, counting both phases over each old
+phase in case of doubling. Follow each choice up to the next
+saturation, calling the two continuations siblings. There is always
+a next saturation. Otherwise the period would stay bounded forever,
+impossible by the [ring bijection](queue-cycles.md) and finiteness
+of the ring at bounded width.
+
+Write g for half the distance in levels to the next saturation.
+Call g short if g<=31. The following finite tests hold uniformly in d.
+
+1. The least possible g is at least 3. Values 4,5,6 are excluded.
+2. Two successive short values along a path must be 7,21.
+3. Two short sibling values must be 7,7 or 7,28, in either order.
+4. For g=3 the sibling value and the next value on this path are
+   both at least 34. For siblings 7,7 the next value after each 7
+   is at least 38.
+
+Here is the verification. As in section 1 the two choices give
+C(y) and C(1-y) up to phase two levels above the saturation. This
+holds also for splits by the same pairing proof. The primitive
+period of y is d/2 for a split and d for a doubling. In both cases
+it is at least 16. The period never decreases in further lifts.
+
+Use X_g for the [saved graph](results/height-window.txt) of paired
+words y from section 2 after halving. On any binary-labelled graph X
+form J_g(X) by the following construction.
+
+* Substitute 2y,1 for each vertex label y to form C.
+* Use the forward lift of section 2 exactly 2g-2 times. Keep only
+  edges compatible with saturation, then lift twice more.
+* Remove the intervening 1s and halve the remaining labels.
+
+Thus J_g(X) describes the possible next paired words z, whenever
+the previous word belongs to X and a saturation occurs at distance
+2g. Additional intermediate saturations are allowed. Sibling gaps
+g,j require opposite labels on simultaneous walks in X_g and X_j.
+Successive gaps g,j require equal labels on simultaneous walks in
+J_g(X_g) and X_j. These two product tests only require a common
+multiple of the two walk lengths. No exchange or determinization
+is needed. The past and future filters of section 3 also work here
+with equal or opposite labels, respectively as required by the test.
+
+Keep the edges within strongly connected components, since these
+are the only edges on closed walks. Use the two merges in section 2
+to control intermediate graph sizes. A component with a closed walk
+and just one internal successor per vertex is a simple cycle. For
+g=1,2,4,5,6 all components in X_g with closed walks are simple
+cycles of length at most 13. For the other g,j through 31 every
+product component with closed walks is again a simple cycle of
+length at most 13, with the following exceptions.
+
+| Product | Pairs admitting a branching component |
+| --- | --- |
+| Siblings, unordered | (7,7), (7,28) |
+| Successive | (7,21), (15,15), (15,30), (17,17), (18,18), (21,21), (30,15), (30,30) |
+
+Every branching component in the successive row except the first
+pair has an additional obstruction. Write H for the
+[column predecessor](height-rows.md) and S for the one-phase left
+shift. All its compatible periodic labels z satisfy
+
+    H^(2l) C(z) = S^(2l) C(z),      l = g for g<=21, l = 15 for g=30.
+
+This would repeat a nonconstant column up to rotation in the
+descent, which must instead reach the initial constant zero. To
+check the equation, form C(z) on each component, retaining these
+original labels on a second track. Perform 2l predecessor steps
+as in section 2. At step i cap the recovered heights at 2g+2-i,
+since C(y) initially had height at most two and there were 2g
+upward lifts. Thus every actual pair of gaps survives. On the final
+graph compare the recovered label at each vertex with all original
+labels reachable exactly 2l edges later. All comparisons agree.
+
+For item 4 repeat the saturation tests through half-gap 33 starting
+at the paired words of J_3(X_3), and also at the complement of X_3.
+For the 7,7 test take the sibling product at 7 with its first labels,
+apply J_7 and test through half-gap 37. In all three computations the
+saturated height graphs have only simple cycles of length at most
+16 among components with closed walks. The required height periods
+are at least 32. This completes the joint exclusions.
+
+To get the path bound, group each short g with its following long
+value, except that a pair 7,21 takes the following long value as a
+triple. The shortest possible pair costs at least 2(3+34)=74
+levels, and a triple costs at least 2(7+21+32)=120. Each remaining
+long value costs at least 64 levels on its own. At most two short
+values are left over at the end. There are uniformly only finitely
+many levels with period below 32 by the ring bijection.
+
+### Summing over phases and branches
+
+Contract the lifts between consecutive saturated levels. Each
+saturated cycle of length d supplies d nodes, one per phase. Each
+node has two children. They represent either the two lifts at a
+split or the two phases above this one at a doubling. Every child
+has just one parent by projection. Begin at the first saturation
+of period at least 32 on each path. This gives a finite set of roots
+because there are only finitely many smaller-period cycles.
+
+Put r=2^(1/45), a=r^(-64). Give each node weight F according to
+its incoming g.
+
+| Incoming half-gap | F |
+| --- | --- |
+| Root or long | 1 |
+| 3 | 2 r^(-68) |
+| 7 with sibling 7 | 2 r^(-76) |
+| Other 7 | a + 2 r^(-106) |
+| Other short | 2a |
+
+At every node, summing over the outgoing half-gaps j of its two
+children gives
+
+    sum r^(-2j) F_child <= F.
+
+Indeed after 3 or paired 7, item 4 gives exactly the stated bound.
+For another 7 the only short continuation is 21 and there can be
+at most one such child by item 3. It contributes at most 2a r^(-42)
+and the other child at most a. Every remaining short incoming value
+has only long continuations.
+
+At a root or a node with long incoming value, two long children
+contribute at most 2a<1. Two children at 7 contribute exactly
+4 r^(-90)=1. The other cases are bounded as follows.
+
+| Outgoing values | Upper bound on the sum |
+| --- | --- |
+| 3 and a value at least 34 | 2 r^(-74) + r^(-68) |
+| 7 and a long value or 28 | r^(-14) (a + 2 r^(-106)) + a |
+| A short value at least 8 and a long value | 2 r^(-80) + a |
+
+Here 28 contributes at most 2a r^(-56) <= a. Each displayed sum
+is less than one even on replacing r everywhere by the smaller
+rational 2031/2000.
+
+Multiply F by r^(-s) at level s. The inequality bounds the sum
+of these normalized weights on any finite set of mutually
+nonancestral nodes by the fixed sum at the roots. In particular
+the number of saturated phases at level s is O(r^s), since the
+weights F have a positive lower bound. Under the
+[height conjugacy](height-queue.md) every nonsaturated phase has
+one next phase and every saturated phase has two. Hence N_(s+1)-N_s
+is exactly the number of saturated phases there. Summing the
+geometric bound gives the theorem. The queue construction charges
+O(d) work per cycle, so summing N_s over the same levels proves
+the running time.
+
+Reproduce the [joint tests](mass_kernel_saturation.py) and the
+[checks against direct descent](mass_kernel_saturation_test.py) with
+
+    python3 mass_kernel_saturation.py
+    python3 -m unittest mass_kernel_saturation_test
