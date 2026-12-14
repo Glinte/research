@@ -22,9 +22,14 @@ There is also a family with **polynomial-time jumps from the input
 row alone**. One width n = Θ(b) supports 2^b different L, up to
 2^Θ(n). This family uses the unstretched spacing.
 
-These are results on the subroutine. The reductions choose x
-freely. They give no hardness result for rows reached from the
-packed start, and no unconditional exponential lower bound.
+These are results on the subroutine. All the displayed inputs are
+**excluded from the packed orbit** by the
+[three-cell color](query-costs-and-barriers.md#1-a-permanent-cut-from-the-three-cell-invariant).
+The initial scanner section has two positive code entries and
+therefore color one. Ordinary evolution preserves it and adjoining
+the singleton leaves the first three sites unchanged. The packed
+start has color zero. The reductions give no unconditional
+exponential lower bound.
 
 [Compiler](terminal_front.py) · [Tests](terminal_front_test.py)
 
