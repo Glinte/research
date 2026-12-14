@@ -67,7 +67,8 @@ start moves by at most Q, contradicting absence at the
 corresponding slot. Reduce c as needed. At least half the
 edges use the same direction. If that is N, reflect all
 windows and reverse all words to get this last distance
-conclusion on M alone.
+conclusion on M alone. Drop the one possible window through
+time zero if necessary to avoid wrapping.
 
 ## An estimate for one slot
 
@@ -175,7 +176,8 @@ This loses at most a constant number. Keep every other
 remaining node to make even the enlarged windows disjoint.
 There are \(U\ge 2^{\epsilon n/2}/3\) windows. Each of its
 marked descendants supplies a fresh slot, using \(h=2L\).
-The mark falls within the first L ticks.
+Use only these descendants when choosing fresh slots,
+so that the mark falls within the first L ticks.
 
 Use dictionaries with all offsets from \(-Q\) through Q
 at every slot, edge and orientation. These fit in the
@@ -297,3 +299,31 @@ the lap. No spatial ergodicity is asserted. The
 [critical shift](critical-shift.md) shows why the mean
 density alone cannot exclude this conclusion. Longer
 windows would still need a separate bound.
+
+## Finite checks
+
+The [tests](test_rank_spread_code.py) use literal inverse
+laps obtained by reversing the reference sweeps. They check
+the data behind (1) at all pairs of exterior cuts for
+widths 2 through 17 and \(h=1,3,n\), including arbitrary
+starts. Two additional checks use the maximizing sites
+and lengths from the [pair measurements](rank-local-pairs.md#measuring-the-remaining-parameter).
+
+* At width 29 take \(j=22,\ k=14\) and windows of length
+  44 starting at 59, 123, 452, 500 and 948. The minimum
+  edit distance from an M reading on edges 19 through 22
+  to any reading on a different window is four. The test
+  minimizes over both orientations of every comparison edge.
+* At width 31 use \(j=23,\ k=22,\ Q=6,\ L=324\).
+  Take the 35 consecutive windows of length 3,240 starting
+  at zero. Of these, 27 have a marked slot and 13 have two
+  disjoint marked slots. Use M on edges 24 through 29.
+  Compare against all slots in the other 34 windows even
+  if they lack a marked slot, including all displacements
+  from \(-6\) to 6 and both orientations.
+
+The finite choices of Q and distances are examples of the
+observation tests. The asymptotic estimates do not require
+these values at these widths.
+
+    uv run --frozen pytest -q test_rank_spread_code.py
