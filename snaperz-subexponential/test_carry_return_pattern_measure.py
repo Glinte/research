@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from snaperz import reference_count
+from test_carry_return_parity import trace as parity_trace
 from test_carry_return_patterns import trace
 from test_local_history_measure import peak
 
@@ -59,6 +60,23 @@ class Tests(unittest.TestCase):
             self.assertNotEqual(proc.returncode, 0)
         out = subprocess.check_output([self.binary, '32', '64', '6590'], text=True)
         self.assertEqual(out.split()[2:7], ['6590', '6590', '2', '1', '0'])
+
+    def test_parity(self):
+        for n in range(2, 17):
+            ticks = reference_count(n)['period']
+            frames, _ = parity_trace(n, ticks)
+            answer = [n, ticks]
+            for kind in ('prefix', 'auxiliary'):
+                d, k, winner = 0, 1, None
+                for i in range(2*n-2):
+                    key = i+1 if kind == 'prefix' else ~i
+                    a, b = peak(tuple(key in frame for frame in frames))
+                    if a*k > d*b:
+                        d, k = a, b
+                        winner = i+1 if kind == 'prefix' else i
+                answer.extend((d, k, winner))
+            out = subprocess.check_output([self.binary, '--parity', str(n)], text=True)
+            self.assertEqual(list(map(int, out.split())), answer)
 
     def test_dense_and_sparse(self):
         # Compare with ordinary suffix arrays on every short binary word,

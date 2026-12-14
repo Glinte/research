@@ -104,12 +104,37 @@ void report(const Lap& lap, int n, int b, int position) {
     for (int i = 0; i < b; ++i) std::cout << ((maximum.winner >> i) & 1);
     std::cout << ' ' << maximum.occurrences << '\n';
 }
+
+void report_parity(const Lap& lap, int n) {
+    Peak v{0}, r{0};
+    List prefix(lap.p), text(lap.p+1);
+    for (int j = 0; j < 2*n; ++j) {
+        for (int t = 0; t < lap.p; ++t) prefix[t] ^= int(lap.at(j, t));
+        if (j && j < 2*n-1) {
+            for (int t = 0; t < lap.p; ++t) text[t] = 1+prefix[(t+1)%lap.p];
+            v = std::max(v, peak(text, j));
+        }
+        if (j >= 2) {
+            for (int t = 0; t < lap.p; ++t)
+                text[t] = 1+(prefix[t] ^ int(lap.at(j-2, (t+1)%lap.p)));
+            r = std::max(r, peak(text, j-2));
+        }
+    }
+    std::cout << n << ' ' << lap.p << ' ' << v.d << ' ' << v.k << ' ' << v.site
+              << ' ' << r.d << ' ' << r.k << ' ' << r.site << '\n';
+}
 } // namespace
 
 int main(int argc, char** argv) {
     try {
+        if ((argc == 3 || argc == 4) && std::string_view(argv[1]) == "--parity") {
+            int n = number(argv[2], 2, std::numeric_limits<int>::max()/2);
+            int cap = argc == 4 ? number(argv[3], 1, std::numeric_limits<int>::max()-2) : 2000000;
+            report_parity(Lap(n, cap), n);
+            return 0;
+        }
         if (argc < 3 || argc > 5)
-            throw std::invalid_argument("usage: patterns n b [cap [position]]");
+            throw std::invalid_argument("usage: patterns n b [cap [position]] | --parity n [cap]");
         int n = number(argv[1], 2, std::numeric_limits<int>::max()/2);
         int b = number(argv[2], 3, std::min(64, 2*n));
         int cap = argc >= 4 ? number(argv[3], 1, std::numeric_limits<int>::max()-2) : 2000000;
