@@ -1,4 +1,9 @@
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 from unittest import TestCase
+from unittest import skipUnless
 
 from erasure_intervals import split
 from erasure_join import changes, correction, join
@@ -36,3 +41,19 @@ class JoinTest(TestCase):
         direct = [layer[(0,)*h] for h, layer in enumerate(levels(11))]
         for h in range(12):
             self.assertEqual(join(h, min(8, 11-h)), direct[h:h+9])
+
+    @skipUnless(shutil.which("g++"), "needs a C++17 compiler")
+    def test_scanner(self):
+        source = Path(__file__).with_name("erasure_join.cpp")
+        with tempfile.TemporaryDirectory() as directory:
+            binary = Path(directory) / "join"
+            subprocess.run(["g++", "-std=c++17", "-O2", source, "-o", binary],
+                           check=True)
+            direct = [layer[(0,)*h] for h, layer in enumerate(levels(16))]
+            for h, k in [(0, 0), (0, 12), (5, 11), (8, 8), (12, 4), (16, 0)]:
+                data = subprocess.check_output([binary, str(h), str(k)], text=True)
+                self.assertEqual([tuple(map(int, row.split(","))) for row in data.splitlines()],
+                                 [(i,)+q for i, q in enumerate(direct[:h+k+1])])
+            for args in [[], ["-1", "3"], ["32", "1"], ["2", "14"], ["1", "7x"]]:
+                result = subprocess.run([binary, *args], capture_output=True)
+                self.assertEqual(result.returncode, 2)
