@@ -166,6 +166,16 @@ def records(info):
             high = t
 
 
+def horizon_rows(table, h):
+    """Yield the finite trajectories and degrees supporting pi_h."""
+    for x, info in table.items():
+        if info.end <= h:
+            path = [x]
+            for _ in range(h):
+                path.append(step(path[-1]))
+            yield path, len(x)-1-max(y[-1] for y in path)
+
+
 def wait_path(x, atlas):
     """Read the unique sequence of appends generating x in the launch walk.
 

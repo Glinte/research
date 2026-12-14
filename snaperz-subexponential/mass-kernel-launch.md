@@ -29,6 +29,11 @@ highs of first contact times have the same finite positive moments
 of order at least one. An exponential tail for those records would
 save a stretched exponential factor in the count of basin rows.
 
+At every finite horizon h we prove an
+[unconditional subpolynomial bound](#subpolynomial-moments-at-finite-horizons)
+on all fixed moments of the critical width, of order
+exp(O(sqrt(log(h+2)))).
+
 ## Rightmost last cut
 
 Use ordinary particle positions x with ranks starting at one and
@@ -601,6 +606,79 @@ any remaining first failure. This proves the moment bound.
 Apply Markov's inequality at p a small constant times n^(1/g)
 and use S_n/4^n <= Pr(N>=n) for the asserted counting bound.
 
+## Subpolynomial moments at finite horizons
+
+**Theorem.** There are absolute constants c,C>0 such that for
+all h>=0 and n>=1,
+
+    Pr(N_h >= n) <= C (h+1) exp(-c log² n).                  (12)
+
+In particular for every fixed r>0,
+
+    E N_h^r <= exp(O_r(sqrt(log(h+2)))).
+
+Thus p_h >= exp(-O(sqrt(log(h+2)))) and
+sum_(j=1..h) L_j(1/4,2) = O(sqrt(log(h+2))) by (8), (10) and
+the bound L_j(1/4,2)<=1. These estimates allow the limiting
+mean width to be infinite.
+
+### Proof
+
+It suffices to bound the probability at **exactly** n, since
+we may split the exponent in half and sum one half absolutely.
+Under pi_h a row y of width n has probability
+4^(-n) 2^D_h(y). Put d=D_h(y).
+
+First consider d>=sqrt(n) log n. The first n-1 independent
+geometric gaps then have sum b(y)<=n-1-sqrt(n) log n. This
+has probability exp(-Omega(log² n)). Indeed for one such gap
+g the log of E exp(s(1-g)) is O(s²) near zero. Apply the
+exponential bound at s a small positive constant times
+log(n)/sqrt(n).
+
+Otherwise use the n particles at times 0 through h. Every cut
+has had a contact, and the rank maxima M_i increase by zero
+or one. Exactly d increments are missing. Hence some run of
+ones has length at least (n-1-d)/(d+1), at least n^(1/3)
+for all sufficiently large n. Apply the
+[reversible pebble argument](mass-kernel-rank.md#a-line-of-reversible-pebbles)
+on this run. Only coverage, no minimality of h, is needed
+to obtain k+1 simultaneous maxima at one time s in [0,h],
+with k=Theta(log n). All selected ranks are in the same run,
+allowing also its preceding rank if the first selection was
+shifted back one.
+
+Split that time-s row at the selected ranks into k+2 overlapping
+Catalan pieces, translating each to start at zero. The terminal
+slacks of these pieces add to the terminal slack at time s,
+which is at least d. Each of the k interior pieces has terminal
+slack **zero**, since both endpoints attain maxima on one run
+of unit increases. Thus the weight 2^d is bounded by the
+product of the two outer slack weights. At either outer
+width m the sum of those weights over all Catalan pieces is
+at most 4^(m-1), by the probabilities of the first m-1
+geometric gaps.
+
+At each interior width m we retain the full Catalan estimate
+O(4^m / m^(3/2)). The widths sum to n+k+1.
+As in the [simultaneous maxima count](mass-kernel-rank.md#counting-at-many-simultaneous-maxima),
+one interior length at each scale j<k is at least 8^(k-j-1)
+and the position choices cost at most
+
+    poly(n) exp(O(k)) product_(j<k) 8^(k-j).
+
+In the initially occupied case all k distances are at least
+8^k and positions cost at most poly(n) (8^k)^(k+1).
+Either way the product of the interior denominators beats the
+position cost by exp(Omega(log² n)). Recording s costs a factor
+h+1, since the rank permutation can be inverted to recover y.
+This proves (12).
+
+Finally split the rth moment at n=exp(A sqrt(log(h+2))).
+For A sufficiently large the factor h+1 on the remaining
+tail is absorbed by half the exponent in (12), proving the
+moment estimate.
+
 ## Checks
 
 The [implementation](mass_kernel_launch.py) constructs the basin
@@ -614,6 +692,9 @@ h=4 at three geometric parameters and check higher coefficients
 through width ten. The simultaneous meeting factorization is checked
 through width nine. The tests reconstruct the successive blocks,
 record times and exact path probabilities through width ten.
+They compare the finite-horizon atoms with the survival
+probabilities and check the slack assignment through h=6
+and width ten.
 
 | n | S_n | W_n |
 |---:|---:|---:|

@@ -4,9 +4,10 @@ from itertools import accumulate, product
 from unittest import TestCase
 
 from mass_kernel_launch import (
-    census, covers, exceptions, free_probability, join, launches, nodes, orbit,
-    reciprocal, records, slack, split, tables, wait_path,
+    census, covers, exceptions, free_probability, horizon_rows, join, launches,
+    nodes, orbit, reciprocal, records, slack, split, tables, wait_path,
 )
+from mass_kernel_rank import peak_anchors
 from peak_gap_stopped import settle
 from rank_cover import step
 from snaperz import states
@@ -187,3 +188,21 @@ class LaunchTest(TestCase):
                     else:
                         charge += available-(prefix-1-lower.top)
                 self.assertEqual(charge, 2*n-(n-1-info.top))
+
+    def test_horizon_weights(self):
+        atlas = list(tables(10))
+        for h in range(7):
+            tail = Fraction(1)
+            for n, table in enumerate(atlas, 1):
+                actual = atom = 0
+                for path, degree in horizon_rows(table, h):
+                    actual += Fraction(2**(n-1-path[0][-1]), 4**(n-1))
+                    atom += Fraction(2**degree, 4**n)
+                    t, ranks = peak_anchors(path)
+                    y = path[t]
+                    pos = (0, *sorted(ranks), n-1)
+                    slacks = [j-i-y[j]+y[i] for i, j in zip(pos, pos[1:])]
+                    self.assertFalse(any(slacks[1:-1]))
+                    self.assertGreaterEqual(slacks[0]+slacks[-1], degree)
+                self.assertEqual(tail, actual)
+                tail -= atom
