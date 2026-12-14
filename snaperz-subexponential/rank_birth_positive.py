@@ -11,7 +11,7 @@ from test_rank_block_mass import lap
 def recover(n, direct, reverse, initial, record, *, mixed=False):
     """Use reversed drop tags for ordinary mass, reversed birth tags for mixed.
 
-    At relative tick zero the reverse list starts at tick -1.
+    If the direct list starts at A, the reverse list starts at -1-A.
     The input record is the maximum of the relative clock through tick -1.
     """
     assert len(reverse) == len(direct) + n
@@ -73,7 +73,21 @@ def check_packed(n):
             assert size >= d+2
             if previous is not None and s <= previous+2:
                 assert size >= d+4
+            if size == d+2:
+                for j in (i-1, i+1):
+                    if 0 < j < n:
+                        assert all(rows[t][j] or not rows[(t+1) % length][j]
+                                   for t in range(s, e+1))
             previous = e if size == d+2 else None
+
+        for tags in starts, drops:
+            hits = [t for t, d in enumerate(tags) if d]
+            if hits:
+                minimum_gap = 4 if n % 2 == 0 else 3
+                gaps = [b-a for a, b in zip(hits, hits[1:] + [hits[0]+length], strict=True)]
+                assert min(gaps) >= minimum_gap
+                assert all(gaps[i-1] > minimum_gap or d >= minimum_gap+2
+                           for i, d in enumerate(gaps))
 
         for is_mixed, source, answer in ((False, drops, mass), (True, starts, mixed)):
             for a in range(min(length, 11)):
@@ -102,6 +116,10 @@ def check_rods():
         ordinary = z+all_rods-minimum
         after = z**c * (1+sum(z**i for i in range(c))*all_rods)
         assert ordinary + minimum*after < 1
+        g = c + 1
+        base = Fraction(1428, 1000) if c == 2 else Fraction(1254, 1000)**2
+        z = 1/base
+        assert (z**(g+1) + z**(2*g+c))/(1-z) < 1
 
 
 def check_native_bits():
