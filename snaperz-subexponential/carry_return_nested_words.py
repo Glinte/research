@@ -1,6 +1,7 @@
 """Concatenation grammars with interleaved terminals. See carry-return-nested.md."""
 
 from math import gcd
+from typing import NamedTuple
 
 from carry_return_linear import first_nonzero
 from carry_return_strides import Stripe, count
@@ -156,3 +157,102 @@ class NestedWords(Words):
             if i+1 >= good:
                 break
         return good
+
+
+class View(NamedTuple):
+    rule: int
+    first: int
+    step: int
+    stride: int
+
+
+class ViewTable(NestedWords):
+    """Search and sum table for arithmetic slices of one original grammar.
+
+    Each composite slot points to an original rule, first index, stride
+    and length. Repeated sampling composes indices at the source. These
+    views need no concatenation or balancing during the queries.
+    """
+
+    def __init__(self, source):
+        super().__init__()
+        self.source = source
+        self.views = {}
+
+    def root(self, x):
+        return self.view(x, 0, 1, self.source.size[x])
+
+    def view(self, x, start, step, size):
+        if not size:
+            return 0
+        source = self.source
+        assert 0 <= start and start+(size-1)*step < source.size[x]
+        if size == 1:
+            return self.letter(source.at(x, start))
+        key = x, start, step, size
+        if key in self.views:
+            return self.views[key]
+        children, stride = None, 0
+        if source.children[x]:
+            a, b = source.children[x]
+            cut = source.size[a]
+            n = count(cut, start, step)
+            if n >= size:
+                self.views[key] = self.view(a, start, step, size)
+                return self.views[key]
+            if not n:
+                self.views[key] = self.view(b, start-cut, step, size)
+                return self.views[key]
+            children = (self.view(a, start, step, n), self.view(b, start+n*step-cut, step, size-n))
+        else:
+            atom = source.value[x]
+            m = atom.stride
+            stride = m//gcd(step, m)
+            if stride == 1:
+                q, i = divmod(start, m)
+                self.views[key] = self.view(atom.lanes[i], q, step//m, size)
+                return self.views[key]
+        result = len(self.size)
+        self.views[key] = result
+        self.size.append(size)
+        self.height.append(1+max(self.height[i] for i in children) if children else 1)
+        self.children.append(children)
+        self.value.append(View(x, start, step, stride))
+        return result
+
+    def at(self, x, i):
+        if not 0 <= i < self.size[x]:
+            raise IndexError(i)
+        if self.size[x] == 1:
+            return self.value[x]
+        v = self.value[x]
+        return self.source.at(v.rule, v.first+i*v.step)
+
+    def sample(self, x, start, step):
+        return self.extract(x, start, step, count(self.size[x], start, step))
+
+    def extract(self, x, start, step, size):
+        if size == 0:
+            return 0
+        assert 0 <= start and start+(size-1)*step < self.size[x]
+        if self.size[x] == 1:
+            return x
+        v = self.value[x]
+        return self.view(v.rule, v.first+start*v.step, v.step*step, size)
+
+
+class UniformWords(NestedWords):
+    """Keep the stored grammar separate from all recursively sampled views."""
+
+    def __init__(self):
+        super().__init__()
+        self.table = ViewTable(self)
+
+    def near(self, pattern, text, lo, hi):
+        t = self.table
+        return t.near(t.root(pattern), t.root(text), lo, hi)
+
+    def terminal_sum(self, streams, start, length, terminal, modulus):
+        t = self.table
+        roots = tuple(t.root(x) for x in streams)
+        return t.terminal_sum(roots, start, length, t.root(terminal), modulus)

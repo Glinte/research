@@ -5,7 +5,7 @@ from random import Random
 import unittest
 
 from carry_return_linear import first_nonzero
-from carry_return_nested_words import NestedWords
+from carry_return_nested_words import NestedWords, UniformWords
 from local_history_words import Progression
 from test_carry_return_linear import repeat
 
@@ -25,8 +25,10 @@ def literal(w, x):
 
 
 class NestedTests(unittest.TestCase):
+    table = NestedWords
+
     def test_domain(self):
-        w = NestedWords()
+        w = self.table()
         for lanes in ((), (w.letter(1), w.build([0, 0]))):
             with self.assertRaises(ValueError):
                 w.interleave(lanes)
@@ -37,7 +39,7 @@ class NestedTests(unittest.TestCase):
     def test_views(self):
         rng = Random(2937)
         for _ in range(25):
-            w = NestedWords()
+            w = self.table()
             data = [rng.randrange(7) for _ in range(rng.randrange(50, 180))]
             x = build(w, rng, data, 3)
             self.assertEqual(literal(w, x), data)
@@ -51,7 +53,7 @@ class NestedTests(unittest.TestCase):
     def test_near(self):
         rng = Random(384)
         for _ in range(80):
-            w = NestedWords()
+            w = self.table()
             data = [rng.randrange(2) for _ in range(rng.randrange(1, 20))]*10
             n = len(data)
             start = rng.randrange(n)
@@ -70,7 +72,7 @@ class NestedTests(unittest.TestCase):
     def test_first_errors(self):
         rng = Random(84)
         for _ in range(30):
-            w = NestedWords()
+            w = self.table()
             n = rng.randrange(10, 160)
             a = [rng.randrange(4) for _ in range(n)]
             b = [rng.randrange(2) for _ in range(n)]
@@ -82,7 +84,7 @@ class NestedTests(unittest.TestCase):
             self.assertEqual(first_nonzero(w, words, modulus=4), n)
 
     def test_interleaved_pulses(self):
-        w = NestedWords()
+        w = self.table()
         q = 1 << 8
         period = 2*q*(q+1)
 
@@ -100,3 +102,23 @@ class NestedTests(unittest.TestCase):
         self.assertEqual(first_nonzero(w, [text, negative]), size)
         late = w.join(w.slice(negative, 0, size-1), w.letter(1))
         self.assertEqual(first_nonzero(w, [text, late]), size-1)
+
+
+class UniformTests(NestedTests):
+    table = UniformWords
+
+    def test_composed_views(self):
+        rng = Random(21367)
+        w = self.table()
+        for _ in range(20):
+            data = [rng.randrange(6) for _ in range(243)]
+            x = build(w, rng, data, 4)
+            n = len(w.size)
+            v = w.table
+            for s in range(1, 14):
+                start = rng.randrange(32)
+                view = v.view(x, start, s, len(data[start::s]))
+                inner = v.sample(view, 1, 3)
+                self.assertEqual(literal(v, inner), data[start::s][1::3])
+            # Recursive sampling leaves the original stored grammar alone.
+            self.assertEqual(len(w.size), n)

@@ -5,7 +5,7 @@ from math import isqrt
 from typing import NamedTuple
 
 from carry_return_linear import first_nonzero
-from carry_return_nested_words import NestedWords
+from carry_return_nested_words import UniformWords
 from carry_return_strides import Gaps, Model, Strides, count
 from local_history import Predictor
 
@@ -281,7 +281,7 @@ class Learner:
 class Nested(Strides):
     """Learn a bounded-depth interleaving grammar separately for every history."""
 
-    word_table = NestedWords
+    word_table = UniformWords
     sample_table = Sample
 
     def __init__(self, initial_budget=128, circuit=Gaps, depth=1):
