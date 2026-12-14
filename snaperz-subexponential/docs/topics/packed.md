@@ -305,15 +305,40 @@
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
 - Tests · [`rank_gap_descent_tests.py`](../../rank_gap_descent_tests.py)
 
+## [Discovering the root graph by indexed jumps](../../rank-gap-extract.md)
+
+- Code · [`rank_gap_extract.py`](../../rank_gap_extract.py)
+- Tests · [`rank_gap_extract_tests.py`](../../rank_gap_extract_tests.py)
+
 ## [Widest letters on the reduced kernel permutation](../../rank-gap-kernel.md)
 
 - Code · [`rank_gap_kernel.py`](../../rank_gap_kernel.py)
 - Tests · [`rank_gap_kernel_tests.py`](../../rank_gap_kernel_tests.py)
 
+## [A chronological grammar on the productive root events](../../rank-gap-leaves.md)
+
+- Code · [`rank_gap_leaves.py`](../../rank_gap_leaves.py)
+- Tests · [`rank_gap_leaves_tests.py`](../../rank_gap_leaves_tests.py)
+
+## [Bounding the short charge from sparse rank observations](../../rank-gap-peaks.md)
+
+- Code · [`rank_gap_peaks.py`](../../rank_gap_peaks.py)
+- Tests · [`rank_gap_peaks_tests.py`](../../rank_gap_peaks_tests.py)
+
+## [Constructing prefix covers with queries on single gap tails](../../rank-gap-queries.md)
+
+- Code · [`rank_gap_queries.py`](../../rank_gap_queries.py)
+- Tests · [`rank_gap_queries_tests.py`](../../rank_gap_queries_tests.py)
+
 ## [The packed period is a path count on the root alphabet](../../rank-gap-root.md)
 
 - Code · [`rank_gap_root.py`](../../rank_gap_root.py)
 - Tests · [`rank_gap_root_tests.py`](../../rank_gap_root_tests.py)
+
+## [Only the hidden particles on the leaf intervals remain](../../rank-gap-tapes.md)
+
+- Code · [`rank_gap_tapes.py`](../../rank_gap_tapes.py)
+- Tests · [`rank_gap_tapes_tests.py`](../../rank_gap_tapes_tests.py)
 
 ## [How much of one gap is visible from its head?](../../rank-gap-visibility.md)
 

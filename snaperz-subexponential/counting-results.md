@@ -469,14 +469,35 @@ in a single isolated group. At n=66 the largest of the latter
 counts is 10567. For bands of 12 ranks and at least 58786 ticks
 the other six maxima are 0, 0, 0, 1, 12 and 247. The growth of
 the product and the separate full-range count remains open.
+The [sparse observation bounds](rank-gap-peaks.md) control the
+full-range count from low visits or sections sampled at different
+times for different ranks.
 Counting completion ticks at the original left edge gives a
 related bound on p itself.
 
 The [root graph](rank-gap-root.md) represents each tick by a
 path through marked prefix rows. At n=69 there are 1125011 paths
-on 8821 vertices. The incoming neighbor sets are nested or disjoint,
-allowing linear arithmetic work once supplied. The cost of building
-the graph from n remains an obstacle. A [reduced permutation](rank-gap-kernel.md)
+on M=8821 productive vertices. The [chronological grammar](rank-gap-leaves.md)
+groups the ticks into consecutive blocks and contracts the graph
+to 6517 letters. Its size, M and the root prefix count are within
+polynomial factors of one another. The [indexed builder](rank-gap-extract.md)
+finds the graph from rows and last contact times in polynomially
+many queries per vertex. It queried 77031 times at n=69. The work
+to answer those queries must also be counted.
+
+Three exact counters start with just n. Each would run in
+subexponential time if M and one further cost are subexponential.
+The [prefix counter](rank-gap-queries.md) needs the factor ratio
+at one site on the tail of one gap, maximized over sites and gaps.
+The [leaf interval bounds](rank-gap-tapes.md) instead isolate
+the particles omitted by each graph block. For the site counter
+it suffices to bound the factor ratio of one site in one such
+group. For the merge counter one can use the number of contact
+endpoints in one group. At n=69 no such group visits more than
+5686 distinct rows during its block. The growth of M and these
+local costs is open.
+
+A [reduced permutation](rank-gap-kernel.md)
 gives an equivalent alphabet bound on the kernel section. The
 [width observation](rank-gap-widths.md) shows one reason the
 actual rows matter. In genuine gaps at n=43 and 50 even the head
