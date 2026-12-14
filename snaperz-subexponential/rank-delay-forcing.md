@@ -75,7 +75,7 @@ p is the packed period. Take two fixed length-\(2k\) patterns,
 in M and N respectively, with middle k-words of least period
 greater than \(k/8\). For each distinct \(d=y-x\) with
 \(|d|\le k/32\) choose one pair of starts x and y. Require
-\(k>8n\). Discard any pairs with either start zero, losing
+\(k\ge 8(n-j)\). Discard any pairs with either start zero, losing
 at most two by the period restrictions. Write
 \[
            z=p-y-2k+1,\qquad z'=p-x-2k+1 .
@@ -103,11 +103,33 @@ offset \(2k\). Hence their emissions to the
 [reflected clock](rank-mask-clock.md#a-bounded-clock-comparison)
 coincide from \(t+n-P(t)\) until \(2k+n-P(2k)\), using
 relative coordinates and corresponding mass readings.
-This covers \([k/2-k/32,3k/2+k/32)\) since \(k>8n\).
+This covers \([k/2-k/32,3k/2+k/32)\) since
+\(0\le n-P\le n-j\le k/8\).
 In particular both copies of the middle N pattern occur
 in the same relative word, at displacement at most \(k/16\).
 This is impossible for different d. Apply the same argument
 to the reversed patterns for the z dates.
+
+## Small examples
+
+The [checker](rank-delay-forcing.py) uses \(k=32\) in
+both tests, starting the packed inverse lap at time zero.
+
+* At width 24 and site 16, start the stretch at 869.
+  The core mass periods are 40 and 30. The surplus words
+  match on J at all shifts from \(-2\) through 2. Exactly
+  0, 1 and 2 give legal splices. The strict rows distinguish
+  these three choices at **both** signs.
+* At width 29 and cut 25, the pairs of starts \((x,y)\)
+  are \((3371,3370)\) and \((3857,3858)\). The middle
+  periods are 26 and 28. The z dates are 7846 and 7358.
+  The strict prefixes distinguish both pairs of dates
+  at each offset from 0 through 10.
+
+The checker also verifies the update from the strict prefix
+and one collision bit and the resulting reflected emission
+at all 267756 interior cut and tick combinations on full
+packed laps of widths 2 through 25.
 
 ## Which cases must occur?
 
