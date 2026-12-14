@@ -272,6 +272,47 @@ products already bounds p. Apply the first theorem with one more
 group and drop the last group, keeping its choice fixed. Its
 predecessor is a proper top.
 
+## The cost of the merge counter from just a pair
+
+For \(h=1,\ m=2\) take just two copies of x inside z with
+the additional requirement (4). It is enough for each strip
+period separately to fit inside \(l_x\). Let B be the largest
+such \(l_x\), taking one if there is no pair. Then
+\[
+                \log J\le 4\log B+
+                      O\big(\sqrt{n\log(nM)}\big).             \tag{5}
+\]
+Thus bounds on M and B suffice for subexponential work from
+n alone. No test on the number of copies of a given pair
+is needed. The obstruction in (5) can be restricted further
+to \(w(z)-w(x)\le(\log_2 l_x)/64\), in which case the period
+tests are automatic by (2).
+
+Indeed take a vertex with \(H_v=H'\) and an interval of
+\(\lfloor\sqrt{H'}\rfloor\) leaves there. The cases without
+nonleaves or with \(H'=1\) follow directly from the piece bound.
+Take a whole vertex of span \(T\ge
+\lfloor\sqrt{H'}\rfloor/((2n+1)M)\) in this interval.
+Either \(\log T=O(\sqrt{n\log(nM)})\), or the construction
+in (3) with \(S=\log T\) finds two copies of span
+\(l_x\ge\sqrt T\) and a top z of span at most T. This forces
+(4) and \(B\ge\sqrt T\). The rank difference is at most
+\(W_1=S/128\). Both cases give (5) after substituting
+in the bound on J. This is a counting argument, so the search
+for the pair is not part of the algorithm.
+
+There is an equivalent test if one wants a converse too. In
+(4) replace \(H_v\) by the maximum of one and \(J(C)/n^2\)
+over single [right pieces](rank-gap-tapes.md) C at v.
+Here \(J(C)\) counts distinct endpoints with complete witnesses
+inside C. This replacement can only decrease the score.
+It still bounds J after multiplying the maximum score by
+\(\operatorname{poly}(n)M\), by the same piece bound. Hence
+(5) still holds with the new B. Now \(B\le\sqrt J\) since
+every local witness is valid globally. As \(M\le(n-1)J\), the
+two new growth requirements together are equivalent to
+subexponential J.
+
 ## Testing squares and cubes
 
 Use the [Python check](rank_gap_products.py) or the
@@ -311,7 +352,10 @@ and three qualifying pairs, even before checking congruences.
 For a positive square it also gives one maximizing \(L/Q\),
 including the widths and starts. The `--exterior` columns count
 squares at proper tops and the subset satisfying (4). In this
-mode save even the child lists of vertices with no return in
+mode it also counts pairs at proper tops, the subset satisfying
+(4), and the maximum bottom span in this subset, reporting zero
+when empty. The pair counts do not require a common period.
+Save even the child lists of vertices with no return in
 their span. In descending vertex order send to every child
 the maximum of the parent's own \(H_v\) and the score arriving
 from its ancestors. This gives exactly the maximum over strict
@@ -345,3 +389,40 @@ For instance from the project directory one can run
     from rank_gap_products import replay
     assert replay(54, (30, 42, 54), (2352970, 2354858, 2838314, 2840202), 428, 16)
     assert replay(58, (34, 44, 58), (670336, 764776, 1491652, 1586092), 511, 24)
+
+## Measurements with the right strip included
+
+The following runs with repetition threshold one span 328,769,306
+ordinary outputs. Each pair of vertex types is counted once per
+width. A proper top z has \(w(z)<n\). Squares count triples of
+vertex types with aligned alternatives on each of their two
+segments.
+
+| n | Pairs | Proper top | Squares |
+|---:|---:|---:|---:|
+| 31 | 57 | 35 | 0 |
+| 47 | 516 | 482 | 0 |
+| 50 | 16 | 10 | 0 |
+| 51 | 723 | 717 | 0 |
+| 54 | 1342 | 836 | 6 |
+| 56 | 302 | 18 | 0 |
+| 58 | 3931 | 1623 | 16 |
+| 60 | 1033 | 889 | 0 |
+| 62 | 1469 | 511 | 0 |
+| 64 | 3551 | 2102 | 0 |
+| 66 | 8404 | 4736 | 2 |
+| 68 | 1558 | 1392 | 0 |
+| 69 | 332 | 326 | 0 |
+| 70 | 12596 | 2164 | 0 |
+| 72 | 866 | 482 | 0 |
+| 74 | 1397 | 756 | 0 |
+| 80 | 3872 | 2234 | 0 |
+| Total | 41965 | 19313 | 24 |
+
+All 24 squares used a full-width top. No synchronized cube
+occurred. **None of the 19,313 pairs at proper tops passed
+(4)**, hence B was one throughout. The test allowed all
+rank differences. These are finite observations. No general
+exclusion or subexponential upper bound on B or M follows.
+
+    /tmp/products --witness --cube --exterior 31 47 50 51 54 56 58 60 62 64 66 68 69 70 72 74 80
