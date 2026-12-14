@@ -25,7 +25,9 @@ def tape(gap):
         if main:
             main.extend(rest)
         main.append(PULSES[j])
-    return tuple(main)+tuple((0, k) for x, k in main)
+    pad = [(0, k) for x, k in main]
+    pad[-1] = (0, pad[-1][1]+1)  # Make the total width even.
+    return tuple(main+pad)
 
 
 def section(gap):
