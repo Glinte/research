@@ -131,17 +131,22 @@ class Verify(masks.Verify):
 
         self.add = add
 
+    def gains(self, g, j, t):
+        image = self.maps.image
+        marked_c, plain_status, positive = g[2+3*j:5+3*j]
+        return image(marked_c, bit(t)), plain_status, image(positive, bit(t, 1))
+
+    def roots(self, g, n):
+        return self.w.size[self.maps.image(g[7], full(n))]
+
     def clocks(self, n, i, take, actions, g, unique):
         w, image = self.w, self.maps.image
         seq = w.join(w.letter((int(i > 0), 0)), actions)
         send, receive, total = [], [], []
         for j in range(2):
             flags, on, off = (image(seq, masks.projection(j, t), True) for t in range(3))
-            marked_c, plain_status, positive = g[2+3*j:5+3*j]
-            self.same(off, plain_status)
             if j and not i and unique:
-                require(w.size[image(positive, full(n))] == 1 if n > 1
-                        else w.size[actions] == 1)
+                require(self.roots(g, n) == 1 if n > 1 else w.size[actions] == 1)
 
             sent, received = [], []
             amount = w.size[flags]
@@ -150,9 +155,11 @@ class Verify(masks.Verify):
                 def read(kind):
                     return take((i, key(j, t, kind)), w.size[on])
 
+                marked_c, plain_status, positive = self.gains(g, j, t)
+                self.same(off, plain_status)
                 out = take((i, key(j, t, OUT)), w.size[flags])
                 self.same(image(out, flag), flags)
-                self.same(image(out, plain), image(positive, bit(t, 1)))
+                self.same(image(out, plain), positive)
                 d = image(out, digit)
                 sent.append(d)
                 amount += w.size[image(d, one)] << t
@@ -168,7 +175,7 @@ class Verify(masks.Verify):
                     following = image(on, zero)
                 self.add(u, carry, z)
                 self.add(v, image(following, twice), z)
-                received.append((image(marked_c, bit(t)), v))
+                received.append((marked_c, v))
                 carry = following
             send.append(sent)
             receive.append(received)

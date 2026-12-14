@@ -207,6 +207,19 @@ class Verify:
             total.append(local.duration(k))
         return tuple(send), tuple(receive), total
 
+    def thresholds(self, n, i, take, visits, actions):
+        w, image = self.w, self.maps.image
+        masks = {}
+        remaining = image(actions, motion)
+        for k in colors(i, n):
+            mask = masks[k] = take((i, MASK+k), w.size[remaining])
+            require(not image(mask, invalid_mark))
+            self.same(image(mask, tagged), remaining)
+            self.same(image(mask, present), visits[k])
+            remaining = image(mask, later)
+        require(not remaining)
+        return masks
+
     def site(self, n, i, take, visits, both, unique):
         w, image = self.w, self.maps.image
         length = sum(w.size[x] for x in visits.values())
@@ -221,16 +234,7 @@ class Verify:
         if span:
             require(actions and w.at(actions, length-1)[1])
         c = self.pending(take, i, gains, span)
-        masks = {}
-        remaining = image(actions, motion)
-        for k in colors(i, n):
-            mask = masks[k] = take((i, MASK+k), w.size[remaining])
-            require(not image(mask, invalid_mark))
-            self.same(image(mask, tagged), remaining)
-            self.same(image(mask, present), visits[k])
-            remaining = image(mask, later)
-        require(not remaining)
-
+        masks = self.thresholds(n, i, take, visits, actions)
         empty_left = w.size[g[1]]-w.size[image(actions, closes)]+c
         return Site(actions, gains, masks, total[1]-both, c, span, send, receive), empty_left
 
@@ -261,11 +265,14 @@ class Verify:
         self.same(outgoing, duration)
         self.same(x.send[1], first)
 
-    def adjacent(self, n, i, x, y, prev, tail, after, walk):
-        w, image = self.w, self.maps.image
-        self.transfers(x, y, tail)
+    def intervals(self, y, tail):
         finish = Run(0, tail.gains, tail.idle, 0) if tail.x else None
-        runs = self.groups.word(image(y.gains, piece), finish)
+        return self.groups.word(self.maps.image(y.gains, piece), finish)
+
+    def adjacent(self, n, i, x, y, prev, tail, after, walk):
+        image = self.maps.image
+        self.transfers(x, y, tail)
+        runs = self.intervals(y, tail)
         self.same(image(x.actions, wakes), image(runs, wakes_empty(not prev.x)))
         lives = self.groups.word(image(walk, lifetime))
         self.same(lives, image(runs, expected_life(not prev.x)))
