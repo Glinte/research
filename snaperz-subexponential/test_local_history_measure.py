@@ -52,6 +52,23 @@ def incident_words(rows, i, mode):
     return tuple(a), tuple(c)
 
 
+def singleton_words(rows, i):
+    p = len(rows)
+    starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
+    stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
+    selected = [rows[t][i] % 2 == 0 for t in starts]
+    full, sparse = [], []
+    for k, stop in enumerate(stops):
+        if not selected[k]:
+            continue
+        right = stop < p and i+1 < len(rows[0]) and rows[stop][i+1] > 0
+        following = k+1 < len(starts)
+        singleton = following and stops[k+1] == starts[k+1]+1
+        full.append((singleton, right))
+        sparse.append((singleton, right and following and selected[k+1]))
+    return tuple(full), tuple(sparse)
+
+
 def recover(word, first, last):
     """Reconstruct right supports from occupancy and two endpoint bits."""
     out = [first]
@@ -287,6 +304,27 @@ class LocalHistory(unittest.TestCase):
                     short = subprocess.run(cmd+[str(len(rows)-2)], capture_output=True, check=False)
                     self.assertNotEqual(short.returncode, 0)
                     self.assertFalse(short.stdout)
+
+    def test_singletons(self):
+        for n in range(2, 21, 2):
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--singletons", str(n)]
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[:2], [f"lap {len(rows)}", "site R_d R_k r_d r_k"])
+            expected = []
+            for i in range(1, n):
+                full, sparse = singleton_words(rows, i)
+                expected.append((i, *peak(full), *peak(sparse)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-2]], expected)
+            for j, name, line in zip((1, 3), "Rr", out[-2:]):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
+            if n == 16:
+                one = subprocess.check_output(cmd+[str(len(rows)-1), "10"], text=True)
+                self.assertEqual(one.splitlines(), [*out[:2], out[11], *out[-2:]])
 
     def test_idle(self):
         for n in list(range(1, 21))+[24]:
@@ -837,6 +875,8 @@ class LocalHistory(unittest.TestCase):
                      ["--ranks", "2", "1", "3"], ["--paths", "2", "1", "5"],
                      ["--paths", "2", "1", "0"], ["--gates", "1"],
                      ["--routes", "1"], ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"],
-                     ["--positive", "1"], ["--positive", "7"]):
-            status = subprocess.run([self.exe, *args], capture_output=True)
+                     ["--positive", "1"], ["--positive", "7"],
+                     ["--singletons", "3"], ["--singletons", "16", "464"],
+                     ["--singletons", "8", "29", "0"]):
+            status = subprocess.run([self.exe, *args], capture_output=True, check=False)
             self.assertNotEqual(status.returncode, 0)
