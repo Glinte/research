@@ -4,8 +4,9 @@ import unittest
 
 from peak_gap_terminal import slack
 from prefix_lift import Lift, advance, count, start
-from prefix_thresholds import Arc, arc
+from prefix_thresholds import Arc, arc, component
 from snaperz import reference_count, states, sweep
+from test_prefix_vertical import components
 
 
 def slot(x):
@@ -80,3 +81,16 @@ class PrefixLiftTest(unittest.TestCase):
         self.assertEqual(middle.end, Lift(v, 0, (2, 0)))
         self.assertEqual(advance(middle.end, arc(v, 0)).end, origin)
         self.assertEqual(count(19)['period'], 936)
+
+    def test_lap_parity(self):
+        for m in range(2, 9):
+            xs = tuple(states(m+2))
+            root = (m+2,)+(0,)*(m-1)
+            graph = components((x[:m] for x in xs),
+                               [(x[:m], sweep(x)[:m]) for x in xs])
+            reached = next(c for c in graph if root in c)
+            lifts = [x for x in xs if x[:m] in reached]
+            laps = components(lifts, [(x, sweep(x)) for x in lifts])
+            c = component(m, 2)
+            top = components(c.labels, [(v, arc(v, 2).end) for v in c.labels])
+            self.assertEqual(len(laps) % 2, (len(top)+c.rows[0]+c.positive[1]) % 2)
