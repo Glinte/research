@@ -7,8 +7,8 @@ from unittest import TestCase
 from pruned_forest import positions
 
 
-def valley(depth, bottom):
-    return (*range(depth, 0, -1), *([0]*bottom), *range(1, depth+1))
+def valley(h, k, bottom):
+    return (*range(h, 0, -1), *([0]*bottom), *range(1, k+1))
 
 
 def followers(row, y, open_end):
@@ -31,11 +31,13 @@ def followers(row, y, open_end):
     yield tuple(out)
 
 
-def strips(depth, bottom):
-    """Enumerate up to b followers with initial positions h through h+3."""
-    y = valley(depth, bottom)
+def strips(h, k, bottom):
+    """Keep up to b followers, with choices near each relevant height."""
+    y = valley(h, k, bottom)
+    high = max(h, k)
+    sites = sorted({h, h+1, h+2, high+1, high+2})
     for count in range(bottom+1):
-        for start in combinations_with_replacement(range(depth, depth+4), count):
+        for start in combinations_with_replacement(sites, count):
             paths = [[start]]
             for t, site in enumerate(y):
                 next_paths = []
@@ -55,28 +57,27 @@ def strips(depth, bottom):
 
 
 class ValleyTest(TestCase):
-    def identities(self, states, h, bottom):
+    def identities(self, states, h, k, bottom):
         start = states[0]
         self.assertGreaterEqual(len(start), bottom-1)
-        split = not start or start[0] > h
+        r = states[1][bottom-1] if len(start) == bottom else inf
+        self.assertGreater(r, max(h, k))
         for j in range(1, bottom):
-            self.assertEqual(start[j-1], h+split)
-        if len(start) < bottom:
-            self.assertTrue(split)
-        elif split:
-            self.assertGreaterEqual(start[bottom-1], h+2)
-        else:
-            self.assertEqual(start[bottom-1], h)
-        for j in range(min(bottom, len(start))):
-            self.assertEqual(states[-1-j][j], start[j])
-        return split
+            self.assertEqual(start[j-1], h+(r > h+1))
+            self.assertEqual(states[-j][j-1], k+(r > k+1))
+        if len(start) == bottom:
+            self.assertEqual(start[-1], r-(r == h+1))
+            self.assertEqual(states[-bottom][-1], r-(r == k+1))
+            self.assertTrue(all(row[-1] == r for row in states[1:-bottom]))
+        return r > h+1, r > k+1
 
     def test_strips(self):
-        for depth in range(1, 6):
-            for bottom in range(1, 9):
-                kinds = {self.identities(states, depth, bottom)
-                         for states in strips(depth, bottom)}
-                self.assertEqual(kinds, {False, True})
+        for h in range(1, 6):
+            for k in range(1, 6):
+                for bottom in range(1, 9):
+                    kinds = {self.identities(states, h, k, bottom)
+                             for states in strips(h, k, bottom)}
+                    self.assertEqual(kinds, {(True, True), (h < k, h > k)})
 
     def test_packed(self):
         parities = set()
@@ -92,12 +93,12 @@ class ValleyTest(TestCase):
                     e = s
                     while e+1 < len(y) and y[e+1] == y[s]:
                         e += 1
-                    d, b = s-a, e-s+1
-                    if e+d >= len(y) or any(y[e+j] != y[s]+j for j in range(1, d+1)):
-                        continue
-                    states = [tuple(p[j][t] for j in range(i+1, min(n, i+b)+1))
-                              for t in range(a-1, e+d+1)]
-                    split = self.identities(states, y[a], b)
-                    if i < n and b >= 2:
-                        parities.add((n % 2, split))
+                    b = e-s+1
+                    while e+1 < len(y) and y[e+1] > y[e]:
+                        e += 1
+                        states = [tuple(p[j][t] for j in range(i+1, min(n, i+b)+1))
+                                  for t in range(a-1, e+1)]
+                        split, _ = self.identities(states, y[a], y[e], b)
+                        if i < n and b >= 2:
+                            parities.add((n % 2, split))
         self.assertEqual(parities, {(q, r) for q in range(2) for r in range(2)})
