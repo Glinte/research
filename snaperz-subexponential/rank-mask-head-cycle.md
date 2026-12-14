@@ -210,3 +210,31 @@ per walk suffice, giving linear work in the width in word
 operations. The [tests](test_rank_mask_head_cycle.py) check
 the scattering and ordinary clock through period 60 and run
 the reference sweep for the full section cycles at 468 and 501.
+
+## Where the construction leaves the packed lap
+
+At every phase the support lies in the first \(i_q+16\) sites.
+The last site never becomes one, so the
+[erasure core](eroding-prefix-invariant.md) is n. In fact no
+packed completion can even have the same first \(i_q+17\)
+piles at a phase of this cycle. Under the forward sweep all
+but the last output of that prefix are determined internally.
+The intermediate last pile is zero, since with the original
+zero tail there is never a particle outside the active region
+and mass is conserved. The gate \((0,b)\mapsto(0,b)\) keeps
+that zero for any continuation. Inductively it stays zero
+forever, excluding the all-one phase of a packed lap.
+
+At **even** packed widths just 21 entries suffice to exclude
+the proposed visit. At old tick 16 the first five cut masses
+from the table of peaks are
+\[
+               16,\quad p+15,\quad p+16,\quad 2p+13,\quad 2p+15 .
+\]
+Thus the new visit starts with
+\((p-450,0^{16},p-17,1,p-3,2)\). The head followed by zero
+excludes the aligned [pair sector](local-score-obstruction.md#1-a-cube-with-exactly-one-canonical-vertex).
+The staggered sector requires an even head, and for even p
+the pair at sites 19 and 20 is an odd pile followed by two,
+which is forbidden. These restrictions concern this particular
+construction. They leave the attainable packed excesses open.
