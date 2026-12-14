@@ -76,3 +76,41 @@ def test_reflected_tiles():
             for j, h in enumerate(x):
                 for v in range(-20, 21):
                     assert (h >= v) == (rows[(v - t) % len(rows)][j] >= v)
+
+
+def test_marker_and_rigid_extension():
+    from bisect import bisect_right
+    from itertools import pairwise
+
+    tiles = []
+    for bit in (0, 1):
+        for i, tile in enumerate(dual_pair(bit)):
+            assert [
+                j for j, v in enumerate(tile) if piles(v) == (4, 0, 0, 0, 2, 0, 0)
+            ] == ([49] if not i else [])
+            tiles.append(tile)
+    rows = tiles[0] + tiles[2] + tiles[3] + tiles[1]
+    T, _ = check(rows)
+
+    def hole(q):
+        a, b = divmod(q, len(T))
+        return len(rows) * a + T[b]
+
+    def height(t, j):
+        a, b = divmod(t + j, len(rows))
+        q = a * len(T) + bisect_right(T, b) - 1
+        d = t + j - hole(q)
+        v = j - q
+        return (
+            hole(q) + hole(v) - 2 * j + (max(d, 2) + hole(v - 1) - hole(v) if d else 0)
+        )
+
+    for t, row in enumerate(rows):
+        assert height(t, 0) == row[0]
+        u = [height(t, j) for j in range(-9, 1)]
+        x = [b - a for a, b in pairwise(u)] + list(piles(row))
+        for j in range(-8, 1):
+            flux = x[j + 8] * (not x[j + 9]) - bool(x[j + 8])
+            assert flux == height(t, j) - height(t + 1, j)
+            for h in range(height(t, j) - 2, height(t, j) + 3):
+                assert (height(t, j) >= h) == (height(h - t, j) >= h)
