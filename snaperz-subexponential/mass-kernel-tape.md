@@ -161,3 +161,151 @@ Run `python3 -m unittest mass_kernel_tape_test` for direct rotations
 through ten slots, whole-word sweeps through width nine, packed
 counts through width 30, adaptive reconstructions and the register
 windows on every orbit through width seven.
+
+## A shorter path on the even sectors
+
+For even n use the [native sectors](paired-erasure-clocks.md). In
+the aligned sector \(S_0\) each pair is either \((0,2v)\) or
+\((2u+1,2v+1)\). In the staggered sector \(S_1\) the head is
+even, the final cell is zero and the intervening pairs have this
+same form. One inverse sweep exchanges the sectors.
+
+Use a Motzkin path w of n steps, written `-`, `0`, `+`. Double
+each step by the code
+
+    Γ(−) = 00,       Γ(0) = 01,        Γ(+) = 11.
+
+In \(S_0\) set \(Γ(w)=0W(x)[:-1]\), with the last bit of W
+omitted. In \(S_1\) set \(Γ(w)=W(x)\). For example
+
+| Row | Sector | Path |
+| --- | --- | --- |
+| 111111 | 0 | `000000` |
+| 130011 | 0 | `00+-00` |
+| 211020 | 1 | `+00-+-` |
+| 600000 | 1 | `+++---` |
+
+The possible paths in each sector have the following description.
+
+* The height starts and ends at zero and stays nonnegative.
+* Before every minus the number of horizontal steps so far is even.
+* In \(S_0\) the first step is horizontal.
+* In \(S_1\) a horizontal step at zero is forbidden. In particular
+  the first step is a plus and the last is a minus.
+
+To verify this, a paired word with a prepended zero bit and final
+zero bit omitted uses the two blocks
+
+    (0,2v)        gives   − +^v,
+    (2u+1,2v+1)   gives   0 +^u 0 +^v.
+
+Pairing the horizontal steps is unambiguous. There are an even
+number in total since n is even. For \(S_1\) move the final empty
+cell before the head to form the pairs. This amounts to moving
+the last minus of w to the beginning before parsing. In either
+case the binary prefix heights at block boundaries of Γ are twice
+the path heights. Within a doubled step the only extra obstruction
+to the Dyck condition is 01 at height zero in \(S_1\). In \(S_0\)
+there is one unit of slack from the prepended zero, and the first
+pair must be 01. This proves both directions.
+
+### Sweeping independent intervals
+
+Prepend a minus to w. Each minus begins a separate interval going
+up to but excluding the next minus, or to the end. Use these rules
+simultaneously.
+
+1. A lone minus stays fixed.
+2. On an interval starting with `-0`, change its first horizontal
+   step to plus and its last horizontal step to minus.
+3. On an interval starting with `-+` with any horizontal steps,
+   exchange the initial minus with the last horizontal step.
+4. On an interval starting with `-+` without horizontal steps,
+   change its first two letters to `00`.
+
+Discard the first symbol for an input in \(S_0\), and the last
+symbol for an input in \(S_1\). The result is the path for I x.
+
+Indeed adding another trailing zero to the tape of (1) gives
+
+    G(0 W(x) 0) = W(I x) 00,
+
+since an additional zero between terminal zeros leaves the rotation
+on the other bits unchanged. Rotate this equation so that the input
+is \(Γ(-w)\). The output is \(Γ(-w')\) in the aligned case and
+\(Γ(w'-)\) in the staggered case, for \(w'\) the desired path.
+
+In (2) a 00 pair changes to 01 exactly before a plus. In a 01
+pair the first bit becomes one just after a minus and the second
+bit becomes zero when the next non-plus letter is a minus. These
+changes cannot coincide by the pairing of the horizontal steps.
+In a pair 11 only the first bit can change, precisely when preceded
+by a minus and followed, after skipping pluses, by a minus. This
+gives the four rules, also across the final seam where the prepended
+minus is used.
+
+### Adaptive observations two sweeps apart
+
+The previous counting theorem holds separately on each sector
+with **two** inverse sweeps in place of one. Write H(k) for the
+height after k path steps. Before reading each successive height
+either keep the current row or apply \(I^2\), using any fixed
+policy depending on the earlier readings. The increments form
+another valid path of the original sector. Every possible path
+is obtained exactly once from a starting row in that sector.
+
+For the proof first take one sweep as the path cut moves from k
+to \(k'=k+s\) in sector \(S_s\), with \(0≤k<n\). Define
+
+    r = H'(k') − H(k) + s.
+
+This is a bit. Indeed before discarding a symbol every prefix of
+the extended path has its height unchanged or increased by one.
+Use its prefix of length k+1. Moreover
+
+    odd number of horizontal steps through k   implies   r=1.
+
+Such a cut lies between the first and last horizontal steps of
+its interval and the rules increase the height there. The parity
+of the number of horizontal steps at the new cut is
+
+    k' − H'(k') = k − H(k) + 2s − r    modulo two.
+
+Now take two sweeps, with bits a then b. The cut moves from k to
+k+1 and the observed height increment is \(a+b-1\). If the old
+number of horizontal steps is odd, a is one. If it is even and a
+is one, b must be one. Thus a downstep requires even parity. On a
+horizontal step the two hidden bits are determined exactly,
+
+    even parity gives 01,          odd parity gives 10.             (4)
+
+When staying at the same time the usual single path step already
+respects the parity rule. In both cases the parity in this argument
+equals that of the observed prefix, since the current height and
+index agree. Reading the first height in the aligned case always
+gives zero. At a cut of height zero in the staggered case, the next
+step is a plus when staying. When advancing, nonnegativity forces
+a=1 and the old horizontal count is even since the path last hit
+zero on a minus or at the starting point. Thus b=1 as well. This
+proves that the observation path is valid.
+
+To recover the input, the binary prefix corresponding to a cut k
+has length \(2k-1+s\) in W and contains \(k+H(k)\) ones. On one
+sweep its length grows by one and the extra bit in (3) is exactly r.
+Thus when advancing, apply the prefix reconstruction twice using
+the two bits just identified. When staying, extend the prefix by
+the ordinary pair Γ of the observed letter. The one exceptional
+start is k=0 in \(S_0\). Here simply supply the known first bit
+one of W after the chosen action. At the end restore the omitted
+final zero for \(S_0\) and undo all the sweeps. This proves the
+bijection.
+
+For a partly specified observation path count nonnegative walks
+as before. Allow a minus from height h after k letters only when
+\(h>0\) and \(k-h\) is even. Enforce the first letter or the
+prohibition on horizontal steps at zero as appropriate. Again
+this uses \(O(n^2)\) additions. The [tests](mass_kernel_tape_test.py)
+check all policies specified by fixed schedules through width six,
+all partial patterns there, and adaptive choices and the single
+sweep rule through width ten. These counts do not test membership
+in the packed orbit.

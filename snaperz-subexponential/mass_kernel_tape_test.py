@@ -3,8 +3,10 @@ from math import gcd
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
+from local_score_obstruction import sector
 from mass_kernel_tape import (
-    completions, decode, encode, inverse_bits, observe, packed, registers, restore, rotate,
+    completions, decode, encode, inverse_bits, native_completions, native_observe,
+    native_path, native_restore, native_step, observe, packed, registers, restore, rotate,
 )
 from snaperz import reference_count, states
 
@@ -77,3 +79,35 @@ class TapeTest(TestCase):
                     self.assertEqual(w[i:i+m], observe(rows[i % p], (1,)*(m-1))+'0')
                 cyclic = w*3
                 self.assertEqual(len({cyclic[i:i+2*m-1] for i in range(period)}), period)
+
+    def test_native_transitions(self):
+        for n in range(2, 11, 2):
+            for x in states(n):
+                if sector(x) not in (0, 1):
+                    with self.assertRaises(ValueError):
+                        native_path(x)
+                    continue
+                w = native_path(x)
+                self.assertEqual(w[0] == '+', bool(sector(x)))
+                self.assertEqual(native_step(w), native_path(inverse_sweep(x)))
+
+    def test_native_observations(self):
+        for n in range(2, 11, 2):
+            policies = [lambda prefix: prefix.count('0') % 2, lambda prefix: 1,
+                        lambda prefix: int(prefix.endswith('+'))]
+            if n <= 6:
+                policies += list(product(range(2), repeat=n))
+            for s in (0, 1):
+                rows = [x for x in states(n) if sector(x) == s]
+                paths = set(map(native_path, rows))
+                for policy in policies:
+                    words = {native_observe(x, policy): x for x in rows}
+                    self.assertEqual(set(words), paths)
+                    for w, x in words.items():
+                        self.assertEqual(native_restore(w, policy), x)
+                self.assertEqual(native_completions('?'*n, s), len(rows))
+                if n <= 6:
+                    for p in product('-0+?', repeat=n):
+                        expected = sum(all(a in (b, '?') for a, b in zip(p, word))
+                                       for word in words)
+                        self.assertEqual(native_completions(''.join(p), s), expected)
