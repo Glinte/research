@@ -190,6 +190,14 @@ verification without storing excursion lengths. The same polynomial
 cost holds with the substring ratio of these individual three-bit
 words, about 3925 at n=69.
 
+The [linear path equations](path-potential.md) permit a separate
+scale on every directed reflection path. A weighted automaton
+on the particle gaps gives an exact counter in polynomial time
+in its size and n if its features support a solution. The
+[locality bound](path-locality.md) rules out sums of terms
+reading fewer than \(\lfloor(n-1)/4\rfloor\) Dyck bits or prefix
+parities. The cost of finding suitable features remains open.
+
 ## Counting distinct subrows at marked pulls
 
 The [forward wall counter](mass-kernel-debit.md) uses local records
@@ -318,6 +326,9 @@ two prefixes implements a sweep on the activation blocks.
 The [same rate](erasure-traffic.md) counts width-n rows that
 erase within n log n sweeps, and 1/β is the threshold in input
 odds above which a randomly driven queue grows at least linearly.
+For reverse erasure starting from [any initial row](erasure-uniform.md)
+the minimum number of schedules of m growths has an exponential
+rate \(\alpha\) with \(2.53615<\alpha\le\beta\).
 The [deletion recurrence](erasure-polynomials.md) computes the
 diagonal activation counts through width n in O(1.47^n poly(n))
 work for fixed allowance.

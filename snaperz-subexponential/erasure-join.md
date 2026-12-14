@@ -91,7 +91,7 @@ by the three linear transitions. Combined with the
 enumerating all y up to size k, testing (1) and retaining only
 the two possible change times of a row. Its storage is dominated
 by the length-h table. It scans the records in lexical order to
-reuse driven queue prefixes. After a deletion it skips all
+reuse [driven queue prefixes](erasure_driver.h). After a deletion it skips all
 extensions of the failed prefix. The implementation uses
 32-bit polynomial entries in the forward table and 64-bit sums,
 checking both bounds.

@@ -47,6 +47,17 @@
 - Code · [`path_history.py`](../../path_history.py)
 - Tests · [`test_path_history.py`](../../test_path_history.py)
 
+## [Linear equations on directed reflection paths](../../path-potential.md)
+
+- Code · [`path_potential.py`](../../path_potential.py)
+- Tests · [`test_path_potential.py`](../../test_path_potential.py)
+
+## [Locality limits for directed path potentials](../../path-locality.md)
+
+- Code · [`path_locality.py`](../../path_locality.py)
+- Tests · [`test_path_locality.py`](../../test_path_locality.py)
+- Data · [`path-endpoints.csv`](../../results/path-endpoints.csv)
+
 ## [Counting from visits by one particle to one position](../../rank-history.md)
 
 - Code · [`rank_history.py`](../../rank_history.py)
@@ -234,6 +245,11 @@
 - Code · [`carry_return_centers.py`](../../carry_return_centers.py)
 - Tests · [`carry_return_centers_test.py`](../../carry_return_centers_test.py)
 
+## [Colored unmatched zeros on a Fredkin window](../../carry-return-colors.md)
+
+- Code · [`carry_return_colors.py`](../../carry_return_colors.py), [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp)
+- Tests · [`test_carry_return_colors.py`](../../test_carry_return_colors.py), [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py)
+
 ## [A countdown for circular lifts and finite inverse sweeps](../../carry-return-counter.md)
 
 - Code · [`carry_return_counter.py`](../../carry_return_counter.py)
@@ -243,6 +259,11 @@
 
 - Code · [`carry_return_erosion.py`](../../carry_return_erosion.py)
 - Tests · [`carry_return_erosion_test.py`](../../carry_return_erosion_test.py)
+
+## [Counting only the substrings that cannot be split into lanes](../../carry-return-exceptional.md)
+
+- Code · [`carry_return_exceptional.h`](../../carry_return_exceptional.h), [`carry_return_exceptional.py`](../../carry_return_exceptional.py), [`carry_return_progression_measure.cpp`](../../carry_return_progression_measure.cpp)
+- Tests · [`test_carry_return_exceptional.py`](../../test_carry_return_exceptional.py), [`test_carry_return_progression_measure.py`](../../test_carry_return_progression_measure.py)
 
 ## [Discharges and moving gaps](../../carry-return-gaps.md)
 
@@ -274,6 +295,11 @@
 - Code · [`carry_return_nested.py`](../../carry_return_nested.py), [`carry_return_nested_words.py`](../../carry_return_nested_words.py), [`carry_return_progression_measure.cpp`](../../carry_return_progression_measure.cpp), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_carry_return_nested.py`](../../test_carry_return_nested.py), [`test_carry_return_nested_words.py`](../../test_carry_return_nested_words.py), [`test_carry_return_progression_measure.py`](../../test_carry_return_progression_measure.py)
 
+## [Global observations on separate bit histories](../../carry-return-observers.md)
+
+- Code · [`carry_return_observers.py`](../../carry_return_observers.py)
+- Tests · [`test_carry_return_observers.py`](../../test_carry_return_observers.py)
+
 ## [All opening labels survive a change of scan](../../carry-return-openings.md)
 
 - Code · [`carry_return_openings.py`](../../carry_return_openings.py)
@@ -298,6 +324,11 @@
 
 - Code · [`carry_return_removal.py`](../../carry_return_removal.py)
 - Tests · [`carry_return_removal_test.py`](../../carry_return_removal_test.py)
+
+## [Separate clocks for gap roles and consecutive zero pairs](../../carry-return-roles.md)
+
+- Code · [`carry_return_role_measure.cpp`](../../carry_return_role_measure.cpp), [`carry_return_roles.py`](../../carry_return_roles.py)
+- Tests · [`test_carry_return_role_measure.py`](../../test_carry_return_role_measure.py), [`test_carry_return_roles.py`](../../test_carry_return_roles.py)
 
 ## [A rotation inside every value carry](../../carry-return-rotation.md)
 

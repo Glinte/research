@@ -22,6 +22,11 @@
 - Code · [`wall_even.py`](../../wall_even.py)
 - Tests · [`test_wall_even.py`](../../test_wall_even.py)
 
+## [Jump over a wall interval using just the suffix](../../wall-interior.md)
+
+- Code · [`wall_interior.py`](../../wall_interior.py), [`wall_schedule_measure.cpp`](../../wall_schedule_measure.cpp)
+- Tests · [`test_wall_interior.py`](../../test_wall_interior.py)
+
 ## [Which active cuts admit finitely many prefixes?](../../wall-kernels.md)
 
 - Code · [`wall_kernels.py`](../../wall_kernels.py)
@@ -89,6 +94,11 @@
 
 - Code · [`prefix_allowance.py`](../../prefix_allowance.py)
 - Tests · [`test_prefix_allowance.py`](../../test_prefix_allowance.py)
+
+## [Moving an interior increment to the wall with no extra mass](../../prefix-carrier.md)
+
+- Code · [`prefix_carrier.py`](../../prefix_carrier.py)
+- Tests · [`test_prefix_carrier.py`](../../test_prefix_carrier.py)
 
 ## [Exact cost parameter from pairs of marked pulls](../../mass-kernel-blocks.md)
 

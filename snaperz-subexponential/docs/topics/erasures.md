@@ -33,6 +33,17 @@
 - Audit · [`erasure_front_audit.py`](../../erasure_front_audit.py)
 - Data · [`erasure-front-counterexample.json`](../../results/erasure-front-counterexample.json)
 
+## [Independent layers of an activation window](../../erasure-intervals.md)
+
+- Code · [`erasure_intervals.py`](../../erasure_intervals.py)
+- Tests · [`test_erasure_intervals.py`](../../test_erasure_intervals.py)
+
+## [Joining forward and inverse observations at a prime cut](../../erasure-join.md)
+
+- Code · [`erasure_driver.h`](../../erasure_driver.h), [`erasure_join.cpp`](../../erasure_join.cpp), [`erasure_join.py`](../../erasure_join.py)
+- Tests · [`test_erasure_join.py`](../../test_erasure_join.py)
+- Data · [`erasure-join.csv`](../../results/erasure-join.csv)
+
 ## [The atom growth constant is a threshold for a random deletion record](../../erasure-law.md)
 
 - Tests · [`test_erasure_law.py`](../../test_erasure_law.py)
@@ -63,6 +74,11 @@
 ## [Complete erasure in nearly linear time has atom growth](../../erasure-traffic.md)
 
 - Tests · [`test_erasure_traffic.py`](../../test_erasure_traffic.py)
+
+## [Extending a reverse erasure from the worst starting row](../../erasure-uniform.md)
+
+- Code · [`erasure_driver.h`](../../erasure_driver.h), [`erasure_uniform.cpp`](../../erasure_uniform.cpp), [`erasure_uniform.py`](../../erasure_uniform.py)
+- Tests · [`test_erasure_uniform.py`](../../test_erasure_uniform.py)
 
 ## [Erasure plateaus of length 64 at every width from 5376](../../erasure-window.md)
 

@@ -134,7 +134,8 @@ gives \(Q_{h+1}(1w)=Q_h(w)\) and
 \[
         Q_{h+1}(0w)=4Q_h(w)-\sum_{P v=w}Q_h(v).
 \]
-This needs at most 62 bits for \(h+1\le31\).
+This needs at most 62 bits for \(h+1\le31\). A
+[shared driver](erasure_driver.h) computes the P images in sorted input order.
 
 Start f at all ones. At each iteration replace f by \(K_h f\).
 If its maximum reaches \(2^{53}\), replace each entry x by

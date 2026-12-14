@@ -3,7 +3,7 @@
 [packed]
 title = "Packed periods and recursive rank cuts"
 notes = """
-local-history idle-history additive-history time-tensor phase-rows phase-series site-periods level-history* path-history rank-history local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
+local-history idle-history additive-history time-tensor phase-rows phase-series site-periods level-history* path-history path-potential path-locality rank-history local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
 rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep subset-* necklace-rotations parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """
@@ -12,7 +12,7 @@ canonical-period-bounds canonical69-shared-wait carry-return-*
 title = "Walls, transfers and first arrivals"
 notes = """
 wall-stacks wall-* prefix-vertical prefix-thresholds prefix-lift prefix-stacks
-prefix-descent prefix-blocks prefix-allowance
+prefix-descent prefix-blocks prefix-allowance prefix-carrier
 mass-kernel-* mass-shell-* mass-prefix-*
 inert-cut-clocks first-deletion-obstruction canonical-ramp-simplex
 near-canonical-mass section-prefix-recognizer dilation-sections
