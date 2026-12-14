@@ -78,6 +78,14 @@ The 49-tick example illustrates the copying step. The proof
 that just two collision bits suffice to bound its cost also
 uses the reflection symmetry of the packed lap.
 
+There is an [unconditional bound at linear time](rank-trace-capacity.md).
+Even if we pool all Catalan starts and watch every site except
+one interval of length at least a fixed fraction of n, the
+number of different histories through Cn ticks has a strictly
+smaller exponential base than the ambient row count for every
+fixed C. Two boundary currents describe the interaction with
+the omitted interval. The bound still allows exponential growth.
+
 We can also study [separate binary readings](rank-mask-parity.md).
 For one site take the XOR of its two edge bits at three
 different relative delays, for example zero, one and two.
@@ -140,6 +148,19 @@ On a [suffix with an external input](rank-charge-strip.md)
 every individual charge score can be bounded while all seven
 output collision scores are exponential.
 
+**We can also omit every negative birth.** Write
+\(B_i=\max(0,u_i)\) and \(\bar B_i(t)=B_i(-1-t)\).
+The [reflected clock](rank-birth-positive.md) uses positive
+births to detect decreases at the ends of runs. A
+[seven-site proof](rank-birth-mixed.md) shows that the later
+timing of these decreases still permits replay. It suffices
+that each of the [two differences](rank-birth-differences.md)
+\(B_i-B_j\) and \(B_i-\bar B_j\) have average log-score
+\(o(n)\) over distinct pairs. Each is scored separately.
+Two neighboring sites cannot both receive particles on one
+tick. This identifies the missing absolute level when only
+differences are available.
+
 The [reset argument](rank-charge-reset.md) also gives an
 unconditional restriction on long stretches without repeated
 rows. On an exponentially long stretch, a
@@ -147,12 +168,16 @@ rows. On an exponentially long stretch, a
 a charge word of exponentially large least period in every
 twelve consecutive sites. A long period by itself says little
 about the number of different short patterns.
+At both ends of a lap the [first three charges](rank-duration-charges.md)
+are within fixed distances of the ramps for every site through
+\(n-15\), for \(n\ge64\). Site 48 has a particularly long
+gap of 366,637 uncharged transitions after its first charge.
 
 On stretches of \(2n\) transitions the growth question
 [reduces to a single bit](rank-charge-bands.md) recording
 whether one particular nonzero charge occurred at a site.
-It suffices to handle each fixed value separately as n
-increases. Exponential growth would force linearly many
+It suffices to handle [each fixed positive value](rank-birth-differences.md#short-factors-need-only-positive-indicators)
+separately as n increases. Exponential growth would force linearly many
 sites to exhibit different timings of small charges on the
 same exponentially many stretches. Both this short bound
 and the longer history bound remain open.
@@ -163,6 +188,14 @@ length 2,783. The [first sixteen sites](rank-charge-head.md)
 reduce to the excess in the head pile at visits to the
 sixteen-zero section. At [site seventeen](rank-charge-seventeen.md)
 a fixed number of extra collision bits per visit suffices.
+The [section count](rank-section-capacity.md) bounds the
+number of simultaneous k-words through site seventeen by
+\(\operatorname{poly}(n)1.252410^k\) at even widths and
+\(\operatorname{poly}(n)1.429685^k\) in general. Across
+different starting rows both rates are nearly attained.
+On the packed lap at width 43 the [positive difference](rank-charge-spectrum.md#comparing-positive-birth-differences)
+with site one has 4,281 distinct 86-tick words at site
+sixteen and 1,942,978 at site seventeen.
 For any sublinear prefix, two consecutive section rows with a
 sublinear number of piles retained determine the intervening
 prefix history.

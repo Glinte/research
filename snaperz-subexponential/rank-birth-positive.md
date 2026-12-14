@@ -26,7 +26,7 @@ transitions, with \(O((n+1)^2)\) possible initial data each.
 
 The second result applies at the **right** boundary in the
 [strip recurrence](rank-prefix-input.md#exact-evolution-on-a-strip).
-It does not replace the seven simultaneous signed words used for
+The [seven-site comparison](rank-birth-mixed.md) extends it to
 the left input in the [eight-charge argument](rank-charge-bands.md#a-strip-costs-eight-charge-words).
 
 There are unconditional bounds on the **number of patterns**

@@ -303,6 +303,18 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [Two comparisons of positive births at distant sites](../../rank-birth-differences.md)
+
+- Tests · [`test_rank_birth_differences.py`](../../test_rank_birth_differences.py)
+
+## [Positive births suffice on both sides of a strip](../../rank-birth-mixed.md)
+
+- Tests · [`test_rank_birth_mixed.py`](../../test_rank_birth_mixed.py)
+
+## [Recovering negative charges from positive episodes](../../rank-birth-positive.md)
+
+- Code · [`rank_birth_positive.py`](../../rank_birth_positive.py)
+
 ## [Replaying from a neighboring block with few particles](../../rank-block-anchor.md)
 
 - Tests · [`test_rank_block_anchor.py`](../../test_rank_block_anchor.py)
@@ -490,6 +502,11 @@
 - Tests · [`test_rank_disjoint.py`](../../test_rank_disjoint.py), [`test_rank_relation.py`](../../test_rank_relation.py)
 
 ## [Legal delays that all resist the arithmetic test](../../rank-disjoint-offset.md)
+
+## [Three charges at each end of the packed lap](../../rank-duration-charges.md)
+
+- Code · [`rank-duration-charges.py`](../../rank-duration-charges.py)
+- Tests · [`test_rank_duration_charges.py`](../../test_rank_duration_charges.py)
 
 ## [Propagating factor bounds from the head](../../rank-factor-transfer.md)
 
@@ -991,6 +1008,11 @@
 
 - Code · [`rank-schedule-period-chains.py`](../../rank-schedule-period-chains.py)
 
+## [An unconditional bound for the section mask and its first extensions](../../rank-section-capacity.md)
+
+- Code · [`rank_section_capacity.py`](../../rank_section_capacity.py)
+- Tests · [`test_rank_section_capacity.py`](../../test_rank_section_capacity.py)
+
 ## [How long do the first m minus one particles agree?](../../rank-shadow.md)
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`rank_shadow.cpp`](../../rank_shadow.cpp), [`rank_shadow.py`](../../rank_shadow.py)
@@ -1124,6 +1146,11 @@
 
 - Code · [`rank_surface.py`](../../rank_surface.py)
 - Tests · [`test_rank_surface.py`](../../test_rank_surface.py)
+
+## [How many histories can be seen outside a hidden interval?](../../rank-trace-capacity.md)
+
+- Code · [`rank_trace_capacity.py`](../../rank_trace_capacity.py)
+- Tests · [`test_rank_trace_capacity.py`](../../test_rank_trace_capacity.py)
 
 ## [Carrying an isolated component past prediction errors](../../rank-transfer-components.md)
 
