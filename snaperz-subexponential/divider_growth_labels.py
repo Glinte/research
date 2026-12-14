@@ -1,9 +1,18 @@
-"""Index cycles in the nine-halves divider construction with free relay labels."""
+"""Index cycles of both long divider clocks with free relay labels."""
 
+from collections.abc import Callable
 from functools import cache
+from typing import NamedTuple
 
 from cut_time_divider_loop import retime
-from divider_growth_clock import LONG_TAIL, Parameters, certificate, long_count
+from divider_growth_clock import (
+    ALTERNATING_TAIL,
+    LONG_TAIL,
+    Parameters,
+    alternating_certificate,
+    alternating_count,
+    long_count,
+)
 from divider_order import lap, pulses, witness
 from divider_pairs import compress, expand
 from frontier_divider import advance, retreat
@@ -11,9 +20,31 @@ from frontier_divider import advance, retreat
 LOOP = tuple(map(int, "003100323"))
 
 
-@cache
-def _boundary_states():
-    return frozenset(state for state, _, _ in certificate(LONG_TAIL, 256))
+class Family(NamedTuple):
+    levels: int
+    tail: tuple
+    count: Callable
+
+    @property
+    def scale(self):
+        return 1 << self.levels
+
+    @property
+    def minimum(self):
+        return 15*self.scale+len(self.tail)
+
+    @property
+    def cost(self):
+        return self.levels+len(self.tail)
+
+    @cache
+    def boundary_states(self):
+        rows = alternating_certificate(self.tail, self.scale**2)
+        return frozenset(row[0] for row in rows)
+
+
+LONG = Family(4, LONG_TAIL, long_count)
+ALTERNATING = Family(5, ALTERNATING_TAIL, alternating_count)
 
 
 def _undo(z, bit):
@@ -26,16 +57,16 @@ def _undo(z, bit):
     return tuple(out)
 
 
-def cycles(k):
+def cycles(k, *, family=LONG):
     """Number of distinct cycles in the family after k lifts from one digit."""
-    return 3**(long_count(k).length-1-24*k)
+    return 3**(family.count(k).length-1-family.cost*k)
 
 
-def representative(k, index=0):
+def representative(k, index=0, *, family=LONG):
     """One canonical vector per family cycle, indexed from zero."""
-    if type(index) is not int or not 0 <= index < cycles(k):
+    if type(index) is not int or not 0 <= index < cycles(k, family=family):
         raise ValueError("cycle index outside the specified family")
-    return _build((2,), (0,)*k, index)
+    return _build((2,), (0,)*k, index, family)
 
 
 def _loop_at(z):
@@ -53,16 +84,16 @@ def _loop_at(z):
     return None
 
 
-def _build(z, padding, index):
+def _build(z, padding, index, family):
     for copies in padding:
         layers = []
-        for i in range(4):
+        for i in range(family.levels):
             labels = [0]
             for _ in range(1, len(z) << i):
                 index, digit = divmod(index, 3)
                 labels.append(digit)
             layers.append(labels)
-        # Move the phase correction down through the four pairings.
+        # Move the phase correction down through the pairings.
         motion = 0
         phases = []
         for labels in reversed(layers):
@@ -74,11 +105,11 @@ def _build(z, padding, index):
             z = expand(z, labels, phase)
         if copies:
             z = z[:6]+_loop_at(z)*copies+z[6:]
-        z += LONG_TAIL
+        z += family.tail
     return z
 
 
-def _decode(z, padding=None):
+def _decode(z, family, padding=None):
     z = tuple(z)
     if any(type(x) is not int or x not in range(4) for x in z):
         raise ValueError("base-four digits required")
@@ -91,13 +122,13 @@ def _decode(z, padding=None):
             template = _loop_at(z)
             if template is None or loops != template*copies:
                 return None
-        n = len(z)-len(LONG_TAIL)
-        if n <= 0 or n % 16:
+        n = len(z)-len(family.tail)
+        if n <= 0 or n % family.scale:
             return None
         z, tail = z[:n], z[n:]
         bit = int(z[-1] == 3)
         offset, scale = 0, 1
-        for _ in range(4):
+        for _ in range(family.levels):
             pair = compress(z)
             if pair is None:
                 return None
@@ -108,29 +139,31 @@ def _decode(z, padding=None):
             z = pair.digits
         for _ in range(offset % scale):
             tail = _undo(tail, bit)
-        if tail not in _boundary_states():
+        if tail not in family.boundary_states():
             return None
         k += 1
     return (k, index, z) if z else None
 
 
-def orbit(z):
+def orbit(z, *, family=LONG):
     """Return (number of lifts, cycle index) from any phase, or None."""
-    result = _decode(z)
+    result = _decode(z, family)
     return result[:2] if result is not None else None
 
 
-def plan(n):
+def plan(n, *, family=LONG):
     """Seed length and numbers of inserted loops at successive lifts."""
-    if type(n) is not int or n < 260:
-        raise ValueError("use at least 260 digits")
-    k = (((3*n+4)//49).bit_length()-1)//4
-    scale = 16**k
-    extra = 20*((scale-1)//15)
+    if type(n) is not int or n < family.minimum:
+        raise ValueError(f"use at least {family.minimum} digits")
+    q, length = family.scale, len(family.tail)
+    limit = ((q-1)*n+length)//(15*(q-1)+length)
+    k = (limit.bit_length()-1)//family.levels
+    scale = q**k
+    extra = length*((scale-1)//(q-1))
     seed = 7+((n-extra-7*scale)*pow(scale, -1, 9)) % 9
     diff = (n-extra-seed*scale)//9
-    padding = [diff >> (4*(k-1))]
-    padding.extend((diff >> (4*i)) % 16 for i in reversed(range(k-1)))
+    padding = [diff >> (family.levels*(k-1))]
+    padding.extend((diff >> (family.levels*i)) % q for i in reversed(range(k-1)))
     return seed, tuple(padding)
 
 
@@ -144,34 +177,34 @@ def _seed_lap(s):
     return lap(_seed(s))
 
 
-def padded_count(n):
-    """Length, primitive slot period and pulse count at arbitrary n >= 260."""
-    s, padding = plan(n)
+def padded_count(n, *, family=LONG):
+    """Length, primitive slot period and pulse count at n >= family.minimum."""
+    s, padding = plan(n, family=family)
     data = _seed_lap(s)
-    _, p, m = long_count(len(padding), (s, data.slots, data.pulses))
+    _, p, m = family.count(len(padding), (s, data.slots, data.pulses))
     return Parameters(n, p, m)
 
 
-def padded_cycles(n):
-    """Number of indexed cycles at arbitrary n >= 260."""
-    s, padding = plan(n)
-    return 3**(n-s-24*len(padding)-9*sum(padding))
+def padded_cycles(n, *, family=LONG):
+    """Number of indexed cycles at n >= family.minimum."""
+    s, padding = plan(n, family=family)
+    return 3**(n-s-family.cost*len(padding)-9*sum(padding))
 
 
-def padded_representative(n, index=0):
-    """Construct the indexed cycle representative at arbitrary n >= 260."""
-    if type(index) is not int or not 0 <= index < padded_cycles(n):
+def padded_representative(n, index=0, *, family=LONG):
+    """Construct the indexed cycle representative at n >= family.minimum."""
+    if type(index) is not int or not 0 <= index < padded_cycles(n, family=family):
         raise ValueError("cycle index outside the specified family")
-    s, padding = plan(n)
-    return _build(_seed(s), padding, index)
+    s, padding = plan(n, family=family)
+    return _build(_seed(s), padding, index, family)
 
 
-def padded_orbit(z):
+def padded_orbit(z, *, family=LONG):
     """Recognize any phase of the padded family and return its index or None."""
-    if len(z) < 260:
+    if len(z) < family.minimum:
         return None
-    s, padding = plan(len(z))
-    result = _decode(z, padding)
+    s, padding = plan(len(z), family=family)
+    result = _decode(z, family, padding)
     if result is None:
         return None
     _, index, y = result

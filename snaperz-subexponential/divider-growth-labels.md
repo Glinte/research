@@ -1,4 +1,14 @@
-# Many cycles with periods of order \(n^{9/2}\)
+# Many cycles with periods of order \(n^{23/5}\)
+
+At every width \(n\ge506\), the [alternating clock](divider-growth-clock.md#an-alternating-clock)
+gives at least \(3^{n-O(\log n)}\) distinct divider cycles sharing one
+primitive period of order \(n^{23/5}\) and one pulse count. The
+[code](divider_growth_labels.py) constructs and recognizes indexed
+representatives. The last section gives the [parameters for this
+family](#using-the-alternating-clock). First we detail the common
+construction for the shorter 256-tick clock.
+
+## The 256-tick family
 
 For each \(k\ge0\), put \(n=(7\cdot16^k-4)/3\). The
 [256-tick construction](divider-growth-clock.md) has a family
@@ -162,3 +172,51 @@ parameters and family size. The latter returns a number with
 Run `python3 -m unittest test_divider_growth_labels`. The tests
 compare full laps at width 36 and recognize inverse-time shifts at
 width 596, where the period is \(2^{38}\) slots.
+
+## Using the alternating clock
+
+Use five paired expansions at every stage and append the
+26-digit tail from the [alternating clock](divider-growth-clock.md#an-alternating-clock).
+The same phase compensation aligns a 1,024-tick block boundary.
+The 8,192 permitted boundary states form **one orbit** at any
+such prefix phase by the alternating lemma. The old period is
+even and its count odd. Hence the number of each kind of block
+in a lap is odd. Recognition now uses five pair compressions
+and a test against the alternating table after undoing the
+partial block. The test only needs membership, even when an idle
+block moves the tail.
+
+From one digit, after \(k\) lifts, the width is
+\(n=(57\cdot32^k-26)/31\). Five pairings on a width \(r\)
+supply \(31r-5\) free labels and the width increases by \(31r+26\).
+Thus the indexed family has exactly \(3^{n-1-31k}\) cycles with
+period \(4\cdot 2^{23k}\).
+
+For every \(n\ge506\), take \(k\ge1\) maximal with
+\(491\cdot32^k\le31n+26\). Write \(T=32^k\). Choose the unique
+\(s\in\{7,\ldots,15\}\) so that
+\[
+             D=(n-sT-26(T-1)/31)/9
+\]
+is integral. The bound defining \(k\) makes \(D\) nonnegative,
+and maximality gives \(D=O(T)\). Expand \(D\) into \(k\) base-32
+digits with an unrestricted leading digit, which is still
+bounded by a constant. These are the padding counts \(d_i\).
+The loop at position six remains available since the outer
+four pairings give the same 15-position relay prefix as before.
+
+Now a stage takes width \(r\) to \(32r+26+9d_i\). It follows that
+the final width is \(n\), the number of labels is
+\(n-s-31k-9\sum_i d_i=n-O(\log n)\), and the period is
+\(2^{s-1+23k}=\Theta(n^{23/5})\). The pulse count follows from
+the same recurrence as without padding. Each example is
+erodible at physical width \(12(n+1)\).
+
+Pass the keyword argument shown below to select this family.
+
+    from divider_growth_labels import (
+        ALTERNATING, padded_count, padded_representative, padded_orbit,
+    )
+    print(padded_count(700, family=ALTERNATING))
+    z = padded_representative(700, 37, family=ALTERNATING)
+    assert padded_orbit(z, family=ALTERNATING) == 37

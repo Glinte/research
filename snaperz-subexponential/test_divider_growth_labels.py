@@ -1,7 +1,8 @@
 import unittest
 
-from divider_growth_clock import LONG_TAIL, long_count, long_lift
+from divider_growth_clock import LONG_TAIL, alternating_count, alternating_lift, long_count, long_lift
 from divider_growth_labels import (
+    ALTERNATING,
     cycles,
     orbit,
     padded_count,
@@ -52,6 +53,52 @@ class LabelsTests(unittest.TestCase):
             representative(1, cycles(1))
         with self.assertRaises(ValueError):
             orbit((4,))
+
+    def test_alternating_labels(self):
+        opts = dict(family=ALTERNATING)
+        self.assertEqual(cycles(1, **opts), 3**26)
+        self.assertEqual(representative(1, **opts), alternating_lift((2,)))
+        for k in (1, 2):
+            index = cycles(k, **opts)-1
+            z = representative(k, index, **opts)
+            self.assertEqual(orbit(z, **opts), (k, index))
+            if k == 1:
+                data = lap(z)
+                self.assertEqual((len(z), data.slots, data.pulses), alternating_count(k))
+            for _ in range(1025):
+                z = retreat(z)
+            self.assertEqual(orbit(z, **opts), (k, index))
+        # At a block boundary this tail is moved by the first idle block.
+        x = representative(1, **opts)
+        t = tuple(map(int, "30310022200201223303032102"))
+        z = x[:32]+t
+        self.assertEqual(orbit(z, **opts), (1, 0))
+        for _ in range(1024):
+            z = retreat(z)
+        self.assertNotEqual(z[32:], t)
+        self.assertEqual(orbit(z, **opts), (1, 0))
+
+    def test_alternating_padding(self):
+        opts = dict(family=ALTERNATING)
+        with self.assertRaises(ValueError):
+            plan(505, **opts)
+        for n in (*range(506, 20000), 10**120):
+            s, padding = plan(n, **opts)
+            self.assertIn(s, range(7, 16))
+            self.assertTrue(all(0 <= d < 32 for d in padding[1:]))
+            r = s
+            for d in padding:
+                r = 32*r+26+9*d
+            self.assertEqual(r, n)
+            _, p, m = padded_count(n, **opts)
+            self.assertEqual(p, 1 << (s-1+23*len(padding)))
+            self.assertEqual(m % 2, 1)
+        for n in (506, 507, 514, 700, 16218, 16370):
+            index = padded_cycles(n, **opts)//2
+            z = padded_representative(n, index, **opts)
+            self.assertEqual(len(z), n)
+            self.assertEqual(padded_orbit(advance(z), **opts), index)
+            self.assertEqual(padded_orbit(retreat(z), **opts), index)
 
     def test_padding_plan(self):
         for n in (*range(260, 10000), 10**50, 2**510+137):
