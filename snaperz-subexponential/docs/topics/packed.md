@@ -196,6 +196,11 @@
 - Audit · [`canonical69_shared_wait_audit.py`](../../canonical69_shared_wait_audit.py)
 - Data · [`canonical69-shared-wait.json`](../../results/canonical69-shared-wait.json)
 
+## [Separate binary histories by action and pile size](../../carry-return-actions.md)
+
+- Code · [`carry_return_actions.py`](../../carry_return_actions.py)
+- Tests · [`test_carry_return_actions.py`](../../test_carry_return_actions.py)
+
 ## [Isolated site activations give exactly the rank endpoints](../../carry-return-activation.md)
 
 - Code · [`carry_return_activation.py`](../../carry_return_activation.py)
@@ -235,6 +240,11 @@
 
 - Code · [`carry_return_layers.cpp`](../../carry_return_layers.cpp)
 - Tests · [`carry_return_layers_test.py`](../../carry_return_layers_test.py)
+
+## [Testing a sum of separately compressed words](../../carry-return-linear.md)
+
+- Code · [`carry_return_linear.py`](../../carry_return_linear.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_linear.py`](../../test_carry_return_linear.py)
 
 ## [Matching and sparse row reduction for phase determinants](../../carry-return-minors.md)
 

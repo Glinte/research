@@ -257,6 +257,27 @@ the integer line, the entropy of b sites through h inverse sweeps
 is O(b + exp(O(sqrt(log(h+2))))) bits. This average over initial
 rows gives no bound on the complexity of the specific packed lap.
 
+## Counting on one path with short moves
+
+The [first-release test](terminal-release.md) reads a deletion record
+until zeros first outnumber ones. The preceding balanced word gives
+the first maximum length of the last prime and the state when it
+shrinks. At residual width seven only 220 of 429 Catalan words are
+possible, even allowing arbitrary larger sources.
+
+The [turn counter](terminal-turns.md) treats each later change from
+growth to shrinkage as another vertex. Two involutions join these
+vertices into a graph. Starting from the packed vertex, sum the
+weights on its component to get both counts.
+
+    from terminal_component import packed
+    print(packed(16))
+    # period 466, two visits and 44 vertices
+
+Each move needs O(n²) coordinate work, including any smaller return
+it uses. The period weight is between one and 3n−4. Consequently
+enumerating individual vertices still needs at least p/(3n−4) steps.
+
 ## Running the exact counters
 
 From this directory use

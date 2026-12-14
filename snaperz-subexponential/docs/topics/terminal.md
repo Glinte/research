@@ -99,6 +99,11 @@
 
 ## [Packed projections forced by a strict passage](../../terminal-projection-passages.md)
 
+## [The first decrease of the last prime](../../terminal-release.md)
+
+- Code · [`terminal_release.py`](../../terminal_release.py)
+- Tests · [`test_terminal_release.py`](../../test_terminal_release.py)
+
 ## [A sharp terminal-pattern bound and finite erodible extension chains](../../terminal-three-barrier.md)
 
 - Code · [`terminal_three_barrier.py`](../../terminal_three_barrier.py)
@@ -125,6 +130,11 @@
 - Tests · [`test_terminal_three_windows.py`](../../test_terminal_three_windows.py)
 - Audit · [`terminal_three_windows_audit.py`](../../terminal_three_windows_audit.py)
 - Data · [`terminal-three-windows.json`](../../results/terminal-three-windows.json)
+
+## [Counting on a path of short terminal moves](../../terminal-turns.md)
+
+- Code · [`terminal_component.py`](../../terminal_component.py), [`terminal_turns.py`](../../terminal_turns.py)
+- Tests · [`test_terminal_component.py`](../../test_terminal_component.py), [`test_terminal_turns.py`](../../test_terminal_turns.py)
 
 ## [All-width terminal-window counts from a finite inverse light cone](../../terminal-window-counts.md)
 
