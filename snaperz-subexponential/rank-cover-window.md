@@ -127,6 +127,27 @@ cut. No row repeats within the charge either, since a
 repeat would keep the cut free forever. Thus each width and
 cut costs at most \(C\alpha^w/(h+1)\). Sum over both.
 
+There is a useful exact accounting at each width. Take **all**
+isolated orbits in the class. Let \(S_w\) count rows on which
+all cuts eventually meet, the [stopped basin](mass-kernel-launch.md).
+For each possible endpoint y write \(l_y,r_y\) for the shortest
+and longest witness durations in outputs. Then
+\[
+        \sum_y (r_y-l_y+1)=S_w,\qquad
+        \sum_y (r_y-1)\le(w-1)S_w.                           \tag{5a}
+\]
+Indeed, extending a witness backwards preserves coverage, and
+once the outputs strictly before y cover all cuts the witness
+can never again be first. Thus all intermediate durations occur.
+Each duration fixes a unique starting output by reversibility,
+and each starting output with eventual coverage has one first
+endpoint. This proves the identity. For the inequality use the
+longest witness at each y and charge all its earlier outputs as
+above. These outputs all lie on orbits with eventual coverage.
+On the packed lap the same argument with nested ranges gives
+\(\sum_y(r_y-1)\le n(n-1)p\) for the longest **packed** witnesses,
+pooling all widths. These bounds pay for all durations at once.
+
 ## Locating the window
 
 Write \(v=\log n\) and set
@@ -182,3 +203,8 @@ in (1) gives at most
 \(\alpha^n\exp(-n^{1-\sqrt{c/a}-o(1)})\) short endpoints.
 None of these bounds forces subexponential work when the
 period has exponential growth.
+
+The [duration checks](test_rank_cover_window.py) enumerate the
+isolated starts through width nine and verify (5a), including
+the sector and disjointness conditions. They test the nested
+range charge on packed laps through width 18.
