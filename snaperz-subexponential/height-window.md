@@ -12,9 +12,11 @@ later. In particular successive doublings are separated by at least
 64 levels from then on. This strengthens the [34-level bound](clock-lift-doublings.md)
 and delays even the first opportunity for a split.
 
-[Section 5](#5-counting-every-cyclic-word) bounds the **total**
-number of cyclic words on all branches by O(2^(t/45)). It uses
-simultaneous tests at successive saturations and across siblings.
+[Section 6](#6-using-the-same-gap-bound-for-all-branches-together)
+bounds the **total** number of cyclic words on all branches by
+2^(t/64+o(t)). It uses the exchange test of Section 3 together
+with stationary entropy. [Section 5](#5-counting-every-cyclic-word)
+gives the earlier O(2^(t/45)) bound by finite gap exclusions.
 
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
@@ -353,3 +355,149 @@ Reproduce the [joint tests](mass_kernel_saturation.py) and the
 
     python3 mass_kernel_saturation.py
     python3 -m unittest mass_kernel_saturation_test
+
+## 6. Using the same gap bound for all branches together
+
+Let N_t count all cyclic words as in Section 5.
+
+**Theorem.** In base two,
+
+    λ = limsup_(t→∞) (log N_t)/t ≤ 1/64.
+
+Thus for every ε>0 one can construct the complete singleton
+cycle tree through depth t in O_ε(2^((1/64+ε)t)) bit work,
+including explicit words if desired. This follows by the same
+level costs as in Section 5, allowing polynomial factors in t.
+The result leaves open whether λ=0.
+
+More generally, if λ>0, the
+[stationary law of the height rows](height-rows.md#5-a-stationary-law-forced-by-exponential-growth)
+exists with mean marker gap at most 1/λ, even if the number of
+doublings on every individual branch is sublinear. Its markers
+are the independent choices in the limiting law. A finite
+branch can contribute through both splits and doublings.
+
+### Weighing all choices
+
+Choose a uniform cyclic t-bit word. By the
+[height conjugacy](height-queue.md) this gives a uniform cyclic
+T state through level t, with phase distinguished. Write its
+whole periodic trajectories as X_i(s) at levels 0 through t.
+At each level i≥2 mark i if the height column just below it
+is saturated. Let b_t be the mean number of marks. Write L_i
+for all trajectories strictly below i.
+
+The complete trajectories have entropy log N_t. The first
+positive level needs at most one bit. Each further trajectory
+is determined by L_i and its bit X_i(0) at a mark, and just
+by L_i elsewhere. This is the cyclic lift rule. The marks
+themselves are determined from L_i. Hence
+
+    log N_t − 1 ≤ sum_(i=2)^t Pr(i marked)
+                       H(X_i(0) | L_i, i marked) ≤ b_t.       (1)
+
+Suppose λ>0. Pass to a sequence with (log N_t)/t tending
+to λ and b_t/t tending to b≥λ. Sample **uniform pairs**
+of a cyclic state and one of its marks. Recenter at that mark,
+giving it index zero. The laws are phase stationary since the
+mark set is constant over a cycle. The right side of the
+first inequality of (1) divided by b_t is the conditional
+entropy of the bit at the center given its earlier trajectories
+and its original index.
+
+Take a limit as in the
+[stationary construction](height-rows.md#construction). For
+clarity, at most 2r/b_t of the pairs lie within r marks of an
+end. Each particular gap measured from the center has expected
+length at most t/b_t+o(1), since summing over centers uses
+each available gap at most once. Thus all fixed gap windows
+are tight, and so are the heights by bounded growth above a
+binary column. The limit ν is invariant under moving to the
+next mark, with mean gap g≤1/b. Every displayed mark is a
+binary lift of a saturation. Extra saturations in the limit
+cause no problem.
+
+The central bit has conditional entropy at least λ/b given
+all strictly lower trajectories in ν. Indeed first retain
+just a finite window of these trajectories as conditioning,
+forgetting the original index. This can only increase the
+conditional entropy in (1). The bound passes to the limit
+for the finite window, since the bit is binary and one can
+truncate the conditioning alphabet at arbitrarily small
+probability cost. Then increase the windows.
+
+### Intrinsic markers
+
+Take the law stationary under single level shifts by averaging
+the g-normalized sum over the gap following the center, as in
+[Section 12 of the height rows](height-rows.md#12-detecting-the-independent-choices-from-the-height-law).
+Forget the marks. Use U_i equal to the lift bit at level i
+if the preceding column is saturated, and zero otherwise.
+In this unmarked law,
+
+    H(U_0 | L_0) ≥ λ/(bg) ≥ λ.
+
+Indeed further supplying whether zero was an original mark
+can only decrease this entropy. With probability 1/g it was,
+and on that event the law is ν before forgetting the marks.
+
+The proof of Section 12 applies here. Its equality of the
+two zero-entropy factors uses just the two local reconstructions
+and stationarity. Its classification of conditional probabilities
+uses only that equality and the flip rule. In particular neither
+requires fairness at the supplied marks. Let P be the common
+zero-entropy factor and call i an **intrinsic marker** if the
+level below it is saturated and the conditional bit given L_i
+is fair. Every other contribution to H(U_i | L_i) vanishes,
+so the probability q of an intrinsic marker is at least λ.
+The bit remains fair given both P and L_i. The locations of
+all intrinsic markers and all saturations belong to P.
+
+### A short gap would reveal the bit
+
+Suppose with positive probability there is an intrinsic marker
+at zero and another saturation 2h levels above its underlying
+saturation, with 1≤h≤31. The parity rule excludes odd distances
+even for additional saturations in the limit. A saturated column
+has a rise out of zero, giving a flat step of its predecessor,
+which is impossible on the levels of alternating phase parity.
+Condition also on an orientation of phase parity, taking odd
+phases as in Section 1. These events are invariant under two
+phase steps, hence belong to P.
+
+Read the paired bits y of marker zero. Their conditional law
+given P and L_0 is unchanged by complementing **all** of y,
+since the bit at one phase fixes the column using the lower
+trajectory. The word y lies on a doubly infinite walk in the
+Section 3 graph at h. Indeed the height strip gives such a walk
+before reductions, and every reduction preserves an existing
+walk. Consequently the complement lies on a walk there too,
+almost surely.
+
+Use the subset construction of Section 3 on both words. At
+each position take the intersection of the possible vertex
+sets over longer and longer pasts. They stabilize at that
+position by finiteness. This gives a **canonical** product walk,
+equivariant under shifts and with the two coordinates exchanged
+on complementing y. Its law is stationary under paired phase
+shifts. Almost surely it stays in one strongly connected
+component, since a walk can change components only finitely
+many times and the law is stationary.
+
+The identity of this component is therefore invariant under
+two phase steps, so is known in P. Conditional complement
+symmetry forces the exchanged walk to belong to that very
+component. The finite result of Section 3 now makes y periodic,
+with period bounded by the table there. The bit at the origin
+on the stated event, extended by zero off the event, would then
+have zero phase entropy. It would belong to P, contradicting
+its conditional fairness. This rules out the short gap.
+
+Thus intrinsic markers are spaced at least 64 levels apart.
+Stationarity gives λ≤q≤1/64. Finally condition on an intrinsic
+marker at the origin. Recentering at the next such marker
+preserves this law by counting each marker once. The mean gap
+is at most 1/q, since the consecutive intervals are disjoint.
+The bit at each marker is still fair given the entire gap
+sequence and lower trajectories, by the conditional statement
+with P. This proves the claimed stationary construction.
