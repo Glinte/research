@@ -268,6 +268,20 @@
 - Code · [`rank_contour.py`](../../rank_contour.py)
 - Tests · [`test_rank_contour.py`](../../test_rank_contour.py)
 
+## [Propagating factor bounds from the head](../../rank-factor-transfer.md)
+
+- Code · [`rank_factor_transfer.cpp`](../../rank_factor_transfer.cpp)
+- Tests · [`rank_factor_transfer_tests.py`](../../rank_factor_transfer_tests.py)
+
+## [Bounding histories from a cut in either direction](../../rank-follower.md)
+
+- Code · [`rank_follower.py`](../../rank_follower.py), [`rank_follower_census.py`](../../rank_follower_census.py)
+- Tests · [`rank_follower_tests.py`](../../rank_follower_tests.py)
+
+## [One split bit on a chain of peaks at different heights](../../rank-follower-chain.md)
+
+- Tests · [`rank_follower_chain_tests.py`](../../rank_follower_chain_tests.py)
+
 ## [The individual particle moves form a median graph](../../rank-geometry.md)
 
 - Code · [`rank_geometry.py`](../../rank_geometry.py)
@@ -287,6 +301,16 @@
 
 - Code · [`rank_surface.py`](../../rank_surface.py)
 - Tests · [`test_rank_surface.py`](../../test_rank_surface.py)
+
+## [Repetition from ordered site updates on either side of a moving wall](../../rank-wall.md)
+
+- Code · [`rank_wall.py`](../../rank_wall.py)
+- Tests · [`rank_wall_tests.py`](../../rank_wall_tests.py)
+
+## [Adaptive support queries beside an arbitrary moving wall](../../rank-wall-support.md)
+
+- Code · [`rank_wall_support.py`](../../rank_wall_support.py)
+- Tests · [`rank_wall_support_tests.py`](../../rank_wall_support_tests.py)
 
 ## [A Fredkin sweep and an idle-layer clock](../../facilitated-sweep.md)
 

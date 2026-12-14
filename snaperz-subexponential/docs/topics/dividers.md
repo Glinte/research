@@ -131,6 +131,11 @@
 - Code · [`local_history_words.py`](../../local_history_words.py), [`support_mirror.py`](../../support_mirror.py), [`support_pairs.py`](../../support_pairs.py)
 - Tests · [`test_support_mirror.py`](../../test_support_mirror.py)
 
+## [Reading two transfer marks on a repeated support pattern](../../support-repeat.md)
+
+- Code · [`repeat_scale.h`](../../repeat_scale.h), [`support_pairs.py`](../../support_pairs.py), [`support_repeat.cpp`](../../support_repeat.cpp)
+- Tests · [`test_support_repeat.py`](../../test_support_repeat.py)
+
 ## [The exact support horizon and its unique long ambiguity](../../support-wave.md)
 
 - Code · [`support_wave.py`](../../support_wave.py)

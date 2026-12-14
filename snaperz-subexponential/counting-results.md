@@ -42,6 +42,13 @@ at n=69 the head's maximum ratio is about 153. At site 26 it exceeds
 9206. The rank bound below implies the site bound, and the converse
 on packed laps is unknown.
 
+The [transfer from the head](rank-factor-transfer.md) passes a
+factor bound to the next site with coefficient one. It charges
+for prediction errors at intervals where the left site is empty
+and the current site occupied, plus the factor ratio inside long
+intervals. Charging every long interval separately would already
+require a bound on the period itself.
+
 The [height clock counter](level-history.md) gives another way to
 bound construction. Each site keeps the support of itself and its
 right neighbor at every tick. At height b it records four bits only
@@ -67,6 +74,14 @@ uses separate binary words, with the growth bound still open. One
 useful [addition theorem](additive-history.md) lets three separately
 compressed integer words satisfying A+B=C be combined and checked
 in polynomial time. Independent words need not combine cheaply.
+
+The [support pair bound](support-repeat.md) costs **poly(n,D,K)**
+where D measures separate adjacent support pairs and K counts
+pieces of a repeated run pattern. On each piece one neighbor's
+records and at most one boundary bit must determine both transfer
+marks by a fixed rule per phase. Runs lasting at most three ticks
+always have a common backward rule. All 51 measured widths had
+K at most two. The growth of both D and K remains open.
 
 The [pattern counter](carry-return-patterns.md) uses one binary
 indicator per observed pattern and position in the Fredkin sweep.
@@ -210,6 +225,13 @@ across 192,086 groups. The work bound charges for the groups as well.
 The [periodic context variant](rank-peak-context.md) can remember
 the last few departures from a repeating pattern across a long run.
 
+One can also [start at a chosen rank](rank-follower.md) and
+transfer factor bounds in either direction. A single split bit
+suffices on certain [chains of two-tick peaks](rank-follower-chain.md)
+even with varying heights. The general cost still includes the
+factor ratio at the chosen rank and the errors and long intervals
+needed for both directions.
+
 The [position counter](rank-separation.md) eliminates the peak bit
 histories. It costs **poly(n,W,L)**, with W the largest substring
 ratio of adjacent position paths, or just individual even ranks
@@ -230,6 +252,9 @@ end and require either mark to have period qd for some q at most H.
 The same 51 widths give H at most two. A reversible sweep argument
 shows that sublinearly many variable ranks on a suitable section
 of each long repetition would suffice for subexponential H.
+Two further sufficient conditions on either side of the repeated
+rank use [order of the site updates](rank-wall.md) and the
+mean prediction error on [adaptive support queries](rank-wall-support.md).
 
 The [forbidden shift counter](rank-shifts.md) instead computes
 which offsets of two compressed words would place both marks at
