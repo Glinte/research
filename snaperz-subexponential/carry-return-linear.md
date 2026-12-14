@@ -9,6 +9,7 @@ rules for word \(i\). There is a deterministic algorithm finding
 \]
 
 or returning \(L\) for an empty set. It also works modulo two.
+The [general modulus extension](#arbitrary-integer-modulus-without-factoring) below handles any integer modulus.
 The bit cost is bounded by
 
 \[
@@ -126,6 +127,74 @@ pulse example with a late error, random literal comparisons and
 a minor of different ranks over the two fields.
 
     python3 -m unittest test_carry_return_linear
+
+## Arbitrary integer modulus without factoring
+
+The same `first_nonzero` routine with `modulus=M` works for any M≥2,
+including prime powers and products of unknown primes. Write
+A=floor(log₂ M). Replace the initial factor \(r^{O(r)}\) in the work
+bound by \((r A)^{O(r)}\). In particular the cost remains polynomial
+for bounded r and M given in binary. There are two issues with using
+the field argument directly. A nonzero determinant may be a zero
+divisor modulo M, and a polynomial with some unit coefficient need
+not have a unit **leading** coefficient.
+
+Use the same dyadic scan with bin width \(w=\lceil k/(rA)\rceil\).
+Within each group maintain a partition of the modulus into pairwise
+coprime integer factors, initially just M. Each factor B has a square
+r-row matrix, initially \(M I\). These artificial rows are valid on
+all positions modulo B. Every other row comes from an earlier window
+in the group. For the determinant D of the matrix write c(D) for the
+nonnegative gcd of its integer coefficients, with c(0)=0. Maintain
+D nonzero over the integers.
+
+For a new row v try each factor and each replacement of an old row j
+by v. Let \(D_j\) be the resulting determinant. A prime q has strictly
+lower valuation in \(c(D_j)\) than in c(D) precisely if it divides
+
+\[
+        R=c(D)/\gcd(c(D),c(D_j)).
+\]
+
+For each candidate compute
+\(B'=\gcd(B,R^{\operatorname{bitlength}(B)})\) by modular powering.
+This takes the full prime powers from B at which the valuation drops.
+If \(B'>1\), assign the replacement matrix to \(B'\) and keep the old
+one for \(B/B'\) if the latter exceeds one. Stop testing and descend.
+The successful replacement necessarily has nonzero determinant.
+
+For the proof only, assign every prime q dividing M the valuation of
+its current matrix content. The sum of these valuations starts at
+\(r\sum_{q\mid M}\nu_q(M)\le rA\), never increases and drops on every
+descent. There are at most A factors and at most rA descents per
+group. Everything computed here uses just integer arithmetic, with
+\(O(r(\log(r+1)+\log M))\) bits per determinant coefficient. Removing
+artificial rows and their columns only introduces an extra power of
+M. There are at most \(2(3rA+1)^r\prod_i g_i\) groups per scale.
+
+If no replacement succeeds, fix \(q^e\) exactly dividing M and take
+the matrix for the factor containing this prime. All the polynomials
+\(D,D_1,\ldots,D_r\) are divisible coefficientwise by
+\(q^{\nu_q(c(D))}\). Divide the integer Cramer identity by this power.
+The resulting denominator has a coefficient prime to q, and all
+polynomials have degree at most \(d=r(w-1)\), with \(e d<k\).
+
+Let h be the greatest exponent of a denominator coefficient prime to
+q. For \(s=1,\ldots,e\) show the new sum vanishes modulo \(q^s\) on
+
+\[
+                 0\le t < k + (e-s)d.
+\]
+
+In each pass proceed from left to right, applying the divided identity
+at \(t-h\). All referenced shifts lie in the enlarged window since
+\(-d\le t-h\) and \(t-h+d< k+ed<2k\). The earlier rows vanish there
+modulo \(q^e\). Terms below h use either the previously verified
+prefix or the current pass. Terms above h have a factor q, and their
+arguments are in the preceding pass's range, with modulus one for the
+initial pass. This leaves a unit times the desired value modulo
+\(q^s\). The last pass certifies the whole candidate interval. Apply
+this argument for each prime power to obtain the certificate modulo M.
 
 ## A rank bound independent of the number of inputs
 
