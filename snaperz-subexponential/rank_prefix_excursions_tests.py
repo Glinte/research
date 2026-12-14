@@ -59,6 +59,14 @@ class ExcursionTests(unittest.TestCase):
                 self.assertLessEqual(counts(lap, k)[3], k*total)
         self.assertGreater(nested, 0)
 
+    def test_long_covers(self):
+        for n in range(2, 19):
+            lap = Lap(n)
+            for u in (2, 4, 8, 16, 32):
+                total = sum(measure(lap, m, u).covers for m in range(2, n+1))
+                for k in (u, u+1, 2*u):
+                    self.assertLessEqual(counts(lap, k)[3], k*total+k-1)
+
     def test_autonomous_maximum(self):
         for m in range(2, 10):
             for x in states(m):

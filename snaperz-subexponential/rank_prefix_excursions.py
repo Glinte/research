@@ -44,7 +44,9 @@ def intervals(lap, m, origins):
         yield a, b
 
 
-def measure(lap, m):
+def measure(lap, m, minimum_length=1):
+    if minimum_length < 1:
+        raise ValueError('need a positive minimum cover length')
     raw = 0
     origins = {}
     for a, b in active(lap, m):
@@ -55,6 +57,7 @@ def measure(lap, m):
     for a, b in intervals(lap, m, origins):
         maximal += 1
         union = count = 0
+        first = a
         # The previous minimum last-contact time. When it increases,
         # exactly one new endpoint appears on this walk.
         minimum = a-1
@@ -62,7 +65,8 @@ def measure(lap, m):
         for t in range(a, b):
             mask = lap.masks[t-1] & needed
             union |= mask
-            if union == needed:
+            if union == needed and t-first+1 >= minimum_length:
+                first = t+1
                 union = 0
                 count += 1
             while mask:
@@ -78,17 +82,22 @@ def measure(lap, m):
     return Counts(raw, len(origins), maximal, covers, largest, endpoints)
 
 
-def census(n):
+def census(n, minimum_length=1):
     lap = Lap(n)
-    table = [measure(lap, m) for m in range(2, n+1)]
+    table = [measure(lap, m, minimum_length) for m in range(2, n+1)]
     return len(lap.rows), [max(col) if field == 'largest' else sum(col)
                            for field, col in zip(Counts._fields, zip(*table))]
 
 
 if __name__ == '__main__':
-    import sys
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('widths', type=int, nargs='+')
+    parser.add_argument('--minimum', type=int, default=1)
+    args = parser.parse_args()
 
     print('n period', *Counts._fields)
-    for n in map(int, sys.argv[1:]):
-        p, totals = census(n)
+    for n in args.widths:
+        p, totals = census(n, args.minimum)
         print(n, p, *totals, flush=True)

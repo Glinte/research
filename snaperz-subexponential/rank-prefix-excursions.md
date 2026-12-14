@@ -99,6 +99,32 @@ disjointness in projected rows identifies the greedy cover, and the
 position of this row inside it identifies r. Thus each m costs at most
 \(C_0(4k)/k\) covers.
 
+## Ignoring short covers in the period bound
+
+For an integer \(U\ge1\), run the same greedy rule, now waiting
+until at least U outputs have accumulated since the last reset
+**and** all internal contacts have occurred. Let \(G(U)\) be the
+new total. Keep the same lists. A list shorter than U contributes
+zero, and one of length L contributes at most
+\(\lfloor L/U\rfloor\) regardless of its short covers.
+
+The packing and hitting arguments apply verbatim to covers of length
+at least U within the lists. There are at most \(k-1\) starts of a
+k-window crossing the seam between the last and first output. Hence
+\[
+  C_0(k)\le k G(U)+k-1\quad(k\ge U),\qquad
+  G(U)\le (n-1)\sum_{k=U,2U,4U,\ldots\le p} C_0(4k)/k .
+\]
+The shift proof only uses disjointness and coverage. It still works
+when the last necessary contact preceded the mark.
+
+In particular the [period bound](rank-prefix-duration.md) at
+threshold U allows \(P=1+G(U)\). This avoids a cost proportional
+to U in the base raised to \(\lceil n/d\rceil\). Only the covers
+column and its per-list maximum change with the scanner's
+`--minimum` option. For example at \(U=32\) the totals at widths
+19, 25, 31 and 35 are 17, 35, 684 and 1090.
+
 ## Restrictions on the autonomous cycles
 
 For a proper retained list let R be the largest last-particle site on
