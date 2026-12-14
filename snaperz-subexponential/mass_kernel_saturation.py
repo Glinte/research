@@ -97,7 +97,7 @@ class Readings:
                     masks[w] |= 1 << i
             self.directions.append((words, masks))
 
-    def product(self, other, opposite=False):
+    def indexed_product(self, other, opposite=False):
         """Filter vertices by their finite pasts and futures, retaining transient paths."""
         if self.length != other.length:
             raise ValueError("use equal window lengths")
@@ -115,9 +115,13 @@ class Readings:
                 j = (candidates & -candidates).bit_length()-1
                 pairs[i, j] = len(pairs)
                 candidates &= candidates-1
-        return Graph(tuple(x.label[i] for i, j in pairs), tuple(
+        graph = Graph(tuple(x.label[i] for i, j in pairs), tuple(
             tuple(pairs[a, b] for a in x.edges[i] for b in y.edges[j] if (a, b) in pairs)
             for i, j in pairs))
+        return graph, pairs
+
+    def product(self, other, opposite=False):
+        return self.indexed_product(other, opposite)[0]
 
     def intersect(self, other, opposite=False):
         return reduce_graph(self.product(other, opposite))
