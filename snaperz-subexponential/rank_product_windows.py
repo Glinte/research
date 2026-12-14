@@ -73,8 +73,13 @@ class WindowProduct(ProductSum):
                 # Search both sides of each earlier split at this size
                 # and the preceding k-1 starts of the current block.
                 # No assumption about subintervals of certified leaves.
-                ends = charged[k]
-                source = self._earlier(words, pieces, [e for e in (*ends, u) if e], k)
+                starts = charged[k]
+                # _earlier searches [end-k+1,end). The extra end v+1
+                # includes v itself, missed by the two flanking searches.
+                ends = [e for v in starts for e in (v, v + 1, v + k) if e]
+                if u:
+                    ends.append(u)
+                source = self._earlier(words, pieces, ends, k)
                 if source is not None:
                     if not self._copy_matches(words, pieces, source, k):
                         return False
@@ -99,9 +104,9 @@ class WindowProduct(ProductSum):
                 if answer:
                     self.aligned += 1
                     continue
-                if len(ends) // 2 >= 1 + 2 * self.scale:
+                if len(starts) >= 1 + 2 * self.scale:
                     return None
-                ends.extend((u, u + k))
+                starts.append(u)
                 self.splits += 1
             pending.append((u + k // 2, k // 2))
             pending.append((u, k // 2))

@@ -170,9 +170,11 @@ perform the following tests in order.
 1. For each earlier **charged split** at v of the same
    size, search for the current pair of operand words
    at starts from \(v-k+1\) through \(v+k-1\), clipped
-   at zero. Use [two short searches](local_history_words.py)
-   per operand, one ending at \(v-1\) and one on
-   \([v,v+k)\). In each search intersect the two
+   at zero. Use [short searches](local_history_words.py)
+   of at most k starts each. For \(k>1\) the implementation
+   takes the \(k-1\) starts before each of v, \(v+1\)
+   and \(v+k\). The middle search covers v itself.
+   In each search intersect the two
    progressions of matching starts. Also search the
    \(k-1\) starts immediately before u, clipping at zero.
 2. On finding any match, compare the two sums \(D+C\)

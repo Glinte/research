@@ -78,6 +78,16 @@ class ProductWindowTests(unittest.TestCase):
         bad = w.join(w.slice(c, 0, w.size[c] - 1), w.letter(4))
         self.assertFalse(check.certify(x, y, d, bad))
 
+    def test_exact_split_start(self):
+        w = Words()
+        a = [i.bit_count() % 2 for i in range(128)]
+        x = w.build(a * 2)
+        y = w.build([1 - i for i in a] * 2)
+        z = repeat(w, w.letter(0), 256)
+        check = WindowProduct(w, 1)
+        self.assertTrue(check.certify(x, y, z, z))
+        self.assertEqual((check.splits, check.copies), (2, 1))
+
     def test_odd_modulus(self):
         w = Words()
         a = [i.bit_count() % 2 for i in range(1024)]
