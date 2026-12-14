@@ -29,12 +29,11 @@ letters even if they are large.
 **Result.** The seven tapes described below for a split version
 of the [edge counter](idle-history.md#hiding-every-11-pair) have
 binary concatenation grammars of size polynomial in n and D.
-The [split counter](rank-single-reflect-even.py) thus finds the
+The [split counter](rank-single-reflect-even.md) thus finds the
 period, midpoint bit and physical pulse count from n alone in
 \(\operatorname{poly}(n,D)\) bit work.
-They need no extra gain, mass or timing observations in the
-growth condition. In particular a long episode may contain many
-C runs whose lengths never enter either episode word.
+A long episode may contain many C runs whose lengths never
+enter either episode word.
 
 There is also a [single marked mask](#one-bit-on-the-collision-mask)
 criterion using the original edge counter. Neither result proves
@@ -250,11 +249,45 @@ arguments bound true histories only. The counter discovers its
 own predictions and checks them without the marks or the length
 of the lap in advance.
 
+## Moving positive marks to alternating edges
+
+The [split verifier](rank-single-reflect-even.md) gives extra
+freedom in the last criterion. Keep the singleton marks on C.
+Independently at each receiving site choose whether to place
+**all** its marks for \(I=0,\ a>0\) on C or on B, still at
+the start of B. The same polynomial bound holds for the new
+individual words. For example, one can put every positive mark
+on even-indexed edges, leaving only singleton marks on odd ones.
+
+One bit still suffices even where adjacent sites choose the same
+edge. A marked zero is a singleton. A marked one at the start
+of a run comes from a site using this edge as B. Any other marked
+one comes from a site using the edge as C, since \(a>0,\ I=0\)
+gives at least one earlier C hit in the same run. Thus each kind
+can be read by a one-tick lookback.
+
+At every receiving site, singleton marks and C give \((z,e,u)\).
+For a site choosing C, the preceding additions already gave
+\((a,I)\) by retaining I in \(p+c=a\). For a site choosing B,
+that marked word gives \((R,I)\). Indeed \(a>0\) exactly when b
+is even. Among those runs an unmarked start is equivalent to
+\(I=1\), and odd b forces \(I=0\). In the difference identity
+\[
+             R_i-R_{\bar i}=z_i-z_{i+1}
+\]
+retain I as a high digit on the first R and on the right-hand
+side, using \((z,e,u)\). Accumulating the differences as before
+gives \((R,z,I)\) and thus \((a,I)\). These are precisely the
+two episode words of the split criterion. In the B choice the
+singleton marks can also be dropped if the separate word
+\((z,e,u)\) is bounded directly.
+
 ## Checks
 
 The [checker](rank-single-even-check.py) decodes the event and
 timing lists from each marked C, checks the reflected episode
-statistics and separately reconstructs the events from
+statistics, separates marks from both neighboring sites on one
+edge and independently reconstructs the events from
 \((z,e,u)\). All comparisons pass on even packed laps through
 width 36. At 36 the second kind of mark occurs 7,108 times.
 There are 30,671 episodes with one nonfinal discharge and 14,792

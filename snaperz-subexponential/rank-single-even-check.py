@@ -81,11 +81,19 @@ def check(n):
     rows, data = trace(n)
     size = len(rows)
     count = [0]*5
+    previous_mark = bytearray(size)
     for j in range(1, n):
         s = bytearray(row[j] > 0 for row in rows)
         b = bytearray(row[j-1]*row[j] > 0 for row in rows)
         c = bytearray(j+1 < n and row[j]*row[j+1] > 0 for row in rows)
         mark = marks(s, b, c)
+        # Test superposition even when both neighbors mark the same edge.
+        starts = bytearray(hit and hit_c for hit, hit_c in zip(mark, c))
+        joint = bytearray(x or y for x, y in zip(previous_mark, starts))
+        observed = bytearray(v and b[t] and not b[t-1] for t, v in enumerate(joint))
+        assert observed == starts
+        assert bytearray(v and not w for v, w in zip(joint, observed)) == previous_mark
+        previous_mark = mark
         events, timings = decode(j, c, mark)
         actual = [v for v in data[j, 0] if not (v.occupied and v.right)]
         assert events == actual and timings == data[j, 1], (n, j)
@@ -101,6 +109,7 @@ def check(n):
             assert m % 2 == 1 and (not a or a % 2 == 1)
             assert (m > 1) == (d > 1) == bool(e or u) == bool(c[stop-2])
             assert (j+start) % 2 == 0
+            assert bool(e) == (d % 2 == 0 and not observed[h])
             assert c[start+1:stop:2] == bytes([1])*(m//2)
             episode.append((start-previous-1, e, u, a, d, rows[start][j]))
             previous = stop-1
