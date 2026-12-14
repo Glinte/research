@@ -339,15 +339,11 @@ mass is less than the half-length for large n.
 
 Take a packed interval I with at least \(2^{\epsilon n}\)
 rows without a repeated phase, for fixed \(\epsilon>0\).
-Choose constants
+Choose any \(K=K(n)\to\infty\) with \(K\le n\) and
+constants \(0<\lambda<1,\ 0<c<1-\lambda\). Set
 \[
- 0<\alpha\le1,\quad 1-\alpha<\beta<1,\quad
- 0<c<\alpha+\beta-1 .
-\]
-Set
-\[
- K=\lceil n^\alpha\rceil,\quad H=\lceil n^\beta\rceil,\quad
- b=\left\lfloor c\,\frac{\log n}{\log\log n}\right\rfloor .
+ H=\lceil n/K^\lambda\rceil,\qquad
+ b=\left\lfloor c\,\frac{\log K}{\log\log K}\right\rfloor .
 \]
 There are \(\Omega_\epsilon(n)\) consecutive sites i such
 that for each i a b-chain meets \([i,i+H]\) in a single
@@ -359,16 +355,24 @@ in exponentially many disjoint subintervals by applying
 the result at rate \(\epsilon/2\) and pigeonholing the
 endpoints.
 
+For example, with \(K=\lceil n^\alpha\rceil\) for
+\(0<\alpha\le1\), every stretch of
+\(\lceil n^\beta\rceil+1\) sites in this region meets
+such a chain for any \(1-\alpha<\beta<1\). Its width
+can be any constant below \(\alpha+\beta-1\) times
+\(\log n/\log\log n\), rounded down. The main statement
+allows K to grow more slowly than any power of n.
+
 ### Bounding collision runs in an uncovered region
 
 Call i uncovered when no chain as above meets \([i,i+H]\).
 We only need cuts with \(R=i+H<n\). Put
 \[
-  U=\lfloor n^\eta\rfloor,\qquad
-             \max(\alpha/2,1-\beta)<\eta<\alpha .
+  U=\lfloor K^\eta\rfloor,\qquad
+             \max(1/2,\lambda)<\eta<1 .
 \]
-Then \(bU=o(K)\), \(U^2/b^2\gg K\) and
-\(nb^2/U=o(H)\). After trimming \(10n^2\) rows from
+Then \(bU=o(K)\), \(Kb^2=o(U^2)\) and
+\(nb^2/U=o(H)\). After trimming \(5n\) rows from
 both ends of I we claim that
 \[
  \ell_j(t)\le B=2U
@@ -498,11 +502,15 @@ this into a bound on \(V-P_l(t)\), with additive error
 \(O(K)\) absorbed by the first half-run bound. Combining
 the three estimates gives (9).
 
-Each step advances by at least U sites in a, so the
-number of steps is at most \(1+n/U\). Each time moves
-back by at most K, leaving ample room in I by our original
-trim. Summing (9) telescopes, since the V at one step is
-the next \(P_{l'}(t')\). It follows that
+Summing (9) telescopes, since the V at one step is the
+next \(P_{l'}(t')\). There is enough room in time for
+this construction. Each completed step also increases
+this mass by \(\Omega(U^2/b)\), so any partial sequence
+has at most \(O(nb/U^2)\) completed steps. The total
+backward time displacement so far is \(O(nbK/U^2)=o(n)\).
+The initial trim therefore allows the next step whenever
+needed. Each continuation advances a by at least U sites.
+At termination (9) gives
 \[
         R+1-l_{\rm initial}=O(nb^2/U)=o(H).
 \]
@@ -541,7 +549,7 @@ For their least common multiple Q the
 [two-phase alignment](rank-clock-return.md#the-two-phases-cost-just-one-large-period)
 now gives
 \[
-                    Q\le (b+2)O(nb/H)=n^{1-\beta+o(1)} .
+                    Q\le (b+2)O(nb/H)=K^{\lambda+o(1)} .
 \]
 Here alignment only requires the same two short crossings
 when the left period exceeds the strip width by more
@@ -549,8 +557,8 @@ than two. The [pulse encoding](rank-clock-return.md#encoding-a-row-by-the-pulses
 uses these same local bounds. All large piles on the
 first half of the core reach the right cut in at most
 \(b(B+b)\) ticks. It costs at most
-\(2^{2b+1}(b+2)!=n^{c+o(1)}\) possible strip rows per phase.
-The number of keys is \(n^{1-\beta+c+o(1)}=o(K)\). By
+\(2^{2b+1}(b+2)!=K^{c+o(1)}\) possible strip rows per phase.
+The number of keys is \(K^{\lambda+c+o(1)}=o(K)\). By
 repetition, \(P_i,S_i\) therefore have a period at most
 a quarter of the core length. For i itself a source its
 bound \(B+2\) suffices directly.
@@ -565,3 +573,23 @@ must distinguish exponentially many times with at most
 forces this strip to have linear width. Dropping
 the final H sites if necessary leaves a linear interval
 consisting entirely of covered sites, as claimed.
+
+### An interval bound from the chain locations
+
+Only the last application of strip injection used the
+exponential size of I. For any length L without repeated
+phases, let d be the largest distance between successive
+uncovered cuts with \(i+H<n\), including the exterior
+cuts 0 and n. For all sufficiently large n we obtain
+\[
+             L \le 12n+K^2{n+d-1\choose d-1}.
+\]
+Indeed for \(L>12n\) the initial trim leaves room for
+sliding K-row windows. Their cores cover all but at
+most another \(2K\le2n\) rows. Apply the mass binomial
+bound on that union. Thus if d is sublinear the whole
+interval has subexponential length. To conclude this
+for the packed period one would need such a bound on d
+for a sufficiently long interval, or another way to
+bound its length when the chain locations are dense.
+No such bound follows here.
