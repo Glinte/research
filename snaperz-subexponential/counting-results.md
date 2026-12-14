@@ -561,6 +561,14 @@ thresholds on the left still need bounds. On the width-146
 lap a suffix of period 174 excludes a midpoint and gives
 \(p_{146}\ge7280178112\) and \(p_{152}\ge7280178126\).
 
+The [two-cut test](terminal-growth.md#using-two-cuts-on-the-same-interval)
+can use one cut to determine how long the groups stay apart
+and another to exclude a return by reflection. At widths 178
+and 210 it gives \(p_{178}\ge6000734008\) and
+\(p_{210}\ge6000734724\). The left searches at widths 102
+and 116 each still scan three billion sweeps. These are lower
+bounds on the period, with no asymptotic speedup established.
+
 The [forest of first occurrences](rank-gap-forest.md) gives
 a test on one packed lap for J itself. Mark the cut that makes
 the last required contact. Use the longest witness for that cut,
