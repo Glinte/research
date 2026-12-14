@@ -1,6 +1,6 @@
 """Exhaustive checks of the deadline decomposition for reverse erasure."""
 
-from itertools import product
+from itertools import accumulate, product
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
@@ -92,12 +92,24 @@ class RenewalTest(TestCase):
         for batch, ticks in ((1, 9), (2, 6)):
             for width in range(4):
                 for v in product(range(4), repeat=width):
-                    for gaps, _ in records(v, ticks, batch):
+                    seen = set()
+                    for gaps, x in records(v, ticks, batch):
                         code = encode(v, gaps, batch)
                         h = sum(gaps)
                         self.assertEqual(len(gaps), sum(map(len, code))+bool(code))
                         self.assertTrue(all(sum(b) <= h for b in code))
                         self.assertEqual(gaps, decode(v, h, code, batch))
+                        for _ in range(batch*h):
+                            x = sweep(x)
+                        self.assertEqual(x[:width], v)
+                        z = x[width:]
+                        self.assertEqual(len(z), sum(z))
+                        self.assertTrue(all(a >= 0 for a in accumulate(b-1 for b in z)))
+                        if batch == 2 and z:
+                            self.assertIsNone(front(z))
+                            self.assertEqual(z[0] % 2, 0)
+                        self.assertNotIn((h, z), seen)
+                        seen.add((h, z))
 
     def test_fresh(self):
         for batch in (1, 2):
@@ -118,3 +130,18 @@ class RenewalTest(TestCase):
         while y != x:
             self.assertEqual(y[-1], 0)
             y = sweep(y)
+
+    def test_activation(self):
+        for n in range(1, 9):
+            for x in states(n):
+                inactive = set(range(n))
+                missed = set(range(n))
+                y = x
+                while True:
+                    heights = list(accumulate((a-1 for a in y), initial=0))
+                    inactive = {i for i in inactive if not y[i]}
+                    missed = {i for i in missed if heights[i]}
+                    self.assertEqual(bool(inactive), bool(missed))
+                    y = inverse_sweep(y)
+                    if not inactive or y == x:
+                        break

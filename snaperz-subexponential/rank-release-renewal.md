@@ -212,12 +212,127 @@ round the time limit down to pairs. For a row in the other sector
 \(S_0\), its first ordinary sweep gives a distinct \(S_1\) row
 and does not delete. This proves (1) on both sectors.
 
+## Fixed durations
+
+Let \(F_m\) denote the Catalan count \(C_m\) in ordinary units,
+or the staggered count \(\binom{3m}m/(2m+1)\) in paired units.
+Then for arbitrary v and \(m,h\ge1\)
+
+\[
+ R_m(v,h)\le F_m,\qquad
+ h R_m(\varnothing,h)\le \sum_{i=1}^m E_{i,\infty} F_{m-i+1}
+                       \le C\lambda^m (m+1)^{-3/2}.              \tag{6}
+\]
+
+To see the first bound undo the record from its final word by
+ordinary forward sweeps, keeping the suffix instead of deleting.
+After the specified time the result is v followed by a Catalan
+suffix. Indeed the suffix starts empty. In the forward direction
+each physical wait sweeps it and each growth prepends a singleton
+then sweeps, by the zero and singleton boundary cases of
+[prefix coupling](erasure-profiles.md#2-propagating-profiles-through-a-completion-jump).
+The argument only uses the exact zero or one at the boundary, so
+v itself may have arbitrary mass. In paired units two growths
+prepend \((2,0)\) then sweep twice, preserving the staggered
+sector. Knowing the suffix determines the full initial word of
+these forward sweeps by invertibility. It also determines the
+record, since each step back from a valid reverse extension
+is forced by the terminal bit after sweeping.
+
+For the second bound sum the durations of all fresh records of m
+growths and total time h. To charge the ith gap take the fresh
+prefix ending at width \(i-1\), say in word v. Its duration
+is fixed by v. The number of possible continuations at the
+remaining duration is at most \(F_{m-i+1}\) and each ith gap
+costs at most \(\tau(v)\). Sum over v, using
+\(\sum_v\tau(v)=E_{i,\infty}\) by extending each prefix by one
+growth and its allowed waits. Finally use
+\(E_{i,\infty}\le F_i=O(\lambda^i(i+1)^{-3/2})\) and split the
+convolution at its middle.
+
+## Slow rank crossings and finite activation
+
+Take a width-w [first-cover witness](rank-release-speed.md).
+The short-crossing count there can now use any fixed ratio
+\(\gamma\) of ticks to sites. In fact for a crossing by m sites
+in at most T ticks, the estimate on distinct endpoints admitting
+such a witness is
+
+\[
+      \operatorname{poly}(w)\,\alpha^w
+         \exp(-cm\exp(-C\sqrt{\log(2+T/m)})).                    \tag{7}
+\]
+
+No long left margin is needed. Use a constant-level interval
+through the crossing, leaving the site immediately preceding
+the final marker at the same level. Encode as before the prefix
+at the end and the suffix at the beginning. Given the prefix,
+undo the marker steps in reverse, starting with the move that
+first reached the destination. This is exactly a growth-first
+record with the prescribed, possibly unbalanced, source. Use
+(5) when its size condition holds. Otherwise the exponential
+saving in (7) is bounded by a constant and the ordinary
+endpoint count suffices.
+
+For the paired estimate, trim the beginning and end to the
+alternating phases with forced even relative cuts as in the
+[paired argument](rank-release-speed.md#counting-a-short-crossing).
+Between them visits have the prescribed parity at both ends
+of each two ticks, so the two bits agree. Record the trimmed
+bits and the length of any final run of paired waits separately.
+Undo these waits before applying (5) to the remaining pairs.
+This loses at most two moves and a factor \(O(T+1)\). For
+\(\log(T+2)\le c_0\log^2(m+1)\) with sufficiently small
+fixed \(c_0\), the saving absorbs this factor after a change
+of constants. Above this range enlarge C to use the crude
+endpoint count.
+
+Let \(B_n(T)\) now count Catalan words of width n on which each
+site is positive somewhere in inverse times \(0,\ldots,T\).
+In either ambient class one has
+
+\[
+ B_n(T)\le C\alpha^n \exp\left(
+       -c\sqrt n\exp(-C\sqrt{\log(2+T/\sqrt n)})\right).          \tag{8}
+\]
+
+Indeed every prefix cut j must attain surplus zero. Otherwise
+take the first later cut k with initial surplus zero, possibly
+the full width. While j stays positive in surplus, all
+intermediate surpluses stay positive and the zero pile just
+before k stays zero. This follows directly by applying the
+inverse gates from the right, since a positive pile with empty
+right neighbour hands that neighbour all but one unit and
+leaves the surplus there equal to its left surplus. Conversely
+surplus zero before a site forces its occupancy positive.
+
+Take \(m=\lfloor\sqrt n/10\rfloor\). At least m zero surpluses
+on the initial row cost \(\alpha^n\exp(-\Omega(m))\) by the
+[record count](rank-release-speed.md#many-disjoint-starts)
+with constant level zero. Otherwise there is an interval
+of m+2 consecutive interior sites with no initial visits.
+Begin at a visit to its rightmost site and follow the marker
+under A toward time zero. It crosses m sites within T ticks.
+Code that crossing exactly as in (7), recording also the
+visit time to recover the input. The polynomial in n and
+factor \(T+1\) needed for this replay can be absorbed by
+increasing C in (8) when \(\log(T+2)\le c_0\log^2(n+1)\)
+for a sufficiently small fixed \(c_0\). Above that range,
+increase C again so the crude containing family bound suffices.
+
+In particular (8) saves \(\exp(-n^{1/2-o(1)})\) at any
+polynomial activation horizon. Separate time windows may
+serve different gaps in the initial row. The argument does
+not give the linear-horizon strict base of (1) for activation.
+
 ## Checks
 
 The [tests](test_rank_release_renewal.py) encode and decode all
 growth-first records of at most nine ordinary or six paired
 operations from every prefix of up to three cells with occupancies
 through three. They verify the fresh records against direct
-G erasure through physical width eight and duration twelve.
+G erasure through physical width eight and duration twelve,
+check the suffix injection in (6), and compare activation to
+cut visits on all Catalan rows through width eight.
 
     python3 -m unittest test_rank_release_renewal
