@@ -1,5 +1,6 @@
 """Grow root prefix covers. Predict one isolated suffix at a time."""
 
+from functools import cache
 from typing import NamedTuple
 
 from local_history import History, Work, messages
@@ -229,3 +230,72 @@ class Queries(Merge):
         history.append(Frame(run, seen, new, tail))
         if tail is None:
             self.cache[x] = [run]
+
+    def site_words(self, n):
+        """Return a Words instance and n roots for ordinary outputs 1 through p."""
+        period = self.packed(n)['period']
+        w = Words()
+
+        @cache
+        def repeat(value, ticks):
+            if ticks <= 1:
+                return w.letter(value) if ticks else 0
+            return w.join(repeat(value, ticks//2), repeat(value, ticks-ticks//2))
+
+        @cache
+        def convert(right, node):
+            if not node:
+                return 0
+            parts = right.words.children[node]
+            if not parts:
+                return w.letter(right.words.value[node]//2)
+            return w.join(*(convert(right, j) for j in parts))
+
+        def join(a, b):
+            return tuple(w.join(u, v) for u, v in zip(a, b, strict=True))
+
+        def frames(x, ticks):
+            result = (0,)*len(x)
+            history = self.frames[x]
+            for i, frame in enumerate(history):
+                if ticks == frame.prefix.ticks:
+                    return result
+                nxt = history[i+1].prefix if i+1 < len(history) else None
+                full = nxt and nxt.ticks <= ticks
+                age = (nxt.ticks-1 if full else ticks)-frame.prefix.ticks
+                if age:
+                    left = query(frame.left, age)
+                    right = frame.right
+                    q = right.base
+                    prefix = left[:q]+(repeat(0, age),)*max(0, q-len(left))
+                    suffix = tuple(convert(right, right.words.slice(h.data, 0, age))
+                                   for h in right.tapes)
+                    result = join(result, prefix+suffix)
+                if not full:
+                    return result
+                result = join(result, tuple(w.letter(nxt.end.count(j)) for j in range(len(x))))
+            raise AssertionError('missing final frame')
+
+        @cache
+        def power(x, level):
+            if not level:
+                return frames(x, self.cache[x][0].ticks)
+            middle = self.cache[x][level-1].end
+            return join(power(x, level-1), power(middle, level-1))
+
+        @cache
+        def query(x, ticks):
+            if len(x) == 1:
+                return (repeat(1, ticks),)
+            result = (0,)*len(x)
+            # Use only already completed links. One partial link can remain.
+            self._known(x, ticks, None)
+            for level in reversed(range(ticks.bit_length())):
+                links = self.cache.get(x, ())
+                if level < len(links) and links[level].ticks <= ticks:
+                    result = join(result, power(x, level))
+                    ticks -= links[level].ticks
+                    x = links[level].end
+            return join(result, frames(x, ticks)) if ticks else result
+
+        return w, query((0,)*n, period)

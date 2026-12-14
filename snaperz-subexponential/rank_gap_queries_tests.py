@@ -60,9 +60,14 @@ class QueryTests(unittest.TestCase):
         for n in range(1, 24):
             table = Queries()
             self.assertEqual(table.packed(n), reference_count(n))
+            words, roots = table.site_words(n)
+            lap = Lap(n)
+            for j, node in enumerate(roots):
+                self.assertEqual(words.size[node], len(lap.rows))
+                self.assertEqual([words.at(node, i) for i in range(len(lap.rows))],
+                                 [row.count(j) for row in lap.rows[1:]+lap.rows[:1]])
             if n == 1:
                 continue
-            lap = Lap(n)
             root = (0,)*n
             endpoints = {y for events in marks(lap.rows[1:]+[root])
                          for _, y in events.values()}
