@@ -32,3 +32,24 @@ The [certificate](test_rank_mask_centered_packed.py) generates the two
 intervals directly from the packed root and checks that no
 earlier return intervenes. Run
 `python -m pytest -q test_rank_mask_centered_packed.py`.
+
+## Where the incoming paths stop
+
+The amount and the [last occupied site](rank-mask-endings.md)
+give different information. Following each incoming path beyond
+the observed band gives these counts on the same 555 ticks.
+
+| First amount | First last site | Second amount | Second last site | Ticks |
+|---:|---:|---:|---:|---:|
+| 1 | 37 | 1 | 38 | 52 |
+| 2 | 38 | 2 | 39 | 54 |
+| 2 | 38 | 1 | 38 | 26 |
+| 1 | 37 | 2 | 39 | 26 |
+
+This accounts for all 158 positive transfers at cut 36. Of the
+52 with different amounts only 26 also differ in last site.
+The centers 26022 and 264741 fall in the third row, so their
+paths both end at site 38. The last site can vary even at a
+fixed amount because occupied sites farther right influence
+the number of stays. These five common site supports are a
+narrower observation than the full band in the endpoint test.
