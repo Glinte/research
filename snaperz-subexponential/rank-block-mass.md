@@ -157,3 +157,39 @@ both start at \((1,1)\). Their six successive totals are
 \(2,2,2,2,2,1\) in each case. The next rows on these sites
 are respectively \((2,0)\) and \((1,1)\). The three-word
 argument above avoids this ambiguity.
+
+## Measurements
+
+The [literal scanner](rank_block_mass.cpp) measures every
+nonempty proper ordinary interval, including single sites.
+It uses one suffix array at a time and stores the prefix
+masses of one lap. This is a measurement tool with
+\(O(n^2p)\) work and \(O(np)\) storage. It is separate from
+the counting algorithm.
+
+    g++ -O3 -std=c++17 rank_block_mass.cpp -o /tmp/snaperz-block-mass
+    /tmp/snaperz-block-mass 21
+
+Each line gives the length, zero-based starting site,
+distinct factor count and maximizing k. The final line
+gives n, p and the mean of \(\log_2 E\). These samples
+show substantial variation and establish no growth rate.
+
+| n | p | Mean log score in bits |
+|---:|---:|---:|
+| 14 | 198 | 3.766 |
+| 19 | 936 | 4.527 |
+| 21 | 1,874 | 5.009 |
+| 24 | 942 | 4.735 |
+| 27 | 5,634 | 6.273 |
+| 30 | 4,702 | 5.383 |
+| 33 | 36,536 | 8.791 |
+| 36 | 37,586 | 7.763 |
+| 40 | 21,606 | 8.190 |
+| 42 | 185,444 | 10.229 |
+
+The [tests](test_rank_block_mass.py) check all interval
+scores against explicit factor sets through width 12.
+They also verify the reconstruction for all spatial starts
+and lengths through width 16 on the reversed scalar laps,
+including blocks crossing the seam and the ambiguity above.
