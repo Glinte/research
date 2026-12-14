@@ -102,7 +102,10 @@ head repeats many times. Its maximum repetition count is
 exactly the larger of four and a version of J allowing one
 final rise to continue. At width 63 the [section scan](rank-mask-head.md#a-smaller-exact-scan)
 gives twelve on a lap of 209,109,131 ticks. Both growth
-estimates are open.
+estimates are open. At the same width, edge 24 already
+has [401,821 distinct strings](rank-mask-head.md#how-many-strings-occur-between-visits)
+over 445,970 sections. A short bound on head repetitions
+alone would leave a large cost in this test.
 
 ### Other ways to bound the local histories
 

@@ -210,3 +210,62 @@ the exact head exponent six.
 | 72 | 3,778,640 | 11 | 153,223 | 468 |
 
 These finite maxima leave the asymptotic question open.
+
+## How many strings occur between visits?
+
+For the section test take all positive multiples of
+\(\lceil\sqrt n\rceil\) below n as the sample. The spacing
+bound and (5) of the [exterior estimate](rank-mask-exterior.md)
+give deterministic counting in
+\[
+           \exp(O(\sqrt n\log n))\,(JV)^{O(1)}
+\]
+bit work. The analogous bound uses Q instead of V for the
+two XORs with the first two edges. These are bounds on the
+existing counter, with no prior computation of the scores.
+
+Use the same binary to **measure** V by simulation.
+
+~~~sh
+/tmp/exterior --sample 63
+~~~
+
+Each line reports the width, edge, number N of sections,
+number of distinct single letters, maximizing k-word count
+and k. At each sampled edge store the collision string
+between successive visits packed into bytes with a final one
+to distinguish lengths. Intern equal strings. The last
+letter has strictly greater length than all earlier letters
+since it ends at the root. Consequently for \(1\le k\le N\)
+the \(k-1\) wrapping factors are distinct from each other
+and from every nonwrapping factor. Each contains the unique
+last letter at a different nonfinal position. In suffix
+order on the linear word, count suffixes whose common
+prefix with their predecessor has length less than k.
+This gives the cyclic k-word count exactly. The \(k-1\)
+short suffixes cancel the \(k-1\) missing wrapping words.
+Lengths beyond N cannot improve the score.
+The [literal checks](test_rank_mask_exterior.py) enumerate
+cyclic factors at the sampled edges of eight small widths.
+
+| Width | Sections N | Edge attaining V | V | H |
+|---:|---:|---:|---:|---:|
+| 31 | 246 | 18 | 228 | 6 |
+| 37 | 824 | 21 | 778 | 5 |
+| 42 | 395 | 28 | 367 | 10 |
+| 45 | 1,557 | 21 | 1,482 | 9 |
+| 49 | 201,981 | 28 | 177,259 | 12 |
+| 50 | 936 | 24 | 753 | 11 |
+| 52 | 3,250 | 24 | 2,733 | 10 |
+| 56 | 1,972 | 24 | 926 | 13 |
+| 63 | 445,970 | 24 | 401,821 | 12 |
+| 69 | 2,394 | 27 | 1,210 | 11 |
+| 72 | 8,042 | 27 | 5,921 | 11 |
+
+Every maximum in this table occurs at **k equal to one**.
+At width 63 the score at edge 8 is \(396098/9\), with just
+20 different letters. Moving to edge 24 already gives
+401,821 different letters, over 90 percent of the number
+of visits. The small head exponents give little evidence
+for a small V. These observations do not decide the rate
+as n increases.
