@@ -10,8 +10,8 @@ from snaperz import reference_count
 from test_carry_return_linear import repeat
 
 
-def learn(w, target, budget, stride=None, cap=None):
-    h = Learner(Sample(w), budget, stride)
+def learn(w, target, budget, stride=None, cap=None, *, depth=1, source=None):
+    h = Learner(Sample(w), budget, stride, depth=depth, source=source)
     t, rounds = 0, 0
     while t < w.size[target]:
         trial, limit = h.propose(t)
@@ -28,6 +28,58 @@ def learn(w, target, budget, stride=None, cap=None):
 
 
 class NestedTests(unittest.TestCase):
+    def test_deeper_laps(self):
+        for depth in (2, 3):
+            for circuit in (Gaps, Parities):
+                for n in (5, 8, 11):
+                    table = Nested(initial_budget=4, circuit=circuit, depth=depth)
+                    self.assertEqual(table.packed(n), reference_count(n))
+        with self.assertRaises(ValueError):
+            Nested(depth=0)
+
+    def verify_book(self, w, book):
+        def contents(root):
+            return bytes(w.at(root, i) for i in range(w.size[root]))
+
+        children = {m: contents(d.data) for m, d in book.books.items() if d.data}
+        text = contents(book.data)
+        start = 0
+        for end in book.anchors:
+            piece = text[start:end+1]
+            self.assertTrue(piece[:-1] in text[:start] or
+                            any(all(piece[i::m] in word for i in range(m))
+                                for m, word in children.items()))
+            start = end+1
+        self.assertEqual(start, len(text))
+        for child in book.books.values():
+            self.verify_book(w, child)
+
+    def test_frozen_sources(self):
+        rng = Random(5413)
+        for depth in (2, 3):
+            w = NestedWords()
+            body = [rng.randrange(4) for _ in range(90)]
+            target = w.build(body+body+body[::-1])
+            h, _ = learn(w, target, 9, 2, 4, depth=depth)
+            book = h.seal()
+            self.verify_book(w, book)
+            self.assertTrue(book.books[2].books)
+            snapshot = book.data
+            additions = []
+            for start, stop in ((2, 103), (125, 172), (89, 190), (0, 269)):
+                part = w.slice(target, start, stop)
+                parser, _ = learn(w, part, 9, cap=5, depth=depth, source=book)
+                package = parser.seal()
+                self.assertTrue(w.equal(package.data, part))
+                self.assertEqual(book.data, snapshot)
+                additions.append(package)
+            for package in reversed(additions):
+                book.deposit(w, package)
+            self.verify_book(w, book)
+            across = w.slice(book.data, 260, 387)
+            parser, _ = learn(w, across, 9, cap=4, depth=depth, source=book)
+            self.assertTrue(w.equal(parser.seal().data, across))
+
     def test_packed(self):
         for circuit in (Gaps, Parities):
             for n in range(1, 9):

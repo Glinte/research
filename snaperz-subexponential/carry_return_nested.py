@@ -6,7 +6,7 @@ from typing import NamedTuple
 
 from carry_return_linear import first_nonzero
 from carry_return_nested_words import NestedWords
-from carry_return_strides import Model, Strides
+from carry_return_strides import Gaps, Model, Strides, count
 from local_history import Predictor
 
 
@@ -45,6 +45,7 @@ class Dictionary:
     def __init__(self):
         self.data = 0
         self.anchors = []
+        self.books = {}
 
     def append(self, w, lane, anchors):
         if lane:
@@ -55,13 +56,108 @@ class Dictionary:
             if not self.anchors or self.anchors[-1] != end:
                 self.anchors.append(end)
 
+    def deposit(self, w, package):
+        self.append(w, package.data, package.anchors)
+        for m, lower in package.books.items():
+            if lower.data:
+                self.books.setdefault(m, Dictionary()).deposit(w, lower)
+
+
+class OrdinaryLanes:
+    """Bottom-level calls with ordinary predictors on the separate lanes."""
+
+    def __init__(self, sample, m, budget, source):
+        self.w = sample.w
+        self.model = Model(self.w, m, budget)
+        self.skip = 0
+        if source is not None:
+            self.skip = self.w.size[source.data]
+            for h in self.model.lanes:
+                h.data, h.base = source.data, self.skip
+                h.anchor = source.anchors.copy()
+
+    def propose(self, local):
+        trials, limit = self.model.propose(local)
+        lane = self.model.lanes[local % len(trials)]
+        if self.skip and not limit and lane.base > self.skip:
+            raise Limit
+        return trials, limit
+
+    def block(self, local, trials, length):
+        return self.w.interleave(self.model.block(local, trials, length).lanes)
+
+    def accept(self, local, trials, good, literal):
+        self.model.accept(local, trials, good, literal)
+        return not self.skip and self.model.charges > self.model.budget
+
+    def lanes(self):
+        return tuple(self.w.slice(h.data, self.skip, self.w.size[h.data]) for h in self.model.lanes)
+
+    def seal(self):
+        for x, h in zip(self.lanes(), self.model.lanes):
+            book = Dictionary()
+            book.append(self.w, x, () if self.skip else h.anchor)
+            yield book
+
+
+class RecursiveLanes:
+    """Every lane sees the same frozen source during a reuse attempt."""
+
+    def __init__(self, sample, m, budget, source, depth):
+        self.w = sample.w
+        self.m = m
+        self.parsers = [Learner(sample, budget, depth=depth, source=source) for _ in range(m)]
+
+    def propose(self, local):
+        trials = [None]*self.m
+        limits = []
+        for i, parser in enumerate(self.parsers):
+            delta = (i-local) % self.m
+            try:
+                trials[i], available = parser.propose(parser.length)
+            except Limit:
+                # This lane might have nothing left to do at this scale.
+                if not delta:
+                    raise
+                available = 0
+            limits.append(delta+self.m*available)
+        return trials, min(limits)
+
+    def block(self, local, trials, length):
+        lanes = [0]*self.m
+        for i in range(min(length, self.m)):
+            j = (local+i) % self.m
+            p = self.parsers[j]
+            lanes[i] = p.block(p.length, trials[j], count(length, i, self.m)).root
+        return self.w.interleave(lanes)
+
+    def accept(self, local, trials, good, literal):
+        for i, p in enumerate(self.parsers):
+            take = count(good, (i-local) % self.m, self.m)
+            value = literal if (local+good) % self.m == i else None
+            if take or value is not None:
+                p.accept(p.length, trials[i], take, value)
+        return False
+
+    def lanes(self):
+        return tuple(p.data(p.length).root for p in self.parsers)
+
+    def seal(self):
+        for p in self.parsers:
+            yield p.seal()
+
 
 class Learner:
-    def __init__(self, sample, budget, fixed=None):
+    def __init__(self, sample, budget, fixed=None, *, depth=1, source=None):
+        self.sample = sample
         self.w = sample.w
         self.budget = budget
+        self.depth = depth
+        self.source = source
+        self.offset = self.w.size[source.data] if source else 0
         self.strides = range(1, isqrt(budget)+1) if fixed is None else (fixed,)
         self.books = {m: Dictionary() for m in self.strides}
+        self.read = source.books if source else self.books
         self.phrases = 0
         self.committed = 0
         self.anchors = []
@@ -72,8 +168,9 @@ class Learner:
     def _scale(self):
         self.goal = self.base + 2*(self.length-self.base)
         options = [('copy', None)]
-        options.extend(('reuse', m) for m in self.strides if self.books[m].data)
-        options.extend(('fresh', m) for m in self.strides)
+        options.extend(('reuse', m) for m in self.strides if m in self.read and self.read[m].data)
+        if self.source is None:
+            options.extend(('fresh', m) for m in self.strides)
         self.options = iter(options)
         self.mode = 'next'
 
@@ -82,41 +179,49 @@ class Learner:
         self.start = self.length
         if self.mode == 'copy':
             h = self.copy = Predictor(self.w)
-            h.data, h.base = self.committed, self.base
-            h.anchor = self.anchors[:bisect_left(self.anchors, self.base)]
+            if self.source is None:
+                h.data, h.base = self.committed, self.base
+                h.anchor = self.anchors[:bisect_left(self.anchors, self.base)]
+            else:
+                h.data = self.w.join(self.source.data, self.committed)
+                h.base = self.offset
+                h.anchor = self.source.anchors.copy()
         elif self.mode in ('reuse', 'fresh'):
-            self.model = Model(self.w, m, self.budget)
             self.book = self.books[m]
-            self.skip = 0
-            if self.mode == 'reuse':
-                self.skip = self.w.size[self.book.data]
-                for h in self.model.lanes:
-                    h.data, h.base = self.book.data, self.skip
-                    h.anchor = self.book.anchors.copy()
-
-    def _lanes(self):
-        return tuple(self.w.slice(h.data, self.skip, self.w.size[h.data]) for h in self.model.lanes)
+            source = self.read[m] if self.mode == 'reuse' else None
+            if self.depth == 1:
+                self.model = OrdinaryLanes(self.sample, m, self.budget, source)
+            else:
+                self.model = RecursiveLanes(self.sample, m, self.budget, source, self.depth-1)
 
     def data(self, ticks):
         assert ticks == self.length
         if self.mode == 'copy':
-            return Text(self.copy.data)
+            return Text(self.w.slice(self.copy.data, self.offset, self.offset+ticks))
         if self.mode in ('reuse', 'fresh'):
-            return Text(self.w.join(self.committed, self.w.interleave(self._lanes())))
+            return Text(self.w.join(self.committed, self.w.interleave(self.model.lanes())))
         return Text(self.committed)
+
+    def seal(self):
+        if self.mode not in ('seed', 'next'):
+            self._finish()
+        package = Dictionary()
+        package.data, package.anchors, package.books = self.committed, self.anchors, self.books
+        return package
 
     def _finish(self):
         if self.length > self.start:
             self.used[self.mode] += 1
             if self.mode == 'copy':
-                self.committed = self.copy.data
+                self.committed = self.data(self.length).root
             else:
-                lanes = self._lanes()
-                for x, h in zip(lanes, self.model.lanes):
-                    # A reuse lane has a single phrase. Its last letter can
-                    # be new, but the rest has a copy in the old dictionary.
-                    self.book.append(self.w, x, h.anchor if self.mode == 'fresh' else ())
-                self.committed = self.w.join(self.committed, self.w.interleave(lanes))
+                # Freeze every lane before appending anything to the books
+                # which supplied their earlier copies.
+                packages = tuple(self.model.seal())
+                for package in packages:
+                    self.book.deposit(self.w, package)
+                atom = self.w.interleave(p.data for p in packages)
+                self.committed = self.w.join(self.committed, atom)
             self.anchors.append(self.length-1)
         self.mode = 'next'
         if self.length == self.goal:
@@ -128,7 +233,7 @@ class Learner:
             if self.mode == 'next':
                 self._begin()
             if self.mode == 'seed':
-                if self.phrases == self.budget:
+                if self.phrases == (1 if self.source else self.budget):
                     raise Limit
                 return None, 0
             room = self.goal-self.length
@@ -139,11 +244,9 @@ class Learner:
                     continue
                 return trial, min(room, trial.length)
             local = ticks-self.start
-            trials, limit = self.model.propose(local)
-            lane = self.model.lanes[local % len(trials)]
-            # A lane rejected in advance can still be irrelevant to the
-            # rest of the scale. Stop only when it is actually due.
-            if self.mode == 'reuse' and not limit and lane.base > self.skip:
+            try:
+                trials, limit = self.model.propose(local)
+            except Limit:
                 self._finish()
                 continue
             return trials, min(room, limit)
@@ -151,8 +254,7 @@ class Learner:
     def block(self, ticks, trials, length):
         if self.mode == 'copy':
             return Text(self.w.slice(self.copy.data, trials.start, trials.start+length))
-        chunk = self.model.block(ticks-self.start, trials, length)
-        return Text(self.w.interleave(chunk.lanes))
+        return Text(self.model.block(ticks-self.start, trials, length))
 
     def accept(self, ticks, trials, good, literal):
         assert ticks == self.length
@@ -164,23 +266,32 @@ class Learner:
             self.anchors.append(ticks)
             self._scale()
             return
+        stopped = False
         if self.mode == 'copy':
             if good:
                 self.copy.copy(trials.start, good)
             if literal is not None:
                 self.copy.put(literal)
         else:
-            self.model.accept(ticks-self.start, trials, good, literal)
-        if self.length == self.goal or (self.mode == 'fresh' and self.model.charges > self.budget):
+            stopped = self.model.accept(ticks-self.start, trials, good, literal)
+        if self.length == self.goal or stopped:
             self._finish()
 
 
 class Nested(Strides):
-    """Learn a depth-one interleaving grammar separately for every history."""
+    """Learn a bounded-depth interleaving grammar separately for every history."""
 
-    history = Learner
     word_table = NestedWords
     sample_table = Sample
+
+    def __init__(self, initial_budget=128, circuit=Gaps, depth=1):
+        super().__init__(initial_budget, circuit)
+        if type(depth) is not int or depth < 1:
+            raise ValueError('use positive interleaving depth')
+        self.depth = depth
+
+    def history(self, sample, initial, fixed):
+        return Learner(sample, initial, fixed, depth=self.depth)
 
     def packed(self, n, strides=None):
         if strides and any(type(m) is not int or m < 1 for m in strides.values()):
