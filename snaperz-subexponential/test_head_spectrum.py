@@ -1,8 +1,8 @@
 import unittest
 from itertools import combinations, combinations_with_replacement, product
-from math import gcd
+from math import gcd, prod
 
-from head_spectrum import digit_bound, pair_degree, witness
+from head_spectrum import digit_bound, pair_degree, triple_degree, witness
 from linear_orbit_obstruction import cyclic_rank_over_rationals, factor_integer
 from snaperz import sweep
 
@@ -18,10 +18,13 @@ def heads(width):
             return tuple(result)
 
 
-def cover_cost(p):
+def cover_cost(p, size=2):
     """Independent set-cover DP over all divisors, including partial powers."""
     components = [q ** k for q, k in factor_integer(p).items()]
-    demands = components + [a * b for a, b in combinations(components, 2)]
+    if not components:
+        return 0
+    order = min(size, len(components))
+    demands = [prod(group) for group in combinations(components, order)]
     best = {0: 0}
     for d in range(2, p + 1):
         if p % d:
@@ -68,6 +71,14 @@ class HeadSpectrumTests(unittest.TestCase):
     def test_degree(self):
         for p in list(range(1, 2001)) + [4620, 13860, 30030]:
             self.assertEqual(pair_degree(p), cover_cost(p), p)
+        for p in list(range(1, 2001)) + [4620, 13860, 4692]:
+            bound = triple_degree(p)
+            self.assertGreaterEqual(bound, pair_degree(p), p)
+            exact = cover_cost(p, 3)
+            self.assertLessEqual(bound, exact, p)
+            components = [q ** k for q, k in factor_integer(p).items()]
+            if len([v for v in components if v != 2]) <= 4:
+                self.assertEqual(bound, exact, p)
 
     def test_mixed(self):
         for width in range(2, 16):
@@ -85,6 +96,7 @@ class HeadSpectrumTests(unittest.TestCase):
             p = len(h)
             data = cyclic_rank_over_rationals(h)
             self.assertGreaterEqual(data['rank'], 1 + pair_degree(p))
+            self.assertGreaterEqual(data['rank'], 1 + triple_degree(p))
             orders = [r['order'] for r in data['orders'] if r['dimension']]
             full = [q ** k for q, k in factor_integer(p).items()]
             for a, b, c in product(full, repeat=3):
@@ -102,6 +114,8 @@ class HeadSpectrumTests(unittest.TestCase):
         self.assertEqual(pair_degree(2), 1)
         self.assertEqual(pair_degree(60), 16)
         self.assertEqual(pair_degree(4692), 504)
+        self.assertEqual(triple_degree(4692), 1408)
+        self.assertEqual(digit_bound(4692), 705)
         self.assertEqual(digit_bound(201661), 201661)
         self.assertEqual(digit_bound(439822), 219911)
         with self.assertRaises(ValueError):

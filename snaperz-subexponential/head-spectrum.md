@@ -145,6 +145,40 @@ The small powers divide lcm(1,...,L)<=8^L, and at most 2S/L powers
 exceed L. Adding the bounded number of discarded terms gives the
 claimed estimate.
 
+### A numerical lower bound for any supplied period
+
+Write w_i for the full prime powers' totients in increasing order.
+Drop one weight one if there are other weights, since the free
+factor two can be attached to all orders. Define T(p) to be zero
+for an empty list and the product for one through three weights.
+Otherwise put
+
+    K = max(1, sum_(i=1)^4 1/w_i),
+    T(p) = max(product of three largest weights,
+               ceil(sum_(i<j<k) w_i w_j w_k / K)).
+
+Then **d>=1+T(p)**. For a group of m>=3 powers covered by one
+order, divide the sum of its triple products by the cost of the
+group, the product of its weights. The ratio is the elementary
+symmetric sum of degree m-3 in the reciprocal weights. It is at
+most K for m=3,4. Adding a further weight in sorted order for
+m>=4 multiplies the ratio by at most
+
+    (sum of the first m reciprocal weights in the group)/(m-2)
+    + 1/4 <= (m+2)/(4(m-2)) + 1/4 <= 1.
+
+Indeed the ratio of successive elementary symmetric sums is at
+most the sum of the variables divided by the higher degree, by
+counting each product once per factor. There are at most two
+weights two and all others are at least four. Thus every order
+pays for its share of the triple sum divided by K. The largest
+triple and the constant mode are required independently.
+
+For four weights this is the exact minimum nonconstant cost under
+the triple condition alone. Choose the cheaper of one group or
+all individual triples. The bound is also exact for that condition
+with fewer weights or with K=1.
+
 ## A short witness
 
 For n>=2, h(0)=n occurs once per lap. If h(t)>1 then h(t+1)=h(t)-1.
@@ -232,7 +266,7 @@ L=ceil(d^(1/4) sqrt(log(d+1))) to obtain the stated estimate.
 
 For b>=2 let Q be the largest divisor of p coprime to b. Exact linear
 matrix products reading the digits of t and outputting h(t) need
-width **1+B(Q)** at one cut, even with arbitrary position-dependent
+width **at least 1+T(Q)** at one cut, even with arbitrary position-dependent
 matrices. This extends the [prime odd-part
 result](binary-time-obstruction.md#3-a-prime-odd-part-also-obstructs-linear-head-readouts).
 
@@ -252,16 +286,16 @@ An active order k produces all primitive roots of order k/gcd(k,M)
 after taking powers. This follows by lifting units modulo a divisor
 to units modulo k, using the Chinese remainder theorem. Full prime
 powers in Q are unaffected. The collapsed orders therefore cover
-every pair and singleton for Q and the mean remains. Also 1+B(Q)<=Q
+every triple, pair and singleton for Q and the mean remains. Also 1+T(Q)<=Q
 by taking all Q frequencies. This proof works even when p/Q does
 not divide M.
 
-| Width | p | Earlier individual bound | Pair bound | Binary digit bound |
-| --- | ---: | ---: | ---: | ---: |
-| 26 | 4692 | 43 | 505 | 429 |
-| 28 | 7520 | 67 | 985 | 185 |
-| 31 | 115318 | 8243 | 49417 | 49417 |
-| 37 | 386156 | 5101 | 101637 | 91441 |
+| Width | p | Individual bound | Pair bound | Triple bound | Binary digit bound |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 26 | 4692 | 43 | 505 | 1409 | 705 |
+| 28 | 7520 | 67 | 985 | 2945 | 185 |
+| 31 | 115318 | 8243 | 49417 | 49417 | 49417 |
+| 37 | 386156 | 5101 | 101637 | 182881 | 91441 |
 
 [Code](head_spectrum.py) uses trial division of an already supplied
 period for diagnostics. Run `python -m unittest test_head_spectrum`
