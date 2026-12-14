@@ -115,3 +115,157 @@ would be exponential, the packed head rules out their local
 repetitions occurring together. The condition places no upper
 bound on how long a genuinely active strip can keep producing
 new rows.
+
+## A growing chain in every polynomial window longer than linear
+
+We can improve the time scale considerably. Write \(\log\)
+for natural logarithm in asymptotic statements. Under the
+same hypotheses there is a spatial interval of \(d-1\)
+consecutive interior sites containing no seven consecutive
+uncharged sites and satisfying
+\[
+  \frac{T}{2}
+    \le (d+2)(n+2)\,2^{2d+1}(d+2)! .                       \tag{3}
+\]
+One can still require (1) and (2) for the corresponding
+strip of width d, with the modified cuts below. This gives
+a quantitative conclusion at smaller scales.
+
+**For every fixed \(\alpha>0\), every interval of at least
+\(n^{1+\alpha}\) rows without a repeated phase has such
+a chain of width at least**
+\[
+                (\alpha-o(1))\frac{\log n}{\log\log n}.
+\]
+In particular at least one seventh of this many sites, up
+to rounding, must each be charged within that same time
+window. More generally if \(L/n\to\infty\), replace this
+width by \((1-o(1))\log(L/n)/\log\log(L/n)\). This follows
+by taking logarithms in (3). For large widths of the strip
+one can also use the mass binomial (2).
+
+### Use the source of each short period
+
+For every seven consecutive uncharged sites, take just
+one cut **among those seven** at which the short period is
+first supplied by the [six differences](rank-clock-quiet.md#the-list-of-six-differences)
+argument, before continuation to the last cut. Collect
+these cuts and the two exteriors. All still have periodic
+\(P_i,S_i\) on the same core. Each now has one of two forms.
+
+* \(P_i\) is constant and \(q_i=1\).
+* \(q_i=b+2\) with \(b\ge1\). There is **one positive
+  flux per period**, of amount b, at a fixed mass \(P_i\).
+  The remaining fluxes are b copies of \(-1\) and one zero.
+
+Indeed the nonconstant starting words in that proof have
+\(m_i-P_i\) equal to \(b,b,b-1,\ldots,1,0\) up to cyclic
+shift. In either form the range of \(P_i\) is at most
+\(q_i-1\) and every flux to the right is at most \(q_i-1\).
+Keep only one description per cut. Every seven uncharged
+sites still contribute a cut inside themselves, so the
+same interior condition holds for consecutive cuts.
+Use the proof of (1) with this collection. Fix its strip
+and write \(p=q_l,\ q=q_r\) locally.
+
+### A large pile must reach the right cut
+
+At a time t on the core, consider a site \(i\in[l,r)\)
+with \(x_i(t)>D_i=r-i\). Follow the pile forward in
+inverse time. When its right neighbor is occupied, stay
+at the same site. Otherwise move one site right. A stay
+cannot decrease the pile since
+\(x_i'=x_i+1-S_{i-1}\) on such a tick, with exterior
+support zero at site \(-1\). A move brings the pile
+minus one into the empty next site. Thus the crossing
+at r must be a positive transfer. For \(r=n\) it would
+be impossible, so in that case such a pile cannot exist.
+
+On the path, the integer
+\[
+                             i+P_{i+1}
+\]
+increases by exactly one per step, updating i with the
+path. On a stay the mass increases by a collision. On
+a move the next site was empty so \(P_{i+2}'=P_{i+1}\).
+This is the [support characteristic](support-history.md#1-differences-move-along-nonmerging-characteristics)
+applied until the pile crosses the cut. Before crossing
+the displayed integer is at most \(r-1+n\), so the
+crossing occurs on a tick v with \(v-t\le n+D_i-1\).
+We use starting times with at least \(2n+2\) later
+core rows. The exact equality at the crossing is
+\[
+          v-t=r-1-i+P_r(v)-P_{i+1}(t).                     \tag{4}
+\]
+Since the amount transferred is at least \(x_i(t)-D_i\),
+we obtain the cap
+\[
+                  x_i(t)\le q-1+D_i                        \tag{5}
+\]
+for every i, including the small piles directly.
+
+### The two phases cost just one large period
+
+If \(p\le d+2\), then \(Q\le(d+2)(n+2)\) already.
+Otherwise take two successive positive fluxes at l
+on ticks \(s,s+p\) among the first \(2p\) core ticks.
+There is room to follow both, since \(T\ge4(n+2)\).
+At s the pile at l is empty. At \(s+1\) it is
+\(p-2>d\) and \(P_{l+1}(s+1)=P_l(s)\). Applying (4)
+gives its crossing tick v at r by
+\[
+                       v-s=d+P_r(v)-P_l(s).
+\]
+The right cut must have a positive pulse. Both masses
+on the right hand side take the same values for the
+next input and its corresponding crossing, so the two
+crossings are exactly p ticks apart. Hence \(q\mid p\).
+In both cases
+\[
+                         Q\le(d+2)(n+2).
+\]
+This alignment uses the actual motion of the piles,
+independently of the total mass on the strip.
+
+### Encoding a row by the pulses it reaches
+
+At a fixed residue of t modulo Q, both \(P_l(t)\) and
+the entire periodic right boundary in coordinates relative
+to t are known. If \(q<d\), multiplying the
+individual caps in (5), allowing zero as well, gives
+at most
+\[
+             \prod_{a=1}^d(d+a)=(2d)!/d!\le 4^d d!
+\]
+possible rows.
+
+For \(q\ge d\), the pulse times in (4) have a short
+range relative to q. Indeed
+\[
+ \begin{split}
+ v-t
+    &\le D_i-1+(q-1)+\sum_{j=i+1}^{r-1}x_j(t)\\
+    &\le d q+d(d-1)/2 .
+ \end{split}
+\]
+The first bound uses the range of \(P_r\), the second
+uses (5). Thus at most \(2d+1\) possible positive pulses
+are needed. Distinct large piles correspond to different
+pulses in strictly decreasing order of v as i increases.
+Indeed \(i+P_{i+1}(t)\) increases strictly in i, whereas
+\(v-P_r(v)\) is nondecreasing in v. Use (4).
+
+Specify the subset of pulses reached. Then for each site i
+give its value if at most \(D_i\), or a large-pile flag.
+This costs at most
+\[
+             2^{2d+1}\prod_{a=1}^d(a+2)
+                    \le 2^{2d+1}(d+2)!
+\]
+choices. Read from left to right, starting with \(P_l(t)\).
+At a flag use the next pulse in decreasing order and obtain
+\(P_{i+1}(t)\) by (4). This determines the pile exactly.
+
+These counts hold on the first \(T-2n-2\ge T/2\) rows of
+the core. Multiplying by the phase bound and using the
+injectivity of (1) proves (3).
