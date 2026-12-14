@@ -69,6 +69,18 @@ open. The even parity sectors alone cannot imply the head bound.
 [Other inputs in those sectors](frontier-native.md) have
 exponential head factor ratios with all occupancies at most 20.
 
+[Reflection of the packed sources](rank-source-reflection.md)
+reduces prediction at both ends of a long interval to prediction
+at its opening, including prefix keys with a phase and no child
+selections. A source paired with itself cannot start with the
+native feedback scanner. Two obstructions explain why the rest
+of the packed history still matters. [Replacing the isolated
+segment](rank-source-grafting.md) preserves the exterior during
+the gap and can produce exponential profile complexity given
+enough time and mass. Even [delaying just the second particle](rank-source-steering.md)
+at two gate inputs outside the measured interval lets a relaxed
+packed path visit every smaller orbit behind a fixed prefix.
+
 The [height clock counter](level-history.md) gives another way to
 bound construction. Each site keeps the support of itself and its
 right neighbor at every tick. At height b it records four bits only
@@ -112,6 +124,11 @@ Different phases can use different marks. All 1,305 receiving
 sites at the [51 measured widths](support-product-census.md)
 pass with scale and phase modulus at most three. A general
 subexponential bound on L remains open.
+
+The [boundary test](support-boundary.md) summarizes any stretch
+of two- and three-tick runs at the following record. It requires
+two product checks only at runs of length at least four. Scale
+two and modulus two suffice at every site in the same census.
 
     from support_unmarked import Unmarked
     print(Unmarked().packed(15))
@@ -391,6 +408,23 @@ At n=69 only 85 of the 204806 recorded rows have full width. The
 22-particle ranges alone give 30401. The [literal measurements](rank-merge.md#measuring-j-independently)
 include J=5749345 at n=47, whose period is 21589350. No subexponential
 growth estimate for J follows from these data.
+
+The [sliding window theorem](rank-window.md) gives an equivalent
+factor ratio for J. Join neighboring particles whenever they have
+had contact in the last k outputs. Count the different normalized
+rows of the resulting components and divide by k. The largest
+ratio over powers of two is within a polynomial factor of J.
+The [head prediction hypotheses](rank-window-transfer.md)
+bound this ratio, including with individual profile bounds.
+
+One can focus on the component starting at the first particle.
+At n=66 only 877842 of the 10792051 distinct endpoints start
+there. The [relative timing bound](rank-prefix-reach.md) controls
+the other endpoints by comparing their witness durations to the
+time needed to reach the first particle. A separate [duration
+bound](rank-prefix-duration.md) controls p itself using first
+components and the multiplicity of repeated prefixes at the end
+of long gaps. Both approaches still require growth bounds.
 
 The [simultaneous maxima argument](mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
 proves an unconditional upper bound

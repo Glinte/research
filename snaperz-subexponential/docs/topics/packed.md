@@ -305,10 +305,33 @@
 - Code · [`rank_group.py`](../../rank_group.py)
 - Tests · [`test_rank_group.py`](../../test_rank_group.py)
 
+## [A bound on the period from the first component alone and repeated prefixes](../../rank-prefix-duration.md)
+
+- Code · [`rank_prefix_duration.cpp`](../../rank_prefix_duration.cpp)
+- Tests · [`rank_prefix_duration_tests.py`](../../rank_prefix_duration_tests.py)
+
+## [Reaching other contact endpoints from the first component](../../rank-prefix-reach.md)
+
+- Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
+- Tests · [`rank_prefix_reach_tests.py`](../../rank_prefix_reach_tests.py)
+
 ## [Ordered endpoints and the exact nesting depth](../../rank-queues.md)
 
 - Code · [`rank_queues.py`](../../rank_queues.py)
 - Tests · [`test_rank_queues.py`](../../test_rank_queues.py)
+
+## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
+
+- Tests · [`rank_source_grafting_tests.py`](../../rank_source_grafting_tests.py)
+
+## [One opening predictor for both ends of a packed source](../../rank-source-reflection.md)
+
+- Code · [`rank_source_reflection.py`](../../rank_source_reflection.py)
+- Tests · [`rank_source_reflection_tests.py`](../../rank_source_reflection_tests.py)
+
+## [Delays at rank two allow every suffix after the packed ramp](../../rank-source-steering.md)
+
+- Tests · [`rank_source_steering_tests.py`](../../rank_source_steering_tests.py)
 
 ## [The entire orbit partition from a sparse alternating matrix](../../rank-surface.md)
 
@@ -346,6 +369,16 @@
 
 - Code · [`rank_wall_support.py`](../../rank_wall_support.py)
 - Tests · [`rank_wall_support_tests.py`](../../rank_wall_support_tests.py)
+
+## [Counting interacting particles in sliding windows](../../rank-window.md)
+
+- Code · [`rank_window_measure.cpp`](../../rank_window_measure.cpp)
+- Tests · [`rank_window_tests.py`](../../rank_window_tests.py)
+
+## [What the head predictions imply for rank counting](../../rank-window-transfer.md)
+
+- Code · [`rank_window_transfer.py`](../../rank_window_transfer.py)
+- Tests · [`rank_window_transfer_tests.py`](../../rank_window_transfer_tests.py)
 
 ## [A Fredkin sweep and an idle-layer clock](../../facilitated-sweep.md)
 

@@ -117,6 +117,11 @@
 - Code · [`support_alphabet.py`](../../support_alphabet.py), [`support_language.py`](../../support_language.py), [`support_pairs.py`](../../support_pairs.py)
 - Tests · [`test_support_alphabet.py`](../../test_support_alphabet.py), [`test_support_language.py`](../../test_support_language.py)
 
+## [One boundary check for any stretch of two- and three-tick runs](../../support-boundary.md)
+
+- Code · [`support_boundary.py`](../../support_boundary.py)
+- Tests · [`test_support_boundary.py`](../../test_support_boundary.py), [`test_support_boundary_census.py`](../../test_support_boundary_census.py)
+
 ## [A constant support record requiring a cut every three records](../../support-constant.md)
 
 - Code · [`support_constant.py`](../../support_constant.py)
