@@ -1,6 +1,7 @@
 """Finite tape checks for the component and contact arguments in paired-critical.md."""
 
 from functools import cache
+from itertools import pairwise
 
 from controlled_peak import positions
 from defect_front import front
@@ -20,7 +21,7 @@ def movie(word, phase, q):
     for t in range(q):
         parity = (phase + t) % 2
         bonds = [(s - parity) // 2 for s in rows[-1]]
-        for j, (a, b) in enumerate(zip(bonds, bonds[1:])):
+        for j, (a, b) in enumerate(pairwise(bonds)):
             if b - a <= 1:
                 joins.setdefault(j, t)
         word = step(word, schedule[parity])
