@@ -6,7 +6,7 @@ from math import lcm
 import unittest
 
 from rank_cover import step
-from rank_gap_products import Copy, align, census, copies, period
+from rank_gap_products import Copy, align, census, copies, period, replay
 from rank_gap_tapes import Piece, scanned
 from rank_release_images import Lap
 
@@ -86,3 +86,9 @@ class ProductTests(unittest.TestCase):
 
     def test_census(self):
         self.assertEqual(census(*scanned(31)), (57, 2, 17, 5, 0))
+
+    def test_packed_square(self):
+        starts = (670336, 764776, 1491652, 1586092)
+        self.assertTrue(replay(58, (34, 44, 58), starts, 511, 24))
+        self.assertFalse(replay(58, (34, 44, 58), starts, 511, 23))
+        self.assertFalse(replay(58, (34, 44, 58), starts[:3]+(1586093,), 511, 24))

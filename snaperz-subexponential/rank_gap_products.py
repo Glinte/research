@@ -90,6 +90,51 @@ def products(layout, pairs, repeats=1):
                 yield (x, u, z), square
 
 
+def replay(n, cuts, starts, length, clock):
+    """Verify a square against the occupancy sweep without building the graph.
+
+    Inputs list one-based output times, changing the first strip fastest.
+    """
+    from carry_return_activation import positions
+    from snaperz import sweep
+
+    a, b, c = cuts
+    s, t, u, v = starts
+    if not (1 < a < b < c <= n and s > 0 and s+v == t+u
+            and 1 <= clock <= length and min(t-s, u-t, v-u) >= length):
+        return False
+    root = state = (n,)+(0,)*(n-1)
+    tick = 0
+    prefix = []
+    strips = [{}, {}]
+    for k, start in enumerate(starts):
+        while tick < start-1:
+            state = sweep(state)
+            tick += 1
+            if state == root:
+                return False
+        words = [[], []]
+        for j in range(length):
+            state = sweep(state)
+            tick += 1
+            row = positions(state)
+            if any(i < n and row[i]-row[i-1] < 2 for i in cuts):
+                return False
+            if not k:
+                prefix.append(row[:a])
+            elif prefix[j] != row[:a]:
+                return False
+            words[0].append(row[a:b])
+            words[1].append(row[b:c])
+        for i, word in enumerate(words):
+            option = (k >> i) & 1
+            if strips[i].setdefault(option, word) != word:
+                return False
+            if any(step(word[j]) != word[(j+1) % clock] for j in range(length)):
+                return False
+    return len(set(prefix)) == length and all(w[0][0] != w[1][0] for w in strips)
+
+
 def census(layout, pieces, repeats=1):
     pairs = dict(copies(layout, pieces, repeats))
     degree = max(map(len, pairs.values()), default=1)
