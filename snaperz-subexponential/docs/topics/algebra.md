@@ -112,6 +112,11 @@
 - Audit · [`gate_group_audit.py`](../../gate_group_audit.py)
 - Data · [`gate-group-obstruction.json`](../../results/gate-group-obstruction.json)
 
+## [Fixed-width invertible scores from tests on erodible ramps](../../ramp-invariants.md)
+
+- Code · [`ramp_invariants.py`](../../ramp_invariants.py)
+- Tests · [`test_ramp_invariants.py`](../../test_ramp_invariants.py)
+
 ## [Uniform invertible automata cannot supply nontrivial conserved scores](../../uniform-invertible-score-obstruction.md)
 
 - Code · [`invertible_score_obstruction.py`](../../invertible_score_obstruction.py)

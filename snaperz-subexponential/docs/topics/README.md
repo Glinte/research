@@ -23,7 +23,7 @@ Run commands from the [project directory](../../README.md).
 | [Bulk motion, rings and waves](bulk.md) | 33 | [Zero entropy below density one, and mixing transport above it](../../bulk-entropy.md) |
 | [Contact traces and spatial profiles](contacts.md) | 25 | [Balanced-prefix contact lattices](../../contact-lattice.md) |
 | [Membership tests, invariants and filters](invariants.md) | 29 | [Canonical membership can support counting without phase coordinates](../../canonical-membership-counting.md) |
-| [Algebraic and spectral approaches](algebra.md) | 25 | [Spectral matrix encodings: one obstruction and a positive control](../../spectral-matrix-embeddings.md) |
+| [Algebraic and spectral approaches](algebra.md) | 26 | [Spectral matrix encodings: one obstruction and a positive control](../../spectral-matrix-embeddings.md) |
 | [Representations, rank bounds and obstructions](representation.md) | 35 | [Hard recursive powers and a permanent color-one cut](../../query-costs-and-barriers.md) |
 | [Time models, aggregation and certificates](clocks.md) | 27 | [Recovering clocks and midpoint bits from an endpoint relation](../../event-fiber-counting.md) |
 | [Original ledger and numbered experiments](ledger.md) | 24 | [Canonical Snaperz research ledger — consolidated after rounds 1–34](../../notes.md) |
