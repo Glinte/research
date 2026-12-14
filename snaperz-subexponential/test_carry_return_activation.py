@@ -3,8 +3,8 @@
 import unittest
 from random import Random
 
-from carry_return_activation import endpoints, measure
-from snaperz import sweep
+from carry_return_activation import Oldest, TimedMerge, endpoints, measure, positions
+from snaperz import reference_count, sweep
 
 
 def brute(n, cap=None):
@@ -45,6 +45,84 @@ class ActivationTest(unittest.TestCase):
                 self.assertEqual((sites, rows, t), brute(n, cap))
                 self.assertEqual(len(core), len(rows))
                 self.assertLessEqual(len(sites), 2 * n * len(core))
+
+    def test_jumps(self):
+        for n in range(1, 29):
+            table = Oldest()
+            self.assertEqual(table.packed(n), reference_count(n))
+            row = (1,) * n
+            latest = [0] * n
+            t = count = 0
+            oldest, ordered, origins = [0], [0], [0] * (n + 1)
+            seeds = set()
+            for jump in table.jumps:
+                old = min(latest)
+                self.assertEqual(jump.width, latest.index(old) + 1)
+                if jump.width > 1:
+                    seeds.add(positions(row[:jump.width]))
+                    seeds.add(positions(row[jump.width:]))
+                parity = 0
+                for i in range(jump.ticks):
+                    t += 1
+                    parity ^= row[-1]
+                    row = sweep(row)
+                    self.assertEqual(bool(row[jump.width - 1]), i == jump.ticks - 1)
+                    origins[0] = t
+                    for j, v in enumerate(row):
+                        if v:
+                            latest[j] = t
+                            origins[j + 1] = origins[j]
+                    oldest.append(min(latest))
+                    ordered.append(origins[-1])
+                self.assertEqual((row, tuple(latest), parity),
+                                 (jump.row, jump.latest, jump.parity))
+                count += int(min(latest) > old)
+            self.assertLessEqual(count, len(table.jumps))
+            self.assertLessEqual(len(table.jumps), n * count)
+            if n > 1:
+                def steps(clock):
+                    now = t - 1
+                    length = 0
+                    while now:
+                        self.assertLess(clock[now], now)
+                        now = clock[now]
+                        length += 1
+                    return length
+
+                dg, dh = steps(oldest), steps(ordered)
+                self.assertLessEqual(dh, dg)
+                self.assertLessEqual(dg, n * dh)
+                self.assertLessEqual(dg, count)
+                self.assertLessEqual(len(table.jumps), n * dg + 1)
+            if n <= 22:
+                _, core, _ = measure(n)
+                keys = {positions(w) for w in core}
+                self.assertLessEqual(set(table.frames) - seeds, keys)
+
+    def test_timing_powers(self):
+        table = TimedMerge()
+        for n in range(1, 14):
+            row, t = (1,) * n, 0
+            p = reference_count(n)["period"]
+            start = positions(row)
+            last = [0] * n
+            for _ in range(p):
+                row = sweep(row)
+                t += 1
+                for i, v in enumerate(row):
+                    if v:
+                        last[i] = t
+            # Query an enormous power ending at a phase with nontrivial ages.
+            for _ in range(3):
+                row = sweep(row)
+                t += 1
+                for i, v in enumerate(row):
+                    if v:
+                        last[i] = t
+            offset = p * (1 << 60)
+            span = table.advance(start, t + offset)
+            self.assertEqual(span.end, positions(row))
+            self.assertEqual(span.last, tuple(i + offset for i in last))
 
     def test_stack(self):
         rng = Random(53)
