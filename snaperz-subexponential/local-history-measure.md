@@ -27,6 +27,7 @@ Use a cap that fits available memory for large widths.
     /tmp/local-history --visible 18
     /tmp/local-history --multiple 36
     /tmp/local-history --flux 35
+    /tmp/local-history --first-hits 35
 
 These modes include the root at tick zero and omit its first return.
 The first line reports the period p. The optional cap still counts
@@ -142,6 +143,48 @@ the minimum parameter value of one.
 E is larger on these samples. On [open strips](rank-gap-strip.md)
 the gap test can be exponentially costly even when all
 individual marked masks have bounded factor ratios.
+
+### First-hit labels
+
+For either parity and \(n\ge2\), `--first-hits` compares
+three versions of the incoming collision mask at each
+site \(1\le j<n\). The only modified ticks are the first
+hits of runs of ones. Use b for the run length and u for
+the right neighbor's support at the start of the occupied
+episode.
+
+* **W** uses the [first-hit wait labels](rank-flux-waits.md).
+  When the episode begins before its first hit, use 4 for
+  a silent wait, 2 for a visible episode with a sole
+  discharge and 3 for a visible episode with multiple
+  discharges.
+* **B** uses the [block criterion](rank-flux-blocks.md).
+  Erase 2 at \(b>1\) and change 3 to 5 when u is one.
+* **P** applies the [short-gap and transfer rules](rank-flux-sole.md#a-short-gap-rule)
+  to B. Erase a remaining 2 when the preceding gap of
+  collision zeros has length at most five or the preceding
+  transfer determines u. Change 5 back to 3 when u can
+  be recovered. The initial gap includes any trailing zeros,
+  and the initial right support is zero.
+
+The table gives the maximizing site and the exact ratio
+of distinct factors to length in ticks for each column.
+
+| Width | W site | W | B site | B | P site | P |
+|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 10 | 345/16 | 11 | 379/17 | 11 | 379/17 |
+| 26 | 10 | 348/16 | 11 | 382/17 | 11 | 382/17 |
+| 29 | 22 | 2410/18 | 22 | 2365/17 | 22 | 2415/18 |
+| 31 | 23 | 28623/24 | 23 | 27989/23 | 23 | 28909/24 |
+| 35 | 23 | 55609/27 | 23 | 55331/26 | 23 | 56791/27 |
+| 36 | 25 | 3685/26 | 25 | 3768/26 | 25 | 3749/26 |
+| 42 | 26 | 67953/34 | 26 | 68373/33 | 26 | 69898/34 |
+| 50 | 27 | 135871/39 | 27 | 137952/38 | 27 | 137426/38 |
+
+P ties B at widths 21 and 26 and is smaller at the other
+six widths. W has the smallest ratio in each row. Its
+counting bound also depends on the retained gap check.
+The B and P criteria each suffice on their own.
 
 ## What is measured
 
