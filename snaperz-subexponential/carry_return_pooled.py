@@ -8,6 +8,18 @@ from carry_return_strides import Gaps, Strides
 from local_history import Predictor
 
 
+def overloaded(starts, length):
+    """First band that reaches four phrase starts, or None."""
+    counts = {}
+    for x in starts:
+        left, right = x+1, length-x
+        band = left <= right, min(left, right).bit_length()-1
+        counts[band] = counts.get(band, 0)+1
+        if counts[band] == 4:
+            return band
+    return None
+
+
 def _cuts_at_end(w, book):
     cuts = getattr(book, 'cuts', ())
     end = w.size[book.data]
@@ -26,11 +38,10 @@ def overlay(w, book):
 
 
 class PooledLanes(RecursiveLanes):
-    def __init__(self, sample, m, prior, reuse, depth, product, allowance):
+    def __init__(self, sample, m, prior, reuse, depth, product):
         self.w = sample.w
         self.m = m
-        self.parsers = [PooledLearner(sample, allowance*m, depth=depth,
-                                      product=product, allowance=allowance,
+        self.parsers = [PooledLearner(sample, None, depth=depth, product=product,
                                       prior=prior, reuse=reuse)
                         for _ in range(m)]
 
@@ -38,14 +49,19 @@ class PooledLanes(RecursiveLanes):
 class PooledLearner(Learner):
     """Each fresh task can also copy the frozen prefix known at its start."""
 
-    def __init__(self, sample, budget, *, depth, product, allowance, prior=None, reuse=False):
+    def __init__(self, sample, budget, *, depth, product, prior=None, reuse=False):
         self.product = product
-        self.allowance = allowance
+        self.starts = []
         self.prior = prior
         super().__init__(sample, budget, depth=depth, source=prior if reuse else None)
         if prior is not None and not reuse:
             self.offset = self.w.size[prior.data]
             self.read = {m: overlay(self.w, prior.books.get(m)) for m in self.strides}
+
+    def _exhausted(self):
+        if self.source is not None or self.budget is not None:
+            return super()._exhausted()
+        return overloaded(self.starts, self.length) is not None
 
     def _strides(self, fixed):
         return range(2, self.product+1) if self.depth else ()
@@ -69,7 +85,7 @@ class PooledLearner(Learner):
         prior = self.read[m]
         return PooledLanes(self.sample, m, prior if prior.data else None,
                             source is not None, self.depth-1,
-                            self.product//m, self.allowance)
+                            self.product//m)
 
     def _deposit(self, package):
         super()._deposit(package)
@@ -77,6 +93,8 @@ class PooledLearner(Learner):
             self.read[self.stride].deposit(self.w, package)
 
     def accept(self, ticks, trials, good, literal):
+        if self.mode == 'seed':
+            self.starts.append(ticks)
         if self.mode == 'copy' and self.cuts:
             # The last trial witnesses the piece through ticks+good, even
             # when its next letter fails. Mark any crossed insertion cuts.
@@ -97,21 +115,20 @@ class Pooled(Strides):
     word_table = UniformWords
     sample_table = Sample
 
-    def __init__(self, initial_budget=4, circuit=Gaps, depth=1):
+    def __init__(self, initial_budget=4, circuit=Gaps, depth=None):
         super().__init__(initial_budget, circuit)
-        if type(depth) is not int or depth < 0:
+        if depth is not None and (type(depth) is not int or depth < 0):
             raise ValueError('use a nonnegative depth')
         self.depth = depth
 
     def history(self, sample, initial, fixed):
-        return PooledLearner(sample, initial, depth=self.depth,
-                             product=initial, allowance=self.allowance)
+        depth = initial.bit_length()-1 if self.depth is None else self.depth
+        return PooledLearner(sample, initial, depth=depth, product=initial)
 
     def packed(self, n):
         if type(n) is not int or n < 1:
             raise ValueError('positive width required')
         budget = self.initial_budget
-        self.allowance = 128*(n+1)
         try:
             while True:
                 try:

@@ -3,16 +3,16 @@
 from random import Random
 import unittest
 
-from carry_return_nested import Dictionary, Sample
+from carry_return_nested import Dictionary, Limit, Sample
 from carry_return_nested_words import UniformWords
-from carry_return_pooled import Pooled, PooledLearner, overlay
+from carry_return_pooled import Pooled, PooledLearner, overlay, overloaded
 from carry_return_strides import Gaps, Parities
 from snaperz import reference_count
 
 
 def read(w, data, depth, product, prior=None, reuse=False, cap=3):
     h = PooledLearner(Sample(w), len(data)+1, depth=depth, product=product,
-                      allowance=1, prior=prior, reuse=reuse)
+                      prior=prior, reuse=reuse)
     i = 0
     while i < len(data):
         trial, limit = h.propose(i)
@@ -53,6 +53,29 @@ class Tests(unittest.TestCase):
         self.assertEqual(pos, len(text))
         for child in b.books.values():
             self.verify(w, child)
+
+    def test_band_limit(self):
+        self.assertEqual(overloaded([3, 4, 5, 6], 16), (True, 2))
+        self.assertEqual(overloaded([9, 10, 11, 12], 16), (False, 2))
+        self.assertIsNone(overloaded([3, 4, 9, 10], 16))
+        w = UniformWords()
+        h = PooledLearner(Sample(w), None, depth=0, product=1)
+        for t in range(13):
+            trial, size = h.propose(t)
+            self.assertEqual(size, 0)
+            h.accept(t, trial, 0, t)
+        with self.assertRaises(Limit):
+            h.propose(13)
+        self.assertEqual(overloaded(h.starts, h.length), (True, 2))
+
+    def test_automatic(self):
+        for circuit in (Gaps, Parities):
+            counter = Pooled(initial_budget=1, circuit=circuit)
+            self.assertEqual(counter.packed(11), reference_count(11))
+            self.assertEqual(counter.initial_budget, 1)
+            for h in counter.histories.values():
+                self.assertGreater(h.product, 1)
+                self.assertEqual(h.depth, h.product.bit_length()-1)
 
     def test_packed(self):
         for circuit in (Gaps, Parities):

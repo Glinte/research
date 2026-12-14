@@ -239,13 +239,16 @@ class Learner:
         if self.length == self.goal:
             self._scale()
 
+    def _exhausted(self):
+        return self.phrases == (1 if self.source else self.budget)
+
     def propose(self, ticks):
         assert self.length == ticks
         while True:
             if self.mode == 'next':
                 self._begin()
             if self.mode == 'seed':
-                if self.phrases == (1 if self.source else self.budget):
+                if self._exhausted():
                     raise Limit
                 return None, 0
             room = self.goal-self.length
