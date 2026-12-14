@@ -126,6 +126,26 @@ sublinear shattering size for each separate comparison also
 characterizes subexponential N. The stronger theorem requires
 the variations to persist in time and agree near every boundary.
 
+For an explicit estimate let \(d_k\) be the maximum shattering
+size for comparison k, separately within a single \(l,w,a\).
+For any \(1\le T\le n\),
+\[
+ N\le n^3\binom{n+\lfloor n/T\rfloor}{\lfloor n/T\rfloor}
+                  \prod_{k=1}^T\sum_{j=0}^{d_k}\binom nj .
+\]
+Indeed each comparison contributes its binary shattering bound.
+This follows from the induction below using the single edge on
+two letters, so the edge count factor is one. The T comparison
+words give all gaps clipped at T. At most \(\lfloor n/T\rfloor\)
+can saturate since their sum is at most n. Supply their excesses
+by the binomial coefficient, recovering the normalized sample.
+For example \(d_k=O(n^\alpha k^\beta)\) uniformly, with
+\(0\le\alpha<1\) and \(\beta\ge0\), gives
+\[
+      \log N=O\left(n^{1-(1-\alpha)/(\beta+2)}\log n\right)
+\]
+by taking T of order \(n^{(1-\alpha)/(\beta+2)}\).
+
 The fixed borders also allow a local replacement operation.
 Take \(h\ge2\) by increasing B. Retain the **entire** packed
 history over the \(h+1\) frames of one realization and replace
