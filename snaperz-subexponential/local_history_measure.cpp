@@ -340,6 +340,110 @@ void rank_sweep(const List& p, List& next, List& motion) {
     }
 }
 
+// Sampled minima give a rooted tree at each rank. Intern just the nodes
+// visited by this column and the initial path to the packed node.
+struct ProfileColumn {
+    struct Node {
+        std::size_t parent;
+        int position, opened = -1;
+        List word;
+    };
+    int width;
+    std::vector<Node> nodes;
+    std::unordered_map<std::uint64_t, std::size_t> children;
+    std::unordered_map<std::uint64_t, int> symbols;
+    std::size_t current = 0;
+
+    ProfileColumn(int n, int i, int samples) : width(n), nodes{{0, i, -1, {}}} {
+        for (int j = 0; j < i; ++j) rise(samples);
+    }
+
+    void rise(int branch) {
+        auto key = std::uint64_t(current)*(width+1) + branch;
+        auto [it, fresh] = children.emplace(key, nodes.size());
+        if (fresh)
+            nodes.push_back({current, nodes[current].position-1, -1, {}});
+        current = it->second;
+    }
+
+    void record(int t, int branch, int motion, int r, int after) {
+        auto& v = nodes[current];
+        std::uint64_t delay = v.opened < 0 ? 0 : t-v.opened;
+        auto key = 36*(delay*(width+1)+branch) + 9*motion+3*r+after;
+        v.word.push_back(symbols.emplace(key, int(symbols.size())).first->second);
+        v.opened = (motion == U && r == 2) ? t : -1;
+        if (motion == U) rise(branch);
+        else if (motion == D) current = v.parent;
+    }
+
+    std::size_t report(int rank, RankPeak& all) const {
+        RankPeak top{{rank}, -1};
+        std::size_t count = 0;
+        List dense(symbols.size()), text;
+        for (const auto& v : nodes) {
+            if (v.word.empty()) continue;
+            ++count;
+            // Keep the suffix-array alphabet local even at small nodes.
+            int alphabet = 0;
+            text.clear();
+            for (int c : v.word) {
+                if (!dense[c]) dense[c] = ++alphabet;
+                text.push_back(dense[c]);
+            }
+            for (int c : v.word) dense[c] = 0;
+            text.push_back(0);
+            auto result = peak(text, rank);
+            if (top.best < result) top = {result, v.position};
+        }
+        std::cout << rank << ' ' << count << ' ' << top.position << ' '
+                  << top.best.d << ' ' << top.best.k << '\n';
+        if (all.best < top.best) all = top;
+        return count;
+    }
+};
+
+void profiles(int width, int step, int cap, int first, int stop) {
+    constexpr int batch = 4;
+    List sampled(width+1);
+    for (int i = 0; i < width; ++i)
+        sampled[i+1] = sampled[i] + (step && i%step == 0);
+    RankPeak all{{first+1}, -1};
+    std::uint64_t count = 0;
+    for (int base = first; base < stop; base += batch) {
+        const int end = std::min(stop, base+batch);
+        std::vector<ProfileColumn> data;
+        for (int i = base; i < end; ++i)
+            data.emplace_back(width, i, sampled[width]-sampled[i+1]);
+        List p(width), next(width), motion(width, F), limit(width);
+        int length = 0;
+        for (;;) {
+            rank_sweep(p, next, motion);
+            if (!next.back() || length == cap) break;
+            // First later depth no higher than this one. This is a
+            // monotone stack linked through the previously computed limits.
+            for (int i = width-1; i >= base; --i) {
+                int j = i+1;
+                while (j < width && j-p[j] > i-p[i]) j = limit[j];
+                limit[i] = j;
+            }
+            for (int i = base; i < end; ++i) {
+                int branch = sampled[limit[i]] - sampled[i+1];
+                int r = i+1 < width ? std::min(2, p[i+1]-p[i]) : 0;
+                int after = i+1 < width ? std::min(2, next[i+1]-next[i]) : 0;
+                data[i-base].record(length, branch, motion[i], r, after);
+            }
+            ++length;
+            p.swap(next);
+        }
+        if (base == first)
+            std::cout << (!next.back() ? "lap " : "cap ") << length
+                      << "\nrank nodes position d k\n";
+        for (int i = base; i < end; ++i) count += data[i-base].report(i+1, all);
+    }
+    std::cout << "nodes " << count << '\n';
+    all.print("profiles");
+}
+
 void ranks(int width, int cap, int first, int stop, RankMode mode) {
     constexpr int batch = 8;
     RankPeak visits{{first+1}}, arcs{{first+1}};
@@ -522,27 +626,32 @@ int main(int argc, char** argv) {
         const RankMode mode = opt == "--blanks" ? RankMode::blanks :
                               opt == "--arcs" ? RankMode::arcs : opt == "--close" ? RankMode::close :
                               opt == "--before" ? RankMode::before : RankMode::both;
-        const bool particles = opt == "--ranks" || mode != RankMode::both;
+        const bool sampled = opt == "--profiles";
+        const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active";
         if (levels || particles || binary || active) {
             --argc;
             ++argv;
         }
-        if (argc < 2 || argc > 4)
+        if (sampled && (argc < 3 || argc > 5))
+            throw std::invalid_argument("usage: measure --profiles width sample-step [max-nonroot-rows [rank]]");
+        if (!sampled && (argc < 2 || argc > 4))
             throw std::invalid_argument("usage: measure [--levels | --split | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
-        const int cap = argc >= 3 ? parse(argv[2]) : limit;
-        const int first = argc == 4 ? parse(argv[3])-int(particles || binary || active) : 0;
+        const int step = sampled ? parse(argv[2]) : 0;
+        const int cap = argc >= 3+sampled ? parse(argv[2+sampled]) : limit;
+        const int first = argc == 4+sampled ? parse(argv[3+sampled])-int(particles || binary || active) : 0;
         if (width < 1 || width > 32768 || cap > limit)
             throw std::invalid_argument("width or row cap out of range");
         const int indices = binary ? 2*width : width-active;
         if (first < 0 || first >= indices)
             throw std::invalid_argument("site, rank or index out of range");
-        const int stop = argc == 4 ? first+1 : indices;
+        const int stop = argc == 4+sampled ? first+1 : indices;
         if (active) gates(width, cap, first+1, stop+1, opt == "--active");
         else if (binary) paths(width, cap, first, stop);
+        else if (sampled) profiles(width, step, cap, first, stop);
         else if (particles) ranks(width, cap, first, stop, mode);
         else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);

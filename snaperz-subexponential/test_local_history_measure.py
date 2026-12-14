@@ -300,6 +300,43 @@ class LocalHistory(unittest.TestCase):
                         self.assertEqual(tuple(map(int, values)), winner)
                         self.assertAlmostEqual(float(ratio), winner[2]/winner[3], places=7)
 
+    def test_profile_visits(self):
+        from test_carry_return_profiles import label, trace
+
+        for n in range(1, 16):
+            for step in (0, 1, 3):
+                samples = range(0, n, step) if step else ()
+                path, records = trace(n, samples)
+                length = len(path)-2
+                for cap, rank in ((0, None), (11, n), (length, None)):
+                    steps = min(cap, length)
+                    cmd = [self.exe, "--profiles", str(n), str(step), str(cap)]
+                    if rank:
+                        cmd.append(str(rank))
+                    out = subprocess.check_output(cmd, text=True).splitlines()
+                    status = "lap" if length == steps else "cap"
+                    self.assertEqual(out[:2], [f"{status} {steps}", "rank nodes position d k"])
+                    total = 0
+                    maximum = Fraction(0)
+                    for line, i in zip(out[2:-2], [rank-1] if rank else range(n), strict=True):
+                        counts = {}
+                        for p in path[:steps]:
+                            v = label(p, i, samples)
+                            counts[v] = counts.get(v, 0)+1
+                        results = {(i-v[0], *peak(tuple(records[i, v][:k])))
+                                   for v, k in counts.items()} or {(-1, 0, 1)}
+                        j, nodes, position, d, k = map(int, line.split())
+                        self.assertEqual((j, nodes), (i+1, len(counts)))
+                        self.assertIn((position, d, k), results)
+                        self.assertEqual(Fraction(d, k), max(Fraction(a, b) for _, a, b in results))
+                        total += nodes
+                        maximum = max(maximum, Fraction(d, k))
+                    self.assertEqual(out[-2], f"nodes {total}")
+                    name, _, _, d, k, ratio = out[-1].split()
+                    self.assertEqual(name, "profiles")
+                    self.assertEqual(Fraction(int(d), int(k)), maximum)
+                    self.assertAlmostEqual(float(ratio), float(maximum))
+
     def test_path_visits(self):
         from path_history import sweep as scan
 
@@ -367,6 +404,7 @@ class LocalHistory(unittest.TestCase):
 
     def test_validation(self):
         for args in ([], ["0"], ["32769"], ["17", "-1"], ["5", "3", "5"],
+                     ["--profiles", "2"], ["--profiles", "2", "-1"],
                      ["2x"], ["2", "2147483647"], ["--ranks", "2", "1", "0"],
                      ["--ranks", "2", "1", "3"], ["--paths", "2", "1", "5"],
                      ["--paths", "2", "1", "0"], ["--gates", "1"],
