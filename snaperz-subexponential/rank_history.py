@@ -597,12 +597,16 @@ class Verify:
     """Check a prefix from the packed start. The step returning is excluded."""
 
     def __init__(self, words, divisors=(), gaps="both"):
-        if gaps not in ("both", "close", "before", "arcs", "blanks", "split"):
+        if gaps not in ("both", "close", "before", "arcs", "blanks", "split", "siblings"):
             raise ValueError("unknown gap encoding")
         self.gaps = gaps
         self.arcs = None
         if gaps in ("arcs", "blanks", "split"):
             self.arcs = Arcs(words, gaps == "blanks", gaps == "split")
+            divisors = ()
+        if gaps == "siblings":
+            from rank_siblings import Siblings
+            self.arcs = Siblings(words, blanks=True)
             divisors = ()
         self.all_returns = gaps == "before"
         self.mark = clock_before if self.all_returns else far
@@ -614,6 +618,9 @@ class Verify:
         self.span = lcm(*divisors) if divisors else None
 
     def encode(self, records):
+        if self.gaps == "siblings":
+            from rank_siblings import letters
+            return letters(records)
         if self.gaps == "split":
             return split_letters(records)
         if self.arcs:
@@ -685,6 +692,7 @@ class Verify:
             "arcs": (illegal_before, invalid_arcs, receive_up_before),
             "blanks": (illegal_before, invalid_arcs, receive_up_before),
             "split": (illegal_before, invalid_arcs, receive_up_before),
+            "siblings": (illegal_before, invalid_arcs, receive_up_before),
         }[self.gaps]
         give, take, deferred = waits or {}, {}, {}
         n = len(ends)
