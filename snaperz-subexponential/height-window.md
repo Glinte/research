@@ -22,6 +22,10 @@ gives the earlier O(2^(t/45)) bound by finite gap exclusions.
 [Section 8](#8-counting-the-first-period-loss-on-a-binary-ring)
 counts exactly when a binary ring first loses spatial period.
 It distinguishes lifts that must close on their given circumference.
+[Section 9](#9-what-exponential-growth-would-force-on-these-rings)
+shows that exponential growth requires one fixed time of first
+period loss for primitive widths divisible by arbitrarily large
+powers of two.
 
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
@@ -896,3 +900,192 @@ through ten, and separately compare both versions of the strip
 with literal lifts. Run
 
     python3 -m unittest mass_kernel_exchange_test
+
+## 9. What exponential growth would force on these rings
+
+**Theorem.** Suppose λ>0 as defined in Section 6. There exists
+one g≥32 such that
+
+    lim_(n→∞) log(1+P_g(n!)) / n! ≥ 2λ/(2−5λ) > 0.           (7)
+
+In particular there are primitive binary sources of widths 2m
+with arbitrarily large powers of two dividing m, all losing period
+for the first time at the **same** tick 2g. Their number is
+exponential in m on all sufficiently large multiples of a fixed
+integer. Proving bounded divisibility by powers of two at every
+fixed g would therefore give subexponential growth for **all**
+cyclic singleton words together. No such general bound is known.
+
+There is a second criterion using sets of distances without
+requiring the strips to close on their given circumference.
+Let W_g(m) count m-bit words w such that y consisting of w
+followed by its complement passes the test of Section 1 at g.
+Repetition in the lifts is allowed here. Define
+
+    c_g = lim_(n→∞) log(1+W_g(n!)) / n!.
+
+For any finite set A of at least two integers put c equal to
+the largest c_g over positive differences of members of A.
+Then
+
+    λ ≤ max(1/(2|A|), 2c/(2+5c)).                             (8)
+
+This would suffice for subexponential growth if one could take
+|A| arbitrarily large and c arbitrarily small at the same time.
+For example one could use A={0,r,...,(k−1)r}, allowing r to vary
+with k. Taking A={0,...,31} recovers λ≤1/64.
+
+### Measuring only components where the cyclic classes match
+
+Use the opposite-bit product from Section 3 for W_g, and the one
+from Section 8 for B_g. Each is a finite labelled graph with
+distinct outgoing labels and a fixed-point-free exchange J.
+In each strongly connected component C with directed cycles
+let d be the gcd of their lengths. The cyclic classes are the
+residues modulo d of the path lengths from a fixed vertex.
+These are well defined by closing paths to that vertex.
+Every edge within C advances the class by one.
+
+Keep C only if J takes it to itself **and preserves its cyclic
+classes**. For each kept component let h_C be the limit of
+log(number of length-n paths in C) divided by n. The limit
+exists by submultiplicativity. Write a_g for the maximum h_C
+in the Section 8 test and use zero for an empty maximum. Then
+
+    a_g = lim_(n→∞) log(1+B_g(n!)) / n!
+        = lim_(n→∞) log(1+P_g(n!)) / n!.
+
+Likewise the Section 3 maximum equals c_g.
+
+Indeed a path of length m to its exchange lies in a single
+component, since its exchanged path leads back. The exchange
+acts on the cyclic classes by adding a constant because it
+preserves edges. Since it squares to the identity, this constant
+is zero or d/2. The latter is possible only for even d, and
+requires the largest power of two dividing m to be exactly half
+the largest one dividing d. Thus at sufficiently high divisibility
+only the kept components can contribute.
+
+Conversely for any kept C and every sufficiently large multiple
+m of d, the number of paths from vertices to their exchanges
+has exponential rate h_C. To see this, there is a fixed positive
+multiple L of d that connects any two vertices of the same class
+by a path of length L. At a fixed vertex the lengths of closed
+walks have gcd d, by inserting excursions to and around other
+cycles. Finitely many such lengths already give this gcd.
+After dividing by d, sums of them realize every residue modulo
+the first length and hence every sufficiently large integer.
+Adding a fixed connecting path proves the assertion, uniformly
+by finiteness. Now take paths of length m−L with the most common
+pair of endpoints, losing at most a factor |C|². Each can be
+completed to its exchange using L further steps. Distinct paths
+from that fixed start give distinct words, since the outgoing
+labels are distinct. These facts give both path and word rates.
+
+In (6) proper divisors involve widths at most m/3 with the same
+divisibility by powers of two. At positive a_g the sum of all
+such terms is bounded by
+
+    m · O_ε(2^((a_g+ε)m/3))
+
+when m is sufficiently divisible by powers of two. This does
+not affect the rate on multiples of a common period of the kept
+components with this divisibility. At zero rate the conclusion
+for P_g follows already from P_g≤B_g. In fact no kept component
+can have zero rate. A simple cycle has singleton cyclic classes,
+and two outgoing edges in one component give two different
+closed walks of the same length by concatenating returning
+loops in the two orders. Thus a_g=0 is equivalent to bounded
+divisibility by powers of two in the first-loss test.
+
+The [implementation](mass_kernel_exchange.py) finds cyclic
+classes by assigning path lengths from one vertex and taking
+the gcd of the discrepancies along edges. It also gives upper
+bounds from the maximum count of paths of a given length from
+a single vertex. For the W_g graphs through g=31 there are
+no kept components. Run
+
+    python3 mass_kernel_exchange.py
+
+### The two tests seen by the stationary law
+
+Use the intrinsic markers of Section 6, with a marker at the
+origin and recentering at the next marker. Let D be their gap
+sequence, in ordinary levels. Write h(D) for the phase entropy
+per ordinary phase of the binary marker column at fixed gaps.
+It is the same at all the markers almost surely. By
+[Section 13 of the height rows](height-rows.md#13-recovering-older-phases-through-several-markers),
+
+    E(1/h(D)) ≤ 2 E D_0 − 5,          E D_0 ≤ 1/λ.            (9)
+
+The first inequality also holds under conditioning on any
+positive-probability event of D invariant under recentering.
+The hypotheses there follow from Section 6, including fairness
+given the gaps and all earlier trajectories. The parity
+orientation can be supplied for free in the entropy rate.
+The two orientations are exchanged by one phase step, so the
+paired sequence has entropy per letter 2h(D) at either
+orientation.
+
+Almost surely the following inequalities hold at all markers.
+
+* If two markers are 2g levels apart, then 2h(D)≤c_g.
+* If they are consecutive intrinsic markers, then 2h(D)≤a_g.
+
+For the first assertion use the canonical product walk in
+Section 6. Its component is constant along the walk almost
+surely. The class of its vertex at the origin is invariant
+under 2d ordinary phase steps within that component. Thus both
+the component and the class are known in the zero-entropy
+factor P of Section 6. Complementing the first marker column
+conditionally on P and the lower trajectories exchanges the
+two tracks and must preserve both the component and the cyclic
+class. Hence the paired word lies on a kept component.
+The number of possible blocks bounds its entropy rate by c_g.
+
+For the second assertion we can use **actual simultaneous
+lifts** in place of the subset construction. Fix the lower
+trajectories and the initial bit at the first marker. These
+determine the whole strip up to and including the saturation
+just below the next marker, almost surely. Indeed the lift
+at a nonsaturation is unique. At any intervening saturation
+the bit is almost surely determined by the lower trajectories
+because it is not an intrinsic choice, by
+[Section 12 of the height rows](height-rows.md#12-detecting-the-independent-choices-from-the-height-law).
+Thus both values of the initial bit yield well-defined strips
+on a common set of full measure by conditional fairness. Both
+give the same location of the next marker because D belongs
+to P. These assignments respect phase shifts almost surely,
+by uniqueness given the entire first column and all lower
+trajectories. One can intersect the full-measure sets over
+the countably many shifts.
+
+Read the actual strip and the one obtained with the other bit
+as the two tracks in the Section 8 product. Each track records
+all the intermediate heights. Removing edges outside cycles
+during construction preserves this walk almost surely by
+stationarity at each intermediate level. The same stationarity and
+conditioning argument applies to the component and the cyclic
+class of this walk. This proves the second inequality. Merely
+knowing that both words admit some lifts would not justify
+using this graph.
+
+### Spacing and entropy
+
+By (9) some positive-probability set has
+2h(D)≥2λ/(2−5λ). Choosing any occurring value D_0=2g on
+such a set gives (7). The lower bound g≥32 is Section 6.
+
+For (8) condition first on 2h(D)>c whenever this event has
+positive probability. The sets M_j+2A at the successive marker
+locations M_j are disjoint by the first of the two tests.
+Counting k such translates in their enclosing interval of
+even sites gives
+
+    k |A| ≤ (M_(k−1)−M_0)/2 + max A − min A + 1.
+
+Taking conditional expectations and letting k grow shows
+E D_0≥2|A| under this conditioning. On the other event of
+positive probability, (9) gives E D_0≥1/c+5/2. If c=0 that
+event has probability zero. The unconditional mean is at least
+the smaller bound, and is at most 1/λ, proving (8).
