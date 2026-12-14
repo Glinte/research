@@ -42,10 +42,11 @@ def adjacent(labels, i):
 class SiteStacks:
     """A finite automaton at each site chooses the stack for the current tick."""
 
-    def __init__(self, size, state, wire=None):
+    def __init__(self, size, state, wire=None, split=False):
         self.size = size
         self.state = state
         self.wire = wire
+        self.split = split
         self.words = Words()
         self.histories = {}
         self.work = Work()
@@ -67,7 +68,11 @@ class SiteStacks:
 
     def ports(self, wire):
         """Use independent copies of one edge machine at the two endpoints."""
-        return SiteStacks(self.size, self.state, wire)
+        return SiteStacks(self.size, self.state, wire, self.split)
+
+    def windows(self):
+        """Store a separate visit word for each height of the routing tree."""
+        return SiteStacks(self.size, self.state, self.wire, True)
 
     def nodes(self, n):
         return n if self.wire is None else 3 * n - 2
@@ -155,7 +160,7 @@ class SiteStacks:
         labels, row, recorders, counts, groups = [], [], [], {}, {}
         try:
             for i, first in enumerate(firsts):
-                view = verify(w, self.size, first, offers[i], ticks)
+                view = verify(w, self.size, first, offers[i], ticks, self.split)
                 rec = view.recorder
                 recorders.append(rec)
                 counts.update({(i, v, k): c for (v, k), c in view.selection.lengths.items()})
@@ -212,7 +217,7 @@ class SiteStacks:
         self.histories = {}
         self.work = work = Work()
         root = (n,) + (0,) * (n - 1)
-        recorders = tuple(Recorder(self.size) for _ in range(self.nodes(n)))
+        recorders = tuple(Recorder(self.size, self.split) for _ in range(self.nodes(n)))
         row, labels, ticks = root, (-1,) * len(recorders), 0
         while True:
             new = inverse(row)

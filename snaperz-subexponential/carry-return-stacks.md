@@ -334,3 +334,35 @@ proves the bound.
 
 For log(m+1)=o(sqrt(n)) any such choices preserve a subexponential
 ordinary site size bound. The converse is not known on packed laps.
+
+## 6. Separate streams at different levels
+
+The factor depending on log m in the grammar comparison of Section 5
+can be removed. At a visit to v write a different record for each
+internal ancestor at level k. Keep these fields only.
+
+* The predecessor and delayed exit at levels k and k−1, ignoring
+  level zero.
+* Both prior crossing pairs at level k.
+* The payload at the top level only.
+
+    counter = SiteStacks.piles(7).ports(link).windows()
+
+Here the label range is 0 through 7 and link can be the example from
+Section 5. There are three lists for visits to each label, all on the
+same clock. Selection is unchanged. Check equality of the duplicated
+fields on each pair of successive levels by projection. All checks
+at the merge in Section 3 now read just level k. The flag for a first
+visit to v can be read from its null delayed exit at level k, since
+this field is independently verified against the exits. Only the top
+lists are used for the site and edge machine tests. This proves the
+same construction and counting bound as before, now with D taken
+over these smaller records. Each new list projects from one of the
+original lists, so D cannot increase.
+
+For two copies of each edge machine, **a size G grammar at each
+ordinary site gives size poly(n,m,G) grammars for all these lists**.
+The transducer proving Section 5 now keeps only two levels at once.
+This applies throughout the permitted range log(m+1)=o(n/log(n+1)).
+No comparison of the joint histories of neighboring site machines is
+needed. The tests include altered fields in a lower level.

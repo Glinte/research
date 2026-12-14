@@ -39,11 +39,25 @@ def mark(pair, a, b, level):
     return (a, b), pair[1]
 
 
+def window(visit, k):
+    """The height-k checks use k and its child. Keep payload at the top."""
+    h = len(visit.previous)
+
+    def trim(fields):
+        a = max(k - 2, 0)
+        return (-1,) * a + fields[a:k] + (-1,) * (h - k)
+
+    crossings = (CLEAR,) * (k - 1) + (visit.crossings[k - 1],) + (CLEAR,) * (h - k)
+    return Visit(visit.value if k == h else None,
+                 trim(visit.previous), trim(visit.delayed), crossings)
+
+
 class Recorder:
     """Online annotations, including the first label at each internal node."""
 
-    def __init__(self, size):
+    def __init__(self, size, split=False):
         self.size = size
+        self.split = split
         self.height = depth(size)
         self.first = {}
         self.last = {}
@@ -67,7 +81,12 @@ class Recorder:
             old = self.pairs.get(node, CLEAR)
             crossings.append(old)
             self.pairs[node] = mark(old, u, v, k)
-        emitted[v, 0] = Visit(value, tuple(previous), tuple(delayed), tuple(crossings))
+        visit = Visit(value, tuple(previous), tuple(delayed), tuple(crossings))
+        if self.split:
+            for k in range(1, self.height + 1):
+                emitted[v, -k if k < self.height else 0] = window(visit, k)
+        else:
+            emitted[v, 0] = visit
         return emitted
 
 
@@ -221,13 +240,19 @@ class Transcript(NamedTuple):
     recorder: Recorder
 
 
-def check_stack(v, first, size, now, following):
+def check_stack(v, first, size, now, following, level=None):
     """One leaf's contributions to the crossing and internal-edge tests."""
     final = isinstance(following, End)
     require(len(now.previous) == len(now.delayed) == len(now.crossings) == depth(size))
-    initial = now.delayed[0] == -1
-    for j in range(len(now.previous)):
+    if level is not None:
+        require(now == window(now, level))
+        if level > 1:
+            yield ("window", v, level - 1, 1), (now.previous[level - 2], now.delayed[level - 2])
+        if level < len(now.previous):
+            yield ("window", v, level, 0), (now.previous[level - 1], now.delayed[level - 1])
+    for j in range(len(now.previous)) if level is None else (level - 1,):
         k = j + 1
+        initial = now.delayed[j] == -1
         a, b = now.previous[j], following.delayed[j]
         require(a == -1 or (0 <= a < size and a >> k == v >> k))
         require(b == -1 or (0 <= b < size and b >> k == v >> k))
@@ -256,19 +281,22 @@ def check_stack(v, first, size, now, following):
             yield ("cross", k, v, b, 0), before[side(v, k)]
 
 
-def verify(w, size, first, streams, length):
+def verify(w, size, first, streams, length, split=False):
     """Read T visits and check all annotations. Raise Inconsistent on failure.
 
     The first labels of nodes already seen are supplied by the online
     recorder. A used node without a known first label is rejected.
     """
-    recorder = Recorder(size)
+    recorder = Recorder(size, split)
     selected = Routes(w, size, first, streams).select(length)
+    if split:
+        selected.lengths.update({(v, -k): n for (v, s), n in selected.lengths.items()
+                                 if s == 0 for k in range(1, recorder.height)})
     rows, groups = {}, {}
     for key, need in selected.lengths.items():
         v, k = key
         require(v < size and need <= w.size[streams.get(key, 0)])
-        if k:
+        if k > 0:
             groups["exit", v, k, 1] = w.slice(streams[key], 0, need)
             recorder.exits[key] = w.at(streams[key], need - 1)
 
@@ -279,19 +307,23 @@ def verify(w, size, first, streams, length):
             require((0, start) in selected.last and start >> k == block)
             recorder.first[node] = start
             recorder.last[node] = v
-            end = w.at(streams[v, 0], selected.lengths[v, 0] - 1)
+            key = v, (-k if split and k < recorder.height else 0)
+            end = w.at(streams[key], selected.lengths[v, 0] - 1)
             recorder.pairs[node] = mark(end.crossings[k - 1], end.previous[k - 1], v, k)
 
     for (v, k), need in selected.lengths.items():
-        if k:
+        if k > 0:
             continue
-        word = w.slice(streams[v, 0], 0, need)
+        word = w.slice(streams[v, k], 0, need)
         require(w.at(word, 0).delayed == (-1,) * recorder.height)
         pending = tuple(-1 if recorder.last[j, v >> j] == v else recorder.exits[v, j]
                         for j in range(1, recorder.height + 1))
-        rows[v] = w.join(word, w.letter(End(pending)))
-        channels = group_pairs(w, rows[v],
-                               lambda r, f: check_stack(v, first, size, r, f))
+        padded = w.join(word, w.letter(End(pending)))
+        if k == 0:
+            rows[v] = padded
+        level = (-k or recorder.height) if split else None
+        channels = group_pairs(w, padded,
+                               lambda r, f: check_stack(v, first, size, r, f, level))
         groups.update(channels)
     compare(w, groups)
     return Transcript(rows, selected, recorder)

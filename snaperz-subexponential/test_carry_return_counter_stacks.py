@@ -12,7 +12,7 @@ from snaperz import reference_count
 def trace(counter, n, ticks):
     w = counter.words
     data = {}
-    rec = tuple(Recorder(counter.size) for _ in range(counter.nodes(n)))
+    rec = tuple(Recorder(counter.size, counter.split) for _ in range(counter.nodes(n)))
     path = []
     x, previous = (n,) + (0,) * (n - 1), (-1,) * len(rec)
     for _ in range(ticks):
@@ -26,7 +26,7 @@ def trace(counter, n, ticks):
 
 class SiteStackTest(unittest.TestCase):
     def test_prefixes(self):
-        for counter in (SiteStacks.piles(5), SiteStacks.contexts(3)):
+        for counter in (SiteStacks.piles(5), SiteStacks.contexts(3), SiteStacks.piles(8).windows()):
             for n in (3, 5, 8, 11):
                 length = reference_count(n)["period"]
                 first, streams, path = trace(counter, n, length + 4)
@@ -92,6 +92,22 @@ class SiteStackTest(unittest.TestCase):
             self.assertIsNone(counter.prefix(n, first, test, ticks))
         for n in range(1, 13):
             self.assertEqual(counter.packed(n), reference_count(n))
+
+    def test_windows(self):
+        counter = SiteStacks.piles(7).ports(lambda prev, i, b, f: (f + b) % 8).windows()
+        for n in range(1, 9):
+            self.assertEqual(counter.packed(n), reference_count(n))
+        n, ticks = 7, 24
+        first, streams, _ = trace(counter, n, ticks)
+        self.assertIsNotNone(counter.prefix(n, first, streams, ticks))
+        w = counter.words
+        key = next(k for k in streams if k[-1] == -2 and w.size[streams[k]] > 2)
+        word = streams[key]
+        old = w.at(word, 1)
+        bad = old._replace(previous=((old.previous[0] + 1) % 8,) + old.previous[1:])
+        streams[key] = w.join(w.slice(word, 0, 1),
+                              w.join(w.letter(bad), w.slice(word, 2, w.size[word])))
+        self.assertIsNone(counter.prefix(n, first, streams, ticks))
 
     def test_discovery(self):
         for counter in (SiteStacks.piles(0), SiteStacks.piles(3), SiteStacks.contexts(2)):
