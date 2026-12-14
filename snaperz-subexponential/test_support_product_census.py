@@ -8,6 +8,7 @@ import subprocess
 import tempfile
 import unittest
 
+from snaperz import sweep
 from test_support_repeat import lap, records
 
 
@@ -63,13 +64,14 @@ class ProductCensusTests(unittest.TestCase):
         self.assertNotEqual(a[x-1], a[y-1])
         self.assertNotEqual(b[x-1], b[y-1])
 
-    def words(self, cases):
+    def words(self, cases, phase=1):
         source = ''.join(' '.join(t)+'\n' for t in cases)
-        output = subprocess.check_output([self.exe, '--words'], text=True, input=source)
+        output = subprocess.check_output([self.exe, '--phase', str(phase), '--words'],
+                                         text=True, input=source)
         answers = [tuple(map(int, row.split())) for row in output.splitlines()]
         self.assertEqual(len(answers), len(cases))
-        for triple, answer in zip(cases, answers):
-            self.verify(*triple, answer)
+        for (c, a, b), answer in zip(cases, answers):
+            self.verify([(letter, i % phase) for i, letter in enumerate(c)], a, b, answer)
         return answers
 
     def test_graph(self):
@@ -91,7 +93,8 @@ class ProductCensusTests(unittest.TestCase):
             a = ''.join(rng.choices('01234', k=n))
             b = ''.join(rng.choices('01', k=n))
             cases.append((''.join(c), a, b))
-        self.words(cases)
+        for phase in (1, 2, 3, 5, 6, 40):
+            self.words(cases, phase)
 
     def test_packed(self):
         widths = range(1, 21)
@@ -119,3 +122,31 @@ class ProductCensusTests(unittest.TestCase):
         cases = [('a'*(6*k), '242222'*k, '101101'*k) for k in range(1, 14)]
         for k, result in enumerate(self.words(cases), 1):
             self.assertEqual(result[0], 3*k-1)
+        for result in self.words(cases, phase=3):
+            self.assertEqual(result[0], 1)
+
+    def test_packed_phase(self):
+        args = [self.exe, '--phase', '2', '15']
+        self.assertEqual(subprocess.check_output(args, text=True), '15 225 0 1 0 0 0\n')
+        bad = subprocess.run([self.exe, '--phase', '0', '15'], capture_output=True)
+        self.assertNotEqual(bad.returncode, 0)
+
+    def test_longest_witness(self):
+        # Reverse an ordinary lap, retaining just the three required columns.
+        root = (39,) + (0,)*38
+        x, rows = root, []
+        while not rows or x != root:
+            rows.append(x[29:32])
+            x = sweep(x)
+        self.assertEqual(len(rows), 705972)
+        rows[1:] = rows[:0:-1]
+        selected = [r for t, r in enumerate(records(rows, 1), 1)
+                    if 85113 <= t <= 85137]
+        self.assertEqual(selected[0][0], (1, 5))
+        self.assertEqual(selected[-1][0], (1, 1))
+        c, a, b = zip(*(r[:3] for r in selected[1:-1]))
+        self.assertEqual(c, ((1, 2),)*23)
+        self.assertEqual(a, (1,)*11 + (2,) + (1,)*11)
+        self.assertEqual(b, (0,)*12 + (1,)*11)
+        self.assertTrue(mixed(c, a, b, 10))
+        self.assertFalse(mixed(c, a, b, 11))

@@ -27,9 +27,14 @@ int find(vector<int>& parents, int i) {
 }
 
 // Return two connected indices differing in both coordinates, numbered from one.
-Result measure(const vector<int>& clock, const vector<int>& a, const vector<int>& b) {
+Result measure(vector<int> clock, const vector<int>& a, const vector<int>& b, int phase) {
     const int n = clock.size();
-    if (n < 4) return {};
+    if (n < 4 || phase > (n-1)/3) return {};
+    if (phase > 1) {
+        std::map<std::pair<int, int>, int> ids;
+        for (int i = 0; i < n; ++i)
+            clock[i] = ids.emplace(std::make_pair(clock[i], i%phase), ids.size()).first->second;
+    }
     int kinds = *std::max_element(clock.begin(), clock.end()) + 1;
     vector<int> first(kinds, -1), varies(kinds);
     for (int i = 0; i < n; ++i) {
@@ -84,7 +89,7 @@ Result measure(const vector<int>& clock, const vector<int>& a, const vector<int>
     return {};
 }
 
-Result scan(const Column& left, const Column& center, const Column& right) {
+Result scan(const Column& left, const Column& center, const Column& right, int phase) {
     vector<int> clock, a, b;
     std::map<std::pair<int, int>, int> ids;
     const int p = center.size();
@@ -103,14 +108,14 @@ Result scan(const Column& left, const Column& center, const Column& right) {
         a.push_back(overlap);
         b.push_back(discharges > 1);
     }
-    return measure(clock, a, b);
+    return measure(std::move(clock), a, b, phase);
 }
 
 void print(const Result& r) {
     std::cout << r.scale << ' ' << r.a << ' ' << r.b << ' ' << r.shift << '\n';
 }
 
-void packed(int n, bool sites) {
+void packed(int n, int phase, bool sites) {
     if (n < 1 || n > 255) throw std::invalid_argument("width outside 1..255");
     vector<Column> columns(n+1);
     vector<int> x(n);
@@ -136,7 +141,7 @@ void packed(int n, bool sites) {
     Result worst;
     int site = 0;
     for (int i = 1; i < n; ++i) {
-        auto r = scan(columns[i-1], columns[i], columns[i+1]);
+        auto r = scan(columns[i-1], columns[i], columns[i+1], phase);
         if (sites) {
             std::cout << n << ' ' << p << ' ' << i << ' ';
             print(r);
@@ -153,7 +158,7 @@ void packed(int n, bool sites) {
     std::cout.flush();
 }
 
-void words() {
+void words(int phase) {
     std::string c, a, b;
     while (std::cin >> c >> a >> b) {
         if (c.size() != a.size() || c.size() != b.size() || c.size() > 3000000)
@@ -163,20 +168,26 @@ void words() {
             for (unsigned char ch : s) ids.push_back(ch);
             return ids;
         };
-        print(measure(bytes(c), bytes(a), bytes(b)));
+        print(measure(bytes(c), bytes(a), bytes(b), phase));
     }
 }
 } // namespace
 
 int main(int argc, char** argv) {
     try {
-        bool sites = argc > 1 && std::string(argv[1]) == "--sites";
-        if (argc == 2 && std::string(argv[1]) == "--words") {
-            words();
+        int arg = 1, phase = 1;
+        if (arg+1 < argc && std::string(argv[arg]) == "--phase") {
+            phase = std::stoi(argv[arg+1]);
+            if (phase < 1) throw std::invalid_argument("expected a positive phase modulus");
+            arg += 2;
+        }
+        bool sites = arg < argc && std::string(argv[arg]) == "--sites";
+        if (argc == arg+1 && std::string(argv[arg]) == "--words") {
+            words(phase);
         } else {
-            if (argc <= 1+sites)
-                throw std::invalid_argument("usage: support_product_census [--sites] WIDTH...");
-            for (int i = 1+sites; i < argc; ++i) packed(std::stoi(argv[i]), sites);
+            if (argc <= arg+sites)
+                throw std::invalid_argument("usage: support_product_census [--phase Q] [--sites] WIDTH...");
+            for (int i = arg+sites; i < argc; ++i) packed(std::stoi(argv[i]), phase, sites);
         }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
