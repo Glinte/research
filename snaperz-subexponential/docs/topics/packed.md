@@ -825,13 +825,30 @@
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
 - Tests · [`test_rank_mask_clock.py`](../../test_rank_mask_clock.py), [`test_rank_relation.py`](../../test_rank_relation.py)
 
+## [Filling a missing collision mask from ordinary readings](../../rank-mask-interpolation.md)
+
+- Tests · [`test_rank_mask_interpolation.py`](../../test_rank_mask_interpolation.py)
+
 ## [Two shifted drops supply the marks on one collision mask](../../rank-mask-marks.md)
 
 - Code · [`rank-mask-marks.py`](../../rank-mask-marks.py)
 
+## [An ordinary XOR test without adjacent comparisons](../../rank-mask-orientation.md)
+
+- Tests · [`test_rank_mask_orientation.py`](../../test_rank_mask_orientation.py)
+
 ## [Counting from separate delayed parities of collision masks](../../rank-mask-parity.md)
 
 - Tests · [`test_rank_mask_parity.py`](../../test_rank_mask_parity.py)
+
+## [Reading a missing birth bit at a later discharge](../../rank-mask-relay.md)
+
+- Code · [`rank_mask_relay.py`](../../rank_mask_relay.py)
+- Tests · [`test_rank_mask_relay.py`](../../test_rank_mask_relay.py)
+
+## [Two missing masks at even width](../../rank-mask-two-holes.md)
+
+- Tests · [`test_rank_mask_two_holes.py`](../../test_rank_mask_two_holes.py)
 
 ## [Counting from typical one-bit comparisons of collision masks](../../rank-mask-xor.md)
 
@@ -912,6 +929,11 @@
 ## [When do two simple edge histories become complicated together?](../../rank-offsets.md)
 
 - Code · [`rank-offsets.cpp`](../../rank-offsets.cpp)
+
+## [A strict growth bound for linear-time ordered covers](../../rank-ordered-capacity.md)
+
+- Code · [`rank_ordered_capacity.py`](../../rank_ordered_capacity.py)
+- Tests · [`test_rank_ordered_capacity.py`](../../test_rank_ordered_capacity.py)
 
 ## [Counting with marks only on collisions at even width](../../rank-positive.md)
 
@@ -1052,6 +1074,10 @@
 
 - Code · [`rank_section_current.py`](../../rank_section_current.py)
 
+## [Spacing of the two opposite double discharges](../../rank-section-double.md)
+
+- Code · [`rank_section_double.py`](../../rank_section_double.py)
+
 ## [Variable first and last gaps in the binary delay test](../../rank-section-endpoints.md)
 
 - Code · [`rank_section_endpoints.py`](../../rank_section_endpoints.py)
@@ -1070,10 +1096,23 @@
 - Code · [`rank_section_linear.py`](../../rank_section_linear.py)
 - Tests · [`test_rank_section_linear.py`](../../test_rank_section_linear.py)
 
+## [A second gap state across opposite doubles](../../rank-section-links.md)
+
+- Code · [`rank_section_links.py`](../../rank_section_links.py)
+
+## [Repeated packed openings at the head and in isolated intervals](../../rank-section-restarts.md)
+
+- Code · [`rank_section_restarts.py`](../../rank_section_restarts.py)
+- Tests · [`rank_section_restarts_tests.py`](../../rank_section_restarts_tests.py)
+
 ## [Returning an open prefix through all ones](../../rank-section-root.md)
 
 - Code · [`rank_section_root.py`](../../rank_section_root.py)
 - Tests · [`rank_section_root_tests.py`](../../rank_section_root_tests.py)
+
+## [A necessary extra discharge after the delay-thirteen stop](../../rank-section-second-stop.md)
+
+- Code · [`rank_section_second_stop.py`](../../rank_section_second_stop.py)
 
 ## [Repeated endpoint pairs give a linear period bound](../../rank-section-tape.md)
 

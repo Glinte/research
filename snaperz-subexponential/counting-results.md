@@ -104,6 +104,23 @@ also be replaced by the ordinary XOR at distinct edges.
 The [strip proof](rank-mask-bidirectional.md) can start
 from either end of a time interval.
 
+For a maximum over nearby edges one can drop reflected
+readings altogether. [Ordinary unshifted XORs](rank-mask-orientation.md)
+at distances **two through fourteen** suffice. Six consecutive
+masks read up to a common complement can be oriented by one
+final bit. This gives bounds on individual masks, and
+[backward interpolation](rank-mask-interpolation.md) then
+recovers adjacent pairs using ordinary joint scores at
+distances two through six. Whether an average over ordinary
+comparisons suffices remains open.
+
+At even width, skipping distance two in the joint scores
+leaves [one bit at certain births](rank-mask-two-holes.md).
+The [later discharge test](rank-mask-relay.md) resolves all
+but 86 of 60,922 such candidates at width 50. Two width 36
+sector rows show that a residual bit can differ even with
+22 identical ticks on the four observed masks.
+
 ### A route through three occupied sites
 
 Give site i a bit \(T_i(t)\) when it and both neighbors
@@ -249,6 +266,11 @@ length 2,783. The [first sixteen sites](rank-charge-head.md)
 reduce to the excess in the head pile at visits to the
 sixteen-zero section. At [site seventeen](rank-charge-seventeen.md)
 a fixed number of extra collision bits per visit suffices.
+With at least 64 zeros after the head, a visit
+[forces the next 935 section masks](rank-section-restarts.md)
+and the 935 neighboring visit records on each side.
+Skipping the nested repetitions changes the factor score
+of the decorated visits by at most a polynomial factor.
 The [section count](rank-section-capacity.md) bounds the
 number of simultaneous k-words through site seventeen by
 \(\operatorname{poly}(n)1.252410^k\) at even widths and
@@ -294,6 +316,16 @@ physical stretches. For gaps of four and six,
 [different Catalan starts](rank-section-carry.md) can encode
 arbitrary choices at delay thirteen using width proportional
 to the duration.
+
+To sustain this last construction periodically, the suffix
+must allow [extra discharges](rank-section-second-stop.md).
+For [opposite double discharges](rank-section-double.md)
+separated by sole discharges, the two endpoint counts
+either both equal two or both exceed two. In the first
+case there is at most one intervening sole discharge.
+A [second comparison](rank-section-links.md) restricts how
+the shortest pairs can follow each other. Periodic closure
+with extra discharges remains open.
 
 Two conditional algorithms work directly on compressed lists
 of section data. Both decide whether the given block can
@@ -2007,6 +2039,14 @@ which interactions to count.
 * [Two forward searches](rank-release-dual.md) enumerate the resulting
   packets. At n=69 there are nine. The [stopped prefix](mass-kernel-cover.md)
   gives a separate description of ordered contact times.
+* For [descending covers](rank-ordered-capacity.md) by tick h the
+  saving in the exponent is at least
+  \(cn\exp(-C\sqrt{\log(2+h/n)})\) for the full band of n particles.
+  At any fixed linear deadline even a scan omitting \(o(n)\)
+  particles at the ends has a strictly smaller exponential base.
+  The proof splits the reverse record at pushes and applies the
+  [erasure estimate](rank-release-renewal.md) between them.
+  The long links in the packed counter remain uncontrolled.
 
 ## Extracting the period from the last particle
 
