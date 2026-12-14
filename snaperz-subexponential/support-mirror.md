@@ -83,3 +83,139 @@ centered on site \(i\).
   \(O(n)\) states suffices. Apply the scan to each grammar
   rule from each possible starting state. This statement
   concerns the amounts in order and leaves out their dates.
+
+## Counting from support words
+
+On the inverse packed lap, at each site \(i\) keep the word
+
+\[
+                  W_i=(S,U,LS)
+\]
+
+at every nonroot time in order, where \((L,S,U)\) are its
+left, own and right support bits. Put \(B\) equal to the maximum
+of one and the number of different length-\(k\) substrings
+divided by \(k\), over all these individual words and all
+positive lengths. Use ordinary substrings without cyclic wrap.
+
+**Theorem.** From \(n\) alone the [counter](support_mirror.py)
+finds the packed period, midpoint bit and pulse count in
+deterministic \(\operatorname{poly}(n,B)\) bit work. For example
+use `Mirror().packed(19)`. The sufficient grammar hypothesis
+from [individual occupancy histories](local-history.md) implies
+the corresponding hypothesis here. Indeed the right support
+has [bounded ambiguity](local-history-measure.md), and at
+positive sites the current and next occupancies give
+\(L=1+X_i U-X_i'\). Dropping an endpoint to apply this rule
+and supplying the final letter costs at most one extra substring
+per length. The growth of \(B\) is open. Whether small grammars
+of just the pairs \((S,U)\) suffice remains open here too.
+
+### A two-direction test
+
+Take any known row \(x\). Suppose separate proposed words are
+given at every site for **both** \(X,Y\) at times 0 through
+\(T\), including zero. We give an exact test and recover the
+last row. Compute \(D x\), check the first letters for both
+directions and prepend known reflected columns \(1-n,\ldots,-1\)
+by ordinary inverse sweeps from \(D x\).
+
+In both sets check neighboring copies of the support. To check
+the third field, select positions where the center is positive
+in its word and the same positions via its left neighbor's
+right bit. Compare the incoming bit with that neighbor's own
+support. Require zero for this field at empty centers, positive
+heads and the prescribed exterior zeros.
+
+1. In \(X\), at \(S=1\) require next support \(U\lor\neg L\).
+   Two adjacent zeros must leave the right site empty.
+2. In \(Y\), every pair 11 following another letter must follow
+   a 10 or 11. Check the three-site rule on runs of 11 proved
+   above, using the previous symbol whenever present.
+3. At each edge project the normal inputs at times \(0,\ldots,T-1\)
+   and the reflected pairs starting at \(z_i(0)+1\) through
+   \(T\). Erase 11 from both. Label each normal 10 by its
+   next right support and each reflected 10 by whether the
+   next pair is 11, using zero if missing. The first list
+   must be a prefix of the second including the labels.
+   Also require prefix agreement of the third bit among the
+   01 events. This separate projection uses the word centered
+   on the **right** of the edge, including the case of edge
+   \(-1\).
+
+Match the lists in order. A matched reflected event consumes
+its own letter and all immediately following 11s. Add the total
+consumption at edge \(i\) to \(z_i(0)\) to obtain the proposed
+\(z_i(T)\). Use \(z_{-1}(T)=T\). The endpoint occupancies are
+the differences \(z_{i-1}(T)-z_i(T)\).
+
+**Sufficiency.** At the start of each tick maintain that the
+normal supports and all clocks are correct, with the interval
+rule (1) on the proposed reflected letters. This holds initially
+since the intervals end at or before zero. In particular every
+nonempty interval begins with 10. For an empty site the first
+reflected event is read at the same clock as its left neighbor.
+Initially the next available symbol at each edge is different
+from 11 by the edge table on the known columns. This stays
+true by consuming whole 11 runs. A last clock could point
+past the proposal at time \(T\), when no input remains.
+
+For a normal 10 the run consumed cannot extend beyond (1).
+Indeed at \(a=z_{i-1}(t)+1\), if \(L=1\), the interval rule
+for the preceding site gives \(v_i(a)=0\). If \(L=0\),
+the preceding edge has 01 and the matched third bit gives
+\(v_{i+1}(a)=0\). This includes the virtual left edge.
+Thus each discharge consumes exactly \(X_i(t)\) positions.
+Other clock increments follow immediately from the test.
+The labels at 10 and the first check now force all next
+supports.
+
+To propagate (1), at a positive site the interval stays if
+\(U=1\) and is cleared otherwise. In either case it then
+extends by one exactly when \(L=0\). That new position has
+pair \((1,U)\) by the 01 check on the preceding edge.
+At an empty site the new interval consists of the reflected
+11s just consumed on the preceding edge, if any. Their third
+bits give the required pattern by check 2. This proves induction.
+All needed positions exist since \(a\le t+1\le T\) on
+every input tick.
+
+The consumed words agree with the physical reflected supports
+through at least \(T-n\) at every edge. Check the remaining
+at most \(n\) proposed reflected rows directly by retiming the
+recovered endpoint and sweeping backwards. Conversely a true
+proposal passes every check by the edge table, so these steps
+test the complete prefix exactly.
+
+### Discovery and cost
+
+The [implementation](support_mirror.py) applies the projections
+and local tests to concatenation grammars. A rule with one-symbol
+lookahead uses only constantly many versions per node. A descent
+using event counts locates the first unconsumed symbol. All
+prefix equalities use the [deterministic word routines](local_history_words.py).
+This makes a test polynomial in \(n\), \(\log(T+2)\) and the
+grammar sizes.
+
+Use the [online predictors](local-history.md) on the \(2n\)
+separate streams with common elapsed time, supplying both sets
+of letters at a literal tick. The second direction traverses
+the same packed lap in reverse from a different origin, so
+adding the root and cutting at the new origin introduces only
+\(O(k)\) extra substrings per length. Binary search gives the
+longest correct prefix of proposed copies, capped before the
+root. For this cap, the head increments on right support and
+resets to one otherwise. Check the initial such run against
+the known starting head and every run against \(n-1\), on all
+but the last input letter. Prefix, suffix and maximum run
+lengths compose at each grammar seam.
+
+The predictor proof applies unchanged. An incomplete accepted
+copy followed by a nonroot tick has an incorrect predicted
+letter at that tick, and a complete copy reaches a predictor
+limit. With \(\log p=O(n)\) the number of rounds and sizes
+of history grammars are polynomial in \(n,B\). The terminal
+support gives the [parity readout](counting-results.md).
+The [tests](test_support_mirror.py) include correct endpoints,
+malformed proposals and a power of a width-five lap covering
+\(13\cdot 2^{25}\) ticks.
