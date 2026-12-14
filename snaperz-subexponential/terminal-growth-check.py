@@ -43,10 +43,50 @@ class ContactTests(unittest.TestCase):
                 pieces = list(machine.pieces(x, bounds[-1]))
                 self.assertEqual(max(t for _, t in pieces), bounds[-1])
                 self.assertIsNone(list(machine.pieces(x, bounds[-1]-1))[-1][1])
+                dual = retiming_word(x)
+                y, t, hit = x, 0, None
+                while True:
+                    if y == dual:
+                        hit = t
+                    y = sweep(y)
+                    t += 1
+                    if y == x:
+                        break
+                expected = None if hit is None else (hit, t)
+                self.assertEqual(machine.reflection_phase(x), expected)
                 y = x
                 for t in range(20):
                     self.assertEqual(machine.power(x, t), y)
                     y = sweep(y)
+
+    def test_quiet_interval(self):
+        machine = CounterAtRank()
+        excluded = 0
+        for n in range(3, 10):
+            for x in states(n):
+                for q in range(2, n):
+                    if x[q-1] or not x[q]:
+                        continue
+                    k = sum(x[:q])
+                    phase = machine.reflection_phase(x[q:])
+                    # Check all reflection offsets over a quiet interval.
+                    y = x
+                    length = 1
+                    while length < 20:
+                        y = sweep(y)
+                        if sum(y[:q-1]) != k:
+                            break
+                        length += 1
+                    y = x
+                    for _ in range(k):
+                        y = sweep(y)
+                    dual = retiming_word(x)
+                    for d in range(2*length-1):
+                        if phase is None or d % phase[1] != phase[0]:
+                            self.assertNotEqual(y, dual)
+                            excluded += 1
+                        y = sweep(y)
+        self.assertGreater(excluded, 0)
 
     def test_intervals(self):
         machine = CounterAtRank()

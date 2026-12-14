@@ -12,6 +12,7 @@ from prefix_ages import first_prime_length, next_oldest
 from snaperz import sweep
 
 CounterAtRank = runpy.run_path(str(Path(__file__).with_name('terminal-growth.py')))['CounterAtRank']
+lower = runpy.run_path(str(Path(__file__).with_name('terminal-growth-verify.py')))['lower']
 
 
 def require(test):
@@ -129,6 +130,8 @@ def verify(m, date, old, q, k, period, program):
     silent(w, period, 0, m == 178)
     silent(v, 2100, k-q, m == 178)
     phases(w+v, m)
+    require(v[0] and not w[-1] and sum(x[:q]) == k)
+    require(CounterAtRank().reflection_phase(v) is None)
     if m == 210:
         require(first_prime_length(sweep(w+v)) == 8)
     print(m, old, math.lcm(period, 2100), flush=True)
@@ -138,7 +141,11 @@ def verify(m, date, old, q, k, period, program):
             input=' '.join(map(str, x[:old]))+'\n', text=True)
         data = json.loads(raw)
         require(data['status'] == 'cap' and data['steps'] == 3000000000)
-        print(m, 'no hit through date', date+data['steps'], flush=True)
+        # A first terminal hit of z is also a visit of rank old to
+        # site old-1 on the full lap. Its all-one date must be even.
+        last = date+data['steps']
+        require(not last % 2 and not old % 2)
+        print(m, 'no hit through date', last, lower(m, k, last+2), flush=True)
 
 
 if __name__ == '__main__':

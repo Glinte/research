@@ -180,6 +180,47 @@ replay of the removed part. The [checks](terminal-growth-check.py)
 compare with dynamic programming over all cuts on words
 of length through six with entries 0, 1, 2.
 
+### Excluding midpoints inside a quiet interval
+
+The test can start **after** the last contact, without knowing
+when it occurred. Suppose that at all-one date t the right
+group starts at site q with word v and the first k particles
+stay strictly below site \(q-1\) at dates t through \(B-1\).
+In particular v evolves independently on this interval. At
+each of the candidate values
+\[
+ h=2t+k+d,\qquad 0\le d\le 2(B-t)-2,
+\]
+the return equation requires \(A^d v=Dv\). Indeed in the
+midpoint proof both dates \(t+\lfloor d/2\rfloor\) and
+\(t+\lceil d/2\rceil\) lie inside the interval. The split
+on the right uses just the gap between the groups. No initial
+visit on the left is required for this implication.
+
+The [implementation](terminal-growth.py) finds **all** d
+passing this necessary test, as an arithmetic progression or
+the empty set. Call `CounterAtRank().reflection_phase(v)`.
+Discover the independent blocks as above and compute the one
+target word \(Dv\). At each block compare the corresponding
+target slice against one full local cycle. A miss excludes
+every d. Otherwise combine the unique residues using the
+[generalized Chinese remainder algorithm](reflection-products.md).
+The bit work is \(\operatorname{poly}(n)(1+P(v))\), even
+when the combined period greatly exceeds \(P(v)\). No mass
+correction is needed when slicing the global target. The
+[tests](terminal-growth-check.py) check these residues against
+whole cycles and the exclusion on quiet intervals of Catalan
+rows through width nine.
+
+When there is no compatible phase and \(p_m-m+1\ge2t+k\),
+the lower bound is
+\[
+                p_m\ge2(m-1+B)-(m-k).
+\]
+In particular one can establish B with a small left subsystem
+and apply the test **farther right**, increasing k while
+retaining the same horizon.
+
 ## Long independent intervals in the six-particle family
 
 For these applications set \(m=n\) in the preceding rank test,
@@ -238,7 +279,9 @@ and taking the smaller bound gives
 
 These exclusions concern which gaps can contain a midpoint.
 The terminal gap beginning at date 3618 could still extend
-far beyond the rank gaps used here.
+far beyond the rank gaps used here. The smaller left queries
+[below](#using-two-cuts-on-the-same-interval) strengthen the
+last two rows.
 
 ## Detecting 788 visits by counting completions
 
@@ -427,3 +470,31 @@ since the alternative bound is strictly larger.
 
     python3 terminal-growth-ages.py
     python3 terminal-growth-ages.py --long /tmp/events
+
+### Using two cuts on the same interval
+
+At 178 and 210 take the decomposition \(z\Vert w\Vert v\)
+above. Let t be its start date and L the first positive
+terminal hit in z. On that step the last particle of z
+reaches its terminal site in the full row too. Any pull of
+the w head on this step leaves that particle in place. Thus
+\(t+L\) is even. Indeed the width of z is even, and on an
+odd all-one date its prefix excluding the last site has
+even mass by the [alternating sectors](native-arch.md).
+A terminal visit by that rank would require odd mass there.
+
+The long checks give \(L>3000000000\) in each case, so
+\(B=t+3000000002\) is available. The final site of w stays
+zero and v has no reflection phase, as checked directly by
+the [replay](terminal-growth-ages.py). Consequently the
+[quiet interval test](#excluding-midpoints-inside-a-quiet-interval)
+applies to the cut **after w** through date \(B-1\), even
+though only z needs the long search. The earlier period bounds
+already put \(p_m-m+1\) above \(2t+k\). Apply the same
+six-particle rounding as before, since the rightmost site of v
+also stays empty.
+
+| m | Width searched | k | B | \(p_m\) at least | \(p_{m+6}\) at least |
+|---:|---:|---:|---:|---:|---:|
+| 178 | 102 | 136 | 3000366848 | 6000734008 | 6000734024 |
+| 210 | 116 | 168 | 3000367174 | 6000734724 | 6000734732 |

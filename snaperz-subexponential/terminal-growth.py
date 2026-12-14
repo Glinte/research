@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from arithmetic_return_family import inverse_sweep
 from crossing_duality import retiming_word
 from reflection_bridge import contact_reflection_diagonal
+from reflection_products import merge_residues
 from snaperz import sweep
 
 
@@ -97,6 +98,27 @@ class CounterAtRank:
                     self.work['right_steps'] += 1
             result.extend(y)
         return tuple(result)
+
+    def reflection_phase(self, v):
+        """All t with A^t(v) = D(v), as (residue, period) or None."""
+        v = tuple(v)
+        target = retiming_word(v)
+        # A cycle contains at most one copy of each mass composition.
+        limit = 1 << (len(v)+sum(v))
+        constraints = []
+        for block, period in self.pieces(v, limit):
+            part = target[:len(block)]
+            target = target[len(block):]
+            row = block
+            for t in range(period):
+                if row == part:
+                    constraints.append((t, period))
+                    break
+                row = sweep(row)
+                self.work['right_steps'] += 1
+            else:
+                return None
+        return merge_residues(constraints)
 
     def packed(self, n, k):
         if not 1 <= k < n:
