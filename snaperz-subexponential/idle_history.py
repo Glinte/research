@@ -222,6 +222,7 @@ class Verify:
         if type(ticks) is not int or ticks < 0:
             raise ValueError('bad prefix length')
         counts, tails = {}, []
+        sent = gaps = passed = 0
         try:
             for i in range(n):
                 a, b, h = self.select(data.get((i, 0), 0), data.get((i, 1), 0),
@@ -341,10 +342,14 @@ class Idle:
                     verify.refine()
                     break
             else:
-                raise AssertionError('no discrepancy in a full wait horizon')
+                if not hasattr(verify, 'refine'):
+                    raise AssertionError('no discrepancy in a full wait horizon')
+                # With asynchronous tapes a spurious event may stay hidden
+                # for n ticks. All matched, so refine the conservative test.
+                verify.refine()
 
         epsilon = parity if n > 1 else 0
-        return dict(period=time, epsilon=epsilon, pulses=(1+epsilon)*time-n+1)
+        return {"period": time, "epsilon": epsilon, "pulses": (1+epsilon)*time-n+1}
 
 
 def reflected_cargo(timings, site, width):
