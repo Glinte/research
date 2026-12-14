@@ -109,6 +109,41 @@ def check_right(reflected, j, r, t, b):
         assert later <= (d+1)*j*j
     if later+j > high:
         assert later <= (ones+1)*j*j
+    assert later < high
+
+    start = reflected[end]
+    marks = {i: i for i in range(j) if start[i]}
+    elapsed = released = 0
+    for u in range(end, b, -1):
+        x, y = reflected[u], reflected[u-1]
+        elapsed += 1-r[u]
+        moved = {}
+        for origin, i in marks.items():
+            assert x[i] >= max(1, start[origin] - (i-origin))
+            if not x[i+1]:
+                assert y[i+1] == x[i]-1
+                if i+1 == j:
+                    released += y[j]
+                    continue
+                if not y[i+1]:
+                    assert start[origin] <= j-origin
+                    continue
+                i += 1
+            else:
+                # Once the mark sees a hole, the approaching hole
+                # persists while the mark waits, even on collisions.
+                hole = next((h for h in range(i+2, j+1) if not x[h]), None)
+                if hole is None:
+                    assert r[u]
+                else:
+                    assert not y[hole-1]
+            assert elapsed < (j-origin)*(j-origin+1)//2
+            moved[origin] = i
+        assert list(moved.values()) == sorted(set(moved.values()))
+        marks = moved
+    assert elapsed == later
+    assert released >= sum(start[i] - (j-i) for i in range(j) if i not in marks)
+    assert sum(reflected[b][:j]) <= sum(start[:j]) + ones - released
 
     # Also test the local high-mass condition, which can hold even when
     # the lower bound later+j on the entire window is too small.
