@@ -40,13 +40,46 @@ struct Local {
     }
 };
 
-void measure(int n, Time cap, bool prefix, Time minimum) {
+// Prefix endpoints in one interval where both outer cuts stay free.
+// The measured prefix and the enclosing width must lie in the same band.
+struct Rectangle {
+    Time since = 0;
+    std::unordered_set<std::string> rows;
+
+    Time insert(Time begin, const std::string& row) {
+        if (since != begin) {
+            since = begin;
+            if (rows.bucket_count() > 256)
+                std::unordered_set<std::string>().swap(rows);
+            else
+                rows.clear();
+        }
+        rows.insert(row);
+        return rows.size();
+    }
+};
+
+struct Event {
+    int left, right;
+    Time before, level;
+};
+
+struct Peak {
+    Time count = 0;
+    int left = 0, right = 0;
+    Time start = 0, tick = 0;
+};
+
+void measure(int n, Time cap, bool prefix, Time minimum, int band, Time length) {
     std::vector<std::unordered_set<std::string>> names(n + 1);
     std::vector<Local> local(n);
     std::vector<Time> hits(n + 1), last(n + 1);
     std::vector<Time> linked(n + 1), duration(n + 1, 1);
     std::vector<int> x(n + 1);
     std::vector<Level> stack;
+    std::vector<Event> events;
+    std::vector<Rectangle> rectangles(band ? n*(n+1) : 0);
+    std::vector<Peak> peaks(band ? (n+band-1)/band : 0);
     std::string gaps(n - 1, '\0');
     x[n] = n;
     Time tick = 0;
@@ -78,7 +111,12 @@ void measure(int n, Time cap, bool prefix, Time minimum) {
                 if (previous < level.value) {
                     const int w = k - start + 1;
                     ++hits[w];
-                    if (minimum) {
+                    if (band) {
+                        if (w == n)
+                            names[n].insert(gaps);
+                        if (tick-previous >= length)
+                            events.push_back({start-1, k, previous, level.value});
+                    } else if (minimum) {
                         auto& entry = local[start-1];
                         auto key = gaps.substr(start-1, w-1);
                         entry.rows.insert(key);
@@ -109,7 +147,38 @@ void measure(int n, Time cap, bool prefix, Time minimum) {
                     stack.push_back({last[k], previous, start});
             }
         }
+        // The last contacts to the right of an endpoint are now current.
+        for (auto e : events) {
+            const int c = e.left, b = e.right;
+            Time prior = std::max({last[c], last[b], e.before});
+            if (tick-prior < length) continue;
+            int j = (b-c-1)/band;
+            const int end = std::min(n, c+(j+1)*band);
+            auto row = gaps.substr(c, b-c-1);
+            for (int h = b; h <= end; ++h) {
+                if (last[h] >= e.level || tick-last[h] < length) continue;
+                Time since = std::max(last[c], last[h])+1;
+                auto& slot = rectangles[c*(n+1)+h];
+                Time count = slot.insert(since, row);
+                if (count > peaks[j].count)
+                    peaks[j] = {count, c, h, since, tick};
+            }
+        }
+        events.clear();
     } while (x[n-1] && tick < cap);
+
+    if (band) {
+        std::cout << "lap " << tick << " band " << band << " minimum " << length
+                  << " full " << names[n].size() << '\n'
+                  << "lower upper peak left right start tick\n";
+        for (int lo = 1; lo <= n; lo += band) {
+            auto p = peaks[(lo-1)/band];
+            std::cout << lo << ' ' << std::min(n, lo+band-1) << ' ' << p.count
+                      << ' ' << p.left << ' ' << p.right << ' ' << p.start
+                      << ' ' << p.tick << '\n';
+        }
+        return;
+    }
 
     if (minimum) {
         // Cut zero uses the entire lap, regardless of minimum.
@@ -147,17 +216,21 @@ void measure(int n, Time cap, bool prefix, Time minimum) {
 
 int main(int argc, char** argv) {
     try {
+        const bool bands = argc == 5 && std::string(argv[2]) == "--bands";
         const bool local = argc == 4 && std::string(argv[2]) == "--gaps";
-        const bool prefix = !local && argc > 1 && std::string(argv[argc-1]) == "--prefix";
+        const bool prefix = !bands && !local && argc > 1 && std::string(argv[argc-1]) == "--prefix";
         if (prefix) --argc;
-        if (!local && argc != 2 && argc != 3)
-            throw std::invalid_argument("usage: measure width [tick-cap] [--prefix] | width --gaps minimum");
+        if (!local && !bands && argc != 2 && argc != 3)
+            throw std::invalid_argument("usage: measure width [tick-cap] [--prefix] | width --gaps minimum | width --bands size length");
         const int n = std::stoi(argv[1]);
         const Time cap = argc == 3 ? std::stoull(argv[2]) : UINT64_MAX;
         const Time minimum = local ? std::stoull(argv[3]) : 0;
-        if (n < 1 || n > 256 || !cap || (local && (!minimum || argv[3][0] == '-')))
+        const int band = bands ? std::stoi(argv[3]) : 0;
+        const Time length = bands ? std::stoull(argv[4]) : 0;
+        if (n < 1 || n > 256 || !cap || (local && (!minimum || argv[3][0] == '-'))
+            || (bands && (band < 1 || band > 256 || !length || argv[4][0] == '-')))
             throw std::invalid_argument("width must be in [1,256] with positive limits");
-        measure(n, cap, prefix, minimum);
+        measure(n, cap, prefix, minimum, band, length);
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;
