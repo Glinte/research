@@ -222,3 +222,88 @@ the interval of condition 3. Thus either kind of coincidence
 requires different inserted rows. There are at most \(C_d\)
 such rows. This works even if a given delay is legal in only
 one direction.
+
+## One cube with different strips on its axes
+
+In fact at each retained base date t pick **any** sequence
+of \(q=\lfloor cn\rfloor\) pairs \((l_i,r_i)\) from (2), allowing
+repetitions. Here \(c>0\) is sufficiently small depending only
+on \(\epsilon\). Choose one delay \(s_i\) for each pair so
+that the subset sums
+\[
+             a_H=\sum_{i\in H}s_i,\qquad H\subseteq\{1,\ldots,q\}
+\]
+have all the properties below. Write \(T=\lfloor2^{cn}\rfloor\).
+
+* The sums are mutually separated by at least T ticks. Each
+  lies between \(-k/32\) and \(k/32\).
+* At vertex H take the true packed row at \(t+w+a_H\).
+  Throughout \([-8k,8k)\), every directed edge from H to
+  \(H\cup\{i\}\), \(i\notin H\), gives a legal splice. Take
+  its prefix before \(l_i\) from H and its suffix from
+  \(r_i\) onward from the other vertex. The intervening
+  strip is the donor history for axis i at offset \(w+a_H\).
+* Even the **single mask** \(M_j\) on this interval
+  distinguishes all \(2^q+q2^{q-1}\) vertex and edge histories.
+  Each such mask word occurs on the original packed lap.
+* Except for at most a \(2^{-cn}\) fraction of integer w in
+  \([-2k,2k]\), the following holds for all distinct H,K
+  simultaneously. Compare the packed rows at *any* ticks
+  from their respective T-tick windows beginning at
+  \(t+w+a_H\) and \(t+w+a_K\). For **each** i in their
+  symmetric difference, they differ at cn or more sites
+  strictly before \(l_i\), and also at cn or more sites from
+  \(r_i\) onward.
+
+For legality translate the corresponding splice by \(a_H\).
+For distinction use condition 3 for different donors, treating
+the unchanged trajectory as a donor too. For two translations
+of the same donor use condition 2 and the different sums.
+The translated interval contains the designated k-word in
+both copies and the translation difference is at most \(k/16\).
+Only the intervening histories on edges need to be genuine
+packed histories. Whole edge rows need not occur on the lap.
+
+Here is the sampling argument for the other properties.
+Decrease \(\delta\) so \(C_d\le 2^{\eta n/8}\) in (2).
+For repeated uses of one pair partition its family into
+disjoint lists, one per use. Each list has at least
+\(L=\lfloor 2^{\eta n}/n\rfloor\) choices. Take independent
+uniform choices on these lists. Condition on all but one
+delay \(s_i\) with \(i\in H\setminus K\), interchanging
+H and K as needed. Put \(a_H=A+s_i,\ a_K=B\). The chance
+of distance below T between these sums is at most \(2T/L\).
+
+For a fixed row the number of possible side rows at
+Hamming distance below cn from its restriction is at most
+\[
+                W=\sum_{h\le cn}\binom nh\binom{n+h}h
+                 \le 2^{O(cn\log(2/c)+1)}.
+\]
+Choose changed places, then new occupancies of total at most n.
+Fix offsets \(\tau,\sigma\) in the two windows. For the right
+side and each w apply the first multiplicity bound at
+\(w+A+\tau\), comparing against the fixed row at
+\(t+w+B+\sigma\). At most \(C_d W\) choices of delay fail.
+
+For the left side use the average over w. Group the pairs
+\((w,s_i)\) by \(z=w+s_i\), which has at most \(5k\) possible
+values. At fixed z the H row is fixed at \(t+z+A+\tau\).
+The K row is at \(t+z+B+\sigma-s_i\), so use the **second**
+multiplicity bound at \(z+B+\sigma\). All offsets used are
+within its margins since \(T=o(k)\). At most \(C_d W\)
+choices fail for each z, each determining w. Thus the
+expected fraction of failing w for this comparison is at
+most \(2 C_d W/L\). Averaging is useful because the two
+multiplicity bounds apply with opposite signs.
+
+Summing over pairs, axes and offsets, the expected fraction
+of bad w plus the probability of any separation failure is
+at most
+\[
+               4^q q\,(2T+3T^2 C_d W)/L < 2^{-cn}
+\]
+for sufficiently small c. Some choice works as claimed.
+The argument uses the one invertible packed trajectory for
+all axes. It does not impose any rule for composing
+splices whose intervening strips are different.
