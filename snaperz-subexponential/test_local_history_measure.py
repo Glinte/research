@@ -33,6 +33,25 @@ def peak(word):
     return d, k
 
 
+def incident_words(rows, i, mode):
+    a = [bool(i and r[i-1] and r[i]) for r in rows]
+    c = [bool(i+1 < len(r) and r[i] and r[i+1]) for r in rows]
+    if mode == "opposite":
+        return (tuple((hit, c[-t]) for t, hit in enumerate(a)),)
+    starts = [t for t, r in enumerate(rows) if i and r[i] and not rows[t-1][i]]
+    for j, g in enumerate(starts):
+        # Selection is equivalent to an even birth pile. A selected run
+        # discharges only once iff it has no discharge before its first hit.
+        if rows[g][i] % 2:
+            continue
+        s = a.index(True, g)
+        if c[g] and rows[starts[j-1]][i] % 2 == 0:
+            a[s] = 2
+        if all(c[g:s]):
+            c[s] = 2
+    return tuple(a), tuple(c)
+
+
 def recover(word, first, last):
     """Reconstruct right supports from occupancy and two endpoint bits."""
     out = [first]
@@ -234,6 +253,40 @@ class LocalHistory(unittest.TestCase):
                 self.assertEqual(label, name)
                 self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
                 self.assertAlmostEqual(float(ratio), row[j]/row[j+1], places=7)
+
+    def test_incident_masks(self):
+        for mode, labels, widths in (("opposite", "V", range(1, 16)),
+                                     ("positive", "AC", range(2, 17, 2))):
+            for n in widths:
+                rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+                cmd = [self.exe, "--"+mode, str(n)]
+                out = subprocess.check_output(cmd, text=True).splitlines()
+                header = "site"+"".join(f" {k}_d {k}_k" for k in labels)
+                self.assertEqual(out[:2], [f"lap {len(rows)}", header])
+                fields = {k: [] for k in labels}
+                if mode == "positive":
+                    fields["P"] = []
+                for i, line in enumerate(out[2:2+n]):
+                    expected = [i]
+                    for k, word in zip(labels, incident_words(rows, i, mode), strict=True):
+                        d, size = peak(word)
+                        expected.extend((d, size))
+                        fields[k].append((i, d, size))
+                        if mode == "positive":
+                            fields["P"].append((i, d, size))
+                    self.assertEqual(list(map(int, line.split())), expected, (mode, n, i))
+                for k, line in zip(fields, out[2+n:], strict=True):
+                    best = max(fields[k], key=lambda v: Fraction(v[1], v[2]))
+                    label, *values, ratio = line.split()
+                    self.assertEqual(label, k)
+                    self.assertEqual(tuple(map(int, values)), best)
+                    self.assertAlmostEqual(float(ratio), best[1]/best[2])
+                if n == 14:
+                    single = subprocess.check_output(cmd+[str(len(rows)-1), "6"], text=True)
+                    self.assertEqual(single.splitlines()[:3], [*out[:2], out[8]])
+                    short = subprocess.run(cmd+[str(len(rows)-2)], capture_output=True, check=False)
+                    self.assertNotEqual(short.returncode, 0)
+                    self.assertFalse(short.stdout)
 
     def test_idle(self):
         for n in list(range(1, 21))+[24]:
@@ -783,6 +836,7 @@ class LocalHistory(unittest.TestCase):
                      ["2x"], ["2", "2147483647"], ["--ranks", "2", "1", "0"],
                      ["--ranks", "2", "1", "3"], ["--paths", "2", "1", "5"],
                      ["--paths", "2", "1", "0"], ["--gates", "1"],
-                     ["--routes", "1"], ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"]):
+                     ["--routes", "1"], ["--gates", "5", "1", "0"], ["--active", "5", "3", "5"],
+                     ["--positive", "1"], ["--positive", "7"]):
             status = subprocess.run([self.exe, *args], capture_output=True)
             self.assertNotEqual(status.returncode, 0)
