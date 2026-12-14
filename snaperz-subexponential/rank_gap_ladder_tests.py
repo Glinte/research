@@ -77,3 +77,9 @@ class LadderTests(unittest.TestCase):
             a, b = rows[184347 + offset], rows[184743 + offset]
             self.assertEqual(a[:8], b[:8])
             self.assertNotEqual(a[:20], b[:20])
+        for start, period in ((184347, 64), (184743, 12)):
+            initial = row = rows[start][8:20]
+            for _ in range(period - 1):
+                row = step(row)
+                self.assertNotEqual(row, initial)
+            self.assertEqual(step(row), initial)
