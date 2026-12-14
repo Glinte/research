@@ -138,6 +138,10 @@
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`paired-verify-census.py`](../../paired-verify-census.py), [`paired-verify-colors.py`](../../paired-verify-colors.py)
 
+## [Verifying one-sided predictions by bounded drift](../../paired-factor-drift.md)
+
+- Code · [`paired-factor-census.py`](../../paired-factor-census.py), [`paired-factor-drift.py`](../../paired-factor-drift.py), [`paired-verify-census.py`](../../paired-verify-census.py)
+
 ## [Counting even laps with separate target and control histories](../../paired-signal.md)
 
 - Code · [`paired_signal.py`](../../paired_signal.py)
@@ -513,6 +517,12 @@
 
 - Code · [`rank-isolated-check.py`](../../rank-isolated-check.py)
 
+## [Resolving transfer ambiguities except at the first gain in a block](../../rank-local-gains.md)
+
+- Code · [`rank-local-gains.cpp`](../../rank-local-gains.cpp)
+
+## [Two neighboring collision masks suffice at every width](../../rank-local-pairs.md)
+
 ## [A bound on the period from the first component alone and repeated prefixes](../../rank-prefix-duration.md)
 
 - Code · [`rank_prefix_duration.cpp`](../../rank_prefix_duration.cpp)
@@ -556,6 +566,11 @@
 
 - Code · [`rank-shadow-tail.py`](../../rank-shadow-tail.py)
 
+## [Adding child durations without interleaving the stays](../../rank-siblings.md)
+
+- Code · [`rank_siblings.py`](../../rank_siblings.py)
+- Tests · [`test_rank_siblings.py`](../../test_rank_siblings.py)
+
 ## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
 
 - Tests · [`rank_source_grafting_tests.py`](../../rank_source_grafting_tests.py)
@@ -568,6 +583,10 @@
 ## [Delays at rank two allow every suffix after the packed ramp](../../rank-source-steering.md)
 
 - Tests · [`rank_source_steering_tests.py`](../../rank_source_steering_tests.py)
+
+## [Many covers inside one trajectory with a short periodic suffix](../../rank-spread-pairs.md)
+
+- Code · [`rank-spread-check.py`](../../rank-spread-check.py)
 
 ## [The entire orbit partition from a sparse alternating matrix](../../rank-surface.md)
 

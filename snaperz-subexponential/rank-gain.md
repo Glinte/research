@@ -20,8 +20,9 @@ at odd widths. The extra observation beyond the usual two masks
 is one bit at the indicated starts only. It can equivalently be
 the parity of one empty stretch on the preceding site, as
 specified below. The new record uses a joint word with those
-bits attached. A bound for the unmarked pairs alone at odd widths
-remains open.
+bits attached. The [two-mask theorem](rank-local-pairs.md)
+uses this decoder to obtain a bound for unmarked pairs alone
+at odd widths as well.
 
 Let D maximize one and the number of different length-k factors
 divided by k over these words and positive k, without wrapping.

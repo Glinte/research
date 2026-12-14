@@ -13,7 +13,8 @@ pulse count **from n alone**. The parameter A measures how densely
 a repeated sequence of collision records can have ambiguous
 backward readings. It needs no pile sizes or extra support bits.
 At width 47 it is four on a lap of 21,589,350 ticks. The growth
-of D and A remains open.
+of D and A remains open. The [two-mask theorem](rank-local-pairs.md)
+removes A from the cost bound without estimating its growth.
 
 ## A test on two masks
 

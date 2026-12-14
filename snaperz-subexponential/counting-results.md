@@ -76,44 +76,58 @@ twice the log of H by at most O(√(n log n)). Bounding H
 subexponentially is equivalent to the desired support bound.
 The first-occurrence version reaches 22 at width 31.
 
-At even widths there is a shorter target. At each site record
-two bits per tick, one for each neighboring edge. Each bit says
-whether **both ends** of that edge are occupied. A bound on the
-variety of substrings in these [two-bit histories](rank-gap-signal.md)
-alone would suffice. At [all widths](rank-gain.md) three
-consecutive collision bits taken together suffice. Even the
-third bit is only needed at certain starts after long gaps.
-The [transfer rule](rank-gain.md#resolving-marks-with-transfers-in-the-preceding-column)
-reduces these to 53 corrections over 38050 starts at width 29.
-There is no bound yet on the growth of the correction count.
+A [more restrictive test](rank-spread-pairs.md) asks for the
+repeated meetings inside one isolated trajectory. The participating
+particles must cover nearly the same sites each time, leaving a
+short periodic group on the right. Exponential support complexity
+would force many such meetings at multiple scales in the same
+interval, each contributing fresh words.
 
-At all widths there is now a [test using the two masks alone](rank-ambiguity.md).
-Package each run of hits on the left edge with the right-edge
-bits in the preceding gap. Read a transfer difference using
-these records forward and backward. Where a repeated window
-allows different backward readings at its center, mark that
-center. We can ignore simple alternating windows. It suffices
-to bound both the mask factor ratio and the largest number of
-marks in k consecutive records for windows of length 2k,
-with k ranging over powers of two.
-This last score is zero through width 40, four at width 47
-and five at width 51. Its general growth is open.
+## Two collision bits per site suffice at every width
 
-One can also keep the two bits and add a [separate record per
-occupied run](rank-isolated.md). Write minus one if the right
-neighbor was present at the start. If it stays absent throughout,
-record how long a singleton waited without either neighbor.
-Otherwise write zero. Two reflections recover the [marked
-lengths](rank-gap-odd.md) that suffice for the counter. Each
-record can reuse different stretches of the past.
+At each tick, write one bit on each edge. It is one precisely
+when both ends are occupied. Each site reads its left and right
+bits **together**, giving a history with four possible letters.
+Keep the initial root, omit its return and use zero outside the
+row. Read time in inverse sweep order.
 
-At odd widths, if the two-bit histories are simple but the first
-score is exponential, a single repeating pattern
-of gains must support exponentially many different fresh blocks.
-The [excursion bound](rank-gap-excursion.md) also forces either
-many repeated words with different surroundings, many different
-trajectories on one side of a gap, or a long decreasing sequence
-of contact distances on the opposite side.
+For each site and length k, count how many different k-tick
+windows occur in that history, without wrapping. Divide by k
+and take the maximum over sites and lengths, with a minimum
+of one. Call this ratio \(D_{\rm pair}\). The [two-mask theorem](rank-local-pairs.md)
+gives **deterministic polynomial bit work** in n and \(D_{\rm pair}\)
+for the period and pulse count. A proof that
+\(D_{\rm pair}=\exp(o(n))\) would settle the counting problem.
+
+The [algorithm](support-mirror.md#discovery-and-cost) starts
+from n alone. It predicts which sites are occupied by copying
+previous stretches, using different starting times at different
+sites. It also checks a reflected version of the same motion
+that reveals the sizes of particle transfers. It verifies
+whole stretches on compressed strings, shortens a prediction
+when it fails and stops at the first return. The collision
+histories serve to bound the work. We never need to enumerate
+the lap to supply them.
+
+Why do the bits suffice? Two zeros could mean an empty site
+or a particle waiting between empty neighbors. Group collisions
+into runs. The [neighboring edge](rank-gain.md) and a
+[reflection of the lap](rank-gap-odd.md) give two ways to infer
+the missing transfers, each needing only one bit at the end
+of a block. The [alignment argument](rank-local-pairs.md#a-lemma-on-three-compressed-readings)
+shows that combining the records costs only a polynomial.
+If the same blocks match at many offsets, their shared fields
+repeat periodically, and the original pair record limits how
+many different relative positions those periods can have.
+This removes the extra [ambiguity score](rank-ambiguity.md)
+and [isolated waits](rank-isolated.md) from the bound at odd
+widths. At even widths a [local rule](rank-gap-signal.md#even-widths-need-just-the-two-masks)
+already suffices.
+
+At width 69, [all sites and lengths](rank-local-pairs.md#measuring-the-remaining-parameter)
+give \(D_{\rm pair}\) below 7934 on a lap of 1,125,011 ticks. At
+width 43 it exceeds 37,000. These measurements leave the growth
+rate open.
 
 ## Counting distinct substrings at one site
 
@@ -363,6 +377,14 @@ the bound from rank visits with starting gaps and elapsed times.
 
     RankHistories().packed(21, gaps="split")
 
+The [sibling verifier](rank-siblings.md) drops stays from the
+depth record and omits the separator for a parent without children.
+It checks each wait by adding the durations of nested excursions
+on separate compressed histories. The split bound implies this one
+with polynomial loss.
+
+    RankHistories().packed(21, gaps="siblings")
+
 The [excursion bound](rank-fringes.md) starts from the motion
 of the last particle. While a particle waits, its left neighbor
 can make a hidden excursion. At either parity the cost is
@@ -442,6 +464,14 @@ The [width-16 obstruction](paired-verify.md) explains why simply
 testing linear identities on separate recent gaps can miss a
 wrong turn. A bound in terms of just n and the individual gap
 ratios remains open.
+
+A [weaker contact test](paired-factor-drift.md) predicts which
+contacts would have reversed the motion even without a neighbor.
+An incorrect prediction forces a detectable error within O(n²)
+ticks. Counting previous zero gaps modulo four on each side lets
+one interval at radius n pass for every even width from 6 to 48.
+At width 50, mark 14 already requires three intervals with these
+settings.
 
 The [paired counter](paired-signal.md) works directly on the
 binary tape at even widths. It copies each site's bits independently

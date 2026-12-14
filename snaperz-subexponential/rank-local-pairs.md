@@ -205,6 +205,14 @@ The [separate support and collision criterion](rank-gap-odd.md#when-the-support-
 gives the claimed cost, including discovery of all predictions.
 The proof uses the true histories only to bound their size.
 
+In fact D and the [support ratio](support-mirror.md#counting-from-support-words)
+are polynomially bounded in each other and n. The construction
+just given yields small grammars for the support words
+\((S,U,LS)\). Conversely each such word gives \((LS,SU)\) by a
+letter map, and prepending the root creates at most one new
+substring per length. Thus a subexponential bound on either
+ratio implies the same for the other.
+
 ## Checks
 
 The [checker](rank-local-gains.cpp) compares each of the two

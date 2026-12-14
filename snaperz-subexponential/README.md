@@ -5,9 +5,10 @@ retraction take? We can compute the exact answer. A general algorithm
 taking `exp(o(n))` bit operations remains open.
 
 **Start with [the counting results and remaining bounds](counting-results.md).**
-The [local history counter](local-history.md) constructs each site's
-occupancy history separately. A subexponential bound on the size of
-these compressed histories would suffice. The [rank merge theorem](rank-merge.md)
+The [history counter](support-mirror.md) discovers and checks repeated
+stretches independently at each site. At every width it suffices to
+bound how well each site's [two collision bits](rank-local-pairs.md)
+compress over time. The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 
 [Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)

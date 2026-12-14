@@ -13,8 +13,9 @@ grammar sizes. Equivalently one can use the largest number of distinct
 length-k substrings divided by k, by the
 [factor bound](local-history.md#4-bounding-the-number-of-phrases).
 
-At even widths the masks alone suffice. Here is a sufficient extra
-observation for **all widths**. At a receiving site \(j>0\), on each
+The [two-mask theorem](rank-local-pairs.md) now removes the extra
+observation at all widths. This note gives an intermediate decoder
+used there. At a receiving site \(j>0\), on each
 positive run of S write
 
 * z for the preceding empty length, cyclically including any trailing
@@ -276,6 +277,6 @@ and \((E,C)\) as above. Now the [full
 decoder](rank-gap-signal.md#two-marks-on-a-palindrome) restores
 W, including all 111 ticks. Conversely W supplies S and
 the two masks by letter projections. It supplies both marked
-length words as well by counting stretches. Whether the
-additional length word can be dropped entirely at odd widths
-remains open.
+length words as well by counting stretches. The
+[two-mask theorem](rank-local-pairs.md) supplies S separately
+even at odd widths.

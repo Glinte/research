@@ -31,7 +31,8 @@ The positive letters cannot occur at even widths. A singleton
 in an alternating good pair must have a positive partner, and
 any unpaired site has even size. At even widths the [two masks
 alone](rank-gap-signal.md#even-widths-need-just-the-two-masks)
-already suffice. The issue here is at odd widths.
+already suffice. The [two-mask theorem](rank-local-pairs.md)
+also removes X from the cost bound at odd widths.
 
 ## Two reflection axes
 
