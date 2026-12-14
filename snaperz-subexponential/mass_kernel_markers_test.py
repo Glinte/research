@@ -116,11 +116,15 @@ class PairedMarkerTests(unittest.TestCase):
         self.assertTrue({4, 6, 8, 10, 14, 18} <= gaps)
 
     def test_rank_saving(self):
-        self.assertEqual(rank_saving(106), 7)
+        thresholds = (0, 1, 2, 4, 8, 15, 28, 52, 100, 196)
+        for i, t in enumerate(thresholds):
+            self.assertEqual(rank_saving(2*t+2), i+1)
+            if t:
+                self.assertEqual(rank_saving(2*t), i)
         for half in range(1, 1025):
             saving = rank_saving(2*half)
             self.assertLessEqual(half, 2**(saving-1))
-            self.assertLess(2**(saving-1), 2*half)
+            self.assertLess(2**(saving-1), 4*half)
         for gap in (0, 3, 5, 6.0):
             with self.assertRaises(ValueError):
                 rank_saving(gap)

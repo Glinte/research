@@ -5,6 +5,7 @@ from itertools import product
 
 from carry_return_resets import predecessors
 from height_rows import back, local
+from mass_kernel_release import high_bound
 
 
 def _extensions(b, odd):
@@ -107,7 +108,11 @@ def rank_saving(gap):
     """Paired bits saved by comparing ranks in a strip of gap levels."""
     if type(gap) is not int or gap < 2 or gap % 2:
         raise ValueError("use a positive even marker gap")
-    return 1+(gap//2-1).bit_length()
+    ticks = saving = 0
+    while ticks < gap//2:
+        ticks += max(1, high_bound(ticks))
+        saving += 1
+    return saving
 
 
 def _trial(bits, half, length):
@@ -135,7 +140,7 @@ def _trial(bits, half, length):
 
 
 def _loser(first, second):
-    """Eliminate one of two trials with distinct answers, by Section 16."""
+    """Eliminate one of two trials with distinct answers, by Sections 16–17."""
     previous = None
     run = 0
     for t, (a, b) in enumerate(zip(first, second)):
@@ -146,7 +151,7 @@ def _loser(first, second):
         high = int(a[i] < b[i])
         if previous == rank+2:
             run += 1
-            if run+1 > remaining:
+            if run+1 > high_bound(remaining):
                 return high
         else:
             run = 0
@@ -163,7 +168,7 @@ def recover(bits, gap):
 
     The upper bits start at an odd phase. The row lists the heights at
     that phase in increasing level order, including both markers. See
-    Section 16 of height-rows.md for the polynomial comparison algorithm.
+    Sections 16–17 of height-rows.md for the polynomial comparison algorithm.
     """
     bits = tuple(bits)
     saving = rank_saving(gap)

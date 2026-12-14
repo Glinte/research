@@ -40,8 +40,9 @@ saves a number of phases growing logarithmically in each
 marker gap. Combining it with the [two-pair test](#15-two-earlier-pairs)
 gives at least 1/(2g−7) when all gaps are at least 62. The
 [rank comparison](#16-comparing-the-first-different-rank) saves
-1+ceil(log₂(d/2)) paired bits deterministically at each gap d
-and yields at least 1/(2g−16) for gaps of at least 106.
+at least 1+ceil(log₂(d/2)) paired bits deterministically at each
+gap d. The [first decrease test](#17-first-times-that-the-high-ranks-fall-to-one)
+then yields at least 1/(2g−18) for gaps of at least 106.
 
 This is an information requirement on the columns at a closely
 spaced series of doublings. For instance, suppose that along a
@@ -1636,3 +1637,30 @@ can increase the maximum length by at most one by (21). This
 proves the lemma. The [checks](mass_kernel_release_test.py)
 verify the table and compare to direct lifts from binary
 profiles of width through eight.
+
+### The improved prefix length
+
+Define W_0=0 and iterate
+
+    W_(i+1) = W_i + max(1,F(W_i)).
+
+The sequence starts 0,1,2,4,8,15,28,52,100,196. Put
+
+    c_*(d) = min {i : W_i ≥ d/2}.
+
+In the theorem and (25) of Section 16 we can replace c(d)
+by c_*(d). In particular c_*(106)=8, so for gaps of at least
+106 we get h≥1/(2g−18).
+
+Indeed the lemma strengthens the bound on a nonempty fastest
+run to a+1≤F(v) when v ticks remain after it. Thus each group
+in the backward count increases v to at most v+max(1,F(v)).
+Starting from the stop with u ticks left, we have
+u≤W_(ceil(3u/2)). The recurrence is nondecreasing. After b
+groups this gives
+
+    d/2 ≤ W_(b+ceil(3u/2)),
+
+as required. The comparison algorithm uses this stronger run
+test to eliminate a trial. The order of work is unchanged since
+W_i=4+3·2^(i−3) for i≥6.
