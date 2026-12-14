@@ -94,13 +94,18 @@ new patterns the counter has to learn. The checks themselves
 use the local update rules, so a wrong prediction cannot
 change the answer.
 
-The simplest target for a proof is now **one number B**.
+The simplest target for a proof is now **one number D**.
 At each edge write 1 when both ends are occupied and 0
-otherwise. On the first 1 of each run, a [small label](rank-flux-blocks.md)
-can record what happened before the hit and how the
-site sent particles onward. Let
+otherwise. Call an episode visible if the receiving site
+starts with more than one particle or its right neighbor is
+occupied at that moment. On the first 1 of each run,
+[record two bits](rank-flux-tokens.md). The first records
+whether that neighbor was occupied at the start. The
+second records whether the episode was visible and
+discharged more than once. No separate mark is needed
+for a lone particle that waits silently. Put
 \[
- B(n)=\max_{\text{edges }e,\ k\ge1}
+ D(n)=\max_{\text{edges }e,\ k\ge1}
  \frac{\#\{\text{distinct length-}k\text{ stretches on edge }e\}}{k},
 \]
 with a minimum of one and no wrapping around the return.
@@ -109,13 +114,44 @@ join in a stretch. For example, a history consisting of
 two constant runs has at most \(k+1\) different stretches
 of length k, however long those runs are.
 
-The counter takes \(\operatorname{poly}(n,B(n))\) bit
-operations. **B is a way to analyze the counter.** It
+The counter takes \(\operatorname{poly}(n,D(n))\) bit
+operations. **D is a way to analyze the counter.** It
 starts with n alone and never needs to simulate the lap
-first to discover B. A proof that \(B(n)=\exp(o(n))\)
+first to discover D. A proof that \(D(n)=\exp(o(n))\)
 would suffice even if the period itself is exponential.
-We have [measurements](local-history-measure.md#first-hit-labels)
-and no such general bound yet.
+The [measurements](local-history-measure.md#erasing-silent-waits)
+also give a lower bound on D by erasing both bits. For
+example, at width 43 the plain score already exceeds 30,000.
+We have no general subexponential bound on either score.
+
+### Checking nearby repetitions
+
+We can sometimes forget whether a site discharged once
+or several times. Use the same score with [labels E](rank-flux-tokens.md#results)
+that describe the duration of a visible episode in the two
+directions of time. These labels suffice for the repeated
+pieces that the counter tries to copy. One check still
+involves both the wait until the first collision and the
+multiple-discharge flag. They come from different histories,
+so checking every combination could be expensive.
+
+For this check, compare the schedules of visible episodes.
+Two entries d places apart are linked if they have identical
+surroundings out to distance \(Ld\) on both sides. Include
+the episode index modulo four in each entry. In each group
+connected by links, ask whether the wait is constant or the
+relevant discharge flag is constant. Either one suffices,
+and different groups can use different answers.
+
+With L the least scale where this works at every site, the
+[alignment theorem](rank-product-alignment.md#counting-the-packed-period)
+gives deterministic \(\operatorname{poly}(n,E,L)\) work
+from n alone. The comparison runs on compressed pieces
+without building the groups. We found \(L=1\) at [59 widths](rank-product-alignment-census.md)
+including every width through 48. A proof still has to
+control both E and L as n grows.
+
+### Separating the gap check
 
 Another sufficient route trades some labels for
 [two quantities](local-history-measure.md#marked-masks-and-retained-gaps-at-every-width).
@@ -403,7 +439,7 @@ bounded individual ratios.
 
 We can [move the wait mark](rank-flux-waits.md) to the
 first hit even when the particle waited thousands of ticks.
-To get the single score B above, mark whether the right
+To get the [earlier score B](local-history-measure.md#first-hit-labels), mark whether the right
 neighbor was present at the start of each occupied run that
 discharges multiple times. This tells us which gaps
 carry transfers. A [block reconstruction](rank-flux-blocks.md)
@@ -412,6 +448,10 @@ allows us to omit a different label on long collision runs.
 more labels. On [open strips](rank-flux-separation.md) B
 can be exponentially smaller than the neighboring pair
 score or exponentially larger than both separate scores.
+The [two readings of the empty gaps](rank-flux-tokens.md)
+allow us to erase all silent wait marks. Before using
+the alignment test we can also [keep extra discharge flags
+only where both readings vary](rank-flux-multi.md).
 At even widths [two sites to the right](rank-gap-return.md)
 sometimes determine the gap outcome, with a specific
 limit to that rule on the packed lap at width 60.
@@ -478,9 +518,11 @@ with no seven successive unmarked sites. Its width is
 linear in n on exponentially long stretches. Even on
 every stretch of \(12(n+2)\) rows before the first
 return, that width must be at least
-\((1-o(1))\log n/\log\log n\). This constrains where
-complicated motion can occur. It still allows many
-different local collision histories.
+\((1-o(1))\log n/\log\log n\). The marks can also be
+forced [close together in time](rank-clock-bursts.md).
+For any growing \(K\le n\), some K rows in every stretch
+of \(40n\) distinct consecutive rows give a chain of
+width at least \((1-o(1))\log K/\log\log K\).
 
 Even one simple incoming mass history imposes a
 [two-sided restriction](rank-clock-waves.md). If a nearby
@@ -1282,6 +1324,14 @@ growth bound is proved. At width 92 the
 99540 erodible starting rows pass the test with bottom span
 seven. Their common 44-particle prefix never occurs on the
 packed lap. This leaves B on packed inputs open.
+
+There is a [stronger repetition requirement](rank-gap-ladder.md)
+if M is subexponential and the packed period p is exponential.
+Two copies of the same prefix history of length \(p^{1-o(1)}\)
+must occur in a history only \(o(n)\) particles wider.
+In fact [almost every phase](rank-gap-ladder.md#almost-every-phase-must-participate)
+of an exponentially long stretch must participate in
+simultaneous choices on many narrow strips.
 
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase

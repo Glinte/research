@@ -19,6 +19,8 @@
 
 ## [Reusing the result of an addition in a later equation](../../additive-layers.md)
 
+## [A final addition with coefficients chosen after alignment](../../additive-conditional.md)
+
 ## [Learning a lap by linear combinations on the time digits](../../time-tensor.md)
 
 - Code · [`time_tensor.py`](../../time_tensor.py), [`time_tensor_measure.cpp`](../../time_tensor_measure.cpp)
@@ -292,9 +294,18 @@
 - Code · [`rank_periodic_left.cpp`](../../rank_periodic_left.cpp)
 - Tests · [`rank_periodic_left_tests.py`](../../rank_periodic_left_tests.py)
 
+## [Certifying one of two equalities on four compressed words](../../rank-alignment-four.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_alignment_four.py`](../../rank_alignment_four.py)
+- Tests · [`test_rank_alignment_four.py`](../../test_rank_alignment_four.py)
+
 ## [Counting with sparse disagreements between repeated collision histories](../../rank-ambiguity.md)
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
+
+## [A burst of charges on a sublinear time scale](../../rank-clock-bursts.md)
+
+- Code · [`rank-clock-bursts.py`](../../rank-clock-bursts.py)
 
 ## [A single large mask forces exchanges across whole strips](../../rank-clock-global.md)
 
@@ -369,6 +380,11 @@
 
 - Code · [`rank-flux-blocks.py`](../../rank-flux-blocks.py)
 
+## [Paying for a discharge flag only where both readings vary](../../rank-flux-multi.md)
+
+- Code · [`rank-flux-multi.py`](../../rank-flux-multi.py), [`rank_flux_multi.py`](../../rank_flux_multi.py)
+- Tests · [`test_rank_flux_multi.py`](../../test_rank_flux_multi.py)
+
 ## [Three separations between sufficient bounds](../../rank-flux-separation.md)
 
 - Code · [`rank-flux-separation.py`](../../rank-flux-separation.py)
@@ -376,6 +392,10 @@
 ## [Erasing sole-discharge labels on longer collision runs](../../rank-flux-sole.md)
 
 - Code · [`rank-flux-sole.py`](../../rank-flux-sole.py)
+
+## [Erasing all silent wait labels](../../rank-flux-tokens.md)
+
+- Code · [`rank-flux-tokens.py`](../../rank-flux-tokens.py)
 
 ## [Visible episodes at every width](../../rank-flux-visible.md)
 
@@ -490,6 +510,11 @@
 
 - Code · [`rank_gap_kernel.py`](../../rank_gap_kernel.py)
 - Tests · [`rank_gap_kernel_tests.py`](../../rank_gap_kernel_tests.py)
+
+## [Repeated prefixes of almost the full exponential size](../../rank-gap-ladder.md)
+
+- Code · [`rank_gap_ladder.py`](../../rank_gap_ladder.py)
+- Tests · [`rank_gap_ladder_tests.py`](../../rank_gap_ladder_tests.py)
 
 ## [A chronological grammar on the productive root events](../../rank-gap-leaves.md)
 
@@ -672,6 +697,16 @@
 ## [Moving one half of a packed trajectory in time](../../rank-prefix-splice.md)
 
 - Code · [`rank-prefix-splice.cpp`](../../rank-prefix-splice.cpp), [`rank-prefix-splice.py`](../../rank-prefix-splice.py), [`repeat_scale.h`](../../repeat_scale.h), [`support_pairs.py`](../../support_pairs.py)
+
+## [A product test from local repetitions of a shared word](../../rank-product-alignment.md)
+
+- Code · [`rank_product_alignment.py`](../../rank_product_alignment.py)
+- Tests · [`test_rank_product_alignment.py`](../../test_rank_product_alignment.py)
+
+## [Measuring product checks on aligned schedule components](../../rank-product-alignment-census.md)
+
+- Code · [`rank_product_alignment_census.cpp`](../../rank_product_alignment_census.cpp), [`repeat_scale.h`](../../repeat_scale.h)
+- Tests · [`test_rank_product_alignment_census.py`](../../test_rank_product_alignment_census.py)
 
 ## [A hard product check on compressed candidate strips](../../rank-product-barrier.md)
 

@@ -15,14 +15,19 @@ on each edge also suffices. One marking can be replaced by a
 [check on one-tick piles](rank-singletons.md).
 
 For the [all-width visible counter](rank-flux-visible.md) it
-now suffices to study [one marked collision history per edge](rank-flux-blocks.md).
-Count the different length-k patterns in each history and divide
-by k. The work from n alone is polynomial in n and the largest
-such [score B](local-history-measure.md#first-hit-labels).
-The main question is how fast B can grow on the packed lap.
-A [second bound](rank-flux-waits.md) uses fewer kinds of labels
-and checks gaps between runs separately.
-[Open strips](rank-flux-separation.md) show how these costs can differ.
+suffices to study [one marked collision history per edge](rank-flux-tokens.md).
+We can recover silent waits without marking them. Count the
+different length-k patterns in each history and divide by k.
+The work from n alone is polynomial in n and the largest such
+[score D](local-history-measure.md#erasing-silent-waits).
+The main question is how fast D can grow on the packed lap.
+
+An [alternative check](rank-product-alignment.md#counting-the-packed-period)
+can omit the distinction between one and several discharges
+in some cases. Its cost depends on the resulting score E and
+how much context is needed to compare nearby repeated schedules.
+The smallest scale worked at [all 59 widths tested](rank-product-alignment-census.md)
+when the schedule included the episode index modulo four.
 The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 
