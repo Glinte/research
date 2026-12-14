@@ -50,6 +50,10 @@
 - Audit · [`erasure_profile_audit.py`](../../erasure_profile_audit.py)
 - Data · [`erasure-profiles.json`](../../results/erasure-profiles.json)
 
+## [Complete erasure in nearly linear time has atom growth](../../erasure-traffic.md)
+
+- Tests · [`test_erasure_traffic.py`](../../test_erasure_traffic.py)
+
 ## [Erasure plateaus of length 64 at every width from 5376](../../erasure-window.md)
 
 - Code · [`erasure_window.cpp`](../../erasure_window.cpp)

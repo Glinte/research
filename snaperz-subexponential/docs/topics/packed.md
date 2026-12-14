@@ -179,6 +179,16 @@
 - Code · [`facilitated_sweep.py`](../../facilitated_sweep.py)
 - Tests · [`test_facilitated_sweep.py`](../../test_facilitated_sweep.py)
 
+## [Subset chains and the trees traced by individual gates](../../subset-promotion.md)
+
+- Code · [`subset_promotion.py`](../../subset_promotion.py)
+- Tests · [`test_subset_promotion.py`](../../test_subset_promotion.py)
+
+## [A shorter Boolean occupation with all the directed particle moves](../../subset-trade.md)
+
+- Code · [`subset_trade.py`](../../subset_trade.py)
+- Tests · [`test_subset_trade.py`](../../test_subset_trade.py)
+
 ## [Two rotations of balanced binary words](../../necklace-rotations.md)
 
 - Code · [`necklace_rotations.py`](../../necklace_rotations.py)
@@ -266,8 +276,8 @@
 
 ## [Counting a packed lap with separate binary pattern indicators](../../carry-return-patterns.md)
 
-- Code · [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_patterns.py`](../../carry_return_patterns.py), [`carry_return_sparse.h`](../../carry_return_sparse.h), [`local_history_words.py`](../../local_history_words.py)
-- Tests · [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_patterns.py`](../../test_carry_return_patterns.py)
+- Code · [`carry_return_parity.py`](../../carry_return_parity.py), [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_patterns.py`](../../carry_return_patterns.py), [`carry_return_sparse.h`](../../carry_return_sparse.h), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_parity.py`](../../test_carry_return_parity.py), [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_patterns.py`](../../test_carry_return_patterns.py)
 
 ## [Particle visits separated by sampled suffix minima](../../carry-return-profiles.md)
 
@@ -308,6 +318,16 @@
 
 - Code · [`carry_return_streak.py`](../../carry_return_streak.py)
 - Tests · [`carry_return_streak_test.py`](../../carry_return_streak_test.py)
+
+## [Independent sampling intervals for compressed histories](../../carry-return-strides.md)
+
+- Code · [`carry_return_piecewise.py`](../../carry_return_piecewise.py), [`carry_return_strides.py`](../../carry_return_strides.py), [`local_history_words.py`](../../local_history_words.py)
+- Tests · [`test_carry_return_piecewise.py`](../../test_carry_return_piecewise.py), [`test_carry_return_strides.py`](../../test_carry_return_strides.py)
+
+## [Counting with individual gaps and a parity of ties](../../carry-return-ties.md)
+
+- Code · [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_ties.py`](../../carry_return_ties.py)
+- Tests · [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_ties.py`](../../test_carry_return_ties.py)
 
 ## [Detecting a missing colex correction from terminal bits](../../carry-return-trace.md)
 
