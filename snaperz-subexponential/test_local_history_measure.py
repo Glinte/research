@@ -57,16 +57,24 @@ def singleton_words(rows, i):
     starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
     stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
     selected = [rows[t][i] % 2 == 0 for t in starts]
-    full, sparse = [], []
-    for k, stop in enumerate(stops):
-        if not selected[k]:
+    after = [t < p and i+1 < len(rows[0]) and rows[t][i+1] > 0 for t in stops]
+    full, sparse, both = [], [], []
+    for k, chosen in enumerate(selected):
+        if not chosen:
             continue
-        right = stop < p and i+1 < len(rows[0]) and rows[stop][i+1] > 0
         following = k+1 < len(starts)
         singleton = following and stops[k+1] == starts[k+1]+1
-        full.append((singleton, right))
-        sparse.append((singleton, right and following and selected[k+1]))
-    return tuple(full), tuple(sparse)
+        r = after[k] and following and selected[k+1]
+        end = k+1
+        while end < len(starts) and not selected[end]:
+            end += 1
+        # A singleton has unit birth pile iff its drop leaves the right site empty.
+        units = end > k+1 and all(stops[j] == starts[j]+1 and not after[j]
+                                  for j in range(k+1, end))
+        full.append((singleton, after[k]))
+        sparse.append((singleton, r))
+        both.append((units, r))
+    return tuple(full), tuple(sparse), tuple(both)
 
 
 def recover(word, first, last):
@@ -310,13 +318,14 @@ class LocalHistory(unittest.TestCase):
             rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
             cmd = [self.exe, "--singletons", str(n)]
             out = subprocess.check_output(cmd, text=True).splitlines()
-            self.assertEqual(out[:2], [f"lap {len(rows)}", "site R_d R_k r_d r_k"])
+            self.assertEqual(out[:2], [f"lap {len(rows)}", "site R_d R_k r_d r_k B_d B_k"])
             expected = []
             for i in range(1, n):
-                full, sparse = singleton_words(rows, i)
-                expected.append((i, *peak(full), *peak(sparse)))
-            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-2]], expected)
-            for j, name, line in zip((1, 3), "Rr", out[-2:]):
+                full, sparse, both = singleton_words(rows, i)
+                self.assertEqual(both[:-1], both[:-1][::-1], (n, i))
+                expected.append((i, *peak(full), *peak(sparse), *peak(both)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-3]], expected)
+            for j, name, line in zip((1, 3, 5), "RrB", out[-3:]):
                 row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
                 label, i, d, k, ratio = line.split()
                 self.assertEqual(label, name)
@@ -324,7 +333,7 @@ class LocalHistory(unittest.TestCase):
                 self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
             if n == 16:
                 one = subprocess.check_output(cmd+[str(len(rows)-1), "10"], text=True)
-                self.assertEqual(one.splitlines(), [*out[:2], out[11], *out[-2:]])
+                self.assertEqual(one.splitlines(), [*out[:2], out[11], *out[-3:]])
 
     def test_idle(self):
         for n in list(range(1, 21))+[24]:

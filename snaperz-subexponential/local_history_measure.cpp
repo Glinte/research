@@ -760,20 +760,30 @@ void read_incident(const Incident& word, List& text, bool opposite, bool right) 
 // next birth occurs in this lap. At birth x' = 1+x*right-left, so a
 // one-tick episode is exactly a birth with left present and right absent.
 struct SingletonTrace {
-    bool occupied = false, selected = false;
+    bool occupied = false, selected = false, all_units = false;
 
-    void tick(bool left, bool s, bool right, List& full, List& sparse) {
+    void tick(bool left, int pile, bool right, List& full, List& sparse, List& both) {
+        const bool s = pile > 0;
         if (s && !occupied) {
             if (selected) {
                 const bool singleton = left && !right;
                 const bool r = !left && full.back() == 2;
                 full.back() += 2*singleton;
                 sparse.back() = 1 + 2*singleton + r;
+                both.back() = 1 + r;
             }
             selected = !left;
+            // Until the next selected run, each unselected birth extends
+            // the same gap. This also handles a gap ending at the return.
+            if (!selected && !both.empty()) {
+                all_units = all_units && !right && pile == 1;
+                both.back() = 1 + 2*all_units;
+            }
         } else if (!s && occupied && selected) {
             full.push_back(1 + right);
             sparse.push_back(1);
+            both.push_back(1);
+            all_units = true;
         }
         occupied = s;
     }
@@ -794,7 +804,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     DigitPeaks digit_best;
     digit_best.fill(RankPeak{{first}, -1});
     RankPeak top{{first}, -1};
-    const std::string_view names = opposite ? "V" : positive ? "AC" : singletons ? "Rr" :
+    const std::string_view names = opposite ? "V" : positive ? "AC" : singletons ? "RrB" :
                                    collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     Peak marked{first};
     std::array<Peak, fields> best;
@@ -820,7 +830,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 const bool l = i && x[i-1], s = x[i], u = i+1 < n && x[i+1];
                 auto& w = data[j];
                 if (singletons) {
-                    traces[j].tick(l, s, u, w[0], w[1]);
+                    traces[j].tick(l, x[i], u, w[0], w[1], w[2]);
                     continue;
                 }
                 if (incident_words) {
@@ -916,8 +926,14 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 continue;
             }
             if (positive) mark_positive(incident[j]);
-            // The return root can expose a final drop, never a new birth.
-            if (singletons) traces[j].tick(false, false, false, data[j][0], data[j][1]);
+            if (singletons) {
+                // The return root can expose a final drop, never a new birth.
+                auto& w = data[j];
+                traces[j].tick(false, 0, false, w[0], w[1], w[2]);
+                const auto& b = w[2];
+                if (!b.empty() && !std::equal(b.begin(), b.end()-1, b.rbegin()+1))
+                    throw std::logic_error("singleton gap word before its tail is not a palindrome");
+            }
             for (std::size_t k = 0; k < names.size(); ++k) {
                 auto& text = incident_words ? scratch : data[j][k];
                 if (incident_words) read_incident(incident[j], text, opposite, k == 1);

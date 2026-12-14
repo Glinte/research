@@ -38,15 +38,23 @@ The third command measures only site 6. Counted substrings never wrap.
   column. The P line gives \(D_+\), the maximum over both columns.
   At the head the right mask is unmarked. Exterior masks are zero.
 * At even widths, `--singletons` measures sites \(1\le j<n\).
-  Each occupied run of j starting with an empty left neighbor
-  contributes one letter. R is the support of \(j+1\) immediately
+  Select occupied runs of j starting with an empty left neighbor.
+  Each selected run contributes one letter.
+  R is the support of \(j+1\) immediately
   after this run ends. F indicates that the **next** occupied run
   of j has length one. Set r to R if that next run also starts
   with an empty left neighbor, and zero otherwise. Without a next
   run in this lap, F and r are both zero. The R and r columns
   report the ratios for \((F,R)\) and \((F,r)\), respectively.
-  Lengths count letters on these lists. An empty list gives
-  \(0/1\). The two final lines maximize the columns separately.
+
+  B measures \((F^*,r)\). Look at all unselected runs after the
+  current selected run and before the next selected run, or through
+  the end of the lap if there is no next selected run. Set \(F^*=1\)
+  exactly when this list is nonempty and every run in it lasts one
+  tick with birth pile one. The program checks that the B word is a
+  palindrome after removing its last letter. The ratio includes that
+  last letter. Lengths count letters on these lists. An empty list
+  gives \(0/1\). The three final lines maximize the columns separately.
 
 ## What is measured
 
