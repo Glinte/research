@@ -126,3 +126,50 @@ The bisection tree serves only in the proof. There is no need
 to generate the lap to run the counter. Large private counts
 by themselves say nothing about a lower bound for the running
 time of other possible algorithms.
+
+## Measuring the two halves
+
+The [scanner](rank_gap_novel.cpp) prints the breakpoints of
+\(H_C\) for the bisection tree. It starts at C equal to zero
+and reports a further row only for a strict improvement.
+Starts are one-based output numbers and sites are zero-based.
+The two private counts are for the winning common k.
+
+| n | C | Start | Length | Site | k | Left only | Right only | Widths, left and right |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | 0 | 1 | 468 | 11 | 17 | 152 | 148 | 19, 19 |
+| 25 | 0 | 1 | 469 | 11 | 17 | 153 | 149 | 25, 25 |
+| 26 | 0 | 1 | 586 | 10 | 21 | 172 | 162 | 26, 26 |
+| 26 | 10 | 3226 | 294 | 11 | 10 | 83 | 80 | 26, 16 |
+| 29 | 0 | 1 | 11279 | 23 | 17 | 560 | 564 | 29, 29 |
+| 29 | 1 | 5640 | 5640 | 20 | 13 | 453 | 759 | 28, 29 |
+| 31 | 0 | 57660 | 57659 | 23 | 21 | 10731 | 11627 | 31, 31 |
+| 35 | 0 | 1 | 201661 | 24 | 26 | 19606 | 19563 | 35, 35 |
+| 50 | 0 | 1 | 219911 | 26 | 34 | 42359 | 49952 | 50, 50 |
+| 69 | 0 | 562506 | 562506 | 28 | 37 | 107085 | 72512 | 69, 69 |
+
+In these examples the parent always uses all n particles.
+Even the exact range restriction gives a ratio of about 1960
+at width 69. Allowing a bounded loss can matter, as at widths
+26 and 29. These measurements do not distinguish the possible
+asymptotic growth rates.
+
+For each site and split concatenate the halves with a separator
+and build a [suffix array](local_history_measure.h). Each suffix
+owns exactly the factors longer than its common prefix with the
+previous suffix, up to its own half's end. Also discard lengths
+up to its initial constant run and up to its longest common
+prefix with a later suffix from the opposite half. For the latter
+it suffices to check the nearest such suffix in sorted order,
+using a running minimum of adjacent common prefix lengths.
+Every remaining length contributes one private factor. Accumulate
+these intervals of lengths by differences. This costs linear
+time per word, or \(O(np\log p)\) over the complete tree.
+
+The [tests](rank_gap_novel_tests.py) compare all maxima with
+literal substring sets through width 14 and verify the winning
+witnesses at widths 19, 26 and 29.
+
+    g++ -std=c++17 -O3 rank_gap_novel.cpp -o /tmp/snaperz-novel
+    /tmp/snaperz-novel 19 25 26 29 31 35 50 69
+    python3 -m unittest rank_gap_novel_tests
