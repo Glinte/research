@@ -5,11 +5,12 @@ from random import Random
 import unittest
 
 from carry_return_stars import (
-    CENTER, FALL, HOLD, RESUME, RISE, SAME, Chunks, Event, Part, TimedWalks, Verify, star,
+    CENTER, FALL, HOLD, RESUME, RISE, SAME, ActiveProfiles, Chunks, Event, Part, TimedWalks,
+    Verify, star,
 )
 from local_history_words import Words
 from rank_history import D, F, J, U
-from snaperz import sweep
+from snaperz import reference_count, sweep
 from test_carry_return_profiles import label, particles
 
 
@@ -180,3 +181,28 @@ class VerifyTests(unittest.TestCase):
         p = len(path)-1
         result = check.prefix(n, offers, p*((1 << 22)+1)-2, False)
         self.assertEqual(result.positions, path[-3])
+
+
+class CountTests(unittest.TestCase):
+    def test_discovery(self):
+        table = ActiveProfiles()
+        copies = 0
+        for n in range(1, 13):
+            for samples in ((), range(0, n, 2), range(n)):
+                self.assertEqual(table.packed(n, samples), reference_count(n))
+                copies += table.work.copied
+                path, data = trace(n, samples)
+                w = table.words
+                for key, seq in data.items():
+                    i, v = key
+                    if v == label(path[-2], i, samples):
+                        seq = seq[:-1]
+                    x = table.histories[key].data if key in table.histories else 0
+                    self.assertTrue(w.equal(x, w.build(seq)), (n, samples, key))
+        self.assertGreater(copies, 0)
+
+    def test_conflict(self):
+        table = ActiveProfiles()
+        self.assertEqual(table.packed(13), reference_count(13))
+        self.assertGreater(table.work.longest, 1)
+        self.assertGreater(table.work.conflicts, 0)

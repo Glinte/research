@@ -6,9 +6,11 @@ from typing import NamedTuple
 
 from carry_return_profiles import (
     Record, TreeWalks, branches, filter_branch, initial, invalid_letter, left_node, outgoing,
-    parent, profiles, with_branch,
+    parent, profiles, recorded, with_branch,
 )
 from level_history import Check as Projections
+from local_history import Predictor, Work
+from local_history_words import Words
 from rank_history import (
     D, END, F, FAR, J, U, Prefix, Timings, Visit, nested_time, receive_down, send_up,
 )
@@ -401,3 +403,117 @@ class Verify:
             give[key] = w.slice(x, 0, w.size[x]-1)
         return all(w.equal(give.get(key, 0), take.get(key, 0))
                    for key in give.keys() | take.keys())
+
+
+class ActiveProfiles:
+    """Discover the active records, retaining no explicit edge or route words."""
+
+    def __init__(self):
+        self.words = Words()
+        self.verify = Verify(self.words, ())
+        self.histories = {}
+        self.work = Work()
+
+    def literal(self, row):
+        w, walks = self.words, self.verify.walks
+        n = len(row)
+        samples = self.verify.samples
+        after, records = recorded(row, samples)
+        nodes = profiles(row, samples)
+        data = {key: h.data for key, h in self.histories.items()}
+        blocks = self.verify.residual(data, nodes)
+        recent = [0]*n
+        stacks = [{} for _ in row]
+        for (i, v), x in data.items():
+            stacks[i][v] = x
+            recent[i] += walks.weight(x)
+        events = {}
+        for i in range(1, n):
+            v = nodes[i]
+            c = records[i, v]
+            if c.move == F:
+                continue
+            first = i > 1 and records[i-1, nodes[i-1]].move != F
+            delay = 0
+            x = data.get((i, v), 0)
+            last = w.at(x, w.size[x]-1) if x else None
+            if (i > 1 and not first) or (last and last.move == U and last.right == FAR):
+                time = -1
+                if x:
+                    before = walks.exits(stacks[i], v, w.size[x]-1, (i,)*len(v))
+                    time = walks.duration(stacks[i], before)+last.idle
+                if last and last.move == U and last.right == FAR:
+                    delay = recent[i]-time
+                if i > 1 and not first:
+                    first = time < recent[i-1]-1
+            idle = recent[1]-recent[i]
+            events[i, v] = Event(*c._replace(delay=delay), idle, first, blocks[i])
+        return after, events
+
+    def propose(self, row, after, first):
+        w, histories = self.words, self.histories
+        trials = {key: c for key, h in histories.items() if (c := h.propose())}
+        if any(key not in trials or w.at(histories[key].data, trials[key].start) != c
+               for key, c in first.items()):
+            return None
+        past = {key: h.data for key, h in histories.items()}
+        offers = {key: w.slice(past[key], c.start, c.start+c.length)
+                  for key, c in trials.items()}
+        low = 1
+        high = sum(c.length for (i, _), c in trials.items() if i == 1)
+        frame = Prefix(after, dict.fromkeys(first, 1))
+        while low < high:
+            mid = (low+high+1)//2
+            trial = self.verify.prefix(len(row), offers, mid, past=past)
+            if trial is None:
+                high = mid-1
+            else:
+                frame, low = trial, mid
+        exhausted = False
+        for key, k in frame.counts.items():
+            c = trials[key]
+            histories[key].copy(c.start, k)
+            exhausted |= k == c.length
+        self.work.copied += low
+        self.work.longest = max(self.work.longest, low)
+        return frame.positions, exhausted
+
+    def packed(self, n, samples=()):
+        """Count the packed orbit with the chosen set of zero-based sample ranks."""
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        self.words = Words()
+        self.verify = Verify(self.words, samples)
+        if any(type(s) is not int or s < 0 or s >= n for s in self.verify.samples):
+            raise ValueError("samples must be zero-based ranks")
+        self.histories = {}
+        self.work = Work()
+        row = (0,)*n
+        while n > 1:
+            after, records = self.literal(row)
+            if not after[-1]:
+                break
+            self.work.rounds += 1
+            result = self.propose(row, after, records)
+            if result is not None:
+                row, exhausted = result
+                if exhausted:
+                    continue
+                after, records = self.literal(row)
+                if not after[-1]:
+                    break
+                self.work.conflicts += 1
+            for key, c in records.items():
+                if key not in self.histories:
+                    self.histories[key] = Predictor(self.words)
+                self.histories[key].put(c)
+            row = after
+            self.work.literals += 1
+
+        period = self.work.copied + self.work.literals + 1
+        epsilon = 0
+        if not period % 2:
+            data = {key: h.data for key, h in self.histories.items()}
+            middle = self.verify.prefix(n, data, period//2)
+            epsilon = int(middle.positions[-1] == n-1)
+        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
