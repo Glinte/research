@@ -37,8 +37,8 @@ also recovers earlier phases at an average of one phase per
 marker. Together these improve the entropy bound in (4) to
 1/(2g−5). The [crossing argument](#14-overtaking-zeros)
 saves a number of phases growing logarithmically in each
-marker gap, giving at least 1/(2g−6) when all gaps are at
-least 62.
+marker gap. Combining it with the [two-pair test](#15-two-earlier-pairs)
+gives at least 1/(2g−7) when all gaps are at least 62.
 
 This is an information requirement on the columns at a closely
 spaced series of doublings. For instance, suppose that along a
@@ -1237,3 +1237,93 @@ The paired entropy estimate of Section 13 now gives
 
 Let ε decrease to zero and a tend to infinity. Applying the
 same reweighting by 1/(h(D)+δ) as in Section 13 proves (17).
+
+## 15. Two earlier pairs
+
+The backward recovery of Section 13 can average **two**
+ordinary phases per marker. This strengthens the entropy
+bounds to
+
+    η ≥ 1+2h,           E(1/h(D)) ≤ 2g − 2 − E b(D_0).         (20)
+
+Use the same parity convention, again with at least 22 levels
+per gap. The following finite tests concern possible histories
+at a binary marker and the next 21 levels.
+
+### A ten-bit test
+
+Observe these 22 levels and the lower levels at an odd phase t.
+List the ten preceding paired bits of the marker, most recent
+first, at phases t−2,t−4,...,t−20. For p=1,2 let S_p be a
+set of necessary words for a second history to agree on the
+observation but have its first different paired bit at position p.
+The [calculation](mass_kernel_markers.py) gives sets with
+
+    |S_1|=14,       |S_2|=98.
+
+For each w in S_1 its bitwise complement is outside S_1.
+Moreover putting **either** bit before the first nine entries
+of that complement gives a word outside S_1 and S_2.
+
+Here is the complete construction. Call t−2p+1 phase zero,
+an even phase with opposite marker bits in the two histories.
+In the next column C the two strings on phases 0 through
+2p−1 are then
+
+    01, 21                  for p=1,
+    01(2v)1, 21(2v)1        for p=2,
+
+where v is the common more recent paired bit in the second
+case. Lift both columns one level at a time through the 22
+levels, counting the marker itself. Try all initial heights
+from zero through one plus the previous initial height. At
+odd levels use even heights, and if the previous initial height
+is odd take exactly one more by Section 4. Use (2) to fill
+each column. Retain only pairs agreeing at the end but not
+throughout the string. Indeed all subsequent phases agree by
+forward iteration from the observation. Agreement on the
+string as well would recover identical marker bits at phase
+zero using (1).
+
+The two phase-zero rows start with 00 and 12 respectively.
+For each row separately use the three carry classes in (5)
+to step back twenty times, discarding the rightmost site each
+time. As in Section 9 reject negative heights, wrong phase
+parity at odd levels and marker heights above one. One may
+prune a partial pair at any even width m if either row fails
+already at m−2 steps. If both final rows survive, retain
+the marker lists from **each** history. Start with v when
+p=2, append the phase-zero bit, then take marker values at
+phases −2,−4,... until ten bits are present. This constructs
+S_p. The [checks](mass_kernel_markers_test.py) verify the
+counts and both complement exclusions.
+
+### An adaptive advance
+
+At marker j let the desired odd phase be s. Use a word w of
+ten marker bits beginning at s and going backwards by pairs.
+Choose an advance r in pairs by these rules in order.
+
+* If w is in S_1 take r=0.
+* Otherwise put the bit at s+2 before the first nine entries
+  of w. If this word is in S_1 or S_2 take r=1.
+* In the remaining case take r=2.
+
+Then F_(j+1)(s+2r) determines F_j(s). For r=1 the observation
+excludes disagreement at its preceding pair. For r=2 it
+excludes disagreement at either of its preceding pairs.
+In both cases (5) recovers the corresponding earlier rows
+through the marker using these old bits and their pairing.
+This determines the desired row uniquely among compatible
+histories without needing a record of the advances.
+
+Given D and all lower trajectories, the two complementary
+orientations have equal probability. Their advances sum to
+at least two by the complement exclusions. As in Section 13
+start at s=1−2l and use the advances successively. These
+phases are determined before seeing each fresh orientation.
+For l=floor((1−δ)k) the sum of k advances reaches l with
+probability tending to one by the bounded martingale
+difference estimate of Section 14. The same proof as for
+(15) now gives η≥1+2h. Apply the upper estimate and
+reweighting of Section 14 to obtain (20).

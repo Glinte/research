@@ -2,10 +2,22 @@ import unittest
 from itertools import product
 
 from height_rows import back, branch, lifts, local, saturated, window
-from mass_kernel_markers import choices, lower, rightmost
+from mass_kernel_markers import ambiguity, choices, lower, rightmost
 
 
 class PairedMarkerTests(unittest.TestCase):
+    def test_two_pair_ambiguity(self):
+        first = ambiguity(1)
+        second = ambiguity(2)
+        self.assertEqual((len(first), len(second)), (14, 98))
+        for w in first:
+            opposite = tuple(1-v for v in w)
+            self.assertNotIn(opposite, first)
+            for bit in (0, 1):
+                self.assertNotIn((bit,)+opposite[:-1], first | second)
+        with self.assertRaises(ValueError):
+            ambiguity(3)
+
     def check_crossings(self, rows, s):
         gap = len(rows)-1
         path = rightmost(rows, s)
