@@ -341,7 +341,7 @@ Take a packed interval I with at least \(2^{\epsilon n}\)
 rows without a repeated phase, for fixed \(\epsilon>0\).
 Choose constants
 \[
- \tfrac12<\alpha\le1,\quad 1-\alpha<\beta<1,\quad
+ 0<\alpha\le1,\quad 1-\alpha<\beta<1,\quad
  0<c<\alpha+\beta-1 .
 \]
 Set
@@ -362,24 +362,152 @@ endpoints.
 ### Bounding collision runs in an uncovered region
 
 Call i uncovered when no chain as above meets \([i,i+H]\).
-For every such i and every receiving cut
-\(i-b\le j\le i+\lfloor H/2\rfloor\) we claim
+We only need cuts with \(R=i+H<n\). Put
 \[
-                     \ell_j(t)\le B=\lfloor n^\gamma\rfloor
-                         \quad\text{for }
-        \max(1/2,1-\beta)<\gamma<\alpha,                     \tag{6}
+  U=\lfloor n^\eta\rfloor,\qquad
+             \max(\alpha/2,1-\beta)<\eta<\alpha .
 \]
-after trimming \(2n+K\) rows from both ends of I.
-Indeed a longer run forces occupied sites from \(j-1\)
-through \(j+B\) on the first row. Pack disjoint b-site
-blocks U inside \([j,j+\lfloor B/2\rfloor]\cap[i,i+H]\).
-There are \(\Omega(\min(B,H)/b)\) such blocks. Each must
-have mass at least \(B/2\) by (5), since otherwise the
-observed births could be included in a K-row window of I.
-This contradicts total mass n because \(2\gamma>1\) and
-\(\gamma+\beta>1\). The argument also covers truncated
-ranges near the right exterior, since the assumed occupied
-sites would all have to exist.
+Then \(bU=o(K)\), \(U^2/b^2\gg K\) and
+\(nb^2/U=o(H)\). After trimming \(10n^2\) rows from
+both ends of I we claim that
+\[
+ \ell_j(t)\le B=2U
+ \quad\text{for all receiving cuts }
+         i-b\le j\le i+\lfloor H/2\rfloor .                \tag{6}
+\]
+The problem is that a single collision run of length U
+may occupy much less than H space, even with the mass
+cost (5). We will follow long runs to the right, choosing
+their times in **decreasing or equal order** so that the
+mass costs add.
+
+A useful identity is that whenever \(\ell_j(t)>0\)
+it equals the number of consecutive occupied sites
+beginning at j at time t. In fact (1) is then an equality
+for \(r=j+1\), since the right neighbor must be absent
+on the final collision. Iterate to the first vacancy.
+In particular, on an interval of sites in the uncovered
+region all having \(\ell_j(t)\ge U/2\), every b
+consecutive sites have total mass at least \(U/2\).
+This follows from (5) using the whole occupied run. Our
+times will have at least \(2n+K\) rows on either side in
+I, so the resulting windows are available.
+
+Suppose (6) fails. Moving at most b sites to the right
+we get a cut \(j\in[i,i+\lfloor H/2\rfloor]\) with
+\(\ell_j(t)\ge U\). Advance until the first a where
+\(\ell_a(t)=U\). We can do so before reaching R, since
+the preceding sites of this run in the region use at
+least \(U/2\) mass per b sites. In fact
+\(a-j=O(nb/U+b)=o(H)\).
+
+Also \(U=o(H)\) is now necessary. The first
+\(\min(\lfloor U/2\rfloor,\lfloor H/2\rfloor)\) sites
+from j have at least \(U/2\) mass per b sites. Hence
+\(\min(U,H)=O(nb/U)=o(H)\), so the entire U-site run
+starting at a fits in the region.
+
+### From one run to the next
+
+Use a pair \((a,t)\) with \(\ell_a(t)=U\) and
+\(a+U-1\le R\). Let W now denote the K rows ending
+at t. Use a cut l in the first b sites of this run
+unmarked on the transitions of W. There is even an
+unmarked seven there. The adjusted mass
+\(P_l+y_l\) is constant throughout W, with
+\(y_l(t)=\ell_l(t)\le U\). Thus on all of W
+\[
+                        P_l(s)\le P_l(t)+U.                 \tag{7}
+\]
+On the first half of the run the mass test gives
+\[
+           P_{a+U}(t)-P_l(t)=\Omega(U^2/b).
+\]
+This much mass, up to \(K+U\), remains on these sites
+at **every** earlier row in W by (7) and the upper bound
+of one on a single increase of \(P_{a+U}\).
+
+Find the first site \(z\in[a+U,R]\) with
+\(\ell_z(t')\ge U\) at some \(t'\in W\). If none exists,
+put \(z=R+1\) and stop after this step. Otherwise choose
+any such \(t'\) and use the final U occupied sites of
+this run as the next pair \((a',t')\), with
+\[
+                         a'=z+\ell_z(t')-U .
+\]
+If its last site exceeds R, also stop after this step.
+When continuing, choose the next l, denoted by \(l'\),
+by the same unmarked-cut rule. Put
+\[
+ (E,V)=
+ \begin{cases}
+    (l',P_{l'}(t'))&\text{when continuing},\\
+    (R+1,n)&\text{when stopping}.
+ \end{cases}
+\]
+At every time s in W we have
+\[
+                     P_E(s)\le V+K+U.                      \tag{8}
+\]
+When continuing, use (7) for the next pair if \(s\le t'\)
+and the unit increase bound if \(s>t'\).
+
+### Paying for the entire spatial advance
+
+We claim
+\[
+                 V-P_l(t)=\Omega((E-l)U/b^2).            \tag{9}
+\]
+First, \(V-P_l(t)=\Omega(U^2/b)\) by the mass of the
+first half-run and (8) at time t. In particular this pays
+for \(O(U)\) sites. Next, if z supplies a new run,
+every site from z up to \(a'-1\), truncated at R, has
+at least U remaining hits at \(t'\). This pays for all
+but at most \(U+b\) of the sites from z to \(E-1\), by
+the mass test in blocks of b at that time, (7) and (8).
+
+It remains to pay for \([a+U,z)\) when its length is
+at least \(4b\). Throughout W the collision lengths
+there are below U by choice of z. By (1) these lengths
+on \([a,z)\) are at most \(2U\). Thus every unmarked
+seven in \([a,z)\) supplies a source after trimming
+\(4(2U+2)=o(K)\) rows on either side of W. Select one
+per such seven. Every b sites contain a source and all
+periods are at most \(2U+2\).
+
+At the midpoint of W there is a pile of size
+\(\Omega(U/b)\) in \([l,a+U)\) by the persistent mass
+bound. The next source strictly to its right has period
+\(p=\Omega(U/b)\). Indeed the crossing proof of (2)
+gives a pile bound of \(b+p\) since the crossing takes
+at most \(b(2U+b)=o(K)\) ticks. This large period
+continues unchanged across all the following sources
+in \([a,z)\). The proof of (3) still applies with this
+same bound on crossing time. There is room for the first
+two pulses, and \(p>2b+2\).
+
+Consequently every disjoint block of b sites in
+\([a+U+b,z)\) contains an unmarked seven with this
+large source period. By the
+[mean pile bound](rank-clock-quiet.md#a-common-subexponential-period-on-most-of-a-row)
+the mean mass in each such block on the common trimmed
+window is \(\Omega(U/b)\). Thus at some time s in W
+the mass in \([l,E)\) is at least
+\(\Omega((z-a-U)U/b^2)\). Equations (7) and (8) convert
+this into a bound on \(V-P_l(t)\), with additive error
+\(O(K)\) absorbed by the first half-run bound. Combining
+the three estimates gives (9).
+
+Each step advances by at least U sites in a, so the
+number of steps is at most \(1+n/U\). Each time moves
+back by at most K, leaving ample room in I by our original
+trim. Summing (9) telescopes, since the V at one step is
+the next \(P_{l'}(t')\). It follows that
+\[
+        R+1-l_{\rm initial}=O(nb^2/U)=o(H).
+\]
+But the starting cut was at most \(i+H/2+o(H)\).
+This contradiction proves (6).
 
 ### Periodic readings on uncovered cuts
 
@@ -430,9 +558,10 @@ bound \(B+2\) suffices directly.
 Slide the K-row window through the trimmed interval.
 The [overlap argument](rank-clock-return.md#keeping-one-set-of-cuts-in-time)
 gives a single period at most K at each uncovered cut
-on the common long core. Include **all** uncovered cuts
-and both exteriors. By the strip injection one strip
+on the common long core. Include all uncovered cuts with
+\(i+H<n\) and both exteriors. By the strip injection one strip
 must distinguish exponentially many times with at most
 \(K^2\) phases. The mass binomial bound in that theorem
-forces this strip to have linear width. Its interior
-consists entirely of covered sites, as claimed.
+forces this strip to have linear width. Dropping
+the final H sites if necessary leaves a linear interval
+consisting entirely of covered sites, as claimed.
