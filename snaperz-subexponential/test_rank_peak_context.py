@@ -5,7 +5,7 @@ from unittest import TestCase
 from pruned_forest import positions
 from rank_peak_bits import cuts, root
 from rank_peak_census import outcomes
-from rank_peak_context import ContextRun, PeakContext, census
+from rank_peak_context import ContextRun, PeakContext, census, mixed_runs
 from snaperz import reference_count
 
 
@@ -90,3 +90,8 @@ class PeakContextTest(TestCase):
                 pairs = following
             possible.update((start, z) for z, _ in pairs)
         self.assertEqual(possible, {(0, 0), (1, 1)})
+
+    def test_partition(self):
+        paths = positions(31)
+        self.assertEqual(list(mixed_runs(paths, 124)), [(19, 18, 2, 872, 8, 3)])
+        self.assertEqual(census(paths, 124), ((77250, 1, 20), (77331, 0, 0)))

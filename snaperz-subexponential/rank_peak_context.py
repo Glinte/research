@@ -79,6 +79,33 @@ def census(paths, radius=None, lag=None, keep=8):
     return tuple(map(tuple, totals))
 
 
+def mixed_runs(paths, radius):
+    """Unrefined mixed keys. Count two-height chains and optimal two-outcome pieces."""
+    n = len(paths)
+    lag = 3 if n % 2 else 4
+    for j in cuts(n):
+        y = paths[j+2]
+        groups = defaultdict(list)
+        for s, e, kind in outcomes(paths, j+1):
+            key = y[s], e-s, y[max(0, s-radius):s].tobytes()
+            groups[key].append((s, kind))
+        for (height, duration, _), events in groups.items():
+            if len({c for s, c in events}) < 3:
+                continue
+            chains = pieces = 0
+            last, block = None, set()
+            shape = [height, height]+[height-1]*(lag-2)
+            for s, kind in events:
+                if last is None or s-last != lag or list(y[last:s]) != shape:
+                    chains += 1
+                if not block or (len(block) == 2 and kind not in block):
+                    pieces += 1
+                    block.clear()
+                block.add(kind)
+                last = s
+            yield j+1, height, duration, len(events), chains, pieces
+
+
 if __name__ == "__main__":
     import sys
 
@@ -86,3 +113,4 @@ if __name__ == "__main__":
         paths = positions(n)
         for radius in (n, 4*n):
             print(n, radius, *census(paths, radius), flush=True)
+        print("mixed at 4n", list(mixed_runs(paths, 4*n)), flush=True)
