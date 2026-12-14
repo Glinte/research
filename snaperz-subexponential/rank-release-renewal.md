@@ -23,6 +23,12 @@ given prefix, once n is large compared with its time allowance per
 new site. The initial prefix may have unbounded mass. This feature
 allows estimates for crossings inside rank covers.
 
+[Allowing initial waits](rank-erasure-scales.md) and then
+[grouping waits on different grids](rank-erasure-weights.md)
+sharpens the scale \(\exp(C\sqrt{\log(2+T/n)})\) in (1)
+to \(\exp(2\sqrt{\log 2\ \log(2+T/n)})\) times a power of
+\(\log(2+T/n)\).
+
 ## Reversing the eroder
 
 In ordinary units a record consists of growth steps and waits.

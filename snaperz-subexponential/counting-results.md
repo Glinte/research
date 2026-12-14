@@ -107,6 +107,12 @@ has [401,821 distinct strings](rank-mask-head.md#how-many-strings-occur-between-
 over 445,970 sections. A short bound on head repetitions
 alone would leave a large cost in this test.
 
+The [bound on consecutive visits](rank-mask-head-wedge.md)
+limits the mean head to \((1+o(1))n/\log_2 n\) in every
+window of \(\lfloor\log_2 n-\log_2\log_2 n\rfloor\) visits.
+Windows with head sum \(n-o(n)\) occur only subexponentially
+often on a packed lap. This leaves smaller heads open.
+
 ### Sparse samples in time
 
 At sample times at most B ticks apart, record the gap to the
@@ -150,6 +156,9 @@ number of different histories through Cn ticks has a strictly
 smaller exponential base than the ambient row count for every
 fixed C. Two boundary currents describe the interaction with
 the omitted interval. The bound still allows exponential growth.
+Using [two moving cuts](rank-trace-prefix.md) extends the
+saving to a factor of \(\exp(n^{1-o(1)})\) for any polynomial
+time horizon with the same linear hidden interval.
 
 At even widths the [entropy tradeoff](paired-critical.md)
 gives a stronger statement about typical starts if the packed
@@ -1857,6 +1866,9 @@ the [precise marker test](mass-kernel-blocks.md).
 Construction takes **poly(n) (1+U)** bit work, including failed
 attempts to reuse a smaller problem. The [outer traversal](mass-kernel-groups.md)
 costs at most a subexponential factor per erasure completion.
+The [completion image bound](rank-completion-pruning.md)
+limits the number of distinct completions across the whole
+sector to the same upper bound as for J below.
 At n=35 the 136 outer moves hide 28874 distinct required subrows.
 The [comparison theorem](mass-kernel-rank.md) shows that U and
 the particle count J below are within a subexponential factor.
@@ -2228,19 +2240,29 @@ actual rows matter. In genuine gaps at n=43 and 50 even the head
 history and every window's first-component width together repeat
 in half the period of the marked word.
 
-The [simultaneous maxima argument](mass-kernel-rank.md#a-uniform-upper-bound-for-first-cover-endpoints)
-proves an unconditional upper bound
+The [pruning argument](rank-cover-pruning.md) for simultaneous
+maxima gives an unconditional upper bound on J and on the
+bit cost of the merge counter. Using natural logs, it gives
 
-    J(n) <= alpha^n exp(-Omega(log² n)),
+    J(n) <= alpha^n exp(-a log² n + O(log n log log n)),
+    a = 1/(4 log 2),
     alpha = sqrt(27/4) for even n, 4 otherwise.
 
 It saves more than any fixed power of n over the corresponding sector
 bound. The exponential base is still greater than one.
 
-For endpoints witnessed within polynomially many ticks the
-[finite contact bound](rank-gap-capacity.md) saves a factor
-of \(\exp(n^{1-o(1)})\) over the sector bound. Longer waits between
-contacts are still possible. To approach the sector bound
+The [duration bound](rank-cover-window.md) saves a factor
+of \(\exp(n^{1-\sqrt{c/a}-o(1)})\) over the sector bound
+for endpoints witnessed within \(\exp(c\log^2 n)\) outputs,
+for any \(0<c<a\). For polynomial durations the factor is
+\(\exp(n^{1-o(1)})\). The proof combines
+[initial waits](rank-erasure-scales.md) and
+[cuts on different time grids](rank-erasure-weights.md)
+with the [finite contact induction](rank-gap-capacity.md).
+Reaching the displayed upper bound within its error term
+would require \(p\ge\alpha^n\exp(-O(\log n\log\log n))\).
+
+To approach the sector bound
 within a factor \(\exp(c n^{1/4})\) for sufficiently small c,
 the witnesses would need to contain
 [every small isolated phase](rank-gap-tail.md) repeatedly

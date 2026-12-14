@@ -33,6 +33,9 @@ joining any short remainder to the last group. Apply (1)
 with a coefficient strictly between \(c/\theta^2\) and a.
 The starting word for each group is known given earlier ones.
 
+The [weighted version](rank-erasure-weights.md) lets the margin
+\(a-c\) shrink by taking cuts on several grids in one record.
+
 These bounds also apply to fresh erasure from empty. Summing
 the old fixed-duration estimate over all possible durations
 of each group would require paying **two** factors of T,

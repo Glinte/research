@@ -22,6 +22,11 @@ in the chosen class. This saves \(\exp(n^{1-o(1)})\) at every
 polynomial horizon. It permits arbitrary terminal slack, extending
 the [balanced activation bound](erasure-operators.md).
 
+The [sharper duration estimate](rank-cover-window.md) allows
+\(B_h=\exp(2\sqrt{\log 2\ \log(3+h)})\log^{O(1)}(3+h)\)
+in (1). The argument for the weighted tail below squares
+this scale.
+
 For independent critical geometric gaps, let \(N_h\) be the index
 of the first cut still free throughout these observations. Then
 \[

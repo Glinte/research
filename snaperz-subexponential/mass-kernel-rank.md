@@ -37,6 +37,12 @@ using alpha=4, or only orbits in the [alternating sectors](defect-front.md)
 for the smaller base. We first prove the simpler bound
 J_w=O(alpha^w / w³), then strengthen it by a reversible pebble argument.
 
+[Pruning the pebble configurations](rank-cover-pruning.md)
+gives a saving exponent of
+\((\log w)^2/(4\log 2)-O(\log w\log\log w)\) with natural logs.
+The [duration bound](rank-cover-window.md) also controls the
+number of endpoints relative to the actual packed period.
+
 ### Two simultaneous maxima
 
 Fix a witness with outputs at times u+1 through t. Number its particles
