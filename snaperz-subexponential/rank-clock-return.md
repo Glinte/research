@@ -269,3 +269,41 @@ At a flag use the next pulse in decreasing order and obtain
 These counts hold on the first \(T-2n-2\ge T/2\) rows of
 the core. Multiplying by the phase bound and using the
 injectivity of (1) proves (3).
+
+## The linear time scale
+
+In fact the ratio \(L/n\) need not grow. Under the same
+hypothesis \(L\ge12(n+2)\), let D be the **largest** distance
+between consecutive source cuts. Then
+\[
+                  T/2\le (2D+2)^2(3D+2)^D .                \tag{6}
+\]
+Thus there are \(D-1\) successive interior sites with
+no seven consecutive uncharged sites, where
+\[
+                 D\ \ge\ (1-o(1))\frac{\log L}{\log\log L}.
+\]
+For \(L=12(n+2)\) this forces a growing number of charged
+sites inside a single interval of logarithmic width.
+When L is exponential the mass binomial (2) gives the
+stronger linear conclusion.
+
+**Proof.** The divisibility argument applies to **each**
+pair of consecutive source cuts. If some source period p
+exceeds \(2D+2\), the pulse \(p-2\) reaches the next cut,
+with amount at least \(p-2-D\) since every move costs one
+and stays cannot decrease the pile. Hence the next period
+q satisfies \(q\ge p-D>p/2\). But \(q\mid p\), forcing
+equality. This continues all the way to the exterior n,
+where the period is one, a contradiction.
+
+Thus every period is at most \(2D+2\). By (5) every pile
+in the first half of the core is at most \(3D+1\).
+Use the strip satisfying (1). Its number of phases is
+at most \((2D+2)^2\) and its width at most D, giving (6).
+
+Some dependence on n in the time threshold is necessary.
+The packed lap reaches the all-one row. The next \(n-1\)
+inverse steps move from that row to the root, growing the
+head and emptying one site at a time from the right. No
+birth occurs on any of those steps.
