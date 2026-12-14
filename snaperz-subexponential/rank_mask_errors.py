@@ -61,3 +61,31 @@ def static_example(bits):
     for bit in bits:
         row.extend((1, 4, 1, 2, 1, 0, bit, 1-bit, 0, 0))
     return (*row, 1)
+
+
+def correction(masks, row):
+    """Unary code only for excesses that the mask-only test cannot certify."""
+    from rank_mask_transport import certify
+
+    return "".join("1"*max(0, v-1)+"0" for j, v in enumerate(row)
+                   if certify(masks, j) is None)
+
+
+def corrected(masks, n, bits):
+    """Return exact excesses and, if there are no isolated units, the row."""
+    from rank_mask_transport import certify
+
+    pos = 0
+    excess = []
+    lower = []
+    for j in range(n):
+        v = certify(masks, j)
+        if v is None:
+            end = bits.index("0", pos)
+            v = end-pos
+            pos = end+1
+        excess.append(v)
+        lower.append(v+int(bool(v or (masks[-1] >> j) & 3)))
+    if pos != len(bits):
+        raise ValueError("leftover correction")
+    return tuple(excess), tuple(lower)

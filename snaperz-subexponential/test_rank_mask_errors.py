@@ -82,3 +82,26 @@ def test_invisible_choices():
         assert len(masks) == len(excesses) == 1
         group = set(map(inverse_sweep, group))
     assert group == start
+
+
+def test_certified_corrections():
+    from defect_front import front
+    from rank_mask_errors import corrected, correction
+
+    for n in range(2, 9):
+        for row in states(n):
+            x = row
+            masks = [collisions(x)]
+            for t in range(1, 2*n+2):
+                x = inverse_sweep(x)
+                masks.append(collisions(x))
+                if t not in {1, 2, n, 2*n+1}:
+                    continue
+                code = correction(masks, x)
+                assert len(code) <= 2*n
+                if t == 2*n+1:
+                    assert not code
+                actual, lower = corrected(masks, n, code)
+                assert actual == tuple(max(0, v-1) for v in x)
+                if front(row) is None:
+                    assert lower == x

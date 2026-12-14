@@ -177,3 +177,109 @@ almost sure eventual exactness of integer estimates, without
 claiming a detectable stopping time. The assertion allows
 positive time entropy such as in the
 [critical shift](critical-shift.md).
+
+## An exponentially weighted correction code
+
+On a width-n Catalan trajectory give the masks on ticks
+\(0,\ldots,T\), \(T\ge1\). At each site apply the
+[certifying decoder](rank-mask-transport.md#certifying-a-flux-from-the-masks-alone).
+For just the sites where it asks for more history, give \(a_j(T)\)
+in unary, a string of that many ones followed by a zero. The decoder
+knows the set of sites before reading these bits, so the code is
+prefix free conditional on the masks. Write Y for its length. It
+provides all excesses at both parities, hence all current values
+at T and at all later supplied mask ticks. In an even sector it also
+provides the full row at T.
+
+**Theorem.** For absolute constants \(c,C>0\),
+\[
+       \sum_x \exp(cY(x))\le C\alpha^n
+                           \exp(C n e^{-cT}).                    \tag{5}
+\]
+As usual sum over all Catalan rows with \(\alpha=4\), or the two
+even sectors with \(\alpha=\sqrt{27/4}\). In particular rows
+needing d or more bits cost at most the right hand side times
+\(e^{-cd}\). This controls many simultaneous failures of the
+test, even if T grows much more slowly than \(\log n\).
+
+### Local exponential moments
+
+We may assume \(T\le2n\) since otherwise every site certifies.
+Use independent input cells or aligned pairs from the
+[bounded-window proof](rank-mask-transport.md#a-bounded-window)
+at the critical parameter. Use unrestricted normalized geometric
+laws at incomplete ends. A valid row in a fixed sector has
+probability at least \(c_0\alpha^{-n}\), where \(c_0>0\) is
+absolute.
+
+Divide the output sites into consecutive blocks of length T with
+a possible shorter last block. Whether a site i needs correction
+and how many bits it costs depends on an input interval contained
+in \([i-2T-3,i+T+3]\). Indeed the backward search only stays or
+steps left, and the forward rule has radius one. Clip this interval
+at the physical ends and complete pairs at internal ends.
+Count the event at i only on local words admitting some valid
+Catalan completion. Its probability under the unrestricted
+product law is \(O(e^{-c_1T})\). This is the local weight estimate
+in [removing the width restriction](rank-mask-transport.md#removing-the-width-restriction)
+applied to the stopping test. In detail the interval still has
+length at most \(3T+O(1)\). After padding a typical word the test
+has identical input data and fails in a row of width at most
+\(6T\). The path bound at that width, summed over the possible
+starting sites of a path at time one, pays the exponential factor.
+The same prefix deviations and padding costs apply. Bounded T
+is covered by increasing the constant.
+
+For a block B use the union of its input intervals, enlarged to
+include all sites within distance T of B. Define \(Z_B\) to be
+zero unless some such correction event occurs in B, and otherwise
+T plus the total mass in this enlarged interval. This bounds the
+bits for B on valid rows, since particles move at most one site
+per inverse tick by the flux rule. In particular at a positive site
+the possible departures to its two sides sum to at most its pile.
+The probability of the event is at most \(CTe^{-c_1T}\).
+The mass in \(4T+O(1)\) independent cells or paired cells has
+exponential moment at parameter \(\lambda\) at most
+\(\exp(C_1\lambda T)\) for small positive \(\lambda\), since each
+independent draw has a finite exponential moment. Cauchy-Schwarz
+therefore gives
+\[
+                        \mathbb E e^{\lambda Z_B}
+                           \le 1+C e^{-c_2T}
+\]
+by choosing \(\lambda\) sufficiently small.
+
+A constant number R of colors suffices to make the enlarged
+intervals of same-colored blocks disjoint, including their pairs.
+Use Hölder over the colors and independence within each color
+to bound the moment of \(\sum_B Z_B\) at parameter \(\lambda/R\)
+by \(\exp(C n e^{-c_2T})\). Restrict to valid rows and sum over
+the two alignments if needed. This proves (5).
+
+### What a large packed lap would imply
+
+For any distribution \(\mu\) on the rows in (5) let
+\(\delta=n\log\alpha-H(\mu)\), with entropy in nats. Then
+\[
+                       \mathbb E_\mu Y\le
+                        C(1+\delta+n e^{-cT}).                \tag{6}
+\]
+Indeed apply Jensen to \(e^{cY(x)}/\mu(x)\) under \(\mu\) and
+use (5). For a uniform packed phase \(\delta=\log(\alpha^n/p_n)\).
+
+If an even packed lap has \(\delta=o(n)\), **any diverging
+number of mask ticks** gives joint Shannon entropy
+\(\log p_n-o(n)\) across the full width. Given the masks the
+conditional entropy of the final row is at most
+\((\log 2)\mathbb E Y\) by the conditional code, and the row
+determines the phase. This complements the
+[low entropy on short spatial intervals](paired-critical.md)
+under the same hypothesis. At odd widths (6) bounds the
+conditional entropy of the full current vector, with no assertion
+about static singletons.
+
+The [tests](test_rank_mask_errors.py) encode and decode the
+correction bits on every Catalan row through width eight. Neither a
+small average correction cost nor a large joint entropy controls
+the maximum individual factor score required by the
+[packed counter](rank-local-pairs.md).
