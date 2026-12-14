@@ -2,8 +2,10 @@ import io
 from itertools import product
 import unittest
 
-from cyclic_fuss import parents, saturated
-from mass_kernel_seams import block, blocks, dictionaries, fixed_blocks, read_blocks
+from cyclic_fuss import back_section, lifts, parents, ramps, saturated
+from mass_kernel_seams import (
+    block, blocks, certificate, dictionaries, fixed_blocks, Link, read_blocks,
+)
 
 
 class SeamsTest(unittest.TestCase):
@@ -54,3 +56,30 @@ class SeamsTest(unittest.TestCase):
                 self.assertEqual(h, t)
                 if t == g:
                     self.assertEqual(pieces, (u, v))
+
+    def test_links(self):
+        forks, pairs, after = certificate(*dictionaries(blocks(10)))
+        self.assertEqual(forks, [
+            Link(7, 7, 4, ("0100", "0101"), ("0101", "0111")),
+            Link(7, 7, 4, ("0101", "0111"), ("0100", "0101")),
+        ])
+        self.assertEqual(pairs, [
+            Link(3, 54, 1, ("00", "011"), ("0011011", "011")),
+            Link(7, 21, 4, ("00010011", "0101", "0111"),
+                 ("000101", "001011", "0111")),
+        ])
+        self.assertEqual(after, [])
+
+    def test_adjacent_witnesses(self):
+        for g, h, w, v in (
+            (3, 54, "0000011"*2+"011"*6, "0011011"*2+"011"*6),
+            (7, 21, "000100110101"+"0111"*5, "000101001011"+"0111"*5),
+            (469, 21, "0001001000101"*4+"0111"*3, "0001010111011"*4+"0111"*3),
+        ):
+            for y, t in ((w, g), (v, h)):
+                self.assertNotEqual(y[:len(y)//2], y[len(y)//2:])
+                duration, pieces = fixed_blocks(y)
+                self.assertEqual(duration, t)
+                self.assertLessEqual(max(map(len, pieces)), 18)
+            code, _ = back_section(tuple(map(int, w)), 2)
+            self.assertIn(tuple(map(int, v)), lifts(ramps(code, 2), 2))

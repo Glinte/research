@@ -33,7 +33,9 @@ The [single-vertex conversion](#11-one-vertical-list-is-one-box-history)
 connects the two graphs directly. The
 [first-return test](#12-loss-at-the-first-binary-return) partitions
 all complementary words by their unique first lift duration.
-Sections 13–14 below study the ranks that remain zero during a lift.
+[Sections 13–14](#13-splitting-at-ranks-that-stay-zero) give a
+second count using the number of lifts that have a long interval
+with no rank staying zero.
 
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
@@ -1495,3 +1497,154 @@ zeros survive even though the two halves complement each other.
 There need not be a fixed zero at all, as seen at 000111 and
 g=25. Run `python3 -m unittest mass_kernel_seams_test` for direct
 comparisons on small rings.
+
+## 14. Three successive lifts require a long gap between fixed zeros
+
+On any singleton branch call the interval from a binary rank
+profile y to the first saturation above it an ascent. Use the
+duration convention g of Section 13, including y itself. In
+this section the spacing test uses **K=18**.
+
+**Computer-assisted theorem.** Once the primitive period in ranks
+is at least 32, the following hold with no limit on duration.
+
+* Of every three consecutive ascents, at least one fails the
+  spacing test.
+* When the two complementary choices after a saturation both
+  pass, their durations are both 7. Neither choice then has a
+  further child passing the test.
+* An ascent entered by a doubling fails the test.
+
+At any depth t the total number of labelled cyclic singleton
+words on branches with at most B completed ascents failing the
+test is
+
+    O(4^B).
+
+On any one branch of this family the period is O(2^B).
+These bounds are uniform in t. They give subexponential counts
+when B=o(t). Controlling B in the full tree is open.
+
+### Matching blocks
+
+The [calculation](mass_kernel_seams.py) uses the dictionaries
+of Section 13. For siblings, meaning complementary choices after
+the same saturation, match the words of one dictionary with the
+bitwise complements of words of another. The dictionaries can
+have different durations g,h.
+
+For successive ascents, let e be the indicator of zero depth
+at the end of the first ascent. The next binary profile x
+satisfies
+
+    e_i = x_i XOR x_(i−1).
+
+Indeed the changes mark the starts of the ramps of the
+saturated profile. Thus match the following two concatenations.
+
+* For each block of y use its final e word, dropping the first
+  bit and appending 1.
+* For each block of x take its XOR with the same block shifted
+  left one place, using a trailing 0.
+
+Every e block starts with 1 and every x block with 0. Hence
+these operations perform the desired shifts even at the joins.
+If x doubled, read the first concatenation twice. Each code
+determines its block. In the first code e recovers the ramp
+profile, and forward sweeps recover the original block. In
+the second code one can start with zero and integrate.
+
+In either test compare the two streams of blocks by keeping
+the unmatched suffix and the side it belongs to. Append a
+block on the other side. Require agreement through the shorter
+string, keeping the leftover suffix. At a simultaneous boundary
+first read a block on side zero. Give the edge weight equal to
+the number of newly compared bits, zero on this last preparatory
+step. This finite graph handles starting at any boundary of
+either side, including walks never reaching a simultaneous one.
+A matched cyclic product of length n gives a closed walk of
+weight n. In fact one returns to exactly the same parsing
+position on both sides after one lap. Fixed zero positions are
+determined by the profiles, so no further repetition is needed
+for the parsing.
+
+### Removing components
+
+For each strongly connected component supporting a closed walk,
+take the gcd d of the weights of closed walks. Compute it from
+path lengths to the vertices as in Section 9, using the edge
+weights instead of unit steps. A dyadic n requires d a power
+of two. For a simple cycle each block sequence repeats every
+d bits, so d<32 then excludes it.
+
+Collect the block names on the internal edges on each side.
+The actual product can use a subset. The following conditions
+are necessary even on the full sets.
+
+1. There are at least two distinct blocks on each side, since
+   one alone gives period at most 18. The gcd of the lengths
+   on each side must divide the dyadic n.
+2. Both sides include a block that leaks eventually.
+3. There is no common earlier saturation of all the blocks
+   on either side. Check the times of one leaking block
+   against all the others.
+
+The last tests can also be used before building the graph.
+All these computations still cost exp(O(K)) when performed
+at other fixed bounds K with a period threshold greater than K.
+
+### Complete certificate
+
+Run the [finite orbit generator](mass_kernel_seams.cpp) followed
+by the comparison program.
+
+    g++ -std=c++20 -O3 mass_kernel_seams.cpp -o /tmp/mass_kernel_seams
+    /tmp/mass_kernel_seams 18 | python3 mass_kernel_seams.py
+
+There are 387 durations before the component tests, the largest
+14287. The complete remaining components are below, listing
+the siblings once up to exchange.
+
+| Comparison | g | h | d | First blocks | Second blocks |
+|---|---:|---:|---:|---|---|
+| Siblings | 7 | 7 | 4 | 0100, 0101 | 0101, 0111 |
+| Successive | 3 | 54 | 1 | 00, 011 | 0011011, 011 |
+| Successive | 7 | 21 | 4 | 00010011, 0101, 0111 | 000101, 001011, 0111 |
+| Successive | 469 | 21 | 1 | 0001001000101, 0111 | 000101, 011, 0111 |
+
+No second duration for successive ascents occurs as a first
+duration, proving the three-ascent assertion. Rerunning the
+successive comparison with the first dictionary restricted
+to either of the sibling lists leaves no components. At a
+doubling the complementary choices are rotations and hence have
+identical block sets if they pass. The sibling row permits
+only 0101 in common, which would give period at most four.
+This proves the remaining two assertions. The
+[tests](mass_kernel_seams_test.py) include circular witnesses
+for the three successive rows, without requiring that those
+witnesses descend to the singleton root.
+
+### Counting labelled words
+
+Only a bounded initial part of a branch can have rank period
+below 32. Indeed the circular profiles of any one such period
+form a finite set and there is no repetition along a path to
+the all-zero exit. From then on, encode one bit at each binary
+choice, counting both phases of a doubling separately.
+This counts labelled words by the lift rule. The final partial
+ascent, if present, costs at most one more bit. The assertion
+about individual periods follows because a doubling charges
+a failed ascent unless it is this final one.
+
+Group the choices through each next failed ascent. From any
+given saturation there are at most four possible groups.
+If both choices fail there are only two. If both pass,
+the next choice on either branch must fail. If just one
+passes, there is one immediate failure. On the passing side
+there cannot be two passing children, since these would have
+duration 7 and no successive pair ends in 7. At most one such
+child therefore leads to a third choice, which must fail.
+This gives at most 1+1+2 groups in this case too. At the end
+there are at most two completed passing ascents left and a
+possible partial one. Summing over the number of groups
+through B proves the count.
