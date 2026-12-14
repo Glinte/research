@@ -108,6 +108,40 @@ Indeed \(b=\lfloor\lambda n\rfloor\) gives at least
 \(c/\lambda\) choices for any sufficiently small fixed
 \(\lambda>0\).
 
+## Two consequences for local tests
+
+One can test just **one binary comparison** at each rank on
+the sampled row. For any fixed integer \(k\ge1\) write
+\[
+               [P_{i+1}(s)-P_i(s)\ge k].
+\]
+If N is exponential along a subsequence, for some fixed k and
+some fixed b there are linearly many cuts of a single residue
+modulo b on which these bits realize all binary patterns.
+Indeed take the repeated translated pair at fixed b. Its two
+frame-zero clipped gap words differ, so use one differing index
+and one separating threshold \(k\le K\) throughout. The choices
+of index and k can be held fixed on a subsequence. Thus
+sublinear shattering size for each separate comparison also
+characterizes subexponential N. The stronger theorem requires
+the variations to persist in time and agree near every boundary.
+
+The fixed borders also allow a local replacement operation.
+Take \(h\ge2\) by increasing B. Retain the **entire** packed
+history over the \(h+1\) frames of one realization and replace
+the chosen blocks by any combination of the two histories.
+This gives a valid finite trajectory of Catalan rows. Rank i
+still has position at most \(i-1\), and order across a join
+is unchanged. Each particle update uses only that particle
+and its two neighbors, with the left neighbor already updated.
+For an interior particle the triple comes from its own block.
+For an end particle the triple agrees with the original triple
+since the first two and last two ranks of the block are fixed.
+The same holds just outside. The substituted trajectory need
+not occur on the packed lap. What occurs there for every choice
+is the projection onto the selected blocks, with other ranks
+allowed to change.
+
 ## Holding the boundaries fixed
 
 All logarithms are binary. Fix \(l,w,a\) and any extra label
