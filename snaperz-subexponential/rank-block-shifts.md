@@ -1,11 +1,11 @@
-# Six intervals across one site
+# Four intervals across one site
 
-Choose two cuts on one side of a site and three on the other,
-all within a short spatial interval. Consider the six **crossing**
+Choose two cuts on each side of a site, all within a short
+spatial interval. Consider the four **crossing**
 intervals joining cuts on opposite sides. We need no measurement of
 an interval lying wholly to one side.
 
-**Theorem.** If the six individual mass histories have factor ratio
+**Theorem.** If the four individual mass histories have factor ratio
 at most Q, the site's occupancy history has factor ratio at most
 \[
                         \binom{n+w}{w}\operatorname{poly}(n,Q),       \tag{1}
@@ -26,7 +26,10 @@ neighborhoods the fraction of exceptions tends to zero.
 This holds at every width, including odd widths, and separately for
 intervals of either parity of length. Actual growth remains open.
 
-The main step below is a generalization of the
+First we prove a six-interval version, with two cuts on one side
+and three on the other. The [four-interval argument](#four-crossing-intervals-already-suffice)
+then uses an extra reconstruction specific to the spatial geometry.
+The main step is a generalization of the
 [three-word addition theorem](additive-history.md). We cannot
 simply synchronize all six words. Independent signals on three
 different cuts could make the whole tuple expensive. Instead we
@@ -246,7 +249,7 @@ the lemma.
 
 ## Back to spatial cuts
 
-For (1) use the six crossing masses as a two-by-three array indexed
+For the six-interval version use the crossing masses as a two-by-three array indexed
 by endpoints, transposing when needed. Differences down columns
 agree by subtraction of interval sums. Any incident pair consists
 of two nested intervals. Their difference gives the mass of the
@@ -283,3 +286,95 @@ subexponential, uniformly within distance \(o(n)\). Or it suffices
 to find a positive fraction of such low scores in each growing
 sublinear neighborhood. The [site counter](local_history.py)
 still starts from n alone.
+
+## Four crossing intervals already suffice
+
+The additional observation needed for (1) is that one diagonal of
+the rectangle also suffices to recover the site. The graph in the last
+argument then has no complete two-by-two subgraph. Two left cuts
+have at most **one** common right neighbor, and the bound on edges
+improves to \(R+\sqrt{R}L\).
+
+### A four-word lemma with one missing pair
+
+Take four integer words satisfying \(A+B=C+D\), with grammars of
+size at most g. Suppose each pair **except possibly C,D** leaves
+at most c choices of a U factor of the same length at the same
+positions. Then the factor ratio of U is \(O(cg^{10})\).
+
+Use the same proof through (2), with four templates, \(O(g^8)\)
+groups and a single equation with signs \(+,+,-,-\). If the formal
+column of A or B is dependent, the column test gives the conclusion
+immediately. Every pair involving that cell is useful. Otherwise
+each of A and B has a bilateral periodic extension by the recurrence
+argument. For C and D there are two cases.
+
+* If the two remaining columns are linearly independent of each
+  other, all four columns are independent because any relation
+  has zero coefficients on A and B. Use periodic extensions of
+  all four templates and extend the identity to the whole line.
+* Otherwise the C and D columns are proportional over the rational
+  function field. Their offset difference is fixed on S. Fix
+  \(s^0\in S\) and define
+  \[
+                 V(t)=Z_A(t+s^0_A)+Z_B(t+s^0_B)
+  \]
+  using the periodic extensions. For each s, with
+  \(u=s_C-s_C^0=s_D-s_D^0\), the identity
+  \[
+                Z_A(t+s_A)+Z_B(t+s_B)=V(t+u)
+  \]
+  holds at least for \(H\le t<k-H\), by using the original C
+  and D template letters in both occurrences. It extends to
+  the line since \( (E^{P_A}-1)(E^{P_B}-1) \) annihilates both
+  sides. In the frequency tests use the three columns A, B and
+  V, absorbing the fixed offset \(-s_C^0\) into the template of
+  V so its shift is \(s_C\). No periodicity of C or D is assumed.
+
+In both cases choose A for the target of the frequency tests.
+If its extension is constant, its one central factor and the H
+choices of B offset suffice. Otherwise put \(P=P_A\), which
+need not be maximal. Again A has at least \(P/g\) active
+frequencies. At each frequency of A the vanishing-minor argument
+gives a bounded list of labels
+\[
+                        (f,\ (s_A-s_f)\bmod q)
+\]
+covering S, with \(f\in\{B,C,D\}\). For V use \(f=C\).
+Use the same packing argument, now setting
+\[
+               m=\gcd(P,(s_A-s_f)-(s'_A-s'_f)).
+\]
+There are constantly many anchors, and for each nonanchor some
+f and anchor give \(m\ge P/(C_0g)\) with an absolute constant
+\(C_0\). For any of the at most \(C_0g\) possible m, specify the
+actual offset \(s_f\) in \([0,H)\). Then
+\(s_A\bmod P\) has at most \(P/m\le C_0g\) possibilities.
+This gives \(O(cg^2 H)\) U factors per group. It allows arbitrary
+period sizes on the other cells, including an uncompressed
+sum V. Summation gives the lemma.
+
+### Why the extra pair works for masses
+
+Put four cuts in order \(l_1<l_2<r_1<r_2\) in the cyclic lift
+and let \(S_{ij}\) measure the interval from \(l_i\) to \(r_j\).
+Use
+\[
+                  A=S_{11},\quad B=S_{22},\quad
+                  C=S_{12},\quad D=S_{21}.
+\]
+The two nested intervals C and D have no common endpoint.
+They are the one pair that we do not need to use.
+
+Pairs sharing an endpoint work as before. For A and B take the
+initial piles throughout \([l_1,r_2)\). The fluxes at \(r_1\) and
+\(l_2\) are both internal and are known, taking zero at the physical
+seam. The two mass changes give
+\[
+         F_{l_1}=A'-A+F_{r_1},\qquad
+         F_{r_2}=F_{l_2}-(B'-B).
+\]
+Thus every step in the union is determined. This proves the
+four-interval assertion for every site between \(l_2\) and
+\(r_1\). The [checks](test_rank_block_shifts.py) verify all five
+reconstructions on actual packed laps, including wrapped intervals.
