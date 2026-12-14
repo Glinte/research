@@ -91,3 +91,40 @@ def test_many_paths():
             assert len(set(group)) == comb(4 * r - 1, 2 * r - 1)
             assert path_count(n, *key) >= 2 * r
             check_group(*key, group, False)
+
+
+def test_paired_paths():
+    phases = [
+        ((3, 3), (0, 2, 3, 3), (0, 0)),
+        ((4, 0), (2, 3, 3, 0), (2, 0)),
+        ((1, 3), (3, 3, 0, 2), (1, 1)),
+        ((2, 3), (3, 0, 2, 3), (1, 0)),
+    ]
+    for k, r, d in ((2, 1, 4), (3, 2, 2), (5, 2, 3), (10, 4, 1)):
+        n = 6 + 8 * k + 2 * d
+        base = [
+            head + block * k + tail + (0,) * (n - 4 - 4 * k)
+            for head, block, tail in phases
+        ]
+        assert list(map(inverse_sweep, base)) == base[1:] + base[:1]
+        sites = [2 + 4 * a + j for a in range(k) for j in (1, 2, 3)]
+        duration = 12 * (k - r) - 2
+        group = []
+        masks = tuple(collisions(base[t % 4]) for t in range(duration + 3))
+        for extra in combinations_with_replacement(range(3 * r), d):
+            row = list(base[0])
+            for i in extra:
+                row[sites[i]] += 2
+            assert sum(row) == n
+            assert all(x >= i for i, x in enumerate(accumulate(row), 1))
+            assert front(row) is None
+            rows = history(tuple(row), duration)
+            assert tuple(map(collisions, rows)) == masks
+            for u, actual in enumerate(rows[::4]):
+                predicted = list(base[0])
+                for i in extra:
+                    predicted[sites[i + u]] += 2
+                assert tuple(predicted) == actual
+            group.append(rows[1])
+        assert len(set(group)) == comb(3 * r + d - 1, d)
+        check_group(masks, 0, group, True)

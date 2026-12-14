@@ -146,3 +146,54 @@ There are \(\binom{4r-1}{2r-1}=2^{\Omega(R)}\) rows.
 The [tests](test_rank_mask_fibers.py) check the witness scan,
 joint budget and bounds by exhaustive grouping, replay packed
 laps with wraparound and check the simultaneous-path examples.
+
+## Paired rows through one and a half times the width
+
+For even n and \(3n/2-T\to+\infty\), there are also
+\(2^{\Omega(3n/2-T)}\) rows **in one even sector** sharing
+the entire support history. Use the following period-four
+version of the [six-step transport](native-delay-line.md).
+At inverse phase zero take the first row of the table, repeating
+the middle block k times and padding by zeros after the last
+pair. The unperturbed mass is \(6+8k\).
+
+| Phase | Head | Repeated block | Last pair |
+|---:|:---:|:---:|:---:|
+| 0 | 33 | 0233 | 00 |
+| 1 | 40 | 2330 | 20 |
+| 2 | 13 | 3302 | 11 |
+| 3 | 23 | 3023 | 10 |
+
+Substituting the four rows in the [inverse rule](local-history.md#1-enough-local-information)
+gives the table cyclically, including all block boundaries.
+At phase zero each positive site of a block has a path to the
+next positive site in spatial order four ticks later, provided
+that next site is still in the blocks. In fact, numbering
+coordinates within a block from zero, the paths starting at
+1 and 2 move on the third and second updates respectively.
+The one starting at 3 moves on the first and fourth updates.
+All other steps are stays.
+
+Choose integers \(1\le r<k\), \(d\ge1\), with
+\[
+              n=6+8k+2d,\qquad T+2\le12(k-r).
+\]
+At time \(-1\) start in phase zero. Distribute d pairs of
+additional units arbitrarily among the \(3r\) positive sites of
+the first r blocks. All the rows are Catalan since their initial
+head covers every temporary deficit within a block and all final
+zeros come after the full mass. Their pair parities agree.
+The varying amounts stay on surviving paths for the full
+\(T+2\) updates, since there are \(3(k-r)\) further positive
+sites. Thus \(\binom{3r+d-1}{d}\) distinct rows have the same
+supports, as in the general construction.
+
+For the stated asymptotic take
+\[
+ r=\left\lfloor(3n/2-T-24)/24\right\rfloor,\qquad
+ k=\left\lfloor(n-6)/8\right\rfloor-r .
+\]
+Then \(4r\le d\le4r+3\) and
+\(12(k-r)\ge 3n/2-21-24r\ge T+3\). This gives the claim
+even with a common even-sector phase. Membership in the
+packed orbit would be an additional restriction.
