@@ -1,12 +1,15 @@
 """Independent time strides for compressed histories. See carry-return-strides.md."""
 
 from math import gcd, isqrt, lcm
+from operator import neg
 from typing import NamedTuple
 
 from carry_return_linear import first_nonzero
+from carry_return_parity import frame as parity_frame
+from carry_return_ties import bias, last, twice, zero, frame as gap_frame
 from level_history import Check
-from local_history import Predictor
-from local_history_words import Progression, combine
+from local_history import Predictor, Work
+from local_history_words import Progression, Words, combine
 
 
 def count(length, start, step):
@@ -215,3 +218,145 @@ class History:
             if successor.fit(self.sample, source):
                 self.model = successor
                 return
+
+
+class Gaps:
+    """The two local equations of carry-return-ties.md."""
+
+    frame = staticmethod(gap_frame)
+
+    def __init__(self, n):
+        width = n-1
+        self.initial = (0,)*width
+        self.state_keys = [('A', i) for i in range(width)]
+        self.keys = self.state_keys.copy()
+        self.laws = []
+        c, time = ('A', 0), -1
+        for i in range(width-1):
+            a, b = ('A', i), ('A', i+1)
+            after, r = ('C', i+1), ('R', i)
+            self.keys.extend((after, r))
+            self.laws.append((None, [(a, 0, twice), (c, time, bias), (b, -1, zero), (r, 0, neg)]))
+            self.laws.append((None, [(a, 0, None), (after, 0, None), (c, time, neg), (b, -1, neg)]))
+            c, time = after, 0
+        self.laws.append((None, [(('A', width-1), 0, None), (c, time, last)]))
+
+    @staticmethod
+    def terminal(state):
+        return int(sum(state) == len(state))
+
+
+class Parities:
+    """Prefix parities and one equation mod four per gate."""
+
+    def __init__(self, n):
+        length = 2*n
+        self.initial = tuple(min(i+1, n) % 2 for i in range(length))
+        self.state_keys = list(range(length))
+        self.keys = self.state_keys + [~i for i in range(length-2)]
+        self.laws = [(None, [(i, 0, None), (i, -1, neg)]) for i in (0, length-1)]
+        for i in range(length-2):
+            terms = [(i+1, 0, twice), (i+1, -1, twice), (i, 0, None),
+                     (i+2, -1, neg), (~i, 0, None)]
+            if i:
+                terms.append((i-1, 0, neg))
+            self.laws.append((4, terms))
+
+    @staticmethod
+    def frame(state):
+        ones, after = parity_frame(state)
+        ones.add(0)
+        if after[-1]:
+            ones.add(len(after)-1)
+        return dict.fromkeys(ones, 1), after
+
+    @staticmethod
+    def terminal(state):
+        return state[-2] ^ state[-3]
+
+
+class Strides:
+    """Packed counter with automatic per-history strides or a fixed partial map."""
+
+    def __init__(self, initial_budget=128, circuit=Gaps):
+        if type(initial_budget) is not int or initial_budget <= 0:
+            raise ValueError('use a positive budget')
+        self.initial_budget = initial_budget
+        self.circuit = circuit
+
+    def agree(self, first, offers, ticks):
+        if any(s.at(self.words, 0) != first.get(key, 0) for key, s in offers.items()):
+            return 0
+        good = ticks
+        for modulus, law in self.spec.laws:
+            if good <= 1:
+                break
+            good = self.sample.sum(offers, law, good, modulus)
+        return good
+
+    def state(self, offers, index):
+        return tuple(offers[key].at(self.words, index) for key in self.spec.state_keys)
+
+    def advance(self, state, ticks, horizon):
+        histories, work = self.histories, self.work
+        while ticks < horizon:
+            work.rounds += 1
+            trials = {}
+            length = horizon-ticks
+            for key, h in histories.items():
+                trials[key], limit = h.model.propose(ticks)
+                length = min(length, limit)
+            first, successor = self.spec.frame(state)
+            good = 0
+            if length:
+                offers = {key: h.model.block(ticks, trials[key], length)
+                          for key, h in histories.items()}
+                good = self.agree(first, offers, length)
+                if good:
+                    state = self.state(offers, good-1)
+                    work.copied += good
+                    work.longest = max(work.longest, good)
+                if good < length:
+                    work.conflicts += 1
+                    if good:
+                        first, successor = self.spec.frame(state)
+            literal = not length or good < length
+            if literal:
+                state = successor
+                work.literals += 1
+            for key, h in histories.items():
+                value = first.get(key, 0) if literal else None
+                h.accept(ticks, trials[key], good, value)
+            ticks += good+int(literal)
+        return state
+
+    def packed(self, n, strides=None):
+        if type(n) is not int or n < 1:
+            raise ValueError('positive width required')
+        self.words = Words()
+        self.sample = Sample(self.words)
+        self.work = Work()
+        self.histories = {}
+        if n == 1:
+            return dict(period=1, epsilon=0, pulses=1)
+        self.spec = self.circuit(n)
+        if strides is None:
+            strides = {}
+        for key in self.spec.keys:
+            self.histories[key] = History(self.sample, self.initial_budget, strides.get(key))
+        ticks, half = 0, 1
+        state = self.spec.initial
+        while True:
+            state = self.advance(state, ticks, 2*half)
+            data = {key: self.histories[key].model.data(2*half) for key in self.spec.state_keys}
+            hits = Progression(1, half)
+            for text in data.values():
+                hits = hits.intersect(text.matches(self.words))
+                if hits is None:
+                    break
+            if hits is not None:
+                p = hits.first
+                break
+            ticks, half = 2*half, 2*half
+        epsilon = 0 if p % 2 else self.spec.terminal(self.state(data, p//2-1))
+        return dict(period=p, epsilon=epsilon, pulses=(1+epsilon)*p-n+1)
