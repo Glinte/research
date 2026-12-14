@@ -1,21 +1,149 @@
-# The canonical countdown forces pairs of prime powers into one frequency
+# The canonical countdown forces triples of prime powers into one frequency
 
 Let h(t) be the first occupancy at time t from the root of width n.
-Write p for its primitive period. Every **pair** of full prime powers
+Write p for its primitive period. Every **triple** of full prime powers
 in p divides the order of some single nonzero Fourier coefficient of
-h. In particular, if p has only two distinct prime factors then the
-primitive p-th roots occur. This uses the dynamics after the unique
-maximum and strengthens the [individual
-prime-power bound](linear-orbit-obstruction.md#3-even-the-head-readout-has-a-cyclotomic-bound).
+h. In particular, if p has at most three distinct prime factors
+then the primitive p-th roots occur. The proof gives a stronger
+uniqueness result. A sum of any four translates of the head word
+determines the four shifts modulo p, with multiplicities.
 
 For an exact characteristic-zero linear realization of the head with
 d coordinates this gives
 
-    log p = O(d^(1/4) sqrt(log(d+1))).
+    log p = O(d^(1/6) sqrt(log(d+1))).
 
-Thus d log²(d+1) = o(n^4) suffices for subexponential direct simulation,
+Thus d log³(d+1) = o(n^6) suffices for subexponential direct simulation,
 including the midpoint test. The result gives no such upper bound on
 d. A counter which only outputs the period need never realize h.
+
+## Recovering the renewal times in a sum of four shifts
+
+Take n>=5. Split the head into countdowns from a reset to the next
+one, with the first tick of a countdown included and the first tick
+of the next excluded. By the [four-site kernel](unimodal-return-kernels.md)
+the lengths are successive groups
+
+    H, 2, 4, 2       with H>=5 varying between groups.
+
+Indeed the section starts with head H and four zeros, returns after
+H+8 ticks and contains the packed start. The head decreases to one
+on the first H ticks. From the all-one four-site prefix at tick H-1,
+the next eight heads are 2,1,4,3,2,1,2,1. These follow from the
+six-tick isolated return and the two steps after the first pull,
+before the pulled pile reaches the head.
+
+Define a(t) to be the age in the current countdown, starting at one.
+It equals the length of the initial positive run. A reset makes the
+second site zero. Each following head push goes through the positive
+run, filling the first hole and clearing the site after it if present.
+By [reflection of the head](mass-shell-reflections.md#1-every-d-fixed-word-has-a-bounded-peeling-step)
+and [packed reversal](family-reversal.md), a(t)=h(n-1-t).
+
+Suppose two sums of four translates of h agree. Write D for their
+signed sum of translation operators. Then Da=0 too. Indeed in Fourier
+coordinates Dh=0 says the multiplier of D vanishes on the support of
+h, and a real periodic word and its reversal have the same support.
+Consequently D annihilates both pulse sequences
+
+    J(t)=h(t)-h(t-1)+1,        K(t)=a(t-1)-a(t)+1.
+
+They vanish outside reset times. At a reset J gives the new length
+and K the preceding length.
+
+Let G mark the starts of the **larger** countdowns, those of length
+at least four. At such a start t, let A(t), B(t) be the current and
+previous larger lengths. Set both to zero elsewhere. Exactly one
+of the two lengths is four. The intervening countdown of length two
+gives
+
+    J(t)=A(t)+2G(t+2),         K(t)=2G(t)+B(t+2).
+
+We claim DG=0. Otherwise let d=max |DG|>0. At an attaining tick t,
+interchange signs if necessary so that P positive and N negative
+translates have a larger start there with P-N=d. Everywhere
+|DA|,|DB|<=2d. If N=0 then DA(t)>=4d. If N=1 the negative start
+has value four on one side, giving DA(t) or DB(t) at least 4d.
+Hence N>=2, P>=3 and d<=2.
+
+At t-2 and t+2 respectively, DA and DB equal -2d. Both ticks
+therefore have a larger start. Each needs a positive translate
+there, since entirely negative starts give |DA|+|DB|>=9>4d.
+No translate has two larger starts within four ticks. The three
+ticks together need at least P+2 positive translates, impossible.
+This proves the claim. In particular D annihilates the indicator
+G(t)+G(t+2) of **all** starts.
+
+## Recovering the intervals
+
+Lift all eight translated lists of countdowns to the integer line.
+For u<v write c(u,v) for the signed number of copies of [u,v).
+Both row and column sums are zero by the start indicators.
+Length-weighted row and column sums are zero by J and K. All
+counts repeat under simultaneous shift by p.
+
+Suppose some entry is nonzero. Write U,V for the nonzero rows and
+columns. At each cut just **before** an integer w, at most eight
+intervals with multiplicity survive cancellation, counting u<w<=v.
+For one row u sum over its entries
+
+    |c(u,v)| times the number of V points in (u,v].
+
+The sum is at least eight. The two zero sums require at least three
+distinct targets and even total absolute multiplicity at least four.
+Four targets cost at least 1+2+3+4. With three targets and total
+multiplicity at least six the cost is at least 4+2+3. In the remaining
+case the middle target must be the average of the others and have
+multiplicity two, giving at least 1+2+2+3.
+
+Summing over a period, each cut before a V point contributes at most
+eight. Thus U has at most as many points per period as V. Reversing
+the line and the intervals gives the opposite inequality by counting
+U points in [u,v). Equality holds throughout.
+
+Each row therefore uses the next three V points with signed entries
+s,-2s,s for s=1 or -1. Each column uses the preceding three U points
+with the same form. Matching entries of magnitude two gives an
+increasing bijection between U and V. Hence successive rows shift
+their three targets by one place. In a shared column the middle and
+outer entries have opposite signs, so s is **the same in every row**.
+Now every row contributes strictly with that sign to
+
+    sum_(u modulo p) sum_(v>u) (v-u)^2 c(u,v)
+
+by strict convexity at the middle target. Yet the sum vanishes since
+every translated list has the same sum of squared lengths per period.
+Thus c vanishes. The unique length-n countdown starts at the packed
+root, so the two shift multisets coincide.
+
+For n=1 through 4 the respective words 1, 21, 32121 and 432121
+have full cyclic rank by direct calculation. The same uniqueness
+holds there too.
+
+## The triple condition
+
+Apply three differences with shifts p/q, p/r, p/s for distinct prime
+divisors q,r,s of p. Expansion gives two sums of four translates.
+Only one contains shift zero by reduction modulo the full prime
+powers. Hence the difference is nonzero. A surviving Fourier order
+contains all three full powers. Using just one or two differences
+and adding identical terms on both sides covers smaller sets too.
+
+Discard at most three prime powers of totient below four. A frequency
+order covering k>=3 remaining powers costs at least the product of
+their totients, since all primitive roots of that order occur by
+rationality. This pays for the sum of products on all triples among
+them, since binom(k,3)<=4^(k-3). Hence d bounds this triple sum on
+the entire remaining list. Order the totients increasingly and let S
+be their sum excluding the largest two. Then S^3<=6d. Indeed for any
+sorted indices i<=j<=k in the shorter list, the triple i,j+1,k+2
+has at least the corresponding product, and these triples are distinct.
+
+Each individual prime power is at most 2d. As in the pair estimate
+below, split the shorter list at L=ceil(d^(1/6) sqrt(log(d+1))).
+The small powers divide lcm(1,...,L)<=8^L, and at most 2S/L powers
+exceed L. Adding the bounded number of discarded terms gives the
+claimed estimate.
 
 ## A short witness
 
@@ -138,5 +266,6 @@ not divide M.
 [Code](head_spectrum.py) uses trial division of an already supplied
 period for diagnostics. Run `python -m unittest test_head_spectrum`
 to compare with an independent all-divisor cover optimization through
-2000, test every shift pair through width 15 and compare with exact
-canonical spectral supports through width 30.
+2000, test every shift pair through width 15, every sum of four shifts
+through width nine and the reset and triple-order claims through width
+30 using exact canonical laps.

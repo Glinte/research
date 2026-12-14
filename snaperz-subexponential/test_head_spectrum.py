@@ -1,5 +1,5 @@
 import unittest
-from itertools import combinations, product
+from itertools import combinations, combinations_with_replacement, product
 from math import gcd
 
 from head_spectrum import digit_bound, pair_degree, witness
@@ -35,6 +35,36 @@ def cover_cost(p):
 
 
 class HeadSpectrumTests(unittest.TestCase):
+    def test_four_translates(self):
+        for width in range(1, 10):
+            h = heads(width)
+            p = len(h)
+            # Base > 4*width prevents carries in every four-term sum.
+            b = (4 * width).bit_length()
+            words = [sum(x << (b * j) for j, x in enumerate(h[i:] + h[:i]))
+                     for i in range(p)]
+            sums = set()
+            for shifts in combinations_with_replacement(words, 4):
+                value = sum(shifts)
+                self.assertNotIn(value, sums, width)
+                sums.add(value)
+
+    def test_reset_ages(self):
+        for width in range(5, 31):
+            h = heads(width)
+            p = len(h)
+            start = [t for t in range(p) if h[t - 1] == 1]
+            self.assertEqual(len(start) % 4, 0)
+            for j, (t, end) in enumerate(zip(start, start[1:] + [p])):
+                gap = end - t
+                self.assertEqual(h[t], gap)
+                if j % 4:
+                    self.assertEqual(h[t], (0, 2, 4, 2)[j % 4])
+                else:
+                    self.assertGreaterEqual(h[t], 5)
+                for age in range(gap):
+                    self.assertEqual(h[(width - 1 - t - age) % p], age + 1)
+
     def test_degree(self):
         for p in list(range(1, 2001)) + [4620, 13860, 30030]:
             self.assertEqual(pair_degree(p), cover_cost(p), p)
@@ -57,8 +87,8 @@ class HeadSpectrumTests(unittest.TestCase):
             self.assertGreaterEqual(data['rank'], 1 + pair_degree(p))
             orders = [r['order'] for r in data['orders'] if r['dimension']]
             full = [q ** k for q, k in factor_integer(p).items()]
-            for a, b in product(full, repeat=2):
-                self.assertTrue(any(d % a == d % b == 0 for d in orders))
+            for a, b, c in product(full, repeat=3):
+                self.assertTrue(any(d % a == d % b == d % c == 0 for d in orders))
             for base in [2, 3, 6, 10, 12, 16]:
                 power = base
                 while power < p:
