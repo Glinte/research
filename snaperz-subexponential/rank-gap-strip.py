@@ -237,6 +237,28 @@ def check_scale(k):
         print("gap entries", w.size[words[0]], "scale", limit, "splits", scan.splits)
 
 
+def check_packed():
+    """Two genuine packed gaps with the same flanking lengths and discharge counts."""
+    splices = run_path(str(Path(__file__).with_name("rank-visible-splice.py")))
+    rows = splices["lap"](42)
+    j = 25
+    visits = splices["visible"](rows, j)
+    by_drop = {x.drop: (x, y) for x, y in zip(visits, visits[1:])}
+    for t, hidden in ((147355, True), (145335, False)):
+        x, y = by_drop[t]
+        assert x[2:] == (3, 4, 2, 2) and y[2:] == (3, 2, 4, 2)
+        assert sum(rows[t+1][:j]) == 34
+        assert splices["gap"](rows, j, x, y) == (9, hidden, not hidden)
+    records = {record.start: (key, record) for key, record in splices["records"](rows, j)}
+    key, left = records[147356]
+    other, right = records[145336]
+    assert key == other
+    assert splices["check"](rows, j, key, left, right) == (False, True)
+    assert splices["check"](rows, j, key, right, left) == (True, True)
+    visit = next(v for v in splices["visible"](rows, j+1) if v.birth == 145336)
+    assert visit[2:5] == (9, 2, 2)
+
+
 if __name__ == "__main__":
     pieces = {key: strip(*key) for key in LEGAL}
     check_legal(pieces)
@@ -245,3 +267,5 @@ if __name__ == "__main__":
     print("9 legal joins and reflections, 16 proposals on both gap tests passed")
     for k in (2, 3):
         check_scale(k)
+    check_packed()
+    print("Width 42 packed gap contrast passed")

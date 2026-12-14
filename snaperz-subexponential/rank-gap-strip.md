@@ -257,4 +257,56 @@ compressed examples for \(k=2,3\), where both already
 exhaust the budget. This lower bound concerns this
 specific scanner on open-strip words.
 
+## What survives on packed laps
+
+Take two consecutive visible episodes at site j, both
+with multiple discharges. Write Z for the number of
+intervening ticks, including any silent singletons.
+
+* **H requires \(Z\ge7\).** At least three empty ticks
+  precede the first silent singleton. Otherwise, by parity,
+  the gap is one and its birth amount exceeds one by the
+  [unit-gap rule](rank-visible.md#deleting-marks-using-only-a),
+  since the preceding b is even. The rule only uses the
+  previous collision, the empty tick and the ordinary
+  birth. By reflection at least
+  three empty ticks also follow the last silent singleton.
+  The second episode's h is even and becomes b there.
+* **T requires \(a\ge3\) on both episodes.** In an episode
+  with s discharges, let \(\gamma_i\) count the preceding
+  run of right collisions and \(q_s\) the last transfer.
+  The [amount equations](rank-visible.md#amounts) imply
+  \[
+                    a=\sum_{i<s}(1+\gamma_i)+q_s .
+  \]
+  For \(a=1\) this forces \(\gamma_1=q_s=0\). The episode
+  starts with U absent and sends nothing at its end, so
+  neither adjoining gap has T. Selection forces a odd.
+* When T is one, site \(j+1\) starts a selected episode
+  on the tick after the first drop. Its \((a,b,h)\) are
+  \((Z,\gamma_1^{\rm next},q_s^{\rm prev})\). Indeed no
+  hidden visit intervenes. The new episode has no left
+  hit until the next visible birth, then hits until just
+  before that episode's first discharge.
+
+Even when these tests leave a choice, fixed lengths and
+discharge counts on **both** sides of a gap need not resolve
+it. At width 42 and site 25 the checker finds the following
+two gaps in inverse time.
+
+| First drop | Mass at sites 0 through 24 one tick later | Z | H | T |
+|---:|---:|---:|---:|---:|
+| 147355 | 34 | 9 | 1 | 0 |
+| 145335 | 34 | 9 | 0 | 1 |
+
+Both flanking episodes have exactly two discharges. Their
+\((a,b,h)\) are \((3,4,2)\) before the gap and \((3,2,4)\)
+after it in both examples. In the second example the
+right episode has \((9,2,2)\). The
+[record exchange](rank-visible-splice.md#the-exact-exchange)
+using the first left side and second right side fails
+only the gap test. The opposite exchange passes. The
+checker verifies both exchanges and their reflections
+on the full rows.
+
     python3 rank-gap-strip.py
