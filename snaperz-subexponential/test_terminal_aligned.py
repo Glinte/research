@@ -42,6 +42,8 @@ class FirstHitTest(unittest.TestCase):
                 for k in range(1, 6):
                     if p.visits:
                         s = p.stop()
+                        self.assertEqual(s.deadline-s.hit,
+                                         n-int(p.end.lower)+len(p.end.turn.code))
                         r = Run.start(row(v)).extend(s.deadline)
                         self.assertEqual(s.hits, trim(r.hits, s.deadline, True))
                         self.assertEqual(s.hit, r.hits[-1])
