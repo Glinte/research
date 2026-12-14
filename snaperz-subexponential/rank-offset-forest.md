@@ -196,3 +196,44 @@ on the collision route. An individual edge can already have
 exponential factor ratio. Otherwise the forest above is
 necessary on a subsequence with exponential pair ratio. It is
 open whether packed dynamics admits either possibility.
+
+## If a single edge already has exponential complexity
+
+The forest conclusion has a companion on this branch too.
+If \(E\ge2^{\epsilon n}\) on a subsequence, use **one binary
+edge** throughout. At a common dyadic k, choose distinct
+nonconstant k-words on that edge and their first occurrences
+in ordinary order. One can require
+
+* all starts congruent modulo the same M as above,
+* identical partial occupancy rows within distance
+  \(\lfloor\delta n\rfloor\) of the observed site at the first
+  tick and separately at the last tick, and
+* the same initial and final \(\lfloor\delta n\rfloor\) collision
+  bits in all these words.
+
+There is again a tree of linear height and a forest with
+properties 1 through 3, using these word starts in place of X
+starts. Every exclusive part has at least \(2^{cn}k\) chosen
+starts. Here the words must be distinct, and there is no
+requirement about relative offsets on different edges.
+
+Indeed at a maximizing length l we have
+\(2^l\ge 2^{\epsilon n}l\) since the alphabet is binary.
+Extend one occurrence per distinct word to the next dyadic k,
+losing fewer than k starts and two constant words. Use the
+ordinary order for counting, which just reverses the full
+inverse word. Choose the first occurrence of each extended
+word at the same site. The residue and two partial rows cost
+at most \(2^{2an+o(n)}\) choices with the previous constants.
+The initial and final bit strings cost at most \(2^{2\delta n}\).
+Take \(\delta<a\), decreasing it if necessary. After pigeonholing,
+the initial count still exceeds \(2^{\eta n}k\).
+The tree proof works unchanged. A nonconstant collision bit
+forces the observed site to be visited, and the isolated
+component sees that bit using zero on its exterior.
+
+Thus **both branches force matching suffixes throughout an
+exponential number of disjoint trees**, with different types
+of fresh observations. These necessary conditions leave the
+growth estimates open.
