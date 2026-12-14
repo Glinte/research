@@ -278,3 +278,63 @@ before the parent is a single rectangle with free exteriors.
 For the root use the entire lap. There are at most Q different
 endpoint rows and at most \(n-1\) cuts per row. This proves
 (4). The local test (3) needs only D.
+
+## A test with one group and one binary tree
+
+Two smaller statistics suffice as upper bounds. Keep the very
+first occurrences as above.
+
+1. In one rectangle of ranks and time with free exteriors count
+   first marks with that exact range, their whole witnesses
+   inside and the same cut, site and time scale. Let G be the
+   maximum count. This asks for novelty relative to the **whole
+   lap up to each event**, including earlier uses at other ranks.
+2. Fix any positive integer h. Take the trees defining \(B_d\)
+   for any d, requiring exactly h real splits on each path
+   and arity two at every split. Let \(T_h\) be the largest
+   terminal duration rounded down to a power of two, or one
+   if no tree qualifies.
+
+Then
+\[
+ G\le D\le 2n^4 G,\qquad
+ \log_2 R\le \log_2 T_h+
+           O\!\left(\sqrt{hn\log_2(2nG)}\right).            \tag{5}
+\]
+Thus subexponential G and \(T_h\) for **one fixed h** suffice
+for subexponential counting. Even h equal to one gives a test
+on just one branching contact and two other contacts on its
+left. There is no need to estimate M separately for (5).
+A large \(T_h\) alone gives no lower bound of the same order
+on J.
+
+For G, all the counted marks have the same direct parent and
+make an eligible split there, allowing also the artificial root.
+Conversely group the immediate children of a selected parent by
+range as in (4), then by cut, site and scale. The rectangle in
+that proof contains every witness of the group. At most
+\((n-1)^2 n(2n)\) groups suffice. This also proves that G
+is exactly the maximum multiplicity of a label among immediate
+children of one parent. This argument counts just the retained
+children.
+
+For the other inequality redo (3), dropping levels with duration
+less than \(\max(4^d,2T_h)\). Each remaining bin has at most h
+real levels. Otherwise use the first \(h+1\) of them, select
+just two children at each of the h splits, and stop at the
+last chosen level. This would beat \(T_h\) in an eligible
+tree. Consequently
+\[
+        R\le \max(4^d,2T_h)D^{1+h\lceil3n/d\rceil}.
+\]
+Choose d near \(\sqrt{hn\log_2(2nG)}\). If this exceeds n
+use \(R\le J\le n^2 p\) directly.
+
+Equivalently, if G is subexponential and J is exponential along
+a subsequence, every fixed depth occurs there on exponentially
+long witnesses. In fact (3) forces trees of unbounded depth
+with only \(o(n)\) difference in width, since each arity
+contributes only \(o(d)\) bits at a suitable d. The
+[repeated-copy test](rank-gap-products.md) addresses a different
+regime. Its repeated prefix histories agree. The branches here
+exhibit different normalized rows at every common level.

@@ -88,6 +88,18 @@ class Profiles:
 
         yield from sorted(visit(None, profile, ()), key=lambda p: self.forest.first[p[-1]][0])
 
+    def common(self):
+        """Most immediate children at one parent with a common label."""
+        return max((max(Counter(self.labels[e.event] for e in group).values())
+                    for group in self.forest.children.values() if group), default=0)
+
+    def local(self, depth):
+        """Largest rounded terminal span of a local binary tree at fixed depth."""
+        if type(depth) is not int or depth < 1:
+            raise ValueError("use a positive branching depth")
+        return max((1 << p[-1][0].scale for p in self.all
+                    if len(p) == depth+1 and band(p)), default=1)
+
     def best(self):
         return max(self.all, key=lambda p: (leaves(p), len(p), p), default=())
 
@@ -117,6 +129,8 @@ if __name__ == "__main__":
                     for d in band(p):
                         maxima[d] = max(maxima.get(d, 1), leaves(p))
             print("B_d above one", sorted(maxima.items()), flush=True)
+            print("G T_1 T_2", profiles.common(), profiles.local(1), profiles.local(2),
+                  flush=True)
         if args.show:
             for label, count in best:
                 print(count, label)

@@ -1,5 +1,6 @@
 """Brute-force the uniform subtrees and lift their levels to packed times."""
 
+from collections import Counter
 from itertools import combinations
 import unittest
 
@@ -95,6 +96,33 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual(band(p), range(delta+1, bottom.scale//2+1))
         self.assertEqual(leaves(profiles.best()), 120)
         self.assertEqual(len(profiles.all), 59350)
+
+    def test_local_criteria(self):
+        for n in [*range(2, 20), 25, 28, 31]:
+            lap = Lap(n)
+            forest = Forest(n)
+            profiles = Profiles(forest)
+            first = {(t, a+v.cut): profiles.labels[v]
+                     for v, (t, a, _) in forest.first.items()}
+            last = [0]*(n+1)
+            rectangles_seen = Counter()
+            for t, mask in enumerate(lap.masks, 1):
+                for i in range(1, n):
+                    if mask >> i & 1:
+                        last[i] = t
+                    label = first.get((t, i))
+                    if label:
+                        # Both exteriors are free here, including the current tick.
+                        begin = max(last[label.left], last[label.right])
+                        rectangles_seen[begin, label] += 1
+            self.assertEqual(profiles.common(), max(rectangles_seen.values()))
+            for h in (1, 2):
+                direct = max((1 << p[-1][0].scale for p in profiles.all
+                              if len(p) == h+1 and band(p)
+                              and all(m == 2 for label, m in p[:-1])), default=1)
+                self.assertEqual(profiles.local(h), direct)
+        self.assertEqual((profiles.common(), profiles.local(1), profiles.local(2)),
+                         (115, 256, 1))
 
     def test_degree(self):
         for n in range(2, 19):
