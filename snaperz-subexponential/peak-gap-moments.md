@@ -15,6 +15,10 @@ degree at most h. A [pair of coefficients](#an-exact-coefficient-for-the-packed-
 gives the exact packed period and midpoint bit, with a large-time
 evaluation cost still to be bounded.
 
+A [separate stopping law](#the-critical-block-tail-and-the-mean-number-of-permanent-zeros)
+gives an exact square-root tail limit and characterizes finite
+moments of the width by moments of the permanent trailing zeros.
+
 Consider the following probability law on **finite** rows. Draw
 a basin row y of mass r with probability 4^(-r)/P for each y.
 Use the ordinary lap of y to read the last particle's position
@@ -362,3 +366,228 @@ Despite nonnegative excursion counts, the differences in (6) need
 not have nonnegative coefficients. For h=17,18,19,20 respectively
 the coefficients [t^8] Z_h are -98, -97, -96, -97. In particular
 the difference at h=18 has coefficient -1.
+
+## The critical block tail and the mean number of permanent zeros
+
+Use the [critical stopping law](mass-kernel-launch.md#a-critical-block-from-successive-launches)
+on nonempty basin rows. A row y of width n has probability
+
+    pi(y) = 4^(-n) 2^D(y),       D(y) = n-1-max_t b(A^t y).
+
+Write N for its width, D for the number of permanently empty trailing
+sites, mu = E D and a = 1-mu/2. Then 0<=a<=1. We get the exact limit
+
+    lim sqrt(n) Pr(N>=n) = 2a/sqrt(pi),                         (7)
+    limsup S_n / C_n <= a.
+
+In particular a>0 would force full exponential growth of the basin
+and infinite mean N. At a=0 both the displayed tail limit and the
+Catalan fraction vanish. The exponential growth rate can still be
+four in that case.
+
+The mean width satisfies an identity, allowing both sides to be
+infinite when mu=2.
+
+    If mu=2,   E N = (E D² - 2)/2.                              (8)
+
+Thus positive density of [permanent separators](peak-gap-renewal.md)
+at criticality is equivalent to mu=2 and E D² finite. More generally
+for every real p>1/2 we have
+
+    E N^p < infinity    iff    mu=2 and E D^(2p) < infinity.     (9)
+
+The value of a and finiteness of these moments remain open. The
+probabilities are over all stopped rows. They do not refer to a
+uniform phase of the packed orbit.
+
+### Two probabilities from the same finite table
+
+Draw independent gaps g_j with probability 2^(-1-g_j) and put
+
+    Z_j = j - g_1 - ... - g_j,          Z_0 = 0.
+
+The first permanently free cut is N. The event N>=n means that
+the first n particles give a basin row. Indeed a cut that begins
+free depends only on the particles through its right head until
+its first meeting. The head remains fixed up to that tick. Thus
+the event is determined by the first n-1 gaps. Such a prefix
+has Z_j>=0 for j<n. Conditional on the
+stopped row y, the gap g_N must be at least B(y)+2-b(y), where
+B(y)=max_t b(A^t y). The geometric excess is fresh, so
+
+    Z_N = D-L,          Pr(L=l)=2^(-l),     l=1,2,...,
+
+with L independent of y. This proves the formula for pi as well.
+N is finite almost surely since the walk hits negative values.
+
+From a nonnegative position z kill the walk on a negative step.
+The weight z+2 is harmonic for this killed walk. The overshoot
+below zero conditional on killing has law L, of mean two.
+Consequently we get another probability law, denoted by Pr^+,
+by multiplying probabilities of surviving paths through step j
+by (Z_j+2)/2. Under this law the first permanently free cut can
+be infinite. At a finite stopping row the total multiplier is
+
+    sum_(l=1..D) 2^(-l) (D-l+2)/2 = D/2.
+
+This proves mu<=2 and Pr^+(N=infinity)=a. It also proves two
+finite identities. For a row y of width n let d=n-1-b(y). Then
+
+    Pr(N>=n)   = sum_(basin y) 4^(1-n) 2^d,
+    Pr^+(N>=n) = sum_(basin y) 4^(1-n) 2^d (d+2)/2
+               = 1 - E[D 1_(N<n)]/2.                           (10)
+
+The [implementation](peak_gap_moments.py) evaluates both sums
+from the current last sites without sampling. At n=11 they are
+294013/1048576 and 941591/1048576, respectively. The second is
+a decreasing upper bound on a. The calculation enumerates the
+basin, so its work is exponential in the cutoff.
+
+### The limit at square-root scale
+
+Starting from z>=0, the probability of staying nonnegative for m>=1
+gaps and ending at d>=0 is zero for d>m+z. Otherwise, with
+k=2m+z-d, it equals
+
+    2^(-k) (binom(k-1,m-1) - binom(k-1,m+z+1)).              (11)
+
+Encode a gap g by one up step and g down steps. The first step
+is forced up. From height z+1 reflect at the first visit to -1
+to count the forbidden paths, giving the second binomial.
+
+For each fixed z and bounded d/sqrt(m), (11) is
+
+    (1+o(1)) (z+2)(d+1) exp(-d²/(4m)) / (2 sqrt(pi) m^(3/2)).
+
+Indeed divide the second binomial by the first. Its ratio is the
+product of (m+z-d-j)/(m+j) for j=0,...,z+1, so subtracting the
+ratio from one gives (z+2)(d+1)/m + O_z((d+1)²/m²). Apply
+Stirling's formula to the first binomial. The total probability
+from d>R sqrt(m) is at most (z+2)/(R sqrt(m)) by harmonicity.
+Summing therefore gives survival probability asymptotic to
+(z+2)/sqrt(pi m).
+
+For any fixed j the probability of N>=j and a nonnegative walk
+through n-1, times sqrt(n), tends to 2 Pr^+(N>=j)/sqrt(pi).
+Just condition on the finitely many allowed prefixes of j particles
+and apply the preceding formula. To replace j by n, write this
+scaled probability as
+
+    E^+[1_(N>=j) 2 sqrt(n)/(Z_(n-1)+2)].
+
+The factor is uniformly integrable. Indeed for d<=epsilon sqrt(n)
+the unconditioned mass (11) at z=0 is O((d+1)/n^(3/2)).
+Thus these d contribute O(epsilon²+1/n) to that expectation,
+and elsewhere the factor is bounded by 2/epsilon. The error
+from j<=N<n tends to zero as j grows since Pr^+(j<=N<infinity)
+tends to zero. This proves (7).
+
+For the Catalan fraction, under a uniform Catalan row of width n
+the first j particles tend in law to Pr^+ at every fixed j.
+For a specified prefix of j particles with d=Z_(j-1), the
+gaps already specified give a binary path up to just before the
+jth up step. Start at height d+1 just after this forced step.
+There are n-j up steps left and n-j+d+1 down steps. Reflection gives the count
+
+    binom(2(n-j)+d+1,n-j) - binom(2(n-j)+d+1,n-j-1).
+
+Dividing by C_n and taking the limit gives 4^(1-j) 2^d (d+2)/2.
+Every basin row requires N>=j on this prefix. Take j to infinity
+in (10) to obtain the stated upper bound.
+
+### Second moment and a finite check
+
+For 0<s<1 use geometric gaps of law (1-b)b^g with b=(1+s)/2.
+The new walk has negative drift, hence stops almost surely.
+The probability of stopping at y becomes
+(1-b)^(n-1) b^(n+1-D). Summing gives
+
+    E[(1-s²)^N (1+s)^(-D)] = (1-s)/(1+s).
+
+For mu=2 rearrange this equality as
+
+    E[(1-(1-s²)^N)(1+s)^(-D)/s²]
+         = E[((1+s)^(-D)-1+s D)/s²] - 2/(1+s).
+
+Both integrands increase as s decreases to zero. This follows
+by the geometric sum on the left and the integral form of the
+second-order Taylor remainder on the right. Their limits are
+N and D(D+1)/2. This proves (8) even with infinite second moment.
+
+At finite cutoff n one can check the corresponding square identity
+without a tilt. The independent increments have mean zero and
+variance two. Stop the square martingale at min(N,n-1) to obtain
+
+    2 E[min(N,n-1)] = E[(D²-4D+6) 1_(N<n)]
+                     + E[Z_(n-1)² 1_(N>=n)].
+
+The two terms on the right use only the maxima at smaller widths
+and the current last sites at width n, respectively. The
+[tests](peak_gap_moments_test.py) check this identity through
+width eleven, both survival probabilities against direct orbit
+maxima, and the ballot kernel against direct iteration.
+
+### Comparing all higher moments
+
+Let H=max_(j<N) Z_j. In particular D<=H, since D is bounded by
+the current terminal deficit Z_(N-1).
+
+First compare upward excursions with duration. For r>=1 an
+integer, the first hit of height r is exact since every increment
+is at most one. From there the probability of rising by a further
+r within m steps is at most 2m/r² by the square martingale for
+the fresh increments stopped at the hit or at m. Therefore
+
+    Pr(H>=2r) <= Pr(N>m) + (2m/r²) Pr(H>=r).
+
+Choose m=floor(c r²) with c so small that 2c 4^p<1. Multiply by
+(2r)^(2p) and sum over powers of two r up to any cutoff. The
+last term is absorbed into the left sum apart from its initial
+term. Thus E N^p finite implies E H^(2p) finite. By (7), finite
+E N^p also requires mu=2 for p>1/2.
+
+Conversely, suppose mu=2 and E D^q is finite with q=2p>1.
+The stopped martingale Z_min(j,N) converges in mean to Z_N.
+Indeed its negative part is bounded by L and the limiting
+expectation is zero, so the positive parts converge almost surely
+and their means converge to the mean of the limit. Taking minima
+with the limit gives convergence in mean. Thus at every finite
+time the stopped value is the conditional expectation of Z_N.
+Stopping first at a level at least r gives
+
+    r Pr(H>=r) <= E[D 1_(H>=r)].
+
+For example, sum the conditional expectation over the disjoint
+events specifying the first hit time. Integrating this bound up
+to a cutoff R, with weight q r^(q-2), gives
+
+    E[min(H,R)^q] <= q/(q-1) E[D min(H,R)^(q-1)].
+
+Hölder's inequality and passage to the limit give E H^q finite.
+
+Finally, given the past through m steps with N>m, to have N>2m
+and H<=r the next m increments must end in an interval of r+1
+integers. Their unrestricted sum has largest atom O(1/sqrt(m)).
+Indeed the probability that the m geometric gaps sum to l is
+binom(m+l-1,l) 2^(-m-l), maximized at l=m-1. Thus
+
+    Pr(N>2m) <= Pr(H>r) + C (r+1)/sqrt(m) Pr(N>m).
+
+Choose r=floor(c sqrt(m)) with c small enough that the last
+factor times 2^p is below 1/2 for all sufficiently large m.
+Summing at dyadic m as before proves E N^p finite and gives (9).
+
+In particular, when mu=2 a tail bound Pr(D>=r)<=C exp(-c r^b)
+for any fixed b>0 gives
+
+    S_n <= C' 4^n exp(-c' n^(b/(b+2))).
+
+Indeed the first-hit inequality bounds Pr(H>=r) by
+(2/r) E[D 1_(D>=r/2)] on moving the smaller values of D to
+the left. If N>=n and H<=r, the walk must
+finish each successive block of length K r² within
+[0,r]. At each block, even with no other requirements, the
+conditional probability given the past is at most 1/2 for K
+large by the same atom bound. So Pr(N>=n,H<=r) is at most
+O(exp(-c n/r²)). Balance the two bounds at r of order
+n^(1/(b+2)), and use S_n/4^n<=Pr(N=n).

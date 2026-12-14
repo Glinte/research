@@ -1,6 +1,7 @@
 """Check the two fixed-window suffix factorizations by direct sweeps."""
 
 from collections import Counter
+from fractions import Fraction
 from math import comb
 from unittest import TestCase
 
@@ -36,6 +37,42 @@ class MomentTest(TestCase):
             self.assertEqual(Counter(n-1-x[-1] for x in rows),
                              {d: comb(2*n-2-d, n-1) - comb(2*n-2-d, n)
                               for d in range(n)})
+
+    def test_ballot_transition(self):
+        from peak_gap_moments import ballot_mass
+
+        for start in range(7):
+            law = {start: Fraction(1)}
+            for h in range(18):
+                self.assertEqual(law, {d: ballot_mass(start, h, d)
+                                       for d in range(start+h+1)
+                                       if h or d == start})
+                self.assertEqual(sum((d+2)*p for d, p in law.items()), start+2)
+                self.assertEqual(ballot_mass(start, h, start+h+1), 0)
+                new = Counter()
+                for d, p in law.items():
+                    for g in range(d+2):
+                        new[d+1-g] += p / 2**(g+1)
+                law = new
+
+    def test_critical_stopping(self):
+        from peak_gap_moments import critical_prefixes
+
+        rows = list(critical_prefixes(11))
+        survive = conditioned = Fraction(1)
+        for n, x in enumerate(rows, 1):
+            self.assertEqual(x.width, n)
+            self.assertEqual(x.surviving_square+x.stopped_square, 2*x.capped_mean)
+            if n > len(self.basin)+1:
+                continue
+            self.assertEqual(x.survive, survive)
+            self.assertEqual(x.conditioned, conditioned)
+            if n <= len(self.basin):
+                for info in self.basin[n-1].values():
+                    d = n-1-info.top
+                    p = Fraction(2**d, 4**n)
+                    survive -= p
+                    conditioned -= d*p/2
 
     def test_suffix_and_motion(self):
         for horizon in (1, 2, 3, 5, 9, 20):

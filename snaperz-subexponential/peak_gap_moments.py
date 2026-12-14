@@ -5,6 +5,9 @@ finite checks. Long excursions are counted once per start, in linear time.
 """
 
 from collections import Counter
+from fractions import Fraction
+from math import comb
+from typing import NamedTuple
 
 from peak_gap_tree import Component
 
@@ -102,3 +105,48 @@ def free_polynomial(horizon, width=None):
                     for length, count in excursion_lengths(chart).items())
         reduced.append(total - sum(sizes[n-i]*c for i, c in enumerate(reduced)))
     return (1,) + tuple(-c - 2*(i == 0) for i, c in enumerate(reduced[:-1]))
+
+
+def ballot_mass(start, steps, end):
+    """Critical gap walk from start to end with no negative intermediate sum."""
+    if any(type(x) is not int or x < 0 for x in (start, steps, end)):
+        raise ValueError("nonnegative integer heights and duration required")
+    if steps == 0 or end > start+steps:
+        return Fraction(start == end)
+    bits = 2*steps+start-end
+    paths = comb(bits-1, steps-1) - comb(bits-1, steps+start+1)
+    return Fraction(paths, 1 << bits)
+
+
+class Critical(NamedTuple):
+    width: int
+    survive: Fraction
+    conditioned: Fraction
+    capped_mean: Fraction
+    stopped_square: Fraction
+    surviving_square: Fraction
+
+
+def critical_prefixes(width):
+    """One result per n=1..width. Survivors have N>=n, the cap is n-1.
+
+    Compute the two survival laws directly from the current terminal sites.
+    The stopped second moment uses only the orbit maxima at smaller widths.
+    """
+    capped = stopped = Fraction(0)
+    for chart in charts(width):
+        n = chart.width
+        s = a = q = 0
+        for b, count in Counter(chart.site).items():
+            height = n-1-b
+            weight = count << height
+            s += weight
+            a += weight*(height+2)
+            q += weight*height**2
+        scale = 4**(n-1)
+        survive = Fraction(s, scale)
+        yield Critical(n, survive, Fraction(a, 2*scale), capped, stopped,
+                       Fraction(q, scale))
+        capped += survive
+        stopped += Fraction(sum((count << d)*(d*d - 4*d + 6)
+                                for d, count in chart.census().items()), 4*scale)
