@@ -71,7 +71,10 @@ pulse count in deterministic \(\operatorname{poly}(n,E_v,L)\)
 bit work. In particular it suffices to bound \(E_v\) and
 the two joint ratios \(g(H,T)\) and \(g(a,I)\), where the
 notation g applied to a word denotes its factor ratio. The
-growth of these parameters on packed laps is open.
+growth of these parameters on packed laps is open. Large
+joint ratios require many [legal exchanges](rank-visible-splice.md)
+if the marked masks are small. A large marked ratio with
+small plain masks requires [three simultaneous shifts](rank-visible-triangle.md).
 
 The [sole-discharge examples](rank-sole-strip.md#the-visible-episode-tests-stay-small)
 have bounded \(E_v\) and bounded scanner scales on eleven

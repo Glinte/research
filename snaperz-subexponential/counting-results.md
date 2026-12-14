@@ -240,6 +240,12 @@ apart from their final letters. Only windows resisting the
 [arithmetic overlap test](rank-disjoint.md) enter the extra
 cost.
 
+This check has an [exact physical interpretation](rank-silent-splice.md).
+When the visible runs, their starting piles and the mass on
+the left agree, the check decides whether we can exchange
+the two sides of the row. The same exchange works in the
+reflected motion.
+
 Here are [complete-lap measurements](local-history-measure.md#collision-masks-and-episode-lists-on-a-complete-lap)
 rounded to the nearest integer. E uses a single unmarked
 edge. \(E_s\) keeps only the right marking. The final column
@@ -258,6 +264,47 @@ to even widths.
 
 These are sufficient conditions. The growth rates on the
 packed laps remain open.
+
+### Counting only runs that affect the next site
+
+The [visible episode counter](rank-visible.md) uses just the
+left collision history with a bit recording whether each
+arriving pile exceeds one. Much of that bit is already
+implied by the collisions. At width 36 [two local rules](rank-visible.md#deleting-marks-using-only-a)
+leave 659 marks among 159,952 occupied runs. Write \(E_v\)
+for the maximum ratio over these individually marked
+histories, using the original 2,309 marks or the reduced
+set for a polynomially equivalent bound.
+
+The right neighbor sees every run except a single particle
+that stays for one tick and sends nothing. Compare the
+lengths of the visible runs with their lengths in the
+reflected motion. The two remaining tests have a simple
+[exchange rule](rank-visible-splice.md). Take the left side
+of one stretch and the right side of another with matching
+lengths and boundary mass.
+
+* In the gap between visible runs, a one-tick pile on the
+  left cannot face an occupied neighbor on the right.
+* When the run on the right discharges more than once, the
+  two stretches must agree on when the first left collision
+  occurs within that run.
+
+The work is polynomial in n, \(E_v\) and the number of
+different delays passing both tests on one stretch with
+varying patterns. The counter can also handle some large
+delay counts by arithmetic. On [two open strips](rank-sole-strip.md)
+the earlier right marking is exponentially costly and the
+new arithmetic tests stay easy. At width 28 the counter
+reuses 4,770 of 7,520 ticks and recovers 7,493 pulses.
+Direct simulation is faster on these samples.
+
+If the plain edge ratios are small but \(E_v\) is
+exponential, [three offsets](rank-visible-triangle.md) must
+vary together. Fix one left collision pattern. Its reflection
+and its right neighbor must shift relative to it and to
+each other, changing the surviving birth bits across
+exponentially many disjoint windows.
 
 ### How widely would the difficulty have to spread?
 
@@ -281,6 +328,15 @@ growing sets of edges, possibly reflecting the left set.
 For each pair fix two patterns. Every interval on one common
 exponentially long list must realize a different displacement
 of those patterns, for every pair at once.
+
+A single complicated edge imposes a [global restriction](rank-clock-global.md)
+at every width. Either many nearby cuts have complicated
+mass histories or, on a single stretch, every sufficiently
+narrow surrounding strip bounded by simple cuts admits many
+legal exchanges. The strip itself must reproduce an actual
+packed history. Near the head, even a scan that moves
+inward between edges must distinguish the same large
+collection of collision windows.
 
 How could we rule out that behavior? Local constraints already
 exclude the [first example of drifting patterns](rank-single-reflect-obstruction.md).

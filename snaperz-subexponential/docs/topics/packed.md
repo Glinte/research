@@ -294,6 +294,10 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [A single large mask forces exchanges across whole strips](../../rank-clock-global.md)
+
+- Code · [`rank-clock-global.py`](../../rank-clock-global.py)
+
 ## [Large collision ratios on an open prefix](../../rank-clock-head.md)
 
 - Code · [`rank-clock-head.py`](../../rank-clock-head.py)
@@ -661,6 +665,10 @@
 - Code · [`rank_siblings.py`](../../rank_siblings.py)
 - Tests · [`test_rank_siblings.py`](../../test_rank_siblings.py)
 
+## [Exchanging the two sides of a silent gap](../../rank-silent-splice.md)
+
+- Code · [`rank-silent-splice.py`](../../rank-silent-splice.py)
+
 ## [Episode lengths from single collision masks at even width](../../rank-single-even.md)
 
 - Code · [`rank-single-even-check.py`](../../rank-single-even-check.py)
@@ -681,6 +689,10 @@
 
 - Code · [`rank_singletons.py`](../../rank_singletons.py)
 - Tests · [`test_rank_singletons.py`](../../test_rank_singletons.py)
+
+## [Sole-discharge marks can separate from plain masks](../../rank-sole-strip.md)
+
+- Code · [`rank-column-left-check.py`](../../rank-column-left-check.py), [`rank-sole-strip.py`](../../rank-sole-strip.py)
 
 ## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
 
@@ -751,6 +763,17 @@
 ## [Descend only on observed intervals of the packed orbit](../../rank-transfer-windows.md)
 
 - Tests · [`rank_transfer_windows_tests.py`](../../rank_transfer_windows_tests.py)
+
+## [Counting on the episodes visible from the next site](../../rank-visible.md)
+
+- Code · [`rank-visible-check.py`](../../rank-visible-check.py), [`rank_visible.py`](../../rank_visible.py)
+- Tests · [`test_rank_visible.py`](../../test_rank_visible.py)
+
+## [Two exact tests for exchanging parts of a packed lap](../../rank-visible-splice.md)
+
+- Code · [`rank-visible-splice.py`](../../rank-visible-splice.py)
+
+## [Three simultaneous shifts forced by the visible mark](../../rank-visible-triangle.md)
 
 ## [Repetition from ordered site updates on either side of a moving wall](../../rank-wall.md)
 
