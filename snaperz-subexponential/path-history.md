@@ -4,6 +4,8 @@ The [path counter](path_history.py) computes the first packed period,
 terminal parity and pulse count from n alone. It uses a separate word
 for every lattice point the binary path visits. Each visit contributes
 three bits. The words have no timestamps or excursion lengths.
+The default counter omits every visit at which all n ones have
+already appeared.
 
 Let V be the maximum of one and the number of distinct length-k
 substrings divided by k over these words and all positive k. Use the
@@ -102,6 +104,43 @@ now pairs precisely this tick's neighbor output with the next
 arrival's right bit, proving agreement for the next time. This
 also proves that a failed test precludes every longer valid prefix.
 
+## Omitting height n
+
+The preceding test describes the full version, `Paths(trim=False)`.
+One can omit **all** words at height n. The last one in the input
+appears just after a vertex at height n−1 with c = 1. Its gate has
+input (e,f,0), obtained from that preceding vertex. The height falls
+there exactly when (e,f) = (1,1), equivalently when the preceding
+vertex has d = c = 1. Such a fall leaves a one immediately to its
+right. At every later index of this zero tail the motion is zero.
+Indeed the only way to carry a one past the first gate on the tail
+is to send it with control zero at the next gate, where it is emitted.
+
+Thus the count pass discards all messages entering height n and
+subtracts the known fall count on the next diagonal when computing
+its endpoint. For a stay at height n−1 with c = 1, the neighbor's
+next bit is 1−d. Compare this list directly to the corresponding
+right bits at arrivals. For a rise into height n no arrival record
+is needed. Check that every arrival from height n has right bit one.
+The packed count on diagonal n is T minus all retained visits there.
+
+For sufficiency one can induct directly on ticks, scanning each
+tick from the left. At the first position a record is available
+by the T count (width one is immediate). If a retained neighbor
+is needed, the spatial comparison guarantees a pending record
+there. Its first unconsumed entry has the required old bit by the
+nearest-neighbor rule on the actual visits already made. So that
+entry supplies the matching (g,d). Its right bit is correct too.
+At time zero this is checked directly. Otherwise its incoming
+motion and source c are known from the actual earlier visits.
+In the comparison for this descriptor every preceding occurrence
+is already matched. The preceding tick's neighbor output therefore
+gives this right bit, using the explicit zero-tail rules above
+when necessary. This proves correctness of the scan, including
+the determined tail. The count pass consequently consumes all and
+only the retained records, and the final height formula is exact.
+This proof uses no reconstruction of the times spent at height n.
+
 ## Discovery and cost
 
 Each comparison is a filtered letter map or a filtered adjacent-pair
@@ -157,5 +196,8 @@ This gives a polynomial grammar bound and hence the substring bound.
 
 This literal measurement accepts an optional cap on recorded sweeps
 and an optional one-based index i after the cap. On the complete
-width-69 lap the peak is 74580/19 at (56,32), about 3925. The
-[particle visit measure](rank-history.md) is smaller on this lap.
+width-69 lap the peak is 74580/19 at (56,32), about 3925. At
+width 78 it is 1673580/27 at (63,36), about 61984. The measurement
+lists all vertices, including height n. Both maxima are unchanged
+by trimming. The [particle visit measure](rank-history.md) is
+smaller on both laps.

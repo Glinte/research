@@ -1,6 +1,6 @@
 """One three-bit visit word per lattice vertex of the binary Snaperz path."""
 
-from functools import cache
+from functools import cache, partial
 from itertools import accumulate
 from typing import NamedTuple
 
@@ -25,7 +25,7 @@ class Tile(NamedTuple):
         return self.output-self.carry
 
 
-def sweep(bits):
+def sweep(bits, trim=False):
     """Apply 110 <-> 101 at successive controls. Record the old path."""
     g, d = 0, bits[0]
     out, tiles = [], {}
@@ -33,7 +33,9 @@ def sweep(bits):
     for i, b in enumerate(bits, 1):
         j += b
         c = bits[i] if i < len(bits) else 0
-        z = tiles[i, j] = Tile(g, d, c)
+        z = Tile(g, d, c)
+        if not trim or 2*j < len(bits):
+            tiles[i, j] = z
         g, d = z.output, z.sent
         out.append(g)
     return tuple(out), tiles
@@ -84,7 +86,25 @@ def arrival(c, m):
     return project
 
 
+def tail_fall(x):
+    return 1 if x.carry and x.right else None
+
+
+def tail_bit(x):
+    if x.right and not x.motion:
+        return 1-x.carry
+
+
+def invalid_tail_arrival(prev, x):
+    if prev.motion == 1 and not x.right:
+        return 1
+
+
 class Check(Projections):
+    def __init__(self, words, trim=False):
+        super().__init__(words)
+        self.trim = trim
+
     def prefix(self, bits, offers, ticks, stop=False):
         """Check the offered prefixes for a walk from bits of length ticks."""
         if ticks < 1:
@@ -93,12 +113,15 @@ class Check(Projections):
         length = len(bits)
         n = length//2
         old = tuple(accumulate(bits, initial=0))
-        take = {1: ticks}
+        limit = n-int(self.trim)
+        take = {1: ticks} if limit else {}
+        falls = 0
         end = [0]
         counts, words = {}, {}
         # The number of visits to a vertex is routed by the preceding diagonal.
         for i in range(1, length+1):
-            q = old[i]
+            q = old[i]-falls
+            falls = 0
             following = {}
             for j, need in take.items():
                 key = i, j
@@ -116,21 +139,27 @@ class Check(Projections):
                 for c in (0, 1):
                     sent = image(node, send(c))
                     if sent:
-                        following[j+c] = following.get(j+c, 0)+w.size[sent]
+                        if j+c <= limit:
+                            following[j+c] = following.get(j+c, 0)+w.size[sent]
+                        else:
+                            # Only the very first vertex at height n can descend.
+                            falls = w.size[image(node, tail_fall)]
                         q += c*w.size[sent] - w.size[image(sent, sent_one)]
             if q-end[-1] not in (0, 1) or not (i+1)//2 <= q <= min(i, n):
                 return None
             end.append(q)
             take = following
-        if stop and (end[n] == n or counts.get((n, n), 0) != (old[n] == n)):
-            return None
+        if stop:
+            packed = ticks-sum(counts.get((n, j), 0) for j in range(1, n))
+            if end[n] == n or packed != (old[n] == n):
+                return None
 
         # A previous departure from the vertex reveals the next arrival.
         # Prefix each word with a synthetic previous departure. The initial
         # point has no arrival, encoded by a motion outside {-1,0,1}.
         after = tuple(b-a for a, b in zip(end, end[1:]))
         visits, arrivals = {}, {}
-        keys = words.keys() | {(i, end[i]) for i in range(1, length+1)}
+        keys = words.keys() | {(i, end[i]) for i in range(1, length+1) if end[i] <= limit}
         for i, j in keys:
             node = words.get((i, j), 0)
             if j == old[i]:
@@ -150,6 +179,8 @@ class Check(Projections):
                 if w.at(node, w.size[node]-1).motion != (1 if end[i] > j else -1):
                     return None
                 arrivals[i, j] = visits[i, j]
+            if j == n-1 and image(arrivals[i, j], invalid_tail_arrival, True):
+                return None
 
         # Each pair of adjacent diagonals certifies both the scan message
         # on this tick and the right bit to be read on the following tick.
@@ -157,6 +188,13 @@ class Check(Projections):
             if i == length:
                 continue
             for c in (0, 1):
+                if j+c > limit:
+                    # For a stay just before the final one its output is
+                    # known. A rise leads out of the retained triangle.
+                    if not w.equal(image(node, tail_bit),
+                                   image(arrivals[i, j], arrival(1, 0), True)):
+                        return None
+                    continue
                 y = visits.get((i+1, j+c), 0)
                 if not w.equal(image(node, send(c)), image(y, receive(c), True)):
                     return None
@@ -188,6 +226,9 @@ class PackedCheck(Check):
 
     def prefix(self, first, offers, ticks):
         q = (0,) + tuple(j for i, j in sorted(first))
+        if self.trim:
+            n = q[-1]+1
+            q += (n,)*(2*n+1-len(q))
         bits = tuple(b-a for a, b in zip(q, q[1:]))
         return super().prefix(bits, offers, ticks, stop=True)
 
@@ -195,8 +236,10 @@ class PackedCheck(Check):
 class Paths(Clocks):
     """Predict and verify a packed lap on separately timed binary vertices."""
 
-    checker = PackedCheck
-    step = staticmethod(sweep)
+    def __init__(self, trim=True):
+        super().__init__()
+        self.checker = partial(PackedCheck, trim=trim)
+        self.step = partial(sweep, trim=trim)
 
     def packed(self, n):
         if type(n) is not int or n < 1:
