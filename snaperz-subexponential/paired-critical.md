@@ -33,6 +33,8 @@ At the stronger hypothesis \(\Delta=m^{o(1)}\), there is a second
 consequence. With probability tending to one over the packed phase,
 **all** marks stay within \(m^{o(1)}\) of their initial sites for
 \(\exp(o(\log^2 m))\) ticks. The same holds for all ordinary ranks.
+Even \(\Delta\le m^{1-\delta}\) forces
+[long waits at shorter prefixes](#long-waits-at-shorter-prefixes).
 
 We use the short time strategy of [trace capacity](rank-trace-capacity.md)
 and a critical law as in [launches](mass-kernel-launch.md).
@@ -186,7 +188,58 @@ with a common shift of the start. Uniform orbit phase allows that
 shift. When \(b>T\), apply the mark bound with the enlarged duration
 and use \(\sqrt{u}B_u=O(u)\) for \(u\ge1\). This finishes the proof.
 
+## Long waits at shorter prefixes
+
+Start at a uniform phase of the packed orbit. For any \(2\le r\le m\)
+and integer \(q\ge1\), outside a set of probability at most
+\[
+                 C\exp(\Delta-cr/B_{q+r}),                    \tag{3}
+\]
+there is a prefix of \(k<r\) marks with both properties below.
+
+* Each of its internal cuts joins within the next q updates. The
+  cut just to its right first joins at an update with index
+  \(\tau\ge q\), indexing the first update by zero. These joins
+  refer to the **actual packed trajectory**.
+* The isolated phased cycle of this initial prefix has period
+  strictly greater than \(\tau\). It may be a different cycle
+  from the packed one at width \(2k\).
+
+Indeed take k to be the size of the first component for q updates.
+To decide \(k\ge r\) it suffices to keep the first
+\(\min(m,r+q)\) marks, by the radius-one rule for mark updates.
+If the test succeeds, even in this truncation the first component
+for \(q+r\) updates has size at least r. Apply (2) to this first
+mark with horizon \(q+r\) under the spacing law. The likelihood
+ratio of the uniform packed law to the full spacing law with fair
+phase is at most \(e^\Delta\), also after truncation. This proves
+(3).
+
+If \(k<r\), the indicated join must occur by the next packed row.
+Until that update mark k stays fixed at its initial position a.
+It has no control from the preceding bond, and sharing a bond
+with its successor cannot move it. During the same interval
+the first k marks follow their isolated orbit. If \(L_t\) is the
+scheduled bond parity, the join test on the input to update t is
+\[
+         s_{k-1}(t)\ge a-[(a\bmod 2)\ne L_t]-2 .
+\]
+This just asks whether the last mark reaches the preceding bond
+or the bond of a. The test only needs the isolated phased row and
+a. Any period at most \(\tau\) would give an earlier positive test.
+
+In particular suppose \(\Delta\le m^{1-\delta}\) for fixed
+\(0<\delta<1\). Take \(r=\lceil m^{1-\delta/2}\rceil\) and
+\(q=\lfloor\exp(c_\delta\log^2 m)\rfloor\) with \(c_\delta>0\)
+small enough that \(B_{q+r}\le m^{\delta/4}\) for large m.
+Then at a fraction \(1-o(1)\) of the packed phases some prefix
+of fewer than r marks already has a wait at least q. An upper
+bound on the **packed** periods at shorter widths alone would
+not exclude these waits.
+
 [Exhaustive tests](test_paired_critical.py) check isolation and the
 span bound for all ten-bit inputs in both phases over six updates.
 They compare the indicated contact times with ordinary sweeps on
-normalized inputs of at most five marks in those ten sites.
+normalized inputs of at most five marks in those ten sites. They
+also check the long-wait test on every packed phase through width
+twenty at four horizons.

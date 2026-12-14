@@ -74,3 +74,39 @@ def test_join_gives_ordinary_contact():
                 h = a + int(a % 2 == (phase+t) % 2)
                 assert gap == b - 1 - h + int(b <= h)
                 assert gap <= 1
+
+
+def test_packed_prefix_waits():
+    for m in range(2, 11):
+        first = (1 << m) - 1
+        word, phase = first, (m-1) % 2
+        schedule = masks(m)
+        while True:
+            for q in (1, 2, 4, 8):
+                rows, joins = movie(word, phase, q)
+                k = next((i for i in range(1, m) if i-1 not in joins), m)
+                if k == m:
+                    continue
+                a = rows[0][k]
+                initial = word & ((1 << a) - 1)
+                isolated = initial
+                short_schedule = masks(k)
+                full, parity, t = word, phase, 0
+                while True:
+                    p = sites(full)
+                    assert p[k] == a
+                    assert p[:k] == sites(isolated)
+                    joined = (p[k] - parity) // 2 - (p[k-1] - parity) // 2 <= 1
+                    assert joined == (isolated.bit_length() - 1 >= a - (a % 2 != parity) - 2)
+                    if joined:
+                        assert t >= q
+                        break
+                    full = step(full, schedule[parity])
+                    isolated = step(isolated, short_schedule[parity])
+                    parity ^= 1
+                    t += 1
+                    assert (isolated, parity) != (initial, phase)
+            word = step(word, schedule[phase])
+            phase ^= 1
+            if (word, phase) == (first, (m-1) % 2):
+                break
