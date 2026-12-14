@@ -70,24 +70,25 @@ class Record:
     left: bool
     right: bool
     gain: bool
-    diagonal: tuple | None
     path: tuple | None
+    diagonal: tuple | None
 
     def mirror(self):
-        return Record(self.left, self.right, self.gain, self.path, self.diagonal)
+        return Record(self.left, self.right, self.gain, self.diagonal, self.path)
 
 
 def records(rows, edge, radius, *, trace=False):
     """Return records in zero order, starting at the packed root.
 
-    By default use both diagonal readings. With trace=True get the second
-    component independently by tracing physical transfers on each path.
+    By default use both diagonal readings. With trace=True get the path
+    component independently from support bits.
     """
     if not 0 <= radius < min(edge, len(rows[0])-edge):
         raise ValueError("invalid edge or radius")
-    masks = list(map(collisions, rows))
-    if masks[0]:
+    n = len(rows[0])
+    if tuple(rows[0]) != (n,) + (0,)*(n-1):
         raise ValueError("expected the packed root")
+    masks = list(map(collisions, rows))
     times = [t for t, m in enumerate(masks) if not (m >> edge) & 1]
 
     def diagonal(t):
@@ -103,5 +104,5 @@ def records(rows, edge, radius, *, trace=False):
     for q, t in enumerate(times):
         path = from_support(support, t, edge, radius) if trace else diagonal(times[-q])
         out.append(Record(bool(rows[t][edge-1]), bool(rows[t][edge]),
-                          bool(masks[t] >> (edge+1) & 1), diagonal(t), path))
+                          bool(masks[t] >> (edge+1) & 1), path, diagonal(t)))
     return out

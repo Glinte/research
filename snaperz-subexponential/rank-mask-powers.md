@@ -46,7 +46,10 @@ The record for the test is
 \[
   W(q)=\big(S_{l-1}(t_q), S_l(t_q), M_{l+1}(t_q), A(q), D(q)\big).
 \]
-It depends on the specified supports alone. On reversing q the
+It depends on the specified supports and \(M_{l+1}\). This
+last bit is already read from the supports when \(b\ge1\),
+and is in the aligned mask band also for \(b=0\).
+On reversing q the
 first three fields stay fixed and the two lists exchange.
 Indeed the [matching zero rule](rank-mask-diagonals.md#the-path-in-the-other-time-direction)
 gives \(D(-q)=A(q)\) and
@@ -57,8 +60,8 @@ The two support bits are retained at matching zeros by
 [edge reflection](support-mirror.md#what-one-edge-sees).
 The third bit is zero unless these bits are 01, in which case
 it is also retained. The [two implementations](rank_mask_powers.py)
-trace the second list directly and obtain the first by either
-reflection or the support search. The [checks](test_rank_mask_powers.py)
+read D directly and obtain A by either reflection or the
+support search. The [checks](test_rank_mask_powers.py)
 compare them through width 19 and test the clipped observations.
 
 ## The test
@@ -242,3 +245,102 @@ by at least four. Their zero subintervals have gaps exceeding
 the test at one of the three left cuts. A positive fraction of
 failures would permit choosing all three from those failures,
 so the stated quantifiers follow.
+
+## A test on one ordinary mask
+
+In fact the preceding proof forces periodicity of the **pattern
+of positions** with a positive run length, together with many
+failures of every corresponding small period on the lengths
+themselves. Both readings below use only \(M_l\), with no support
+bits or other masks:
+\[
+                 X(q)=\gamma_l(t_q),\qquad C(q)=[X(q)>0].
+\]
+The positive entries of X are the lengths of 1-runs. The distances
+between consecutive positive entries are exactly the intervening
+0-run lengths. Thus a period of C specifies repeating gaps while
+leaving the 1-run lengths open.
+
+Under the hypotheses of the theorem we can require **in addition**
+that X too is identical on all s intervals. Within each of the
+s selected subintervals it fails to have period ep for every
+\(1\le e\le s\). Here p is the period of W. C has period p since
+it records precisely whether D is nonblank. The failures also
+hold for the least period \(p_0\) of C on the containing
+interval. Indeed \(p_0\) divides p by whole primitive blocks, so a
+period \(ep_0\) would give period ep wherever both are tested.
+
+In particular define \(V_0(l)\) to be the largest s, taking at
+least one, for which **one** interval of the cyclic zero clock of
+length at most one lap has the following properties.
+
+* C on it has least period \(p_0\) and length at least \(s^2p_0\).
+* X on it has no period \(ep_0\) for any \(1\le e\le s\).
+
+Then
+\[
+           \mathbb E_l\log V_0(l)=o(n)                         \tag{4}
+\]
+together with (1) suffices for subexponential counting. This
+version drops the multiplicity, the stopping requirement and all
+the checks in the subintervals. One can retain any of those
+conclusions to get a weaker hypothesis. The growth estimate
+(4) is open. A long stretch with isolated collisions of constant
+length costs nothing in this test, regardless of how its gaps
+are arranged.
+
+### Using the other replay
+
+In the two alignments keep also a right mask \(r'\) from the
+reflected neighborhood. It can differ from r.
+X is common on I by the fixed ordinary masks, including enough
+margin for the preceding runs. At a reflected zero with index
+offset j from y, the actual amount in **negated** time equals
+\[
+                              X(j-z_a)                          \tag{5}
+\]
+in window a, whenever the indicated positions lie in I. This
+is the other direction of (3).
+
+For a slot with index h' write \(a_0=h'L\). In reflected
+coordinates about v take the ticks
+\[
+              [a_0-L/2,\ a_0+5L/2]
+\]
+rounded inwards. Replay in increasing inverse time on their
+negatives. Within the windows marked at this slot, group by
+the initial strip row on \([l,r')\) and the mass \(P_l\)
+at this start. This is at most \((n+1)Q\) groups. Two members
+of one group must have different left currents on this
+replay interval. Otherwise the common right mask supplies
+the right boundary in actual inverse time. Ordinary strip
+replay gives identical \(P_h,P_{h+1}\) throughout, with h
+the fixed target site. The [rank identity](rank-mask-bidirectional.md#four-edges-in-two-directions)
+\[
+                     [P_i(t)\ge d]=[P_i(-t-n+d)\ge d]
+\]
+gives these two masses on the ordinary interval
+\([a_0,a_0+2L]\) about v, with a tick to spare. Their positive
+increments give the target masks. This interval contains the
+original marked k-word even with v as origin, contradicting
+the later first occurrence.
+
+Each current mismatch is at a zero, with the same offset j
+from y in both windows. The two indices \(j-z_a\) in (5)
+lie in the common zero subinterval corresponding to
+\([a_0-L,a_0+3L)\) about u. Indeed matching changes the time
+by at most n, and u and v differ by at most \(L/64\).
+If that X subinterval has period ep, two members of a group
+with displacements congruent modulo ep would have identical
+currents, a contradiction. So in this case at most
+\(e(n+1)Q\) windows can be marked at that slot.
+
+Over the Q slots and all \(1\le e\le s\), discard at most
+\((n+1)Q^2s(s+1)/2\) windows with any such mark. This still
+leaves more than s windows after the previous deletions.
+Use the enlarged subintervals just described for both tests
+and select slots spaced by at least six. There is still a
+margin of L ordinary ticks inside I and at least \(2L\)
+between chosen subintervals. The same zero gap bound gives
+the stated margins in indices. This proves the strengthening
+and (4).

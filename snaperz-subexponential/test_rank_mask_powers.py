@@ -1,9 +1,27 @@
 """Cross-check the two directions of the local power test."""
 
+import pytest
+
 from rank_mask_diagonals import preceding
 from rank_mask_powers import from_support, records
 from rank_strip_entropy import collisions
 from test_rank_block_mass import lap
+
+
+def test_root_is_needed_for_index_reversal():
+    rows = lap(5)
+    assert collisions(rows[2]) == 0
+    with pytest.raises(ValueError, match="packed root"):
+        records(rows[2:] + rows[:2], 4, 0)
+
+
+def test_gain_at_radius_zero_needs_the_extra_mask():
+    rows = lap(13)
+    a, b = 19, 82
+    for t in range(-28, 29):
+        x, y = rows[(a+t) % len(rows)], rows[(b+t) % len(rows)]
+        assert tuple(map(bool, x[7:9])) == tuple(map(bool, y[7:9]))
+    assert ((collisions(rows[a]) ^ collisions(rows[b])) >> 9) & 1
 
 
 def test_reversal():
