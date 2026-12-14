@@ -32,6 +32,12 @@ It suffices to rule out sequences \(r\to\infty\),
 remains open. The atom growth constant concerns all possible
 words, with no restriction to the packed component.
 
+The same P entries give [a nonnegative transfer matrix](#one-matrix-for-rows-and-rings)
+of size \(h+1\) for the common activation horizon h. It counts
+both closed Catalan words and labelled rings of equal mass and
+width. Its edge labels correspond to actual contiguous blocks
+of sites under the [physical factorization](#physical-blocks).
+
 ## The first sweep
 
 For \(n\ge1\) we have
@@ -106,6 +112,132 @@ isolates the suffix up to and including output h. The result
 meets the increasing deadlines at allowance zero. Taking the
 supremum in h proves the first line of (1). The upper bound
 also holds for every fixed initial allowance u.
+
+## Physical blocks
+
+Let \(a_i\) be the first inverse time site i is positive. For
+now take a row with every site eventually active, equivalently
+an [erodible](peak-gap-moments.md#a-sorted-factorization-of-every-erodible-row)
+row. Cut after each strict right-to-left record of \(a_i-i\).
+In particular the first cut is after the **rightmost** maximizer.
+Within each resulting block z of width \(r+1\) use local indices.
+For some \(u\ge0\) the times satisfy
+
+\[
+        a_i\le i+u\quad (0\le i\le r),\qquad a_r=r+u.            \tag{3}
+\]
+
+**All activation times are unchanged by running the blocks in
+isolation.** To see this, consider the first cut r with \(a_r=d\).
+At distance j to its right activation occurs strictly before
+\(d+j\), so the suffix has the same first activations with
+a closed left edge. The prefix retains its first activations
+since each first hit uses only the word through that site.
+Both parts are covered, hence balanced. Recurse on the suffix.
+
+Conversely these blocks concatenate freely subject to the one
+condition \(u_{\rm next}\le r+u\). Indeed the earliest possible
+influence on site j of the next block is at time \(r+u+1+j\),
+strictly after its prescribed activation. The condition makes
+the successive block ends strict records from the right, and
+no other site can be a strict record.
+
+The number of possible blocks in (3) is exactly \(P(r,u)\).
+With [particle reflection](crossing-duality.md#3-a-particle-diagonal-is-an-involution)
+D, the bijection is
+
+\[
+                    z=A^u D(w\Vert1).                          \tag{4}
+\]
+
+Here is the deadline check. For a Catalan input, meeting every
+deadline \(u+i\) is equivalent to each cut i attaining zero
+prefix surplus by \(u+i\). Zero surplus before a site forces
+it positive. Conversely suppose the surplus at j stays positive
+through \(u+j\). Take the first cut k to its right whose
+**initial** surplus is zero. At each intermediate cut a first
+zero requires a zero one cut earlier on the preceding tick, by
+the inverse gates. So cut \(k-1\) stays positive through
+\(u+k-1\). Site \(k-1\) starts empty and remains so to that
+deadline, since its first activation would give zero surplus
+at \(k-1\). This contradicts coverage.
+
+Surplus zero at cut i means precisely that particle i is
+at site i, numbering both from zero. The reflection formula
+shows that on \(A^u D x\) this particle at inverse time t
+has its position on x at inverse time \(u+i-t\). This reverses
+the test window for each cut separately. At the final cut
+zero surplus and terminal occupancy are equivalent. Thus
+the involution \(A^u D\) exchanges (3) with the increasing
+deadlines and a terminal site occupied only at time zero
+in its window. Such an input is exactly \(w\Vert1\) from
+the definition of P, proving (4).
+
+## One matrix for rows and rings
+
+Use the following nonnegative matrix \(M_h\), indexed from
+zero through h. Each row u has
+
+* one edge to \(u-1\) if \(u>0\),
+* \(P(r,u)\) edges to \(u+r\) whenever \(0\le r\le h-u\).
+
+Label the latter edges by (3). For example
+
+    M_3 = [ 1 1 1 1 ]
+          [ 1 0 0 1 ]
+          [ 0 1 0 0 ]
+          [ 0 0 1 0 ]
+
+Let \(V_h(n)\) count Catalan rows of width n fully activated by
+time h and \(D_h\) be their [reciprocal polynomial](terminal-atom-growth.md).
+Then
+
+\[
+    V_h(n)=(M_h^{n+h})_{h,0},\qquad
+    D_h(t)=\det(1-tM_h),\qquad
+    \beta=\lim_{h\to\infty}\rho(M_h).                           \tag{5}
+\]
+
+Indeed take the physical blocks in order. From state h descend
+to the u of the first block, take its labelled edge, descend
+to the next u, and continue. Finally descend to zero. The
+prescribed heights \(u+r\) are the terminal activation times,
+and their maximum is the all-site activation time. There are
+\(n+h\) steps since each labelled edge spends one step and
+adds r descents. The reverse construction concatenates the
+labels. The lower-left entry of \((1-tM_h)^{-1}\) is
+\(t^h/\det(1-tM_h)\) by the unit subdiagonal. This proves
+the determinant identity. Its nearest reciprocal root gives
+the spectral radius. The matrices are nested and the growth
+claim now follows from the definition of \(\beta\).
+
+For n positive the number of **labelled rings** of n cells
+and mass n fully activated by h is
+
+\[
+                         \operatorname{tr}(M_h^n).              \tag{6}
+\]
+
+This follows from (5) and the [ring formula](peak-gap-moments.md#reading-launches-on-a-ring),
+and admits a direct bijection. Extend the activation times
+periodically to the integers. Strict records of \(a_i-i\)
+scanning from the right are well defined and periodic in
+location. Cut as before. Each block retains its activation
+times with closed edges by the same propagation argument.
+Each has at least as much mass as length, forcing equality
+in every block. Conversely a cyclic list of blocks with the
+same allowance rule works. At a first discrepancy in a
+prescribed activation, the preceding block end has been
+silent on earlier inputs strictly before its scheduled
+activation, too late to cause that discrepancy.
+
+To keep labels even on a periodic ring, put the edge for
+a block starting at site q at walk time \(q-u\) modulo n.
+The spacing to the next edge is \(1+r+u-u_{\rm next}\),
+giving exactly the intervening descents. Conversely an edge
+at time s from u places its block at site \(s+u\). The
+spacings then give consecutive disjoint blocks of the
+prescribed widths. No quotient by rotation is taken.
 
 ## A strict growth test
 
@@ -209,5 +341,8 @@ of counts at any fixed u. The first ten \(W(n,0)\) are
 The [tests](test_terminal_opposite.py) compare against direct
 deadlines through width nine, verify the bijection through
 width eight and concatenate pairs of width-five records.
+They compare (5) and the labelled paths on words through
+width seven and verify (6) in both directions on rings
+through width five, for every h from zero to six.
 
     python3 -m unittest test_terminal_opposite
