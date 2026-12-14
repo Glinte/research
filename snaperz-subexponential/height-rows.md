@@ -814,3 +814,150 @@ parity bit and one endpoint, and the two parity classes differ
 by a shift. Apply the argument of Section 5 with window length
 1+R_k−2k and mean gap g−2 in the paired sequence. Dividing by
 two gives the stated bound.
+
+## 12. Detecting the independent choices from the height law
+
+The limiting law of Section 5 initially comes with distinguished
+doublings. There is also a description using **only heights**.
+Pass to a law stationary under individual level shifts ρ. For
+any observation f take its expectation to be
+
+    (1/g) E sum_(j=0)^(D_0−1) f(ρ^j X).
+
+Here ρ places the next level at the origin and D_0=M_1−M_0.
+Stationarity follows by telescoping and recentering at M_1.
+Forget the marked subset. Write L_i for all trajectories at
+levels strictly below i.
+
+**Theorem.** Under this law every saturation has one of two
+kinds of binary lift, distinguished by L_i.
+
+* The bit at level i and phase zero is either determined by L_i
+  or conditionally fair. No other conditional probability occurs.
+* In the deterministic case the bit can be read even from the
+  single row at phase zero on levels strictly below i, with
+  almost sure determination allowing the whole infinite row.
+* The levels with a fair choice include all the originally
+  distinguished doublings almost surely. They have density in
+  expectation at least 1/g. Their indicator sequence, and the
+  indicator sequence of **all** saturations, have zero entropy
+  rate along the levels.
+
+Given the strictly lower trajectories there is no choice at
+unsaturated lifts. For any interval of k levels, the conditional
+entropy of all k complete trajectories given those below the
+interval is therefore k times the probability of a fair choice.
+The same holds if one also supplies every observation of zero
+phase entropy. The unknown information at unsaturated lifts
+given just a single earlier row, as in Section 9, can still be
+positive.
+
+### The two zero-entropy factors agree
+
+For binary observations Z of the unmarked array,
+
+    h_σ(Z)=0    if and only if    h_ρ(Z)=0.                    (14)
+
+Here both rates are absolute. No gap sequence is supplied.
+Let P_σ and P_ρ be the corresponding factors. As in (13), a
+block of n consecutive letters of a finite-entropy process has
+only o(n) bits of information about the zero-entropy factor
+for the same shift. The argument there also covers countable
+alphabets of finite entropy. One can first truncate to finitely
+many letters and bound the cost of the missing refinements by n
+times the one-letter conditional entropy, which tends to zero
+per letter.
+
+Apply this to the two processes
+
+    1+X_i(0)−X_(i+1)(0)      along levels i,
+    1+X_0(s+1)−X_0(s)        along phases s.
+
+Each has nonnegative integer letters with mean one and hence
+finite entropy by comparison with the geometric law. For the
+mean, first clip both heights at the same finite ceiling. Their
+difference has mean zero by stationarity. Its negative part
+is bounded by one and both parts increase to their limits,
+proving the claim even without assuming finite mean height.
+To recover an interval of heights from its differences it
+suffices to supply one endpoint, which can be clipped at a
+fixed cost for an arbitrarily small probability of error.
+
+To see P_σ contained in P_ρ, approximate a binary observation
+from P_σ to error δ by finitely many coordinates. Its first k
+downward level translates can be approximated from O(k) phases
+of one upper column, as in Section 10. Indeed ignore heights
+above a fixed cutoff in the requested coordinates at cost at
+most another δ per translate, and use the Section 3 formula
+through k+O(1) levels. The interval of phases can be chosen
+deterministically. Supply the clipped endpoint together with
+the differences at cost of another δ in error. Since the k
+observations all belong to P_σ, their entropy is bounded by
+o(k)+O(1)+k H_binary(3δ). This proves the inclusion.
+
+Conversely approximate the first k phase translates of a
+binary observation from P_ρ using one spatial row at the
+earliest required phase. Rule T uses only O(k) sites of that
+row. The spatial differences and clipped endpoint now suffice
+by the same argument. This proves (14).
+
+### A biased choice would have to be deterministic
+
+Let S_i denote saturation immediately below level i. On S_i
+write p_i for the probability of X_i(0)=1 given L_i. A phase
+step either preserves the bit or complements it, as specified
+by the preceding saturated column. Since L_i is invariant as
+an information set under phase shifts, p_i transforms in the
+same way. In particular S_i and the event
+
+    J_i = S_i and p_i=1/2
+
+are phase invariant, proving the zero rates of the indicator
+sequences by (14).
+
+On S_i outside J_i record whether X_i(0) agrees with the more
+probable value. Record zero elsewhere. This observation is also
+phase invariant. It has zero level entropy rate, so is determined
+almost surely by its own strict level past by the conditional
+entropy formula for the rate. That past is included in L_i.
+The agreement is therefore determined by L_i, forcing p_i to
+be zero or one off J_i on S_i.
+
+At a distinguished doubling the conditional bit remains fair
+given L_i and the original marks by Section 5. In particular
+such a doubling cannot occur on a set where the unmarked
+conditional bit is determined. The original marks have
+probability 1/g at a fixed level by the definition of the new
+law. This proves the density assertion.
+
+The additional conditioning on P_σ preserves fairness on J_i.
+Indeed the chain rule argument of Section 10 applies to the
+increasing L_i here. For any finite list from P_σ its k level
+translates have entropy o(k) by (14). The conditional mutual
+information of the bit at i with the list there given L_i is
+therefore zero by stationarity.
+
+### Which lower information is needed?
+
+The event S_i, the event J_i and the bit on S_i outside J_i
+are all measurable from the lower trajectories. Approximate
+these three observations by finite windows and translate the
+windows forward far enough to use only nonnegative phases.
+The two events are phase invariant. On the deterministic event
+bring the bit back to phase zero using the known flips at
+the intervening phases. The resulting errors can be made
+arbitrarily small. All these future lower observations follow
+from the single lower row at phase zero by the triangular rule.
+
+On the complement of S_i there are positive nonfalls at the
+preceding level arbitrarily far back. Indeed the event of a
+first such phase has probability zero by stationarity. The
+same applies to zeros, which occur in every column. This last
+fact follows by lifting from a lower binary marker since a zero
+gives a flip, hence a zero in the lift. Starting at a zero
+before a positive nonfall, the synchronization proof of
+Section 2 now determines the current value. This uses the
+lower **past**. Repeating at every phase gives the whole
+unsaturated lift. At a saturation the single bit and L_i
+give the whole lift by the flips, proving the conditional
+entropy identity by the chain rule.
