@@ -8,71 +8,14 @@
 #include <string>
 #include <vector>
 
+#include "repeat_scale.h"
+
 using std::vector;
-
-// Exact names of all aligned and unaligned blocks of each power-of-two length.
-class Blocks {
-    int n;
-    vector<vector<int>> names;
-
-public:
-    explicit Blocks(const vector<int>& word) : n(word.size()), names{word} {
-        int classes = *std::max_element(word.begin(), word.end()) + 1;
-        for (int h = 1; h <= n/2; h *= 2) {
-            const auto& old = names.back();
-            int len = n-2*h+1;
-            vector<int> order(len), tmp(len), next(len), counts(classes);
-            std::iota(order.begin(), order.end(), 0);
-            for (int offset : {h, 0}) {
-                std::fill(counts.begin(), counts.end(), 0);
-                for (int i : order) ++counts[old[i+offset]];
-                std::partial_sum(counts.begin(), counts.end(), counts.begin());
-                for (int k = len; k-- > 0;) {
-                    int i = order[k];
-                    tmp[--counts[old[i+offset]]] = i;
-                }
-                order.swap(tmp);
-            }
-            classes = 1;
-            for (int k = 1; k < len; ++k) {
-                int i = order[k-1], j = order[k];
-                classes += old[i] != old[j] || old[i+h] != old[j+h];
-                next[j] = classes-1;
-            }
-            names.push_back(std::move(next));
-        }
-    }
-
-    bool same(int i, int d, int level) const {
-        int j = i+d-(1<<level);
-        const auto& ids = names[level];
-        return ids[i] == ids[i+d] && ids[j] == ids[j+d];
-    }
-
-    int left(int i, int d) const {
-        for (int level = int(names.size()); level-- > 0;) {
-            int k = i-(1<<level);
-            if (k >= 0 && names[level][k] == names[level][k+d]) i = k;
-        }
-        return i;
-    }
-
-    int right(int i, int d) const {
-        for (int level = int(names.size()); level-- > 0;) {
-            int k = i+(1<<level);
-            if (k <= n-d && names[level][i] == names[level][i+d]) i = k;
-        }
-        return i;
-    }
-};
+using snaperz::repetition::Blocks;
+using snaperz::repetition::Result;
 
 struct Edge {
     int left, right, next;
-};
-
-struct Result {
-    int scale = 1;
-    int a = 0, b = 0, shift = 0;
 };
 
 int find(vector<int>& parent, int v) {
@@ -142,8 +85,6 @@ Result measure(const vector<int>& word, const vector<int>& marks) {
     return {};
 }
 
-// On each period-d interval trim c*d letters from both ends and ask if
-// at least one mask has period q*d there for some q <= c.
 Result repeat_scale(const vector<int>& word, const vector<int>& marks) {
     const int n = word.size();
     if (n < 4 || std::find(marks.begin(), marks.end(), 1) == marks.end() ||
@@ -153,35 +94,7 @@ Result repeat_scale(const vector<int>& word, const vector<int>& marks) {
         left[i] = marks[i] == 1;
         right[i] = marks[i] == 2;
     }
-    Blocks blocks(word), a(left), b(right);
-    Result worst;
-    for (int level = 0; (1<<level) <= (n-1)/3; ++level) {
-        for (int d = 1<<level; d < (2<<level) && d <= (n-1)/3; ++d) {
-            for (int seam = 0; seam <= n-2*d;) {
-                if (!blocks.same(seam, d, level)) {
-                    seam += d;
-                    continue;
-                }
-                int start = blocks.left(seam, d);
-                int end = blocks.right(seam+d, d)+d;
-                while (3LL*worst.scale*d < end-start) {
-                    int lo = start+worst.scale*d, hi = end-worst.scale*d;
-                    bool ok = false;
-                    for (int q = 1; q <= worst.scale; ++q) {
-                        int p = q*d;
-                        if (a.right(lo, p) >= hi-p || b.right(lo, p) >= hi-p) {
-                            ok = true;
-                            break;
-                        }
-                    }
-                    if (ok) break;
-                    worst = {worst.scale+1, start+1, end, d};
-                }
-                seam = ((end-d)/d+1)*d;
-            }
-        }
-    }
-    return worst;
+    return snaperz::repetition::repeat_scale(word, left, right);
 }
 
 void print(const Result& r) {
