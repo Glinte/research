@@ -2,6 +2,8 @@
 
 import shutil
 import subprocess
+from itertools import pairwise
+from math import isqrt
 from pathlib import Path
 
 import pytest
@@ -119,10 +121,35 @@ def test_last_rise_can_continue(scanner):
     assert [rows[start+j*p][0] for j in range(7)] == [1]*6 + [18]
 
 
+def test_sampled_sections(scanner):
+    for n in [17, 18, 19, 21, 27, 31, 32, 42]:
+        rows = lap(n)
+        starts = [i for i, x in enumerate(rows) if x[0] >= 17 and not any(x[1:17])]
+        starts.append(len(rows))
+        rows.append(rows[0])
+        step = isqrt(n-1)+1
+        out = subprocess.check_output([scanner, "--sample", str(n)], text=True)
+        for line, i in zip(out.splitlines(), range(step, n, step), strict=True):
+            mask = bytes(bool(x[i-1] and x[i]) for x in rows)
+            symbols = [mask[a+1:b+1] for a, b in pairwise(starts)]
+            labels = {s: j for j, s in enumerate(set(symbols))}
+            word = tuple(map(labels.get, symbols))
+            count = len(word)
+            doubled = word*2
+            best, k = len(labels), 1
+            for d in range(2, count+1):
+                if count*k <= best*d:
+                    break
+                distinct = len({doubled[t:t+d] for t in range(count)})
+                if distinct*k > best*d:
+                    best, k = distinct, d
+            assert list(map(int, line.split())) == [n, i, count, len(labels), best, k]
+
+
 @pytest.mark.parametrize("args", [
     [], ["3"], ["0", "0"], ["3", "4"], ["3", "-1"], ["3", "1a"],
     ["--prefix", "3"], ["--prefix", "3", "4"], ["--other", "3", "1"],
-    ["--head", "16"], ["--head", "17", "1"],
+    ["--head", "16"], ["--head", "17", "1"], ["--sample", "16"],
 ])
 def test_bad_arguments(scanner, args):
     proc = subprocess.run([scanner, *args], capture_output=True, text=True, check=False)

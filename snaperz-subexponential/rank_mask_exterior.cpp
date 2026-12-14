@@ -1,6 +1,7 @@
 // g++ -O3 -std=c++17 rank_mask_exterior.cpp -o /tmp/exterior
 // /tmp/exterior [--prefix] n m -> n m lap exponent start length period
 // /tmp/exterior --head n -> n 1 lap exponent start length period
+// /tmp/exterior --sample n -> n edge sections symbols distinct k (one line per edge)
 // The head mode uses the section letters in rank-mask-head.md.
 // Read the first and last m piles jointly, or just the first m with --prefix.
 // Times run forward in inverse ticks, beginning at the packed root.
@@ -112,6 +113,25 @@ public:
         }
         return best;
     }
+
+    // The final section is uniquely longest, hence has a unique symbol.
+    // Every wrapping k-word contains that symbol in a different position.
+    // Its k-1 contributions exactly cancel the short suffixes in the LCP
+    // histogram of the linear word.
+    std::pair<int,int> section_peak() const {
+        int n = int(rank.size());
+        List histogram(n);
+        for (int h : lcp) ++histogram[h];
+        int distinct = 0, best = 0, k = 1;
+        for (int d = 1; d <= n; ++d) {
+            distinct += histogram[d-1];
+            if (distinct*1LL*k > best*1LL*d) {
+                best = distinct;
+                k = d;
+            }
+        }
+        return {best,k};
+    }
 };
 
 struct Witness {
@@ -199,6 +219,57 @@ static void report_head(int n) {
               << period*exponent << ' ' << period << '\n';
 }
 
+struct Sample {
+    int edge;
+    std::string bits;
+    std::unordered_map<std::string,int> names;
+    List letters;
+
+    explicit Sample(int i) : edge(i) {}
+
+    void append(std::int64_t tick, bool hit) {
+        if (!(tick%8)) bits.push_back(0);
+        if (hit) bits.back() |= 1U << (tick%8);
+    }
+
+    void finish(std::int64_t length) {
+        append(length, true);  // preserve the length, including trailing zeros
+        if (letters.size() >= max_length)
+            throw std::length_error("too many sections for suffix array");
+        letters.push_back(names.try_emplace(bits, int(names.size())+1).first->second);
+        bits.clear();
+    }
+};
+
+static void report_samples(int n) {
+    List row(n);
+    row[0] = n;
+    int step = 1;
+    while (step*1LL*step < n) ++step;
+    std::vector<Sample> samples;
+    for (std::int64_t i = step; i < n; i += step) samples.emplace_back(int(i));
+    std::int64_t tick = 0;
+    do {
+        advance_inverse(row);
+        for (auto& sample : samples)
+            sample.append(tick, row[sample.edge-1] && row[sample.edge]);
+        ++tick;
+        if (row[0] >= 17 && !row[1]) {
+            for (auto& sample : samples) sample.finish(tick);
+            tick = 0;
+        }
+    } while (row[0] != n);
+    for (auto& sample : samples) {
+        auto size = sample.letters.size();
+        auto alphabet = sample.names.size();
+        sample.names.clear();
+        sample.letters.push_back(0);
+        auto [distinct,k] = Suffixes(sample.letters).section_peak();
+        std::cout << n << ' ' << sample.edge << ' ' << size << ' '
+                  << alphabet << ' ' << distinct << ' ' << k << '\n';
+    }
+}
+
 static int integer(std::string_view x) {
     int value;
     auto end = x.data()+x.size();
@@ -208,16 +279,23 @@ static int integer(std::string_view x) {
 
 int main(int argc, char** argv) {
     bool head = argc == 3 && std::string_view(argv[1]) == "--head";
+    bool sample = argc == 3 && std::string_view(argv[1]) == "--sample";
+    bool sections = head || sample;
     bool prefix = argc > 1 && std::string_view(argv[1]) == "--prefix";
     int first = prefix ? 2 : 1;
-    int n = head ? integer(argv[2]) : argc == first+2 ? integer(argv[first]) : -1;
-    int m = head ? 1 : argc == first+2 ? integer(argv[first+1]) : -1;
-    if (n < (head ? 17 : 1) || m < 0 || m > n || n > max_length) {
+    int n = sections ? integer(argv[2]) : argc == first+2 ? integer(argv[first]) : -1;
+    int m = sections ? 1 : argc == first+2 ? integer(argv[first+1]) : -1;
+    if (n < (sections ? 17 : 1) || m < 0 || m > n || n > max_length) {
         std::cerr << "usage: rank-mask-exterior [--prefix] n m   (n >= 1, 0 <= m <= n)\n"
-                     "       rank-mask-exterior --head n         (n >= 17)\n";
+                     "       rank-mask-exterior --head n         (n >= 17)\n"
+                     "       rank-mask-exterior --sample n       (n >= 17)\n";
         return 2;
     }
     try {
+        if (sample) {
+            report_samples(n);
+            return 0;
+        }
         if (head) {
             report_head(n);
             return 0;
