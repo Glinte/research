@@ -1,10 +1,17 @@
 """Check active particle visits with the neighbor on a star during each idle run."""
 
 from collections import Counter
+from functools import cache
 from typing import NamedTuple
 
-from carry_return_profiles import TreeWalks
-from rank_history import D, U
+from carry_return_profiles import (
+    Record, TreeWalks, branches, filter_branch, initial, invalid_letter, left_node, outgoing,
+    parent, profiles, with_branch,
+)
+from level_history import Check as Projections
+from rank_history import (
+    D, END, F, FAR, J, U, Prefix, Timings, Visit, nested_time, receive_down, send_up,
+)
 
 
 # A star has center -1 and children 0,1,... . The target of a step
@@ -169,3 +176,228 @@ class TimedWalks(TreeWalks):
                     continue
             high = mid-1
         return best
+
+
+def center_part(previous, c):
+    return contribution(previous, c) if c.move == U else None
+
+
+def child_part(previous, c):
+    return contribution(previous, c) if c.move != U else None
+
+
+@cache
+def at_vertex(v):
+    def get(c):
+        return dict(c.block).get(v)
+    return get
+
+
+def weighted(c):
+    return Visit(c.move, c.right, c.after, c.delay+c.idle)
+
+
+def wait_length(c):
+    return c.idle+1 if c.idle else None
+
+
+@cache
+def receive_return(b, sampled):
+    def check(previous, c):
+        if previous.move != U or previous.branch != b:
+            return None
+        if previous.right:
+            return FAR, FAR if previous.right == FAR else 0
+        # The returning D from a near gap meets the same right child.
+        start = b-int(sampled)
+        return 1, int(dict(c.block)[start].first == CENTER)
+    return check
+
+
+@cache
+def vertices(node, sampled):
+    if sampled and node[1] != node[0]:
+        return ()
+    return (CENTER,) + tuple(b-int(sampled) for b in branches(node) if b >= int(sampled))
+
+
+@cache
+def invalid_pair(i, node, sampled, last):
+    def test(previous, c):
+        if c.idle < 0 or (i == 1 and (c.idle or c.first)):
+            return 1
+        if c.idle and (previous.move != U or c.move not in (U, END)):
+            return 1
+        if c.move != END:
+            if c.move == F or invalid_letter(i, node, sampled, last)(c):
+                return 1
+            if previous.move == U and previous.right == FAR:
+                if c.delay < 2:
+                    return 1
+            elif c.delay:
+                return 1
+            if i > 1 and not c.first and contribution(previous, c)[1].kind != SAME:
+                return 1
+        if isinstance(previous, Record) and previous.move == J:
+            if c.block or c.idle or c.right or c.branch != len(node)-1:
+                return 1
+            return None
+        if last:
+            return 1 if c.block else None
+
+        # Since the incoming active departure this particle was fixed.
+        # Either Y was inactive throughout, or it traversed one star.
+        if not c.block:
+            if c.right != FAR or previous.move == J:
+                return 1
+            if previous.move == U and previous.right != FAR:
+                return 1
+            return None
+        if c.right == FAR or any(v not in vertices(node, sampled) for v, _ in c.block):
+            return 1
+        if previous.move == D:
+            start, kind = CENTER, RISE
+        elif previous.move == U and previous.right:
+            if previous.right == FAR:
+                return 1
+            start, kind = CENTER, RESUME
+        else:
+            start = previous.branch-int(sampled)
+            kind = FALL if previous.move == U else SAME
+            if start < 0:
+                return 1
+        end = CENTER if c.right else c.branch-int(sampled)
+        if not star(c.block, start, kind, end, c.idle+1):
+            return 1
+        if previous.move == J:
+            if previous.after != int(dict(c.block)[start].first == CENTER):
+                return 1
+        return None
+    return test
+
+
+class Verify:
+    """Check a prefix of independently timed active particle histories."""
+
+    def __init__(self, words, samples):
+        self.w = words
+        self.samples = frozenset(samples)
+        self.walks = TimedWalks(words)
+        self.maps = Projections(words)
+        self.chunks = Chunks(words)
+        self.times = Timings(words)
+
+    def prefix(self, n, offers, ticks, exclude_return=True, past=None):
+        w = self.w
+        stacks = [{} for _ in range(n)]
+        past = past or {}
+        for i, v in past.keys() | offers.keys():
+            stacks[i][v] = w.join(past.get((i, v), 0), offers.get((i, v), 0))
+        length = ticks + sum(w.size[x] for (i, _), x in past.items() if i == 1)
+        if not length:
+            return Prefix((0,)*n, {})
+        origin = profiles((0,)*n, self.samples)
+        data, added = {}, {}
+        nodes, tails = [origin[0]], [0]
+        for i in range(1, n):
+            end, used, idle = self.walks.through(stacks[i], length, origin[i])
+            if not used or (i == 1 and idle):
+                return None
+            nodes.append(end)
+            tails.append(idle)
+            for v, k in used.items():
+                key = i, v
+                data[key] = w.slice(stacks[i][v], 0, k)
+                count = k-w.size[past.get(key, 0)]
+                if count:
+                    added[key] = count
+        if any(w.size[data.get(key, 0)] < w.size[x] for key, x in past.items()):
+            return None
+        positions = tuple(i-v[0] for i, v in enumerate(nodes))
+        if any(x > y or y > i for i, (x, y) in enumerate(zip(positions, positions[1:]), 1)):
+            return None
+        if profiles(positions, self.samples) != tuple(nodes):
+            return None
+        if exclude_return and (not positions[-1] or w.size[data[n-1, origin[-1]]] != 1):
+            return None
+        if not self.check(data, positions, nodes, tails):
+            return None
+        return Prefix(positions, added)
+
+    def residual(self, data, nodes):
+        """Match complete groups. Only the last one per pair can remain."""
+        w, image = self.w, self.maps.image
+        give, take = {}, {}
+        for (i, v), x in data.items():
+            if i+1 < len(nodes):
+                for u in vertices(v, i+1 in self.samples):
+                    give[i, v, u] = image(x, at_vertex(u))
+            if i > 1:
+                text = w.join(w.letter(initial(i, v)), x)
+                center = self.chunks.read(image(text, center_part, True))
+                child = self.chunks.read(image(text, child_part, True))
+                if center is None or child is None:
+                    return None
+                sampled = i in self.samples
+                take[i-1, left_node(v, sampled), CENTER] = center
+                take[i-1, left_node(parent(v), sampled), v.count(v[0])-1] = child
+        rest = [[] for _ in nodes]
+        for key in give.keys() | take.keys():
+            i, v, u = key
+            a, b = give.get(key, 0), take.get(key, 0)
+            if v == nodes[i] and w.size[b] == w.size[a]+1:
+                rest[i].append((u, w.at(b, w.size[a])))
+                b = w.slice(b, 0, w.size[a])
+            if not w.equal(a, b):
+                return None
+        return [tuple(sorted(parts)) for parts in rest]
+
+    def check(self, data, positions, nodes, tails):
+        w, image = self.w, self.maps.image
+        rest = self.residual(data, nodes)
+        if rest is None:
+            return False
+        give, take, deferred = {}, {}, set()
+        for i, v in data.keys() | set(enumerate(nodes[1:], 1)):
+            x = data.get((i, v), 0)
+            sampled, last = i+1 in self.samples, i+1 == len(nodes)
+            text = w.join(w.letter(initial(i, v)), x)
+            if nodes[i] == v:
+                right = () if last else nodes[i+1]
+                gap = 0 if last else min(2, positions[i+1]-positions[i])
+                end = with_branch(Visit(END, gap, 0), right, sampled)
+                final = Event(*end, tails[i], False, rest[i])
+                text = w.join(text, w.letter(final))
+            if image(text, invalid_pair(i, v, sampled, last), True):
+                return False
+            if i > 1:
+                take[i-1, left_node(v, i in self.samples), "wait"] = image(x, wait_length)
+            if last:
+                continue
+            b = v.count(v[0])-1
+            base = parent(v)
+            take[i, base, b, "up"] = image(text, receive_down, True)
+            give[i, base, b, "down"] = image(x, send_up)
+            for edge in branches(v):
+                give[i, v, edge, "up"] = image(x, filter_branch(outgoing, edge))
+                take[i, v, edge, "down"] = image(text, receive_return(edge, sampled), True)
+            inner, outer = self.times.words(image(x, weighted), False)
+            if b or not v[0]:
+                if inner or outer:
+                    return False
+            else:
+                give[i, base, "delay"] = inner
+                give[i, base, "wait"] = outer
+            take[i, v, "delay"] = image(x, nested_time)
+            if x and nodes[i] == v:
+                previous = w.at(x, w.size[x]-1)
+                if previous.move == U and previous.right == FAR:
+                    deferred.add((i, v, "delay"))
+
+        for key in deferred:
+            x = give.get(key, 0)
+            if not x:
+                return False
+            give[key] = w.slice(x, 0, w.size[x]-1)
+        return all(w.equal(give.get(key, 0), take.get(key, 0))
+                   for key in give.keys() | take.keys())

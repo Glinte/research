@@ -5,7 +5,7 @@ from random import Random
 import unittest
 
 from carry_return_stars import (
-    CENTER, FALL, HOLD, RESUME, RISE, SAME, Chunks, Event, Part, TimedWalks, star,
+    CENTER, FALL, HOLD, RESUME, RISE, SAME, Chunks, Event, Part, TimedWalks, Verify, star,
 )
 from local_history_words import Words
 from rank_history import D, F, J, U
@@ -22,7 +22,7 @@ def block(events):
     return tuple(result)
 
 
-def trace(n, samples):
+def trace(n, samples, laps=1):
     x = (n,) + (0,)*(n-1)
     records, seen, path = {}, {}, [particles(x)]
     recent = [-1]*n
@@ -67,7 +67,9 @@ def trace(n, samples):
             active[i-1].setdefault(v, (kind, []))[1].append(target)
         path.append(q)
         if not q[-1]:
-            return path, records
+            laps -= 1
+            if not laps:
+                return path, records
 
 
 class Tools(unittest.TestCase):
@@ -107,3 +109,74 @@ class Tools(unittest.TestCase):
                 end, counts, rest = walks.through(stacks, t, start)
                 self.assertEqual(end, label(p, i, samples))
                 self.assertEqual(walks.duration(stacks, counts)+rest, t)
+
+
+class VerifyTests(unittest.TestCase):
+    def test_prefixes(self):
+        for n in range(2, 12):
+            for samples in ((), range(n), range(0, n, 2)):
+                path, data = trace(n, samples)
+                w = Words()
+                check = Verify(w, samples)
+                offers = {key: w.build(seq) for key, seq in data.items()}
+                for t in (0, 1, len(path)//2, len(path)-2, len(path)-1):
+                    result = check.prefix(n, offers, t, exclude_return=False)
+                    self.assertEqual(result.positions, path[t])
+                self.assertIsNone(check.prefix(n, offers, len(path)-1))
+
+    def test_every_event(self):
+        for n in range(2, 6):
+            path, data = trace(n, range(n))
+            w = Words()
+            check = Verify(w, range(n))
+            offers = {key: w.build(seq) for key, seq in data.items()}
+            for key, seq in data.items():
+                for j, c in enumerate(seq):
+                    altered = [c._replace(right=(c.right+1) % 3), c._replace(after=(c.after+1) % 3),
+                               c._replace(idle=c.idle+1), c._replace(delay=c.delay+1),
+                               c._replace(first=not c.first), c._replace(branch=c.branch+1)]
+                    if c.block:
+                        altered.append(c._replace(block=()))
+                    altered.extend(c._replace(move=m) for m in (U, D, J) if m != c.move)
+                    for alt in altered:
+                        bad = {**offers, key: w.build(seq[:j]+[alt]+seq[j+1:])}
+                        self.assertIsNone(check.prefix(n, bad, len(path)-1, False),
+                                          (n, key, c, alt))
+
+    def test_groups_and_delays(self):
+        n = 11
+        path, data = trace(n, range(n))
+        w = Words()
+        check = Verify(w, range(n))
+        offers = {key: w.build(seq) for key, seq in data.items()}
+        cases = {}
+        for key, seq in data.items():
+            for j, c in enumerate(seq):
+                if c.delay:
+                    cases["timer"] = key, j, c._replace(delay=c.delay+1)
+                if c.idle and c.block:
+                    cases["idle"] = key, j, c._replace(idle=c.idle-1)
+                if c.block and len(c.block) > 1:
+                    cases["flow"] = key, j, c._replace(block=c.block[:1])
+                if key[0] > 1 and not c.first:
+                    cases["group"] = key, j, c._replace(first=True)
+        self.assertEqual(set(cases), {"timer", "idle", "flow", "group"})
+        for key, j, alt in cases.values():
+            seq = data[key]
+            bad = {**offers, key: w.build(seq[:j]+[alt]+seq[j+1:])}
+            self.assertIsNone(check.prefix(n, bad, len(path)-1, False))
+
+    def test_long_grammar(self):
+        n, samples = 4, range(4)
+        path, data = trace(n, samples)
+        w = Words()
+        check = Verify(w, samples)
+        # The second lap starts with the groups pending at the root.
+        _, both = trace(n, samples, laps=2)
+        repeated = {key: w.build(both[key][len(seq):]) for key, seq in data.items()}
+        for _ in range(22):
+            repeated = {key: w.join(x, x) for key, x in repeated.items()}
+        offers = {key: w.join(w.build(seq), repeated[key]) for key, seq in data.items()}
+        p = len(path)-1
+        result = check.prefix(n, offers, p*((1 << 22)+1)-2, False)
+        self.assertEqual(result.positions, path[-3])
