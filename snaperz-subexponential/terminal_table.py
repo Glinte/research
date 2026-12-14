@@ -39,6 +39,8 @@ class Result:
 
 
 class Table:
+    _one = staticmethod(one)
+
     def __init__(self, margin=1, leaf=1, direct=0):
         """Limit each power to at most (current width - margin) cells.
 
@@ -52,11 +54,13 @@ class Table:
         self.cache = {}
         self.work = Counter()
 
-    def _short(self, x, ticks, watch):
+    def _short(self, x, ticks, watch, observe):
         start = x
         done = 0
         while done < ticks:
             x = sweep(x)
+            if observe is not None:
+                observe.row(x)
             self.work["sweeps"] += 1
             done += 1
             if watch and x and x[-1]:
@@ -67,10 +71,13 @@ class Table:
 
     def power(self, x, ticks, watch=False, clock=0):
         """Return A^ticks x. When watched, fail at the first positive output."""
+        return self._power(x, ticks, watch, clock, None)
+
+    def _power(self, x, ticks, watch, clock, observe):
         self.work["powers"] += 1
         w = len(x)
         if w <= self.margin or ticks <= max(3*w, self.direct):
-            return self._short(x, ticks, watch)
+            return self._short(x, ticks, watch, observe)
         end = clock+ticks
         while True:
             m = marker(x)
@@ -78,6 +85,8 @@ class Table:
                 v = m.mirror()
                 break
             x = sweep(x)
+            if observe is not None:
+                observe.row(x)
             clock += 1
             self.work["sweeps"] += 1
             if watch and x[-1]:
@@ -89,9 +98,16 @@ class Table:
             p, hit = self._block(v, clock, a, span, mode)
             if hit:
                 return None
+            if observe is not None:
+                observe.passage(p)
             clock += p.ticks
             v = p.end
-        return self._short(row(v), end-clock, watch)
+        return self._short(row(v), end-clock, watch, observe)
+
+    @staticmethod
+    def _rights(v, cap):
+        for h, j in right_choices(v, cap):
+            yield pad(v, h, j), v.turn.code[j:]
 
     def _lookup(self, v, need, power, mode):
         p = self.cache.get((v, need))
@@ -101,9 +117,7 @@ class Table:
         cap = size(v)-self.margin
         if cap <= 0:
             return None
-        rights = [(v, None)]
-        for h, j in right_choices(v, cap):
-            rights.append((pad(v, h, j), v.turn.code[j:]))
+        rights = [(v, None), *self._rights(v, cap)]
         for q in [0, *left_choices(v, cap)]:
             for candidate, r in rights:
                 if not q and r is None:
@@ -132,8 +146,8 @@ class Table:
             span //= 2
             a = end-span
 
-        def power(x, ticks, watch):
-            return self.power(x, ticks, watch, clock)
+        def power(x, ticks, watch, observe=None):
+            return self._power(x, ticks, watch, clock, observe)
 
         p = self._lookup(v, need, power, mode)
         if p is not None:
@@ -145,7 +159,7 @@ class Table:
         if need <= self.leaf:
             until = clock
             while until < end:
-                arc = one(v)
+                arc = self._one(v)
                 self.work["turns"] += 1
                 if mode == "terminal" and arc.visits:
                     return None, True
