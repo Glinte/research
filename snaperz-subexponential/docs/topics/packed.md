@@ -303,6 +303,12 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [Replaying from a neighboring block with few particles](../../rank-block-anchor.md)
+
+- Tests · [`test_rank_block_anchor.py`](../../test_rank_block_anchor.py)
+
+## [Hard intervals at one length and the same starts](../../rank-block-frequency.md)
+
 ## [Reading both boundaries from three time delays](../../rank-block-grid.md)
 
 - Tests · [`test_rank_block_grid.py`](../../test_rank_block_grid.py)
@@ -324,6 +330,8 @@
 
 - Code · [`rank_block_rigidity.py`](../../rank_block_rigidity.py)
 - Tests · [`test_rank_block_rigidity.py`](../../test_rank_block_rigidity.py)
+
+## [Departure runs and the first vacancy](../../rank-block-runs.md)
 
 ## [Four intervals across one site](../../rank-block-shifts.md)
 
@@ -733,6 +741,8 @@
 
 - Code · [`rank_native_columns.py`](../../rank_native_columns.py)
 - Tests · [`test_rank_native_columns.py`](../../test_rank_native_columns.py)
+
+## [Paying for releases of large piles](../../rank-native-discharges.md)
 
 ## [Four consecutive piles control the outgoing current](../../rank-native-drift.md)
 

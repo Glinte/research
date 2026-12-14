@@ -108,14 +108,32 @@ site. Conversely an exponential score at one site forces
 exponential scores on almost all nearby crossing intervals.
 This remains true [with short time delays](rank-block-grid-shifts.md)
 between the observations at the two ends.
+In fact, [one length and one set of starting ticks](rank-block-frequency.md)
+witness the complexity together. At each of these starts,
+for each crossing interval in two nearby bands, all but at
+most two delays give a pattern that occurs nowhere near
+any other chosen start on any of the sampled intervals or
+delays.
 
 For just one block, [three different delays](rank-block-grid.md)
 can recover the two boundary histories. Another test uses
 the [total and its reflection](rank-block-reflection.md)
 read together. On blocks of width \(o(\sqrt n)\), this pair
 has subexponential score exactly when the full list of
-piles in the block does. These tests use observations on
-the true lap to bound the work of the same site counter.
+piles in the block does. A [vacancy bound](rank-block-runs.md)
+limits how many different departure times the replay needs
+to remember at the start.
+
+For a partition of the row we can use **any maximum block
+width of \(o(n)\)**. At a given tick, among K neighboring
+blocks at least one contains at most \(n/K\) particles.
+We can [start the replay there](rank-block-anchor.md) and
+add the intervening totals to recover a short history at
+the desired boundary. This controls the cost of starting
+each long replay. The remaining question is whether the
+largest score of a block total read jointly with its
+reflection grows subexponentially for some such partition.
+The site counter needs only n as input.
 
 ### What the current counter has to prove
 
@@ -1563,7 +1581,11 @@ A [four-site test](rank-native-drift.md) at every width
 bounds the number of failures of a six-tick repeat in the
 outgoing prefix mass by the accumulated pile excess above
 two. At even packed widths a four-tick test allows piles
-up to three.
+up to three. A [sharper test](rank-native-discharges.md)
+charges large piles only when they release mass. On the
+first three cuts it suffices to count transfers of exactly
+two particles, or three for the even-width test. The outgoing
+cut still pays for the size of large transfers.
 
 There is a [test for repeated prefixes](rank-gap-products.md#the-cost-of-the-merge-counter-from-just-a-pair)
 that restricts the remaining cost to pairs of vertices.
