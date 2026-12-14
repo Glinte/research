@@ -75,6 +75,52 @@ class Grammar:
                 stack.extend((right, left))
 
 
+def contracted(joins, start, n):
+    """Recover child-to-parent edges after contracting all final-child arcs.
+
+    Terminals may be any hashable names with a .row of the correct length.
+    No occurrence counts, inverse sweeps or explicit paths are needed.
+    """
+    parents = defaultdict(set)
+    summaries = [None]
+
+    def summary(v):
+        if isinstance(v, int):
+            return summaries[v]
+        parents.setdefault(v, set())
+        return ({v}, [v if i < len(v.row) else None for i in range(n+1)])
+
+    # Ignore unused rules such as final-letter deletions at the top level.
+    used = {start}
+    for i in range(len(joins)-1, 0, -1):
+        if i in used:
+            used.update(joins[i])
+    for i, children in enumerate(joins[1:], 1):
+        if i not in used:
+            summaries.append(None)
+            continue
+        left, right = map(summary, children)
+        pending = set(right[0])
+        for v in left[0]:
+            w = right[1][len(v.row)]
+            if w is None:
+                pending.add(v)
+            else:
+                parents[v].add(w)
+        summaries.append((pending, [a or b for a, b in zip(left[1], right[1])]))
+    if any(len(v.row) != n for v in summary(start)[0]):
+        raise ValueError("the final letter must have full width")
+    return dict(parents)
+
+
+def path_count(parents):
+    """Every vertex, including an internal one, is a starting point."""
+    count = {}
+    for v in sorted(parents, key=lambda x: -len(x.row)):
+        count[v] = sum(count[u] for u in parents[v]) if parents[v] else 1
+    return sum(count.values())
+
+
 @lru_cache(maxsize=32)
 def cycle(row):
     """A literal isolated orbit. Each internal cut must meet somewhere."""
@@ -151,9 +197,12 @@ if __name__ == "__main__":
     parser.add_argument("widths", nargs="+", type=int)
     parser.add_argument("--cap", type=int, default=2_000_000)
     args = parser.parse_args()
-    print("n period nodes joins letters")
+    print("n period nodes joins letters contracted_edges")
     for n in args.widths:
         children, hits = graph(n, args.cap)
         grammar = Grammar(*ordered(children, n))
         p = sum(k for v, k in hits.items() if v.cut == 1)
-        print(n, p, len(children), len(grammar.joins)-1, len(set(grammar.letters())), flush=True)
+        parents = contracted(grammar.joins, grammar.start, n)
+        assert path_count(parents) == p
+        print(n, p, len(children), len(grammar.joins)-1, len(parents),
+              sum(map(len, parents.values())), flush=True)

@@ -2,7 +2,9 @@
 
 import unittest
 
-from rank_gap_leaves import Grammar, cycle, leaf_row, ordered, replay, retimed
+from rank_gap_leaves import (
+    Grammar, contracted, cycle, leaf_row, ordered, path_count, replay, retimed,
+)
 from rank_gap_root import Event, graph
 from rank_gap_word import marks
 from rank_release_images import Lap
@@ -51,6 +53,25 @@ class LeafTests(unittest.TestCase):
             delayed += skips
             self.assertEqual(tuple(grammar.letters()), expected)
             self.assertLessEqual(len(rules), (n-1)*len(set(expected)))
+            parents = contracted(grammar.joins, grammar.start, n)
+            self.assertEqual(path_count(parents), len(expected))
+            seen = {v: set() for v in expected}
+            stack = []
+            for v in expected:
+                collected = []
+                while stack and len(stack[-1].row) < len(v.row):
+                    collected.append(stack.pop())
+                nodes = []
+                x = v
+                while rules[x]:
+                    nodes.extend(rules[x][:-1])
+                    x = rules[x][-1]
+                self.assertEqual(nodes, collected[::-1])
+                self.assertEqual(len(set(nodes)), len(nodes))
+                for child in nodes:
+                    seen[child].add(v)
+                stack.append(v)
+            self.assertEqual(seen, parents)
             for t, v in enumerate(expected):
                 row = lap.rows[(t+1) % len(expected)]
                 self.assertEqual(leaf_row(v), row[:len(v.row)])

@@ -214,22 +214,71 @@ age-shifted prefix row at the leaf could itself replace the label.
 It recovers the label by this same comparison at a single leaf,
 and hence has the same alphabet size.
 
+## Contracting to K vertices
+
+There is an exact graph directly on the letters of R. At each
+occurrence of a letter of width less than n, give it one outgoing
+edge to the **first strictly wider letter to its right**. Identify
+equal letters and keep just one copy of each directed edge.
+Full-width letters are sinks. With every vertex allowed as a
+starting point, the number of paths to sinks is p.
+
+To prove this, contract every last-child edge in the original
+occurrence forest. There is now one vertex per leaf, labelled by
+its highest event R. The parent of an occurrence i of width b
+is obtained by taking the last leaf j of its original parent.
+It satisfies \(j>i\), since the top of a contracted chain cannot
+be a last child, and the label at j has width greater than b.
+All the original parent's children have width b. Any label
+strictly between i and j is on or below one of these children,
+so has width at most b. This proves the claimed edge rule.
+
+The ordered children of an R letter v are obtained by walking
+its last-child chain from the top, taking all but the last child
+at each step in order. Thus the list depends only on v. Within
+a step the children have distinct types by the original graph
+theorem. Between steps their widths strictly decrease. Hence
+each incoming neighbor in the identified graph occurs exactly
+once per occurrence of v. Each full-width type occurs just once.
+The [unique lift](rank-gap-root.md#all-incoming-edges-can-be-read-on-one-isolated-cycle)
+therefore applies again, now giving one path for every occurrence
+of **any** R letter.
+
+The only data needed to build these edges from a word are its
+letter names and their widths. This works even on a supplied
+concatenation grammar for R with g reachable rules, using
+\(O(g(n+K))\) table entries and operations on names and widths.
+Keep two summaries for a segment.
+
+* For each width give the first strictly wider symbol, if any.
+* Keep the set of letters having an occurrence still unmatched
+  at the right edge of the segment.
+
+In a join, every unmatched left letter of width b receives its
+edge to the right segment's first symbol wider than b, if present.
+Otherwise keep it unmatched along with the right segment's own
+set. Combine the first-symbol tables by taking the left entry
+when present. Each inserted edge is an actual first-wider pair
+and every pair is found at the join separating its endpoints.
+This construction converts between supplied representations.
+It leaves open how to find the letter names efficiently from n.
+
 ## Checks
 
 The [tests](rank_gap_leaves_tests.py) check the order after every
-tick, contiguous list sharing, the grammar, leaf ages and head
-projection through width 21. They check the free exterior and
-isolated replay on factors through width 14. These measurements
-use a literal lap for the input graph.
+tick, contiguous list sharing, the grammar, leaf ages, head
+projection and contracted paths through width 21. They check
+the free exterior and isolated replay on factors through width
+14. These measurements use a literal lap for the input graph.
 
-| n | p | M | Binary joins | K |
-|---:|---:|---:|---:|---:|
-| 19 | 936 | 179 | 258 | 163 |
-| 25 | 3753 | 239 | 356 | 217 |
-| 31 | 115318 | 1785 | 3171 | 1418 |
-| 35 | 201661 | 2538 | 4538 | 1960 |
-| 50 | 439822 | 4862 | 9742 | 3783 |
-| 69 | 1125011 | 8821 | 17146 | 6517 |
+| n | p | M | Binary joins | K | Contracted edges |
+|---:|---:|---:|---:|---:|---:|
+| 19 | 936 | 179 | 258 | 163 | 394 |
+| 25 | 3753 | 239 | 356 | 217 | 900 |
+| 31 | 115318 | 1785 | 3171 | 1418 | 19946 |
+| 35 | 201661 | 2538 | 4538 | 1960 | 29259 |
+| 50 | 439822 | 4862 | 9742 | 3783 | 64952 |
+| 69 | 1125011 | 8821 | 17146 | 6517 | 110767 |
 
     python3 rank_gap_leaves.py 19 25 31 35 50 69
     python3 -m unittest rank_gap_leaves_tests rank_gap_root_tests
