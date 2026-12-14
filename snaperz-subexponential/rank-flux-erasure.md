@@ -160,10 +160,13 @@ Retain \(G+b=Z+M\) shared between forward A and C, and
 the common A fields including the lists of intervening
 N values. Integration from a true initial Z gives Z,
 M and a. The second addition recovers the individual
-empty lengths as in the anchor proof. With no Q episodes
-all surviving lengths are one and forward A suffices.
-Reflection gives the second summary. No joint u or I
-has been used.
+empty lengths as in the anchor proof. Reverse the entire
+forward summary, swapping Q with W, reading b as h, and
+shifting the gap data by one position. This gives the
+second summary even on length-one episodes whose birth
+pile may exceed one. With no Q episodes there can be no
+W either by reflection, so both visible summaries are
+empty. No joint u or I has been used.
 
 ## Reinsert the silent episodes
 
@@ -257,7 +260,10 @@ also \(b_i\) on both receiver readings. At each such
 position t the two waits at t and \(t+1\) vanish and
 \(R_{t+1}=1\), so \(b_t=h_{t+1}\) by the
 [unit-gap rule](gap-transfer.md#restrictions-from-the-preceding-cell).
-Recover K by integration and hence \(a_i\). All internal
+The third summand gives the successive K differences.
+Accumulate them from one true initial K to obtain every
+K and hence \(a_i\). Only the distinct K values in the
+sender grammar on records are needed as states. All internal
 a vanish. In particular we now know I on the first group
 of a record. If merged it is zero, otherwise it tests
 \(\lambda+1-v>1\), counting the discharges.
@@ -303,3 +309,28 @@ and hit ticks by doubling, using \(W[P=0]\) for large
 ordinary births and \(1-V\) for silence. The
 [reflection argument](rank-flux-visible.md#restoring-the-tick-tape)
 then gives all four predictions.
+
+## Checks on packed laps
+
+The [checker](rank-flux-erasure.py) reads plain A with P on
+gaps longer than five at odd widths, and u only at (1).
+It checks the table, reconstructs the visible summaries,
+compares the two receiver partitions against (3) on
+both sender readings and verifies the recovered waits
+and hit lengths against literal trajectories. All widths
+from 2 through 36 pass.
+
+| Width | Runs | P slots | P ones | u slots | u ones | Merges |
+|---:|---:|---:|---:|---:|---:|---:|
+| 21 | 5,122 | 790 | 507 | 888 | 407 | 139 |
+| 29 | 38,050 | 7,564 | 4,975 | 5,978 | 2,246 | 1,267 |
+| 31 | 439,817 | 77,487 | 48,540 | 84,897 | 35,527 | 12,354 |
+| 35 | 875,746 | 151,841 | 92,297 | 163,326 | 65,299 | 24,269 |
+| 36 | 159,952 | 0 | 0 | 11,522 | 2,309 | 5,852 |
+
+At width 35 the nonhead senders gave 492,999 records.
+The checker recovered 63,685 silent waits with positive
+a, of which 20,663 needed the correction K. Counts of
+marks give no bound here on the factor ratios.
+
+    python3 rank-flux-erasure.py
