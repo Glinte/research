@@ -221,8 +221,9 @@ contains all P starts modulo P with room for d letters. Their
 length-d factors must be distinct by bilateral recurrence and
 primitivity. The grammar gives at most \(gd\) such factors.
 
-For any \(M+1\) members of S, two members have an equal label at
-each of these d frequencies. There are only nine incident pairs and
+Fix any \(M+1\) members of S. At each of the d frequencies some
+two members have an equal label. This pair may depend on the
+frequency. There are only nine incident pairs and
 \(\binom{M+1}2\) member pairs. Hence some two members \(s,s'\) and
 one incident pair \(f,h\) have an equal label at at least \(P/(Cg)\)
 frequencies for an absolute C. All these distinct roots of unity
@@ -249,8 +250,8 @@ the lemma.
 
 ## Back to spatial cuts
 
-For the six-interval version use the crossing masses as a two-by-three array indexed
-by endpoints, transposing when needed. Differences down columns
+For the six-interval version use the crossing masses as a two-by-three
+array indexed by endpoints, transposing when needed. Differences down columns
 agree by subtraction of interval sums. Any incident pair consists
 of two nested intervals. Their difference gives the mass of the
 remaining part of the larger one. We therefore have two adjacent
@@ -258,7 +259,8 @@ mass factors, which determine the full history on their union given
 its first row by the [internal flux argument](rank-block-mass.md#three-scalar-observations).
 The union contains the chosen site. Thus we can take
 \(c=\binom{n+w}{w}\). The [phrase bound](local-history.md#4-bounding-the-number-of-phrases)
-gives \(g=\operatorname{poly}(n,Q)\). This proves (1).
+gives \(g=\operatorname{poly}(n,Q)\). This proves the bound in
+(1) under the six-interval hypothesis.
 
 Take w at most \(2\delta n\), with \(\delta>0\) small enough to
 make the logarithm of the binomial cost less than \(\epsilon n/3\).
@@ -269,7 +271,8 @@ right cuts in this neighborhood, including the two cuts immediately
 beside the site as options on their respective sides.
 
 Put an edge between cuts when the crossing mass ratio is at most Q.
-No two left cuts share three right neighbors by (1). Writing \(d_r\)
+No two left cuts share three right neighbors by the six-interval bound.
+Writing \(d_r\)
 for degrees on the right, we get
 \[
              \sum_r \binom{d_r}2\le 2\binom L2 .
