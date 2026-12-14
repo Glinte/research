@@ -80,6 +80,16 @@
 - Tests · [`test_prefix_descent.py`](../../test_prefix_descent.py)
 - Data · [`prefix-descent.txt`](../../results/prefix-descent.txt)
 
+## [A repeating 32-wall descent gives exponential projected components](../../prefix-blocks.md)
+
+- Code · [`prefix_blocks.py`](../../prefix_blocks.py)
+- Tests · [`test_prefix_blocks.py`](../../test_prefix_blocks.py)
+
+## [One extra unit of surplus for every two wall lifts](../../prefix-allowance.md)
+
+- Code · [`prefix_allowance.py`](../../prefix_allowance.py)
+- Tests · [`test_prefix_allowance.py`](../../test_prefix_allowance.py)
+
 ## [Exact cost parameter from pairs of marked pulls](../../mass-kernel-blocks.md)
 
 - Code · [`mass_kernel_blocks.py`](../../mass_kernel_blocks.py)

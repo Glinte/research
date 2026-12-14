@@ -284,6 +284,11 @@
 - Code · [`carry_return_parity.py`](../../carry_return_parity.py), [`carry_return_pattern_measure.cpp`](../../carry_return_pattern_measure.cpp), [`carry_return_patterns.py`](../../carry_return_patterns.py), [`carry_return_sparse.h`](../../carry_return_sparse.h), [`local_history_words.py`](../../local_history_words.py)
 - Tests · [`test_carry_return_parity.py`](../../test_carry_return_parity.py), [`test_carry_return_pattern_measure.py`](../../test_carry_return_pattern_measure.py), [`test_carry_return_patterns.py`](../../test_carry_return_patterns.py)
 
+## [Sharing earlier fragments across recursive stride attempts](../../carry-return-pooled.md)
+
+- Code · [`carry_return_pooled.py`](../../carry_return_pooled.py)
+- Tests · [`test_carry_return_pooled.py`](../../test_carry_return_pooled.py)
+
 ## [Particle visits separated by sampled suffix minima](../../carry-return-profiles.md)
 
 - Code · [`carry_return_profiles.py`](../../carry_return_profiles.py)
