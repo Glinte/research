@@ -12,7 +12,7 @@ from snaperz import sweep
 class Node:
     """Forward and reverse arcs are indexed by letter and then by neighbor."""
 
-    prefix: tuple
+    prefix: tuple | None
     birth: int
     out: dict = field(default_factory=dict)
     back: dict = field(default_factory=dict)
