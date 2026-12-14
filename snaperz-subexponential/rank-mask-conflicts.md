@@ -139,3 +139,116 @@ each pair on that slot. Again select slots spaced by four.
 This proves the claims for one of the candidate cuts. Any
 positive fraction of failures would allow both candidates to
 be taken from them, as in the passage proof.
+
+## Allowing a predictor with memory
+
+The conflict condition leads to a sufficient test with just one
+number per cut besides the ordinary mask pair scores. Fix b as
+above. On the full packed lap let a predictor at l have K states
+and integer radius \(R\ge2n+2\). At each tick it sees the
+following data within R ticks of that tick.
+
+* The masks on edges \([l-b-3,l+b+1]\).
+* The support bits on sites \([l-b-1,l+b]\).
+
+At eligible transfers it predicts **either** the incoming
+amount **or** the last occupied site. It chooses the field
+itself and receives the correct value of that field after
+prediction. Elsewhere there is no query. Its state update is a
+fixed function of its state, its observations and the answer if
+queried. There is one initial state for a run starting at the
+packed root. Predictions and transitions may depend on n, b
+and l, with no restriction on the size of their tables. They
+must be the same functions at all ticks.
+
+Let J count wrong answers, with a wrong tagged prediction
+costing one regardless of the amount missed. Define
+\[
+             T_b(l)=\min\{K(R+1)+J\} .                          \tag{2}
+\]
+Minimize over all such predictors and radii. Use one outside
+the valid band range \(b+4\le l\le n-b-1\).
+Assuming sublinear mean log score of ordinary pairs,
+\[
+                     \inf_{b\ge0}\limsup_n
+               \frac1n\mathbb E_l\log_2 T_b(l)=0                \tag{3}
+\]
+suffices for subexponential counting. The expectation is over
+internal cuts. In particular a predictor can keep a short clock
+or change which of the two answers it requests based on
+earlier answers. It need not predict a single hidden amount
+correctly on a section where it can predict every last site.
+Only the existence of the predictors enters this argument.
+The counting algorithm needs no tables or histories as input.
+
+### Proof of the prediction test
+
+Suppose \(D\ge2^{\epsilon n}\) along a subsequence and make the
+[choice of cuts](rank-mask-endings.md#choosing-the-cuts) there
+at sufficiently small fixed \(\eta>0\). For each fixed b the
+intervals of candidate left cuts lie in the valid band range
+at large n. For a good graph as there denote the two left
+cuts by \(l_1,l_2\). We claim
+\[
+                       \max_j T_b(l_j)\ge 2^{\epsilon n/4}       \tag{4}
+\]
+for large n, with the exponent independent of b.
+
+Choose minimizing predictors, take \(R_*\) the larger radius
+and \(K_*\) the larger state count. For target k-factors, at most
+\(k(J_1+J_2+1)\) starts either cross the root seam or see an
+error of one of the predictors in the target. Count these
+factors directly. For the others one needs the ordinary graph
+neighborhood for a left band and the right mask, plus the
+initial strip row, terminal support bits and one predictor
+state. Use the neighborhood assignment at length
+\(k+2R_*+2\). It gives the readings for a suitable left band
+and right mask in at most
+\((k+2R_*+2)\operatorname{poly}_b(F)\) ways, where
+\(F=2^{o(n)}\) is the common ordinary bound. Choose the predictor
+for this band. Terminal bits allow the backward support fill
+through both margins. Eligibility is determined by the observed
+supports, and every answer on the target interval is correct.
+Thus we can run this predictor without an oracle and apply
+the two-representation replay, truncating a predicted last
+site to \(r-1\).
+
+Both \(K_*\) and \(R_*+1\) are bounded by the larger budget.
+Including the strip row and terminal support costs and dividing
+by k now gives
+\[
+ D\le J_1+J_2+1+
+       \operatorname{poly}_b(F)2^{2b+2}
+        \binom{n+w+1}{w+1}\left(\max_j T_b(l_j)\right)^2 .
+\]
+The binomial cost is below \(2^{\epsilon n/4}\). Thus if both
+budgets were below \(2^{\epsilon n/4}\), the right side would
+be strictly smaller than \(2^{\epsilon n}\) at large n. This
+proves (4).
+
+If a positive fraction of both candidate intervals were
+below that threshold, we could choose those two cuts and a
+right mask giving a good graph, since the total failure
+probability is \(o(1)\). Hence at least one of the two intervals
+has all but \(o(n)\) cuts above threshold. This gives a uniform
+positive lower bound for the limsup in (3), a contradiction.
+
+### The case of one state
+
+On the eligible ticks with a fixed observation, form a
+bipartite multigraph. Each tick joins its amount and its last
+site. The minimum number of errors there is the number of
+edges minus the largest degree, by choosing the corresponding
+field and value. This is also the least number of deletions
+leaving no two conflicting edges, using the full last sites.
+Indeed if two remaining edges have different amounts, they
+must agree in last site, and every further edge must use that
+same last site to intersect both.
+
+The [table builder](rank_mask_conflicts.py) implements this
+calculation for any choice of contexts. The [test](test_rank_mask_conflicts.py)
+compares with exhaustive deletion on short lists. As a finite
+example, give only the common phase modulo 21 for the 316
+positive transfers in the two [width 49 windows](rank-mask-centered.md#where-the-incoming-paths-stop).
+The minimum cost is 26 errors. This example uses a supplied
+phase on two windows and makes no estimate of (2) on the lap.

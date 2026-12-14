@@ -2,6 +2,7 @@
 
 from collections import Counter
 
+from rank_mask_conflicts import predict
 from rank_strip_entropy import collisions
 from test_rank_charge_seventeen import inverse
 
@@ -40,6 +41,7 @@ def test_centered_flux():
         raise AssertionError("path exceeded the lifetime bound")
 
     endpoints = Counter()
+    records = []
     for i in range(lo-1, hi+2):
         x, y = first[i-lo+1], second[i-lo+1]
         agree = supports(x) == supports(y)
@@ -49,7 +51,9 @@ def test_centered_flux():
             common.append((supports(x), flux(x), flux(y)))
             if flux(x) > 0:
                 assert flux(y) > 0
-                endpoints[flux(x), last_site(first, i), flux(y), last_site(second, i)] += 1
+                a, b = last_site(first, i), last_site(second, i)
+                endpoints[flux(x), a, flux(y), b] += 1
+                records.extend(((i % 21, flux(x), a), (i % 21, flux(y), b)))
             if flux(x) != flux(y):
                 differences[i] = flux(x), flux(y)
 
@@ -69,3 +73,4 @@ def test_centered_flux():
         (2, 38, 1, 38): 26,
         (1, 37, 2, 39): 26,
     }
+    assert predict(records)[1] == 26
