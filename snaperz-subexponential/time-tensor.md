@@ -1,0 +1,164 @@
+# Learning a lap by linear combinations on the time digits
+
+A predictor can learn a binary word of length 2^K by correcting
+only its **first wrong bit** on each round. Fix any binary tree on
+the K digits of the index. They can occur in any order. At a node
+S put the digits in its subtree on the rows of a matrix, and the
+remaining digits on the columns. The entries are the target bits.
+Write r_S for the rank over GF(2), and r for the maximum rank.
+
+**Theorem.** Starting with zero, the [learner](time_tensor.py) makes
+at most
+
+    sum_(internal S with children U,V) r_S r_U r_V
+      + sum_(leaves S) 2 r_S                                    (1)
+
+mistakes. The total bit cost excluding the first-error queries is
+poly(K,1+r). The algorithm does not know any ranks, pivot positions
+or coefficients at the start. In particular it works for an arbitrary
+interleaving of the digits in the two subtrees of each node.
+
+## Pivots in chronological order
+
+Use the original digit weights throughout. An assignment a on S
+is the integer with all other digits cleared. Adding assignments on
+disjoint sets simply combines them. For the matrix M at S start with
+residual R=M. Take the nonzero entry with smallest time a+b, put
+
+    f(x) = R(x,b),      g(y) = R(a,y),      R <- R + f g^T,
+
+and continue until R vanishes. The column and row used as pivots
+vanish in the update. Each step reduces the rank by one, by Gaussian
+elimination at a nonzero entry. Both f and g start with a one at
+their respective leaders a,b and vanish at smaller arguments. Thus
+all changed entries have time at least a+b, and the pivot times
+increase strictly. Write a_i,b_i,f_i,g_i for this list at S. Each
+side is a basis for its corresponding space of M. At the root a
+nonzero word has a single f, the word itself.
+
+The pivots with time below T are determined by the word below T.
+For these pivots the entries f_i(x) with x+b_i<T and g_i(y) with
+a_i+y<T are also determined. Indeed an elimination can affect an
+entry only by using two entries at equal or earlier times. This
+argument applies to every node independently.
+
+## The coefficients that can first matter now
+
+At a leaf use the two values f_i(x) as coefficients. At an internal
+node S with children U,V there is a unique expansion
+
+    f_i^S = sum_(j,k) C_ijk f_j^U f_k^V.                      (2)
+
+Every f_i^S is a combination of columns of M_S. Fixing either
+child argument leaves a combination of columns at the other child.
+Expanding successively in the two child bases proves (2).
+Attach time b_i+x to a leaf entry, and time
+
+    b_i^S + a_j^U + a_k^V                                      (3)
+
+to C_ijk. Three conditions on a nonzero coefficient are essential.
+
+    a_i^S <= a_j^U + a_k^V,
+    b_j^U <= b_i^S + a_k^V,
+    b_k^V <= b_i^S + a_j^U.                                   (4)
+
+The first follows by expanding in increasing order of the distinct
+leaders of the products in (2). For the second, f_i^S is a
+combination of columns of M_S at outside indices at most b_i^S.
+This follows inductively from the pivot formula, since g_l(b_i)
+vanishes for b_l>b_i. At fixed V argument y, the coefficient of
+f_j^U in that combination is a sum of g_j^U at arguments at most
+b_i^S+y. It vanishes for b_i^S+y<b_j^U. Expanding this coefficient
+as a function of y in the V basis proves the second inequality by
+triangularity. Exchanging the children proves the third.
+
+**Causality of the coefficients.** A nonzero coefficient with
+time below T uses only pivots with time below T, by (4). It can
+be recovered from any completion of that prefix. To see the latter,
+eliminate products in (2) in increasing order of their leaders.
+When considering a leader x+y, its residual value uses f_i^S(x+y)
+and earlier nonzero terms. A term with child leaders x',y'
+contributes only for x'<=x and y'<=y. By (4) its child evaluations
+use times at most b_i^S+x+y. All these evaluations are known from
+the prefix. Terms with either child pivot still unknown cannot
+have a nonzero coefficient at this time. This proves the claim by
+induction, including for a prefix with an arbitrary continuation.
+
+Conversely, computing the word at time t needs only coefficients
+at times at most t. Start at the root and expand a nonzero term
+on its actual digit assignments. Its child leaders are at most
+the respective assignments. If the parent's outside leader is at
+most the actual outside assignment, inequalities (4) give the same
+property for the children. The induction begins with outside index
+zero. Thus (3) is at most t, including at the leaves.
+
+## Learning without enumerating time
+
+Given the true prefix below T, use (2) with every coefficient at
+time T or later set to zero. This preserves that prefix. To update,
+take the first mismatch t, flip the predicted bit there and apply
+this construction at T=t+1. The input to the construction agrees
+with the target up to and including t. All its later guesses are
+irrelevant. If the previous threshold was T', a mismatch at t
+requires some nonzero target coefficient with time in [T',t].
+These intervals are disjoint, proving (1).
+
+A word is stored as a directed acyclic graph on the digit tree.
+A node function is a sum of products of two child functions. A
+leaf has just two bits. Use symmetric difference for addition.
+Pointwise multiplication by another such word pairs the two sets
+of functions at each node, with products expanded distributively
+and shared. A fixed number of additions and multiplications on
+polynomial size inputs thus has polynomial cost. A single-bit
+correction adds just the product testing each digit. Each prediction
+has at most r node functions per node by (4), with at most r² pairs
+per function. No successive growth of the representation is needed.
+
+Here is how to perform the pivot operations on these graphs.
+
+1. For the functions stored at S take a basis with distinct leading
+   assignments. Store those assignments and each function's values
+   on them. The sample determines every function in the span and
+   contains its first one if nonzero. On a leaf use the two inputs.
+   At a parent evaluate on pairs of child samples and perform row
+   elimination there, using the original digit weights. This works
+   because products of the two triangular bases have distinct leaders
+   on that grid. In particular this gives the first one of a word.
+2. In the opposite direction sample the coefficients of the stored
+   functions at S in the final output, as functions of the outside
+   digits. At the root use constant one. At a child, each coefficient
+   is a sum of products of a parent coefficient and a sibling function.
+   Use step 1 with those two samples.
+3. At S evaluate the word on the child grid of step 1 and the outside
+   sample of step 2. Every residual stays in the same row and column
+   spans or their subspaces. Thus the earliest nonzero entry on this
+   grid is the true earliest one. Elimination gives each f_i on the
+   child grid, enough to expand it by its children's triangular bases
+   as in (2). On a leaf keep its two values directly.
+
+All grids and tables have polynomial size in the input graph and K.
+In (1) a tree is supplied as a layout, with no advice about the word.
+A uniform application must also pay for finding or specifying that
+tree.
+
+## A separation from copying exact substrings
+
+Take k=2^b. Write a time index as two k-bit strings x,y followed
+by a b-bit address j. Consider
+
+    w(x,y,j) = [x=y] x_j.
+
+The word contains every binary word of length k as a consecutive
+block. Thus the [substring ratio](local-history.md) is at least
+2^k/k. At the split after x its binary rank is 2^k-1, since all
+nonzero rows have disjoint support. Instead pair corresponding
+digits of x and y, combine the pairs by a binary tree, and attach
+the address subtree at the root. Across any cut above whole pairs
+or within the address the rank is at most k by summing over j.
+A single digit has rank at most two.
+
+The [tests](test_time_tensor.py) verify causality on every length-eight
+word in three layouts, compare each rank with direct matrix elimination
+on random examples and learn the k=16 example using first errors only.
+This is a separation between word descriptions. It makes no claim
+that these words occur on a packed Snaperz lap.
