@@ -68,11 +68,11 @@ def center_part(previous, c):
     return None
 
 
-def child_part(previous, c):
+def child_part(previous, c, detached=False):
     if not c.tag:
         return contribution(previous, c) if c.move == D else None
-    target = HOLD if c.tag > 0 else MARK+shift(previous, c)
-    counts = ((LONG, 1), (HOLD, 1)) if c.tag == 2 else ((target, 1),)
+    target = HOLD if c.tag > 0 or (detached and c.tag == -1) else MARK+shift(previous, c)
+    counts = ((LONG, 1), (HOLD, 1)) if c.tag >= 2 else ((target, 1),)
     kind = FALL if previous.move == U else SAME
     part = Part(kind, target, target, counts)
     if c.move == D:
@@ -80,34 +80,37 @@ def child_part(previous, c):
     return c.first, part
 
 
-def simple(c, start, kind, end, packed):
+def simple(c, start, kind, end, packed, detached=False):
     """A possible initial U, one marked J run, and a possible final D."""
     up = int(start == CENTER)
     down = int(end == CENTER)
     shift = int(not packed)-up-down
-    holds = min(2, abs(c.tag))
+    holds = abs(c.tag)
     if holds+shift < 0:
         return False
     mark = int(holds+shift > 0)
-    if not star(c.block, start, kind, end, up+down+mark, MARKS):
+    target = HOLD if detached and holds+shift == 1 else MARK+shift
+    if not star(c.block, start, kind, end, up+down+mark, (target,)):
         return False
     center = sum(p.size() for v, p in c.block if v == CENTER)
     marked = sum(k for v, p in c.block for step, k in p.counts
-                 if step == MARK+shift)
+                 if step == target)
     return center == up and marked == mark and (
         sum(k for v, p in c.block if v != CENTER for step, k in p.counts
             if step == CENTER) == down)
 
 
 @cache
-def invalid_pair(i, node, sampled, last):
+def invalid_pair(i, node, sampled, last, detached=False):
     def test(previous, c):
         packed = previous.move == J
         if c.idle < 0 or (i == 1 and (c.idle or c.first or c.tag > 0)):
             return 1
         if c.idle and (c.tag or previous.move != U or c.move not in (U, END)):
             return 1
-        if abs(c.tag) > 2 or (c.tag and (last or c.right == FAR)):
+        if abs(c.tag) > 2+detached or (c.tag and (last or c.right == FAR)):
+            return 1
+        if detached and (c.tag == 1 or c.bands):
             return 1
         if c.bands and (last or not c.idle or not c.block):
             return 1
@@ -159,9 +162,10 @@ def invalid_pair(i, node, sampled, last):
                         return 1
                     length -= k
                     prev = k
-            if not star(c.block, start, kind, end, length, (HOLD, LONG)):
+            colors = (HOLD,) if detached else (HOLD, LONG)
+            if not star(c.block, start, kind, end, length, colors):
                 return 1
-        elif not simple(c, start, kind, end, packed):
+        elif not simple(c, start, kind, end, packed, detached):
             return 1
         return None
     return test
@@ -185,8 +189,8 @@ class Rung(NamedTuple):
     first: bool = False
 
 
-def base(previous, c):
-    left = shift(previous, c) if c.tag < 0 else None
+def base(previous, c, detached=False):
+    left = shift(previous, c) if c.tag < -int(detached) else None
     right = next(((v, step-MARK) for v, p in c.block
                   for step, _ in p.counts if step in MARKS), None)
     return Rung(Shape(c.tag, left, right), bool(c.tag))
@@ -201,12 +205,14 @@ def shape(c):
 
 
 @cache
-def bad_tag(q):
+def bad_tag(q, detached=False):
     def check(c):
         t = c.shape.tag
-        if c.first and (q < 2 or t != 2):
+        if c.first and (q < 2 or t < 2):
             return 1
-        return 1 if abs(t) != min(q+int(c.more), 2) else None
+        if q == 1 and c.more and abs(t) >= 2:
+            return None
+        return 1 if abs(t) != min(q+int(c.more), 2+detached) else None
     return check
 
 
@@ -222,7 +228,7 @@ def take(delta):
 
 def band_item(c):
     """A retained J run, with counts for this and the following threshold."""
-    if c.shape.tag == 2:
+    if c.shape.tag >= 2:
         return c.first, Part(0, 0, 0, ((0, 1), (1, int(c.more))))
     return None
 
@@ -259,6 +265,18 @@ def stacks(n, data):
 class Verify(StarVerify):
     """Check all ranks through a common time, allowing an unfinished stay."""
 
+    detached = False
+
+    def base(self, previous, c):
+        return base(previous, c, self.detached)
+
+    def invalid(self, i, node, sampled, last):
+        return invalid_pair(i, node, sampled, last, self.detached)
+
+    def tag(self, length, idle):
+        cap = min(length, 2+self.detached)
+        return cap if idle and length > int(self.detached) else -cap
+
     def extract(self, data, i, v, k):
         """Return elapsed time and selected prefixes on one node."""
         w, image = self.w, self.maps.image
@@ -266,7 +284,7 @@ class Verify(StarVerify):
         found = {(i, v, 0): x}
         ticks = self.walks.weight(x)
         text = w.join(w.letter(initial(i, v)), x)
-        need = w.size[image(image(text, base, True), continued)]
+        need = w.size[image(image(text, self.base, True), continued)]
         q = 1
         while need:
             key = i, v, q
@@ -304,7 +322,8 @@ class Verify(StarVerify):
         """Time just after each rank's last movement, zero if none."""
         t = [0]*n
         for (i, _, q), x in data.items():
-            t[i] += self.w.size[x] if q else self.walks.weight(x)
+            if q >= 0:
+                t[i] += self.w.size[x] if q else self.walks.weight(x)
         return t
 
     def previous(self, data, stack, i, v):
@@ -333,7 +352,7 @@ class Verify(StarVerify):
             run[i] = rest-idle[i]
             if run[i] > len(row)-1-i:
                 return None
-            tag = (1 if idle[i-1] else -1)*min(run[i], 2)
+            tag = self.tag(run[i], idle[i-1])
             v = nodes[i]
             first = False
             if run[i] and i > 1:
@@ -345,6 +364,9 @@ class Verify(StarVerify):
             gap = min(2, row[i+1]-row[i]) if right else 0
             end = with_branch(Visit(END, gap, 0), right, i+1 in self.samples)
             ends[i, v] = Move(*end, idle[i], first, (), tag)
+        return self.complete(data, row, nodes, ends, run)
+
+    def complete(self, data, row, nodes, ends, run):
         rest = self.residual(flatten(data), nodes, ends, (center_part, child_part))
         if rest is None:
             return None
@@ -385,6 +407,9 @@ class Verify(StarVerify):
                 endings[i] = endings[i]._replace(bands=tuple(bands))
         return endings, run, starts
 
+    def target(self, i, v, q, source, u):
+        return self.maps.image(source, band_at(u, q))
+
     def check_levels(self, data, nodes, endings, run, starts):
         """Match all nonempty rungs of each translated pair of run lengths."""
         w, image = self.w, self.maps.image
@@ -396,7 +421,7 @@ class Verify(StarVerify):
             endpoint = nodes[i] == v
             if endpoint:
                 text = w.join(text, w.letter(endings[i]))
-            tier = image(text, base, True)
+            tier = image(text, self.base, True)
             last = w.at(tier, w.size[tier]-1) if endpoint else None
             q = 0
             while tier:
@@ -404,9 +429,9 @@ class Verify(StarVerify):
                     for u in vertices(v, i+1 in self.samples):
                         if u != CENTER:
                             for d in (-1, 0, 1):
-                                if q+d >= 1:
+                                if q+d >= 1+self.detached:
                                     give[i, v, u, d, q+d] = image(tier, send(u, d))
-                if i > 1 and q:
+                if i > 1 and q >= 1+self.detached:
                     a = left_node(parent(v), i in self.samples)
                     u = v.count(v[0])-1
                     for d in (-1, 0, 1):
@@ -418,14 +443,14 @@ class Verify(StarVerify):
                         source = primary.get((i-1, a), 0)
                         if a == nodes[i-1]:
                             source = w.join(source, w.letter(endings[i-1]))
-                        if not w.equal(image(groups, totals), image(source, band_at(u, q))):
+                        if not w.equal(image(groups, totals), self.target(i, v, q, source, u)):
                             return False
                 q += 1
                 following = data.get((i, v, q), 0)
                 if endpoint and q <= run[i]:
                     r = Rung(last.shape, q < run[i], (i, q) in starts)
                     following = w.join(following, w.letter(r))
-                if following and (q > len(nodes)-1-i or image(following, bad_tag(q))):
+                if following and (q > len(nodes)-1-i or image(following, bad_tag(q, self.detached))):
                     return False
                 if not w.equal(image(tier, continued), image(following, shape)):
                     return False
@@ -464,7 +489,7 @@ class Verify(StarVerify):
         if terminal is None:
             return None
         endings, run, starts = terminal
-        if not self.check_edges(flatten(used), nodes, endings, invalid_pair, receive_down):
+        if not self.check_edges(flatten(used), nodes, endings, self.invalid, receive_down):
             return None
         if not self.check_levels(used, nodes, endings, run, starts):
             return None
@@ -508,10 +533,10 @@ class Movements(ActiveProfiles):
                     delay = recent[i]-time+1
                 if i > 1 and not run[i]:
                     first = first or time < recent[i-1]
-            tag = min(run[i], 2) if left == F else e.tag
+            tag = verify.tag(run[i], True) if left == F else e.tag
             m = Move(*c._replace(delay=delay), e.idle, first, e.block, tag, e.bands)
             events[i, v, 0] = m
-            profile = base(previous, m).shape
+            profile = verify.base(previous, m).shape
             for q in range(1, run[i]+1):
                 events[i, v, q] = Rung(profile, q < run[i], (i, q) in starts)
         return after, events
