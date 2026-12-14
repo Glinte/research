@@ -22,6 +22,11 @@
 - Code · [`time_tensor.py`](../../time_tensor.py), [`time_tensor_measure.cpp`](../../time_tensor_measure.cpp)
 - Tests · [`test_time_tensor.py`](../../test_time_tensor.py)
 
+## [Discovering the phase of a state from its possible endings](../../phase-rows.md)
+
+- Code · [`phase_layout.py`](../../phase_layout.py), [`phase_rows.py`](../../phase_rows.py), [`phase_trees.py`](../../phase_trees.py)
+- Tests · [`test_phase_layout.py`](../../test_phase_layout.py), [`test_phase_rows.py`](../../test_phase_rows.py), [`test_phase_trees.py`](../../test_phase_trees.py)
+
 ## [Recovering a full lap from individual site periods](../../site-periods.md)
 
 - Code · [`local_history_words.py`](../../local_history_words.py), [`site_periods.py`](../../site_periods.py)
@@ -265,3 +270,8 @@
 
 - Code · [`carry_return_values.py`](../../carry_return_values.py)
 - Tests · [`carry_return_values_test.py`](../../carry_return_values_test.py)
+
+## [Assembling an ordinary sweep from all narrower walls](../../carry-return-walls.md)
+
+- Code · [`carry_return_walls.py`](../../carry_return_walls.py)
+- Tests · [`test_carry_return_walls.py`](../../test_carry_return_walls.py)

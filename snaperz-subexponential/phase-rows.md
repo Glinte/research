@@ -365,3 +365,90 @@ The implementation uses \(k=1\). Dovetailing the algorithms for
 \(1\le k\le n\) costs a polynomial overhead, so even the choice
 of \(k\) need not be supplied. A sublinear \(k\) with
 subexponential \(d_*(k)\) would suffice.
+
+## Searching all fixed gate orders at once
+
+The [layout search](phase_layout.py) optimizes both the tree and
+the sweep schedule. Number the gates by proper cuts \(1,\ldots,n-1\).
+A schedule uses each gate once. Write
+
+\[
+      h_1=0,\qquad h_{i+1}-h_i=
+      [\text{gate }i+1\text{ precedes gate }i].
+\]
+
+Extend by dummy heights \(h_0=h_n=0\). Every string of these
+increments is possible, since any orientation of a path is acyclic.
+For each profile the [fixed-order conjugacy](gate-history-retiming.md)
+gives the phase function \(F_h\) on the rows retimed to read prefix
+mass at cut \(i\) at ordinary time \(-h_i\) relative to the original
+row. The packed root is unchanged. The period and full-lap terminal
+count are unchanged, since the last site sees only a cyclic shift.
+
+**Theorem.** Minimize the maximum number of normalized rows over
+all fixed gate orders and all ordered binary trees, giving \(d_{**}\).
+The period, visit count, pulses, an optimal order and an optimal
+tree can be computed in \(\operatorname{poly}(n,d_{**})\) bit work.
+No layout or width bound is required as input.
+
+### Excluding many layouts with one failure
+
+For \(S=[i,j)\) the number \(d_S\) for \(F_h\) depends on the
+profile only through \(h_i,h_j\).
+
+Indeed two profiles agreeing there can both be raised to their
+pointwise maximum, leaving these cuts fixed. In a profile still
+below the target choose a cut \(v\) needing increase at minimum
+current height, breaking ties towards the right. Its left neighbor
+has the same height. A lower neighbor would also need increase.
+Its right neighbor, if proper, is one higher, since an equal one
+would also need increase. In particular \(v\ne1\). One inverse
+gate at \(v\) raises its height by one. The left prefix mass is
+sampled at the old time and the right prefix mass at the new
+time, exactly the inputs of that inverse gate. This is also the
+[cut transformation](cut-time.md) specialized to decreasing
+time offsets. No gate crosses either boundary. Hence the two
+retimings differ by one permutation on \(S\) and another on its
+complement. The full phase tables differ only by row and column
+permutations at this cut, proving the assertion. This argument
+also works with more components when all their boundary heights
+are fixed.
+
+Search at trial bound \(B\), starting with \(n\), since the head
+takes every value from one to \(n\) and these have distinct masses.
+Keep a list of forbidden tuples \((i,j,h_i,h_j)\). Find any
+tree and profile avoiding these tuples by an interval calculation.
+For each interval and choice of endpoints, allow a leaf precisely
+when its step is legal, and a join when some split has two allowed
+children with matching height at the shared cut. Remove all forbidden
+tuples. Reconstruct any root witness if one exists.
+
+Run the learner on just that tree and order. The ordinary sweep
+query needs only one modification. At a site with the right gate
+earlier, compute the right transfer on the initial cell, then
+receive the left gate's transfer on the result. The pull equality
+is checked at the receiving gate's actual input. Thus the same
+two-message table applies. For mass \(n\) every message involves
+at most \(n\) particles.
+
+As soon as a node needs \(B+1\) visible representatives, forbid
+its tuple and restart the trial. A disagreement already observed
+cannot be repaired by any continuation. Thus the tuple really
+needs more than \(B\) labels in **all** the excluded layouts.
+Each trial takes polynomial work even when it fails. Before the
+first oversized node all its kept labels and their destinations
+obey the correction bound with \(B\) in place of the true width,
+with at most one final unsuccessful update. There are \(O(n^4)\)
+possible exclusions per bound. If no root witness remains,
+increment \(B\) and restart. The first successful bound is exactly
+\(d_{**}\).
+
+The [tests](test_phase_layout.py) check every gate order at width
+five, the independence of interval counts from interior and exterior
+choices through all 64 profiles at width eight, and the optimum
+against direct enumeration through width six. At width seven
+the optimal width is ten, reached in 153 trials. In fact for
+widths three through nine a literal check gives the same optimum
+with the ordinary gate order as with the best profile, respectively
+3, 4, 6, 7, 10, 12 and 13. Whether changing the gate order gives
+a large saving in this particular problem is open.
