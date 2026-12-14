@@ -112,6 +112,11 @@ reading W choose even shifts \(s_W^i\), with
    \([0,2k)\) whose preceding run is odd. Require that both
    preceding runs start at or after \(-k\) and that there
    are at least three A zeros just before the odd run.
+   Also require that the block of consecutive even runs
+   starting here ends before the next odd run starting in
+   \([0,2k)\). Keep it only if at least one of its runs has
+   more than \(2+2[b_{\rm prev}=1]\) preceding zeros, using
+   the length of the immediately previous A run.
    On this fixed list read the bits \(U(g)\) at the births
    of the even runs' episodes. Require the bit vectors to
    be pairwise distinct.
@@ -152,8 +157,16 @@ equals the length by the
 For a head sender the latter equality follows from the
 head update after its preceding reset. Thus \(h>1\) on
 the ordinary run exactly when the run before the gap has
-length greater than one. So for a fixed eligible bit vector,
-at most four marked words on \([0,2k)\) are possible.
+length greater than one.
+
+The [short chain rule](rank-visible.md#deleting-marks-using-only-a)
+fixes the mark if the whole block of consecutive even
+runs passes the upper bounds on preceding zeros. At most
+one otherwise eligible start lacks a following odd run
+inside the interval. Use up to n extra ticks from the
+common A pattern to finish measuring any run starting
+in the interval. Thus for a fixed eligible bit vector,
+at most eight marked words on \([0,2k)\) are possible.
 
 ### A short period despite the changing mark
 
@@ -171,7 +184,9 @@ by using the same position of the reference word. The
 shifts preserve parity and J gives the needed margins.
 For \(h>1\) the closest two of the h distinct C shifts
 are at distance at most \(2k/(h-1)\). Meanwhile condition
-3 requires at least \(\log_2 h\) eligible runs.
+3 requires at least \(\log_2 h\) eligible runs. Each
+therefore has a distinct selected block that defeats
+the short chain rule.
 
 ## Counting by the shift test
 
@@ -196,7 +211,7 @@ candidate and remove the following conflicts, then repeat
 until none remain.
 
 * Overlapping \(32k\)-tick windows cost \(O(k)\) starts.
-* A repeated bit vector in condition 3 costs at most \(4k\)
+* A repeated bit vector in condition 3 costs at most \(8k\)
   targets. The possible marked words on \([0,2k)\) were
   just bounded, and the target starts at \(u_A\).
 * For a tested pair XY take \(d=u_Y-u_X\) of the selected
