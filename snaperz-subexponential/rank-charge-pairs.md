@@ -221,3 +221,11 @@ to zero. The [site counter](local-history.md) now gives the
 packed period, midpoint indicator and pulse count in
 subexponential bit work. The exceptional pairs, gaps and
 charge histories need never be supplied to it.
+
+The [finite checks](test_rank_charge_pairs.py) build the
+overlap cover on actual and synthetic words, test the scalar
+comparisons on every difference triple in \([-4,4]^3\),
+and verify the spatial lists at all shifts and target sites
+for three widths.
+
+    python3 -m pytest -q test_rank_charge_pairs.py
