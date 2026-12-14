@@ -222,3 +222,55 @@ Then \(t-s\in J\), so the two donor trajectories differ
 there by the presence of an invisible singleton. This condition
 uses the actual packed rows, and allows arbitrarily long
 empty gaps.
+
+## If only the individual supports are bounded
+
+The support conclusion does not need G on nearly periodic
+support windows. Define W as follows. At a single site i and
+a single dyadic \(k\ge32\), fix the support word of length
+\(2k\) with middle k-word of least period above \(k/8\).
+Count the distinct \(P_i\) words on these occurrences. Take
+the maximum, with minimum one. Then
+\[
+                    D\le O((n+1)^8 E^2 W^2 H_*).
+\]
+Indeed in each annotation step there are now W choices for
+the mass. Supply its next value, wrapping at the returning
+root if necessary, with at most n additional choices. This
+gives the entire flux window and hence at most
+\(O((n+1)^3)\) choices for C. Apply the same grouping and the bound
+\(O(E^2)\) for the number of template pairs.
+
+Thus even if one assumes only small separate support ratios,
+an exponential D still needs one of two phenomena. Either
+the same varying support window admits exponentially many
+different incoming mass histories, or one stretch admits
+exponentially many witnessed legal delays. W is polynomial
+in n and G by the annotation argument. Its growth under just
+a bound on E is open.
+
+## Checks
+
+The [checker](rank-support-offset.py) compares (1) and the
+pile condition against direct sweeps on all 1,482,897 pairs
+of one-step intervals at the same receiving site on packed
+laps through width 15, with no restriction on the shift.
+Of 507,754 legal pairs, 87,060 have different center supports
+at the two initial ticks. It also scans all eligible windows
+and delays through width 25.
+
+| Width | H | L | \(H_*\) | \(L_*\) |
+|---:|---:|---:|---:|---:|
+| 2–22 | 1 | 1 | 1 | 1 |
+| 23 | 1 | 2 | 1 | 1 |
+| 24–25 | 1 | 3 | 1 | 1 |
+
+At width 24, site 16, \(k=32\), start the stretch at inverse
+tick 869 counting the root as zero. On ticks 877 through
+924 all three delays 0, 1, 2 work in the cut test. The site
+is occupied throughout these ticks and P starts increasing
+only near the end. Neither nonzero delay has a witness for
+the four readings on the packed lap. Thus imposing the witness
+condition can strictly improve the test.
+
+    python3 rank-support-offset.py
