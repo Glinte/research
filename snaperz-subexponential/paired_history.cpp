@@ -133,16 +133,52 @@ void measure(const std::vector<List>& h, int radius) {
                       << pieces(h, ids, j, count, radius) << ' '
                       << pieces(h, ids, j, count, 2*radius) << '\n';
 }
+
+// One letter per peak in time order, including a possible peak at zero.
+void arches(const std::vector<List>& h) {
+    const int m = int(h.size()), p = int(h.front().size());
+    std::cout << "period " << p << '\n';
+    for (int j = 0; j < m; ++j) {
+        List rises, durations, displacements, binary, plain;
+        const List& x = h[j];
+        for (int t = 0; t < p; ++t) {
+            if (x[t] < x[(t+p-1)%p] || x[t] < x[(t+1)%p]) continue;
+            int a = 1, b = 1;
+            while (x[(t+p-a-1)%p] < x[(t+p-a)%p]) ++a;
+            while (x[(t+b+1)%p] < x[(t+b)%p]) ++b;
+            int tied = j+1 < m && x[t] == h[j+1][t];
+            int blocked = j > 0 && x[t] == h[j-1][t]+2;
+            rises.push_back(3*a+tied+blocked);
+            durations.push_back(a+b);
+            displacements.push_back(3*m+1+a-b);
+            binary.push_back(2*a+tied);
+            plain.push_back(a);
+        }
+        std::cout << "arches " << j << ' ' << rises.size();
+        for (List* v : {&rises, &durations, &displacements, &binary, &plain}) {
+            v->push_back(0);
+            Peak d = peak(*v, j);
+            std::cout << ' ' << d.d << ' ' << d.k;
+        }
+        std::cout << '\n';
+    }
+}
 }
 
 int main(int argc, char** argv) {
     try {
-        if (argc != 4) throw std::invalid_argument("usage: paired_history n radius cap");
-        int n = number(argv[1]), r = number(argv[2]), cap = number(argv[3]);
+        if (argc != 4) throw std::invalid_argument("usage: paired_history n radius|--arches cap");
+        bool events = std::string_view(argv[2]) == "--arches";
+        int n = number(argv[1]), r = events ? 0 : number(argv[2]), cap = number(argv[3]);
         constexpr int bound = std::numeric_limits<int>::max()/3;
         if (n < 2 || n%2 || n > bound || r > bound || cap > bound)
             throw std::invalid_argument("expected even positive width and 31-bit safe bounds");
-        measure(paths(n/2, cap), r);
+        if (events) {
+            if (n > bound/2) throw std::invalid_argument("width too large for climb codes");
+            arches(paths(n/2, cap));
+        } else {
+            measure(paths(n/2, cap), r);
+        }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
         return 1;

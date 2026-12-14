@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 
+from paired_arch import observe
 from paired_layers import masks, step
 from pruned_forest import positions
 from test_local_history_measure import peak
@@ -100,3 +101,19 @@ class MeasurementTests(unittest.TestCase):
             proc = subprocess.run([self.scanner, *map(str, args)], capture_output=True)
             self.assertNotEqual(proc.returncode, 0)
             self.assertFalse(proc.stdout)
+
+    def test_arches(self):
+        for n in range(2, 19, 2):
+            h = paths(n)
+            p = len(h[0])
+            expected = [f"period {p}"]
+            for j in range(len(h)):
+                a = observe(h, j)
+                binary = tuple(2*(r//3)+(r%3 != 0) for r in a.rises)
+                plain = tuple(r//3 for r in a.rises)
+                records = a.rises, a.durations, a.displacements, binary, plain
+                fields = [item for record in records for item in peak(record)]
+                expected.append(" ".join(map(str, ["arches", j, len(plain), *fields])))
+            output = subprocess.check_output(
+                [self.scanner, str(n), "--arches", str(p)], text=True)
+            self.assertEqual(output.splitlines(), expected)
