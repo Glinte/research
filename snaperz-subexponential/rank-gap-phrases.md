@@ -145,6 +145,56 @@ apply to this pruned tree without change. They give
 \(\log(1+U)=O(r\log(2+n/r))\), including the case U zero.
 Substitution proves (2).
 
+## Demand many copies of one branching pattern
+
+A large \(V_h\) might come from just one split near the middle
+of a lap. We can ignore even a subexponential number of exceptional
+tops.
+
+At one site, fix **all** the labels of a local binary profile
+with h splits. Let \(P_h\) be the largest m, maximizing over such
+choices, for which there are m different top occurrences of
+this profile, each with at least m phrases under **every**
+terminal. Take one if absent. These occurrences are disjoint
+in time since the top cut is common. For fixed h,
+\[
+  P_h^2\le Z,\qquad
+  \log_2 Z\le 2\log_2(1+P_h)+O\big(r\log(2+n/r)\big).        \tag{3}
+\]
+Thus E and \(P_h\) also give a necessary and sufficient test.
+For example one may take h equal to one, so only two contact
+labels are specified. The growth of these quantities on packed
+laps is open.
+
+For the lower bound select one terminal at each top. Their
+phrase sets are disjoint. For the upper bound repeat the proof
+of (2) with \(L=\max(4^d,1+P_h)\). In the tree of U retained
+real vertices there are at most
+\[
+                  K=(2n^5)^{h+1} P_h
+\]
+possible top vertices for any qualifying local binary profile
+combined. Indeed there are at most \(2n^5\) labels per level,
+and a fixed profile has at most \(P_h\) tops by the weight
+threshold. Delete all these vertices, keeping their descendants
+as separate trees when necessary. At most \(1+EK\) components
+remain, including the component of the artificial root. None
+can realize a qualifying local profile. The same bin and profile
+count as before bounds each component's size by
+\(2^{O(r\log(2+n/r))}\). Hence
+\[
+             U\le K+(1+EK)2^{O(r\log(2+n/r))}.
+\]
+Using \(Z\le(1+U)EL\) proves (3), absorbing the polynomial
+label cost for fixed h.
+
+One can also restrict the top witness to avoid any specified
+polynomial number of output times. Each excluded time removes
+at most one possible top per cut, since consecutive witnesses
+at that cut are disjoint. Add just this many exceptional tops to
+K. In particular one can test the two sides of the lap midpoint
+separately.
+
 ## Exact scans
 
 The [suffix scanner](rank_gap_novel.cpp) concatenates the site
@@ -174,6 +224,55 @@ the complete first forest and the scores with separate searches
 at every weight threshold.
 
     g++ -std=c++17 -O3 rank_gap_novel.cpp -o /tmp/snaperz-novel
-    /tmp/snaperz-novel --phrases 19 25 31 35 50 69 > /tmp/ends
+    /tmp/snaperz-novel --phrases $(seq 2 42) 50 69 > /tmp/ends
     python3 rank_gap_phrases.py /tmp/ends
     python3 -m unittest rank_gap_phrases_tests rank_gap_novel_tests
+
+## Measurements on the packed lap
+
+Every column takes a maximum separately over the observed site.
+Real counts the retained real vertices in one site's entire tree.
+Direct and children count phrase and real children respectively at
+one vertex, so their maxima need not sum to E.
+
+| n | Z | Real | E | Direct | Children | \(V_1\) | \(P_1\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 19 | 33 | 5 | 28 | 25 | 4 | 1 | 1 |
+| 25 | 34 | 9 | 28 | 25 | 8 | 1 | 1 |
+| 31 | 2049 | 498 | 375 | 188 | 196 | 4 | 1 |
+| 35 | 3541 | 829 | 302 | 125 | 190 | 5 | 1 |
+| 37 | 8482 | 2022 | 218 | 102 | 164 | 36 | 2 |
+| 39 | 16960 | 4292 | 892 | 371 | 666 | 19 | 4 |
+| 41 | 8618 | 2221 | 183 | 73 | 130 | 71 | 2 |
+| 42 | 3282 | 821 | 540 | 260 | 301 | 2 | 1 |
+| 50 | 5786 | 1486 | 251 | 145 | 131 | 4 | 1 |
+| 69 | 10707 | 3116 | 251 | 145 | 134 | 416 | 1 |
+
+Through width 42 only 37, 39 and 41 have \(P_1>1\).
+Both depth-two scores are one through 42 and at 50 and 69.
+The default one does not certify existence.
+
+At width 39 take site 16. The top label is \((0,37,38,34,10)\)
+and the terminal label \((0,16,37,15,8)\). Here are four
+top occurrences with two direct child witnesses apiece, all
+terminal durations 436. At the first top a third child also
+qualifies. The unequal scores within a row are allowed.
+
+| Top closing output | Duration | First close | Phrases | Second close | Phrases |
+|---:|---:|---:|---:|---:|---:|
+| 253422 | 1749 | 252208 | 5 | 252676 | 5 |
+| 264332 | 1379 | 263455 | 8 | 263922 | 5 |
+| 443021 | 1379 | 442509 | 5 | 442976 | 6 |
+| 454301 | 1749 | 453287 | 6 | 454223 | 8 |
+
+At width 69, site 27 gives the largest single score of 416.
+The top is the cut 66 contact at 687119 of duration 249224.
+The two cut 64 witnesses have duration 20644 and end at 534416
+and 611244 with 501 and 416 phrases respectively. Their times
+obey \(534416+611244-20644=p+69-64\), the offset in the
+[rank reflection](peak-gap-reflect.md). The top straddles the
+midpoint and would disappear in the restricted test above.
+At this width the [unpruned forest](rank-gap-forest.md) has
+969867 real vertices. Pruning to one site can substantially
+reduce the measured count even when the visible split has
+large weight.

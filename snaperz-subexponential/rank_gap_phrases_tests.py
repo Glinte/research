@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 import unittest
 from collections import Counter
+from types import SimpleNamespace
 
 from rank_gap_escape import mirror
 from rank_gap_forest import Forest
@@ -32,16 +33,22 @@ def literal(words):
 def slow_profiles(tree):
     """Try every weight threshold on the full set of profiles."""
     best = Counter()
+    common = Counter()
     for threshold in set(tree.weights.values())-{0}:
-        part = type("Tree", (), {})()
+        part = SimpleNamespace()
         part.n, part.first = tree.n, tree.first
         part.span = {v: t for v, t in tree.span.items() if tree.weights[v] >= threshold}
         part.children = {v: [e for e in group if e.event in part.span]
                          for v, group in tree.children.items()}
-        for p in Profiles(part).all:
-            if len(p) > 1 and band(p):
-                best[len(p)-1] = max(best[len(p)-1], threshold)
-    return best
+        profiles = Profiles(part)
+        for p in profiles.all:
+            if len(p) > 1 and band(p) and all(m == 2 for _, m in p[:-1]):
+                depth = len(p)-1
+                best[depth] = max(best[depth], threshold)
+                tops = sum(profiles.labels[v] == p[0][0] and p in profiles.at[v]
+                           for v in part.span)
+                common[depth] = max(common[depth], min(tops, threshold))
+    return best, common
 
 
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
@@ -93,8 +100,9 @@ class PhraseTests(unittest.TestCase):
                     else:
                         self.assertIsNone(parent)
                     start = end
-                self.assertEqual(tree.local(), slow_profiles(tree))
-                forks += len(tree.local())
+                single, common = tree.scores()
+                self.assertEqual((single, common), slow_profiles(tree))
+                forks += len(single)
         self.assertGreater(forks, 0)
 
 

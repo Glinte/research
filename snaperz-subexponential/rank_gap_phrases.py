@@ -3,7 +3,7 @@
 import argparse
 from array import array
 from bisect import bisect_right
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import cached_property
 from itertools import groupby
 import sys
@@ -116,10 +116,9 @@ class Pruned:
     def degree(self):
         return max(self.direct[v]+len(self.children[v]) for v in self.order)
 
-    def local(self):
-        """All positive depths. A profile stores its best minimum leaf weight."""
+    def splits(self):
+        """Yield each binary profile once per actual top with its best score."""
         at = {}
-        maxima = Counter()
         for v in self.order[:-1]:
             t, a, site = self.first[v]
             label = Label(a, a+v.cut, a+len(v.row), site, self.span[v].bit_length()-1)
@@ -136,15 +135,27 @@ class Pruned:
                     profile = ((label, 2),)+suffix
                     if band(profile):
                         options[profile] = score
-                        depth = len(suffix)
-                        maxima[depth] = max(maxima[depth], score)
+                        yield v, profile, score
             at[v] = options
-        return maxima
+
+    def scores(self):
+        single = Counter()
+        common = Counter()
+        groups = defaultdict(list)
+        for v, p, score in self.splits():
+            groups[p].append(score)
+        for p, values in groups.items():
+            depth = len(p)-1
+            single[depth] = max(single[depth], max(values))
+            repeated = max(min(i, x) for i, x in enumerate(sorted(values, reverse=True), 1))
+            common[depth] = max(common[depth], repeated)
+        return single, common
 
 
 def census(lap, sites):
     z = degree = leaves = marks = retained = 0
     local = Counter()
+    repeated = Counter()
     for j, ends in sites:
         tree = Pruned(lap, j, ends)
         z = max(z, tree.weights[None])
@@ -152,8 +163,11 @@ def census(lap, sites):
         leaves = max(leaves, max(tree.direct.values(), default=0))
         marks = max(marks, max(map(len, tree.children.values())))
         retained = max(retained, len(tree.first))
-        local |= tree.local()
-    return z, degree, leaves, marks, retained, max(1, local[1]), max(1, local[2])
+        single, common = tree.scores()
+        local |= single
+        repeated |= common
+    return (z, degree, leaves, marks, retained, max(1, local[1]), max(1, local[2]),
+            max(1, repeated[1]), max(1, repeated[2]))
 
 
 if __name__ == "__main__":
@@ -161,7 +175,7 @@ if __name__ == "__main__":
     parser.add_argument("input", nargs="?", type=argparse.FileType("r"),
                         default=sys.stdin, help="output of rank_gap_novel --phrases")
     args = parser.parse_args()
-    print("n p Z E direct real max_retained V_1 V_2")
+    print("n p Z E direct real max_retained V_1 V_2 P_1 P_2")
     records = (list(map(int, line.split())) for line in args.input)
     for n, rows in groupby(records, key=lambda r: r[0]):
         sites = {j: ends for _, j, *ends in rows}
