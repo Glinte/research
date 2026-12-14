@@ -1,11 +1,12 @@
 """Compare nested grammar operations with ordinary strings and huge known periods."""
 
+from functools import cache
 from operator import neg
 from random import Random
 import unittest
 
 from carry_return_linear import first_nonzero
-from carry_return_nested_words import NestedWords, UniformWords
+from carry_return_nested_words import NestedWords, UniformWords, small_prime_stride
 from local_history_words import Progression
 from test_carry_return_linear import repeat
 
@@ -24,6 +25,17 @@ def literal(w, x):
     return [w.at(x, i) for i in range(w.size[x])]
 
 
+def depth(w, root):
+    @cache
+    def visit(x):
+        if w.children[x]:
+            return max(map(visit, w.children[x]))
+        if w.terminal(x):
+            return 1+max(map(visit, w.value[x].lanes))
+        return 0
+    return visit(root)
+
+
 class NestedTests(unittest.TestCase):
     table = NestedWords
 
@@ -35,6 +47,40 @@ class NestedTests(unittest.TestCase):
         x = w.interleave([w.build([1, 2, 3]), w.build([0, 1])])
         with self.assertRaises(IndexError):
             w.at(x, 5)
+
+    def test_flatten(self):
+        w = self.table()
+        self.assertEqual(small_prime_stride(12, 3), 72)
+        self.assertEqual(small_prime_stride(6, 9), 60)
+        self.assertEqual(small_prime_stride(100, 1), 1)
+        for bad in (0, -1, 1.5):
+            with self.assertRaises(ValueError):
+                small_prime_stride(10, bad)
+            with self.assertRaises(ValueError):
+                w.flatten(w.letter(1), bad)
+        self.assertEqual(w.flatten(0, 3), 0)
+        rng = Random(74)
+        for _ in range(10):
+            data = [rng.randrange(7) for _ in range(rng.randrange(10, 250))]
+            x = build(w, rng, data, 4)
+            for m in (1, 3, 5, 6, 12, 31, 255):
+                self.assertEqual(literal(w, w.flatten(x, m)), data)
+        x = repeat(w, w.build([0, 1, 2, 0, 3]), 1 << 24)
+        for m in (2, 3, 5):
+            x = w.interleave([w.image(x, neg)]+[x]*(m-1))
+        self.assertEqual(depth(w, x), 3)
+        y = w.flatten(x, small_prime_stride(30, 3))
+        self.assertEqual(depth(w, y), 2)
+        for _ in range(100):
+            i = rng.randrange(w.size[x])
+            self.assertEqual(w.at(x, i), w.at(y, i))
+        x = w.build([0, 1, 2])
+        for _ in range(9):
+            x = w.interleave([x, w.image(x, neg)])
+        self.assertEqual(depth(w, x), 9)
+        y = w.flatten(x, small_prime_stride(512, 2))
+        self.assertEqual(depth(w, y), 1)
+        self.assertEqual(literal(w, x), literal(w, y))
 
     def test_views(self):
         rng = Random(2937)

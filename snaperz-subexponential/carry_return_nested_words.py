@@ -1,11 +1,24 @@
 """Concatenation grammars with interleaved terminals. See carry-return-nested.md."""
 
-from math import gcd
+from math import gcd, lcm
 from typing import NamedTuple
 
 from carry_return_linear import first_nonzero
 from carry_return_strides import Stripe, count
 from local_history_words import Progression, Words, combine
+
+
+def small_prime_stride(limit, cutoff):
+    """LCM of all integers at most limit with prime factors at most cutoff."""
+    if type(limit) is not int or type(cutoff) is not int or min(limit, cutoff) < 1:
+        raise ValueError('use positive integers')
+    stride = 1
+    for d in range(2, min(limit, cutoff)+1):
+        power = d
+        while power <= limit//d:
+            power *= d
+        stride = lcm(stride, power)
+    return stride
 
 
 class NestedWords(Words):
@@ -105,10 +118,20 @@ class NestedWords(Words):
                 lanes = [0]*cycle
                 for i in range(min(length, cycle)):
                     q, a = divmod(start+i*step, piece.stride)
-                    lanes[i] = self.extract(piece.lanes[a], q, skip, count(length, i, cycle))
+                    # The whole residue class within this lane is used.
+                    # start+i*step < cycle*step, so q < skip.
+                    lanes[i] = self.sample(piece.lanes[a], q, skip)
                 y = self.interleave(lanes)
             self.parts[key] = y
         return self.parts[key]
+
+    def flatten(self, x, stride):
+        """Reassemble full residue classes, cancelling internal stride factors."""
+        if type(stride) is not int or stride < 1:
+            raise ValueError('use a positive stride')
+        if stride >= self.size[x]:
+            return self.build(self.at(x, i) for i in range(self.size[x]))
+        return self.interleave(self.sample(x, a, stride) for a in range(stride))
 
     def extract(self, x, start, step, size):
         q, a = divmod(start, step)
