@@ -374,3 +374,88 @@ the initial value of \(i+P_{i+1}(t)\) by subtracting elapsed
 time. These values increase strictly with starting site i.
 Different characteristics therefore cannot use the same
 site at the same tick.
+
+## How many strips can fail to repeat?
+
+Keep the source cuts used in (3). Look for a repeated
+key (1) on each strip in the first
+\(U=\lfloor T/2\rfloor\) core rows. A repetition gives
+a periodic description of **the entire core** on that
+strip by the strip update and its inverse. Call a strip
+unresolved if there is no such repetition. At least one
+has to remain unresolved.
+
+* There are at most \(O(n/\log L)\) unresolved strips.
+  In particular their number is bounded by a constant
+  depending on \(\epsilon\) when \(L\ge2^{\epsilon n}\).
+* For fixed \(0<c<1\), put
+  \(b=\lfloor c\log n/\log\log n\rfloor\).
+  Among strips of width at most b, the unresolved ones
+  cover at most \(n^{1+c+o(1)}/L\) sites in total.
+  The others all share a single period on the core of
+  size at most
+  \[
+                 \exp\big(O(\sqrt{n\log n})+n^{c+o(1)}\big).
+  \]
+  In particular for \(L\ge n^{1+\alpha}\) and \(c<\alpha\)
+  **all** strips of width at most b use this common period.
+  For short windows the joint period may exceed the
+  window length.
+
+Indeed the sum of the source periods is \(O(n)\).
+Each nonconstant starting period is paid for by a constant
+times the [mean of a pile](rank-clock-quiet.md#a-common-subexponential-period-on-most-of-a-row)
+in its seven sites. Each site lies in at most seven such
+blocks. The sum of \(\log Q\) over all strips is therefore
+\(O(n)\), since each boundary is used at most twice.
+
+Let \(\mu\) be the mean strip mass on the first U rows. On
+at least half of these rows the mass is at most \(2\mu\).
+For an unresolved strip
+\[
+           U/2\le Q{\lfloor2\mu\rfloor+d\choose d}
+                 \le Q\,2^{2\mu+d}.
+\]
+Sum logarithms using \(\sum\mu=\sum d=n\) over all strips.
+Since \(U=\Theta(L)\), this proves the first assertion.
+
+On a strip of width at most b the pulse encoding costs
+at most \(K=2^{2b+1}(b+2)!\,=n^{c+o(1)}\) choices per phase.
+For an unresolved strip \(U\le QK\), while the alignment
+argument gives \(Q\le(b+2)(p+q)\). Summing this bound
+over unresolved strips of width at most b and allowing
+b sites apiece proves the claimed site count.
+
+For the other strips of width at most b, one can take
+the repetition distance at most QK by using the first
+duplicate key. The distance is a multiple of Q, so
+the common period can be taken to be the least common
+multiple of all source periods times
+\(\operatorname{lcm}(1,\ldots,K)\). Their logarithms are
+\(O(\sqrt{n\log n})\) and \(O(K)\) respectively by the
+same [least common multiple estimate](rank-clock-quiet.md#a-common-subexponential-period-on-most-of-a-row).
+This argument does not require the sites on a repeating
+strip to avoid charges.
+
+## Finite checks
+
+The [checker](rank-clock-return.py) uses the packed laps
+at widths 21, 22, 27, 28, 30, 32, 34, 36, 38 and 40.
+It tests (7) from 823,923 piles of size at least two,
+following 2,014,042 landings with no duplicate birth
+from any one row.
+
+For (1) it uses the full lap and the maximal windows
+without charges on seven consecutive sites, discarding
+windows shorter than \(12(n+2)\) rows and repeated choices
+of the same interval. Inside the quiet sevens it retains
+all cuts directly exhibiting the required pulse shape
+and support period on the core. Among 467 strips in the
+71 windows, 396 have a repeated key on the full core.
+The checker verifies agreement at the repetition distance
+over the entire available overlap. Each window has an
+injective strip. It also checks the fixed-delay alignment
+in 27 cases and the pulse ordering and crossing-time
+bounds on 39,514 large piles.
+
+    python3 rank-clock-return.py
