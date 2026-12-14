@@ -1,0 +1,90 @@
+"""Packed counter predicting only the two directions of adjacent supports.
+
+See support-product.md. Scale grows only on a demonstrated false rejection.
+"""
+
+from functools import cache
+
+from idle_history import Idle, _check
+from support_pairs import PairVerify, step
+from support_product import Product
+
+
+def _combine(a, b):
+    return a[0]+b[0], a[1]+b[1], a[2]+b[2]
+
+
+def _mark(totals, left):
+    z, m, count = totals
+    return (z, m), count-1 if left else int(count > 1)
+
+
+def _records(w):
+    # Each fragment counts zeros, ones and either overlaps or discharges.
+    # A rule stores its first fragment through a closing tick, its interior
+    # list of complete records, and the unclosed fragment after the last end.
+    @cache
+    def parse(word, left):
+        if not w.children[word]:
+            s, u, a, b = w.value[word]
+            if left:
+                own, after, hit = u, b, s*u
+            else:
+                own, after, hit = s, a, s*(1-u)
+            fragment = 1-own, own, hit
+            if own and not after:
+                return fragment, 0, (0, 0, 0)
+            return None, 0, fragment
+        x, y = w.children[word]
+        first, mid, last = parse(x, left)
+        head, body, tail = parse(y, left)
+        if head is None:
+            return first, mid, _combine(last, tail)
+        joined = _combine(last, head)
+        if first is None:
+            return joined, body, tail
+        seam = w.letter(_mark(joined, left))
+        return first, w.join(w.join(mid, seam), body), tail
+
+    @cache
+    def records(word, left):
+        if not word:
+            return 0
+        first, mid, _ = parse(word, left)
+        if first is None:
+            return 0
+        return w.join(w.letter(_mark(first, left)), mid)
+
+    return records
+
+
+class UnmarkedVerify(PairVerify):
+    marked_runs = False
+
+    def __init__(self, words, n):
+        super().__init__(words, n)
+        self.product = Product(words)
+        self.records = _records(words)
+        self.scale = 1
+
+    def refine(self):
+        self.scale *= 2
+
+    def check_runs(self, get, site, left, right, overlap, flags, final, multi):
+        # Both signed last-discharge lists include zero for a single discharge.
+        if not site:
+            _check(not (overlap or flags or final or multi))
+            return
+        a = self.records(left, True)
+        b = self.records(right, False)
+        _check(self.product.certify(a, b, (final, multi), self.scale))
+
+
+class Unmarked(Idle):
+    tapes = 2
+    verifier = UnmarkedVerify
+
+    @staticmethod
+    def advance(tails):
+        out, records = step(tails)
+        return out, {key: value for key, value in records.items() if key[1] < 2}

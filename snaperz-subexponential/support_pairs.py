@@ -42,6 +42,8 @@ def step(tails):
 
 
 class PairVerify:
+    marked_runs = True
+
     def __init__(self, words, n):
         self.n = n
         self.w = w = words
@@ -84,7 +86,9 @@ class PairVerify:
                     if not a:
                         flag = letter(int(first >= 0))
                         if first >= 0:
-                            multi = letter(gamma)
+                            multi = letter(gamma if self.marked_runs else -gamma)
+                        elif not self.marked_runs:
+                            multi = letter(0)
                         first = -1
                     elif first < 0:
                         first = gamma
@@ -103,6 +107,8 @@ class PairVerify:
                     given = letter(q)
                 if first < 0:
                     first = q
+                    if not next_active and not self.marked_runs:
+                        multi = letter(0)
                 elif next_active:
                     middle = letter(q)
                 else:
@@ -168,13 +174,23 @@ class PairVerify:
                 word, count, used = b, count-self.kept(a), used+w.size[a]
         return used + int(count > 0 or not self.kept(word))
 
+    def check_runs(self, get, site, left, right, overlap, flags, final, multi):
+        marked = get(site, 2, self.w.size[flags])
+        if marked:
+            _, (sizes, labels, excess) = self.scan(marked, self.marker, None)
+        else:
+            sizes = labels = excess = 0
+        _check(self.w.equal(sizes, overlap))
+        _check(self.w.equal(labels, flags))
+        _check(self.relation(final, excess, multi))
+
     def prefix(self, data, ticks, *, unique=True):
         """Check both support histories and only the completed run records."""
         n, w = self.n, self.w
         counts, tails = {}, []
         if not ticks:
             return Frame((RunTail(n, 0, 0),)+(RunTail(0, 0, 0),)*(n-1),
-                         {(i, j): 0 for i in range(n) for j in range(3)}, 0)
+                         {(i, j): 0 for i in range(n) for j in range(2+self.marked_runs)}, 0)
 
         def get(i, j, length):
             counts[i, j] = length
@@ -187,7 +203,7 @@ class PairVerify:
 
         try:
             previous = n+ticks
-            overlap = trailing = passed = 0
+            overlap = trailing = passed = left = 0
             for i in range(n):
                 a, b = get(i, 0, ticks), get(i, 1, ticks)
                 state = not i, i == n-1, (int(not i), 0), 0, -1
@@ -219,14 +235,8 @@ class PairVerify:
                 equal(events, emitted)
                 equal(middle, inside)
 
-                marked = get(i, 2, w.size[flags])
-                if marked:
-                    _, (sizes, labels, excess) = self.scan(marked, self.marker, None)
-                else:
-                    sizes = labels = excess = 0
-                equal(sizes, overlap)
-                equal(labels, flags)
-                _check(self.relation(final, excess, multi))
+                self.check_runs(get, i, left, a, overlap, flags, final, multi)
+                left = a
 
                 if s and first >= 0:
                     if i:

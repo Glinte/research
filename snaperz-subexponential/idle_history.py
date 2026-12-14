@@ -332,6 +332,11 @@ class Idle:
                 tails = after
                 if charged or tails[0].x == n:
                     break
+                if self.tapes == 2 and hasattr(verify, 'refine'):
+                    # Every tape emitted its correct prediction. The
+                    # conservative test rejected an actual one-tick extension.
+                    verify.refine()
+                    break
             else:
                 raise AssertionError('no discrepancy in a full wait horizon')
 
