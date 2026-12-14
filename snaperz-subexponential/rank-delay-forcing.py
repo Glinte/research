@@ -1,5 +1,6 @@
-"""Check both delay examples and the two uses of collision bits on full laps."""
+"""Check delay examples and the two uses of collision bits on full laps."""
 
+from itertools import combinations
 from pathlib import Path
 from runpy import run_path
 
@@ -58,6 +59,32 @@ def physical():
     print(f"width {n}, site {j}, core periods {periods}, legal shifts {list(shifts)}")
 
 
+def square():
+    n, j, k, start = 28, 16, 64, 7391
+    rows = lap(n)
+    site = Site(rows, j)
+    core = slice(start + 3 * k // 8, start + 13 * k // 8)
+    assert min(period(w[core]) for w in (site.p, site.r)) > k // 8
+    a, b = start + k // 4, start + 7 * k // 4
+    for s in (1, 2, 3):
+        assert (site.common[a:b] == site.common[a + s:b + s]) == (s < 3)
+        assert all(site.direct(t, t + s) for t in range(a, b - 1)) == (s < 3)
+    vertices = range(4)
+    for t in range(start + k // 2, start + 3 * k // 2):
+        assert len({site.common[t + v] for v in vertices}) == 1
+        for u, v in ((0, 1), (0, 2), (1, 3), (2, 3)):
+            assert site.direct(t + u, t + v)
+    times = range(start + 3 * k // 4, start + 5 * k // 4 + 1)
+    distances = []
+    for side in (slice(None, j), slice(j + 1, None)):
+        distances.append(min(
+            sum(x != y for x, y in zip(rows[t + u][side], rows[t + v][side]))
+            for t in times for u, v in combinations(vertices, 2)
+        ))
+    assert distances == [4, 1]
+    print(f"width {n}, site {j}, square minimum distances {distances}")
+
+
 def reflection():
     n, j, k = 29, 25, 32
     assert k >= 8 * (n - j)
@@ -86,5 +113,6 @@ def reflection():
 
 if __name__ == "__main__":
     physical()
+    square()
     reflection()
     print("verified prefix updates and emissions", sum(clocks(n) for n in range(2, 26)))

@@ -152,6 +152,115 @@ give the second case. The length bound follows from the
 number of different offsets. This is a necessary condition
 for exponential B. A general growth estimate remains open.
 
+## A cube of legal splices of linear dimension
+
+Suppose the *physical* alternative is forced by exponential
+B with \(G=2^{o(n)}\). Then even a single stretch must
+support a cube of dimension \(q=\lfloor cn\rfloor\) for
+some fixed \(c>0\). There are q positive shifts
+\(s_1,\ldots,s_q\) of total at most \(k/16\). Label each
+vertex H, a subset of the q indices, by
+\[
+                      a_H=\sum_{i\in H}s_i .
+\]
+Throughout the common interval \(k/2\le t<3k/2\) take the
+row at \(t+a_H\) for vertex H. These vertices have all of
+the following properties.
+
+* Their surplus words C are identical throughout the
+  interval. Every directed edge from H to \(H\cup\{i\}\)
+  for \(i\notin H\) gives a legal splice throughout it.
+  Keep the first vertex's strict prefix and center support
+  and the second vertex's strict suffix.
+* The \(2^q\) dates are separated by at least
+  \(T=\lfloor 2^{cn}\rfloor\) ticks at each fixed t.
+* Except for at most a \(2^{-cn}\) fraction of integer
+  \(t\in[3k/4,5k/4]\), all vertices have strongly separated
+  rows. Compare the row at **any** tick of
+  \([t+a_H,t+a_H+T)\) with the row at **any** tick of the
+  analogous interval for a different vertex. On each
+  strict side they differ at cn or more sites.
+
+In particular there are \(2^q+q2^{q-1}\) distinct
+trajectories from the vertices and edges. Their strict
+prefixes all follow the modified-prefix evolution with
+identical inputs. They differ already at a single good t,
+since two distinct ordered pairs
+of endpoints differ in at least one endpoint. An edge
+trajectory might be outside the packed lap. The vertices
+themselves are all on that lap.
+
+To prove this, use the [group of offset witnesses](rank-support-offset.md#counting-theorem)
+before choosing its largest offset. The adjacent cut
+ratio is exponential, and the losses in passing to this
+group are polynomial in n and G. Partition the offset
+range into n intervals of length \(k/(16n)\) and keep
+a largest class. Now choose the largest remaining offset
+as in that proof. This gives one stretch with a set D
+of at least \(2^{\eta n}\) positive legal shifts at most
+\(k/(16n)\) for some fixed \(\eta>0\). In particular
+\(k\ge 2^{\eta n}\).
+
+Sample q shifts from D independently with replacement.
+All sums stay in \([0,k/16]\). At a directed edge the
+earlier vertex satisfies \(t+a_H\in J\) for every t
+in the common interval.
+The single shift \(s_i\) therefore witnesses legality
+and equality of C along this edge. Equality propagates
+over the connected cube. We make no assumption that
+the sums themselves are accepted shifts.
+
+For any distinct H and K condition on all shifts except
+one with index in \(H\setminus K\), interchanging the
+vertices if needed. The probability of date separation
+below T is at most \(2T/|D|\). For the row comparison,
+fix t and both offsets inside the T windows. The K row
+is fixed, and on either strict side the H row is injective
+as a function of the remaining shift by the first claim.
+Here \(T=o(k)\) ensures that the unshifted time in that
+claim is in J. The number of side rows differing in
+fewer than cn places from a fixed one is at most
+\[
+            W=\sum_{j\le cn}\binom nj\binom{n+j}j
+                \le 2^{O(cn\log(2/c)+1)} .
+\]
+Choose the changed positions and their new occupancies
+of total mass at most n. The expected fraction of failing
+t, plus the probability of any date failure, is at most
+\[
+                 4^q(2T+2T^2 W)/|D| < 2^{-cn}
+\]
+for sufficiently small c. Some choice works as claimed.
+The same bound works with any prescribed probability
+distribution on the test times. Mixing the uniform
+distribution equally with the uniform distribution on
+up to \(2^{cn/2}\) nominated times ensures separation
+at all nominated times as well, after reducing c.
+
+One can also choose any \(1\le m\le q\) and replace the
+cube by an m-dimensional grid. Distribute the q bits as
+evenly as possible among the axes. For an axis with l bits
+offer zero and \(2^l-1\) independent samples from D,
+joining zero to every nonzero option on that axis. Vertex
+dates use the sum of the chosen options. There are still
+\(2^q\) vertices. Two distinct vertices use some nonzero
+option in just one of the two, so conditioning on every
+other sample gives the identical proof. In particular with
+any fixed m the number of legal choices on *each* axis
+is exponential, uniformly for all settings of the others.
+
+The [checker](rank-delay-forcing.py) gives a small square
+at width 28, site 16, \(k=64\), starting at 7391. Shifts
+1 and 2 give all four directed edges. Their sum 3 fails
+the original test on J. For every integer test time t
+the four vertices differ pairwise at four or more sites
+on the left and at one or more on the right.
+
+Thus a sublinear bound on this cube dimension would
+suffice for subexponential counting under the individual
+mass hypothesis \(G=2^{o(n)}\). The proof uses the freedom
+to choose the stretch after grouping the small shifts.
+
 ## Independent assignments at prescribed times
 
 The injectivity on every interior tick allows **any fixed
