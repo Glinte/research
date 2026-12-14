@@ -179,3 +179,50 @@ The [positive wait theorem](rank-wait-positive.md)
 now gives the stated bound. This proof uses neither
 unbounded induction through neighboring sites nor any
 assumption about the complexity of the joint edge masks.
+
+## Measurements
+
+The [scalar checker](rank_wait_context.py) builds both
+gap readings from the incoming mask, checks the common H
+and reconstructs the list of \((Z,m)\) independently by
+grouping runs on the outgoing mask. It also checks the
+record additions against every positive retained wait
+on sites with both kinds of episodes.
+
+Across widths **2 through 43, 50 and 69** there are
+2,144,819 blocks, of which 729,358 have s one.
+Without an index, **radius one passes everywhere in this
+sample**. This compares one additional block on each side
+in H and one additional pair on each side in C.
+At radius zero there are 568 conflicting keys. Here a key
+is H and the first b pairs, counted once at a site if
+it occurs with both s values. All widths with any such
+key are shown.
+
+| Width | Blocks | Conflicting keys at radius zero |
+|---:|---:|---:|
+| 31 | 28,403 | 4 |
+| 33 | 11,219 | 2 |
+| 35 | 54,345 | 9 |
+| 37 | 111,949 | 29 |
+| 39 | 217,253 | 84 |
+| 41 | 116,757 | 32 |
+| 42 | 66,688 | 2 |
+| 43 | 752,084 | 318 |
+| 50 | 155,876 | 21 |
+| 69 | 591,570 | 67 |
+
+At width 31 and site 25, blocks 269 and 365 both have
+\(t=l=1\) and common sum three, with no internal ordinary
+gaps. Their codes are respectively
+\(((3,2),(1,2))\) and \(((3,2))\). The first block has
+an ordinary Q of duration two while the second starts
+its Q list directly with the positive wait. These are
+zero-based indices, with the cyclic cut chosen by the
+checker. The [tests](test_rank_wait_context.py) include
+this example and compare the window implementation with
+explicit prefix tests on decorated words.
+
+    python3 rank_wait_context.py
+    python3 rank_wait_context.py 37 38 39 40 41 42 43 50 69
+    uv run --frozen pytest -q test_rank_wait_context.py
