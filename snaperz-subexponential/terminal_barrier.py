@@ -46,13 +46,16 @@ def right(v, q, y):
 
 def cuts(v, cap):
     """All positive-mass raw suffixes at or below the cap, longest first."""
-    y = tail(v)
+    yield from suffixes(len(v.turn.z)+2, tail(v), cap)
+
+
+def suffixes(first, y, cap):
     mass = sum(y)
     for i, a in enumerate(y):
         if not mass:
             break
         if mass <= cap:
-            yield len(v.turn.z)+2+i, len(y)-i-mass, y[i:]
+            yield first+i, len(y)-i-mass, y[i:]
         mass -= a
 
 
@@ -154,6 +157,13 @@ class BarrierTable(Table):
     _one = staticmethod(observed)
 
     @staticmethod
-    def _rights(v, cap):
-        for q, h, r in cuts(v, cap):
-            yield right(v, q, (0,)*h), r
+    def _key(v):
+        # Index by raw V. This changes neither z nor any left test.
+        return Vertex(v.lower, Turn(v.turn.z, v.turn.code[:1]+tail(v)))
+
+    @staticmethod
+    def _rights(key, cap):
+        # Avoid undoing K separately at every possible cut.
+        z, code = key.turn.z, key.turn.code
+        for i, h, r in suffixes(1, code[1:], cap):
+            yield Vertex(key.lower, Turn(z, code[:i]+(0,)*h)), r

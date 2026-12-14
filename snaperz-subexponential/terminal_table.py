@@ -105,11 +105,16 @@ class Table:
         return self._short(row(v), end-clock, watch, observe)
 
     @staticmethod
+    def _key(v):
+        return v
+
+    @staticmethod
     def _rights(v, cap):
         for h, j in right_choices(v, cap):
             yield pad(v, h, j), v.turn.code[j:]
 
     def _lookup(self, v, need, power, mode):
+        v = self._key(v)
         p = self.cache.get((v, need))
         if p is not None:
             self.work["exact"] += 1
@@ -181,7 +186,7 @@ class Table:
                 if hit:
                     return p, True
         small, _, _ = p.reduce(self.margin, power)
-        self.cache[small.start, need] = small
+        self.cache[self._key(small.start), need] = small
         self.work["stored"] += 1
         return p, False
 
