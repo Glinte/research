@@ -273,3 +273,48 @@ also applies, since the samples agree modulo
 \(\lfloor\sqrt n\rfloor!\), the local width losses to the
 exclusive parts are bounded and each such part contains samples.
 Decreasing c as necessary proves all the claims.
+
+## A bound for arbitrarily many joint readings
+
+The common anchor also gives a direct quantitative extension of
+the [two-word offset bound](rank-offsets.md) to arbitrary words.
+For s finite words \(W_1,\ldots,W_s\) of equal length over any
+alphabets put \(E_i=g(W_i)\) and \(H_{ij}=H(W_i,W_j)\), the
+offset count with margins and least-period condition. Then for
+an absolute constant C
+\[
+  \boxed{\displaystyle
+  g(W_1,\ldots,W_s)
+  \ \le\ C^s\Big(\prod_{i=1}^s E_i\Big)
+          \max_{1\le j\le s}\prod_{i\ne j}H_{ij}.}
+\]
+Here \(g\) counts distinct ordinary factors divided by length,
+maximized over positive lengths and taking at least one.
+There is no loss depending on the length of the words.
+
+Indeed at dyadic k discard the \(O(k)\) joint starts lacking
+the radius-\(65k\) windows. Group the others by the templates
+above, at cost \(\prod_i (131 E_i+1)\) choices. Choose a
+single anchor j of largest inner period in the group. The
+proof for each earlier template and the anchor used only
+the two templates and this ordering, so it applies to every
+other field. The anchor coordinate and the actual offset
+labels give at most
+\[
+                         k\prod_{i\ne j}16H_{ij}
+\]
+joint length-k factors in the group. Extending to the next
+dyadic length and charging the starts too near the right
+boundary proves the claim at all lengths.
+
+In particular in the [strip decoder](rank-spread-edges.md#the-two-exterior-edges-of-a-strip)
+write
+\[
+  h_1=H(M_l,N_l),\qquad h_2=H(M_l,M_r),\qquad h_3=H(N_l,M_r).
+\]
+Its three-word input has factor ratio at most
+\[
+             O\!\left(E_l^2 E_r\max_{i<j} h_i h_j\right)
+\]
+since \(g(N_l)\le E_l+1\). This removes the grammar size
+conversion from the estimate on that input.
