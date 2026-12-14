@@ -53,10 +53,23 @@ Two bounds together would suffice. Inside one isolated group,
 bound the number of disjoint blocks of phrases in which every
 internal cut meets. Also bound how many times the same kind of
 split at [two nearby cuts](rank-gap-phrases.md#a-single-rectangle-and-two-cuts-near-its-right-edge)
-recurs with many new phrases on both branches. The second score
-never exceeds one through width 42 or at widths 50 and 69.
-The first reaches 619 at width 39. The general growth of both
-scores is open.
+recurs with many new phrases on both branches. The first score
+reaches 619 at width 39. The second never exceeds one through
+width 42 or at widths 50 and 69. It [reaches four](rank-gap-forks.md)
+at width 49, with two occurrences before the midpoint. The
+general growth of both scores is open.
+
+At even widths there is a shorter target. At each site record
+two bits per tick, one for each neighboring edge. Each bit says
+whether **both ends** of that edge are occupied. A bound on the
+variety of substrings in these [two-bit histories](rank-gap-signal.md)
+alone would suffice. At odd widths, if these histories are simple
+but the first score is exponential, a single repeating pattern
+of gains must support exponentially many different fresh blocks.
+The [excursion bound](rank-gap-excursion.md) also forces either
+many repeated words with different surroundings, many different
+trajectories on one side of a gap, or a long decreasing sequence
+of contact distances on the opposite side.
 
 ## Counting distinct substrings at one site
 
@@ -462,6 +475,20 @@ At n=69 only 85 of the 204806 recorded rows have full width. The
 22-particle ranges alone give 30401. The [literal measurements](rank-merge.md#measuring-j-independently)
 include J=5749345 at n=47, whose period is 21589350. No subexponential
 growth estimate for J follows from these data.
+
+The [projection counter](rank-shadow.md) predicts the first
+m minus one particles with a closed system of m. The remaining
+particles check the prediction using one compressed motion word.
+At even n and m that word needs just one bit per tick. Starting
+from one particle per site, widths 50 and 69 agree on the first
+49 particles for 366648 steps despite 11989 disagreements on
+particle 50. For widths m and m+k, the first disagreement on
+the first m minus one comes by step 366883 whenever m is at
+least three and k is positive and different from six. The
+exceptional family with six extra particles remains open.
+The cost bound for restarting after failures also pays for
+distinct tail configurations. Proving that bound subexponential
+would already give a subexponential bound on J.
 
 The [forest of first occurrences](rank-gap-forest.md) gives
 a test on one packed lap for J itself. Mark the cut that makes

@@ -1,6 +1,6 @@
 # Repeated full covers or records at a free gap
 
-Take A from the [one-site phrase bound](rank-gap-phrases.md#whole-phrases-suffice).
+Take A from the [one-site phrase bound](rank-gap-phrases.md#a-single-rectangle-and-two-cuts-near-its-right-edge).
 Suppose A is exponential on a subsequence. Then on those packed
 laps one must see at least one of the following patterns at
 exponential size. The rectangle, site and pattern can depend

@@ -340,6 +340,8 @@
 - Code · [`rank_gap_escape.py`](../../rank_gap_escape.py)
 - Tests · [`rank_gap_escape_tests.py`](../../rank_gap_escape_tests.py)
 
+## [Repeated full covers or records at a free gap](../../rank-gap-excursion.md)
+
 ## [Ordered rank samples for the hidden pieces](../../rank-gap-exposure.md)
 
 - Code · [`rank_gap_exposure.py`](../../rank_gap_exposure.py)
@@ -363,6 +365,10 @@
 
 - Code · [`rank_gap_forest.py`](../../rank_gap_forest.py), [`rank_gap_profiles.py`](../../rank_gap_profiles.py)
 - Tests · [`rank_gap_forest_tests.py`](../../rank_gap_forest_tests.py), [`rank_gap_profiles_tests.py`](../../rank_gap_profiles_tests.py)
+
+## [Repeated forks on the packed lap](../../rank-gap-forks.md)
+
+- Code · [`rank-gap-forks.cpp`](../../rank-gap-forks.cpp)
 
 ## [Widest letters on the reduced kernel permutation](../../rank-gap-kernel.md)
 
@@ -423,6 +429,10 @@
 
 - Code · [`rank_gap_sensors.py`](../../rank_gap_sensors.py)
 - Tests · [`rank_gap_sensors_tests.py`](../../rank_gap_sensors_tests.py)
+
+## [Repeated gains inside a rectangle of fresh factors](../../rank-gap-signal.md)
+
+- Tests · [`rank_gap_signal_tests.py`](../../rank_gap_signal_tests.py)
 
 ## [Discarding sampled blocks with simple site words](../../rank-gap-simple.md)
 
@@ -488,6 +498,11 @@
 
 - Code · [`rank_queues.py`](../../rank_queues.py)
 - Tests · [`test_rank_queues.py`](../../test_rank_queues.py)
+
+## [How long do the first m minus one particles agree?](../../rank-shadow.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_shadow.cpp`](../../rank_shadow.cpp), [`rank_shadow.py`](../../rank_shadow.py)
+- Tests · [`rank_shadow_tests.py`](../../rank_shadow_tests.py)
 
 ## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
 
