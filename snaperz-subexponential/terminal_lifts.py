@@ -102,6 +102,13 @@ def replace_tail(v, deficit, suffix):
     return Vertex(v.lower, Turn(v.turn.z, c[:len(c)-deficit] + suffix))
 
 
+def deadline(v, other, ticks):
+    """Left extension horizon at the second matching, in either direction."""
+    w = v.turn
+    shift = len(other.turn.code) - int(other.lower) - len(w.code) + int(v.lower)
+    return len(w.z) + w.a + 1 + ticks + shift
+
+
 def step(v, cross, deficit=0):
     """Parameters for adjoining a left prefix or replacing deficit spare zeros."""
     w = v.turn
@@ -109,8 +116,7 @@ def step(v, cross, deficit=0):
     label = w.read()
     end = v.cross(label) if cross else v.mirror()
     p, e = v.weight(label)
-    shift = len(end.turn.code) - int(end.lower) - len(c) + int(v.lower)
-    left = len(w.z) + w.a + 1 + (p + shift if cross else 0)
+    left = deadline(v, end, p) if cross else len(w.z) + w.a + 1
     tail = None
     if c and (not cross or isinstance(label, Link)):
         y = label.y if cross else c[1:]
