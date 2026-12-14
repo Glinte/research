@@ -280,6 +280,35 @@ In fact \(r_n\) is exactly the number of labels in the packed
 cycle of \(LU\). Slot 300 at a balanced label is \(v\Vert4000\),
 and every occurrence of this suffix has that form.
 
+#### Short proof by terminal runs
+
+Put \(q=p_n/2\), \(x_t=A^{2t}R_n\) and
+\(b_t=[x_t\text{ ends in }20]\), indexing t modulo q. The bit
+\(b_t\) equals the terminal bit one sweep earlier. Indeed the
+last gate must pull a terminal one to enter the staggered
+sector, and this pull is the only way to produce 20.
+
+The row \(x_{t+1}\) ends in 4000 exactly when
+\((b_t,b_{t+1})=(1,0)\). For \(x_t=y\Vert20\), if \(Ay\)
+ends in zero then \(Ax_t=Ay\Vert11\), giving \(b_{t+1}=1\).
+Otherwise \(Ay=w\Vert11\) by alignment. The next two rows from
+\(x_t\) are \(w\Vert1300\) and \(Aw\Vert4000\) since
+nonempty w is aligned and \(Aw\) ends in zero. Conversely
+two inverse sweeps from any \(v\Vert4000\) give a suffix 20
+by the [root suffix identity](erodible-power-rank.md#1-appending-a-root-preserves-the-erasure-core).
+All 4000 rows are staggered.
+
+Thus \(r_n\) counts the runs of ones in \(b_1,\ldots,b_q\).
+The word begins and ends in zero and is a palindrome by
+[terminal reflection](canonical-membership-counting.md#1-proof-of-the-terminal-section-parity-identity),
+since \(b_t=b_{1-t}\). Runs pair except possibly a central
+one, whose length has the parity of q. This proves (5) since
+the number of terminal visits is the total run length. It
+also shows that for each fixed length the number of runs is
+even, with at most one exceptional length.
+
+#### Proof on the smaller labels
+
 Write P for the common [terminal involution](terminal-recursion.md)
 on the labels. On W it is the contact reflection since
 nonempty labels end in zero. It preserves W by the

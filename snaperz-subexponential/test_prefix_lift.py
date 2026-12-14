@@ -166,13 +166,32 @@ class PrefixLiftTest(unittest.TestCase):
             root = (n,)+(0,)*(n-1)
             x = root
             ticks = visits = fours = 0
+            bits = []
+            previous = 0
             while True:
                 ticks += 1
                 visits += x[-1]
                 fours += x[-4:] == (4, 0, 0, 0)
+                if ticks % 2:
+                    bit = int(x[-2:] == (2, 0))
+                    self.assertEqual(bit, previous)
+                    if bits:
+                        self.assertEqual(x[-4:] == (4, 0, 0, 0), bits[-1] > bit)
+                    bits.append(bit)
+                previous = x[-1]
                 x = sweep(x)
                 if x == root:
                     break
+            self.assertEqual(bits[0], previous)
+            self.assertEqual(root[-4:] == (4, 0, 0, 0), bits[-1] > bits[0])
+            word = ''.join(map(str, bits[1:]+bits[:1]))
+            self.assertEqual(word, word[::-1])
+            runs = [len(t) for t in word.split('0') if t]
+            self.assertEqual(len(runs), fours)
+            odds = [k for k, count in Counter(runs).items() if count % 2]
+            self.assertLessEqual(len(odds), 1)
+            if odds:
+                self.assertEqual(odds[0] % 2, ticks//2 % 2)
             self.assertEqual(visits % 2, (ticks//2 % 2)*(fours % 2))
             if n <= 26:
                 c = even_component(n)
