@@ -1,7 +1,8 @@
 // Literal factor complexity on a packed lap. See local-history-measure.md,
 // idle-history.md, carry-return-gaps.md, rank-history.md, path-history.md,
 // mass-kernel-positions.md, carry-return-routes.md, rank-local-pairs.md,
-// rank-clock-opposite.md, rank-positive.md, rank-visible.md and rank-multiple.md.
+// rank-clock-opposite.md, rank-positive.md, rank-visible.md, rank-multiple.md
+// and rank-flux-blocks.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -711,7 +712,7 @@ DigitPeaks digit_peaks(const List& left_span, const List& gains, int i, int n) {
 // The head has no episodes, but its right collision bit is still present.
 using Incident = std::vector<unsigned char>;
 enum { hit_a = 1, hit_c = 2, episode = 4, sparse_a = 8, sole_c = 16,
-       multiple_a = 32, chain_end = 64 };
+       multiple_a = 32, chain_end = 64, unit_pile = 128 };
 
 void mark_episodes(Incident& word, bool after_selected, bool multiple = false) {
     struct Run { int birth, first, end; };
@@ -799,6 +800,56 @@ struct FluxTrace {
         hidden = false;
     }
 };
+
+// Compare the first-hit alphabets of rank-flux-waits.md, rank-flux-blocks.md
+// and rank-flux-sole.md. The initial zero gap includes the tail of the lap.
+void first_hit_words(const Incident& word, List& waits, List& blocks, List& propagated) {
+    const int size = int(word.size());
+    int last = size;
+    while (last && !(word[last-1] & hit_a)) --last;
+    last -= size;
+    waits.resize(size);
+    for (int t = 0; t < size; ++t) waits[t] = 1 + (word[t] & hit_a);
+    blocks = propagated = waits;
+
+    // At the root the right neighbor is empty. Later we need only know
+    // whether propagation could recover this bit, regardless of its value.
+    bool known = true, previous_ordinary = false;
+    int previous_hits = 0;
+    for (int t = 0; t < size;) {
+        if (!(word[t] & episode)) {
+            ++t;
+            continue;
+        }
+        const int birth = t;
+        const bool right = word[t] & hit_c;
+        const bool silent = (word[t] & unit_pile) && !right;
+        bool multiple = false;
+        while (t < size && !(word[t] & hit_a)) {
+            if (!(word[t] & hit_c)) multiple = true;
+            ++t;
+        }
+        if (t == size) throw std::logic_error("occupied episode without a left hit");
+        const int first = t;
+        while (t < size && (word[t] & hit_a)) ++t;
+        const int hits = t-first, gap = first-last;
+        const int label = first == birth ? 1 : silent ? 4 : multiple ? 3 : 2;
+        const int block = label == 2 && hits > 1 ? 1 : label == 3 && right ? 5 : label;
+        int kept = block;
+        if (block == 2 && (gap <= 5 || known)) kept = 1;
+        if (block == 5 && (gap == 2 || known)) kept = 3;
+        // Zero is reserved for the suffix array terminator.
+        waits[first] = 1+label;
+        blocks[first] = 1+block;
+        propagated[first] = 1+kept;
+        known = label == 4 || (label == 3 && (gap == 2 || hits == 1)) ||
+                (label == 2 && (gap <= 5 || hits == 1)) ||
+                (gap == 1 && (previous_hits > 1 || previous_ordinary));
+        previous_ordinary = label == 1;
+        previous_hits = hits;
+        last = t;
+    }
+}
 
 // On the last discharge of each visible episode start its gap letter.
 // Later invisible episodes set the hidden bit until the next visible drop.
@@ -891,15 +942,16 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     const bool opposite = mode == "--opposite", positive = mode == "--positive";
     const bool singletons = mode == "--singletons", visible = mode == "--visible";
     const bool multiple = mode == "--multiple", flux = mode == "--flux";
+    const bool first_hits = mode == "--first-hits";
     const bool incident_words = opposite || positive || visible || multiple;
     if ((positive || singletons || visible || multiple) && n % 2)
         throw std::invalid_argument("episode measurements require even width");
-    const bool direct = gaps || digits || collisions || incident_words || singletons || flux;
+    const bool direct = gaps || digits || collisions || incident_words || singletons || flux || first_hits;
     DigitPeaks digit_best;
     digit_best.fill(RankPeak{{first}, -1});
     RankPeak top{{first}, -1};
     const std::string_view names = opposite ? "V" : positive ? "AC" : visible ? "EGD" :
-                                   multiple ? "EIFV" : flux ? "ED" : singletons ? "RrB" :
+                                   multiple ? "EIFV" : flux ? "ED" : first_hits ? "WBP" : singletons ? "RrB" :
                                    collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     Peak marked{first};
     std::array<Peak, fields> best;
@@ -934,8 +986,9 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                     traces[j].tick(l, x[i], u, w[0], w[1], w[2]);
                     continue;
                 }
-                if (incident_words) {
-                    incident[j].push_back(s ? hit_a*l + hit_c*u + episode*(i > 0) : 0);
+                if (incident_words || first_hits) {
+                    incident[j].push_back(s ? hit_a*l + hit_c*u + episode*(i > 0)
+                                              + unit_pile*(first_hits && x[i] == 1) : 0);
                     if (visible) episodes[j].tick(l, x[i], u, w[1], w[2], codes[j]);
                     continue;
                 }
@@ -992,7 +1045,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
             else x.swap(y);
             ++ticks;
         } while (x[0] != n && ticks <= cap);
-        if ((incident_words || singletons || flux) && x[0] != n)
+        if ((incident_words || first_hits || singletons || flux) && x[0] != n)
             throw std::invalid_argument("row cap too small for a complete packed lap");
         if (base == first) {
             std::cout << (x[0] == n ? "lap " : "cap ") << ticks << "\nsite";
@@ -1028,6 +1081,8 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 continue;
             }
             if (positive || visible || multiple) mark_episodes(incident[j], positive, multiple);
+            if (first_hits)
+                first_hit_words(incident[j], data[j][0], data[j][1], data[j][2]);
             if (singletons) {
                 // The return root can expose a final drop, never a new birth.
                 auto& w = data[j];
@@ -1330,7 +1385,7 @@ int main(int argc, char** argv) {
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
         const bool receiving = opt == "--singletons" || opt == "--visible" ||
-                               opt == "--multiple" || opt == "--flux";
+                               opt == "--multiple" || opt == "--flux" || opt == "--first-hits";
         const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" ||
                             opt == "--digits" || opt == "--collisions" ||
                             opt == "--opposite" || opt == "--positive" || receiving;
@@ -1341,7 +1396,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars | --stills | --histograms] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --opposite | --positive | --singletons | --visible | --multiple | --flux | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --opposite | --positive | --singletons | --visible | --multiple | --flux | --first-hits | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;

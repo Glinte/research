@@ -126,6 +126,44 @@ def flux_words(rows, i):
     return tuple(marked), gaps
 
 
+def first_hit_words(rows, i):
+    p = len(rows)
+    starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
+    stops = [t+1 for t, x in enumerate(rows) if x[i] and not rows[(t+1) % p][i]]
+    right = [i+1 < len(x) and bool(x[i+1]) for x in rows]
+    # Move the silent birth mark of the flux oracle to its first collision.
+    full = bytearray(flux_words(rows, i)[0])
+    for start in starts:
+        if full[start] == 4:
+            full[start] = 0
+            full[full.index(1, start)] = 4
+    block, kept = full.copy(), full.copy()
+    phase = 0
+    previous = None
+    for k, (start, stop) in enumerate(zip(starts, stops, strict=True)):
+        hit = next(t for t in range(start, stop) if rows[t][i-1])
+        gap = (hit-stops[k-1]) % p
+        b, label = stop-hit, full[hit]
+        if phase is not None:
+            assert phase == right[start]
+        if label == 2:
+            block[hit] = 2 if b == 1 else 1
+            kept[hit] = 2 if b == 1 and gap > 5 and phase is None else 1
+            phase = 1 if b == 1 or gap <= 5 else None
+        elif label == 3:
+            block[hit] = 5 if right[start] else 3
+            kept[hit] = block[hit] if phase is None and gap != 2 else 3
+            phase = 0 if gap == 2 else 1 if b == 1 else None
+        elif label == 4:
+            phase = 0
+        elif gap == 1 and previous is not None:
+            phase = 1 if previous[0] > 1 else 0 if previous[1] == 1 else None
+        else:
+            phase = None
+        previous = b, label
+    return bytes(full), bytes(block), bytes(kept)
+
+
 def multiple_words(rows, i):
     p = len(rows)
     starts = [t for t, x in enumerate(rows) if x[i] and not rows[t-1][i]]
@@ -446,6 +484,30 @@ class LocalHistory(unittest.TestCase):
                 self.assertEqual(label, name)
                 self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
                 self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
+
+    def test_first_hits(self):
+        for n in (2, 8, 13, 14, 15, 17, 19, 21):
+            rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--first-hits", str(n)]
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[:2], [f"lap {len(rows)}", "site W_d W_k B_d B_k P_d P_k"])
+            expected = []
+            for i in range(1, n):
+                w, b, p = first_hit_words(rows, i)
+                expected.append((i, *peak(w), *peak(b), *peak(p)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-3]], expected)
+            for j, name, line in zip((1, 3, 5), "WBP", out[-3:], strict=True):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1])
+            if n == 21:
+                one = subprocess.check_output(cmd+[str(len(rows)-1), "18"], text=True)
+                self.assertEqual(one.splitlines()[:3], [*out[:2], out[19]])
+                short = subprocess.run(cmd+[str(len(rows)-2)], capture_output=True, check=False)
+                self.assertNotEqual(short.returncode, 0)
+                self.assertFalse(short.stdout)
 
     def test_multiple(self):
         for n in range(2, 19, 2):
@@ -1019,6 +1081,7 @@ class LocalHistory(unittest.TestCase):
                      ["--singletons", "8", "29", "0"],
                      ["--visible", "7"], ["--visible", "8", "29", "0"],
                      ["--multiple", "7"], ["--multiple", "8", "29", "0"],
-                     ["--multiple", "8", "28"], ["--flux", "9", "2"], ["--flux", "9", "99", "0"]):
+                     ["--multiple", "8", "28"], ["--flux", "9", "2"], ["--flux", "9", "99", "0"],
+                     ["--first-hits", "1"], ["--first-hits", "9", "99", "0"]):
             status = subprocess.run([self.exe, *args], capture_output=True, check=False)
             self.assertNotEqual(status.returncode, 0)
