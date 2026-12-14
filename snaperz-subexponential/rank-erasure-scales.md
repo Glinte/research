@@ -109,3 +109,67 @@ the two denominators. Otherwise at least one factor has size
 over at most m possible sizes and all possible distinguished
 factors. All other nonempty factors have normalized total
 weight at most \(1-\eta\). This gives (3).
+
+## Rounding times inside gaps
+
+Fix \(0<\delta<a-c\). Let \(D=\lceil e^{\delta\log^2 b}\rceil\),
+so gaps of sizes 1 through T lie in a fixed number J of
+bins \([D^i,D^{i+1})\) starting at \(i=0\). Choose K with
+\[
+                        K(a-c-\delta)>2c+1
+\]
+and take \(C=(2K+1)^J\).
+
+Write the record as m positive gaps, each consisting of one
+growth followed by all its subsequent waits up to the next
+growth or the end. Group its first Cb gaps into C bundles
+of b gaps each. Label each bundle by the bin of its maximum.
+
+There are \(2K+1\) bundles with the same label and no strictly
+higher label anywhere between them. Indeed if the highest
+possible label occurs fewer than \(2K+1\) times, one of the
+at most \(2K+1\) stretches avoiding it has length at least
+\((2K+1)^{J-1}\). Induct on J. This proves the assertion,
+including a missing top label.
+
+Keep the first, third and so on through the last of these
+bundles. Let G be the common integer lower bin endpoint.
+In each kept bundle cut time at a multiple of G inside one
+of its maximum gaps. A gap of size s permits s cuts, from
+immediately after the growth through the end of the gap.
+Thus \(s\ge G\) suffices. All times are in the chosen units.
+
+Each of the K intervening pieces has at least b growths
+because a complete unchosen bundle separates successive
+chosen ones. It also satisfies
+\[
+        \text{duration a multiple of G},\qquad
+        \text{duration}\le CbDG .
+\]
+In fact every gap touched is below DG. The two outer pieces
+are allowed to have any length and any number of growths.
+
+## Paying for the cuts
+
+Give the common bin and the number of growths in each piece.
+At fixed c these choices cost \(O(\log b)\) bits, since
+\(K,C,J\) are constants and \(m\le 2Cb\). The two outer
+durations cost at most \((T+1)^2\) choices together. Each
+interior duration has at most CbD choices. The piece counts
+and durations suffice, with no need to specify which bundles
+or gaps were used. Decode in order using the preceding pieces
+to set the next input word.
+
+After normalization by \(\lambda^m\) the outer pieces at
+prescribed durations cost a bounded factor by (3), including
+zero growths. Each interior piece at prescribed duration costs
+\[
+                  \exp\big((c-a+o(1))\log^2 b\big)
+\]
+or less, again by (3). These pieces may start in the middle
+of a wait, which is why the extension to initial padding
+was needed. The total log cost after normalization is at most
+\[
+                (2c-K(a-c-\delta)+o(1))\log^2 b .
+\]
+This proves (1). Increasing K gives any fixed saving coefficient.
