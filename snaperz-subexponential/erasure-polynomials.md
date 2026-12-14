@@ -132,6 +132,9 @@ exact arithmetic with
     q = data[(0,)*21]
     assert sum(c*80**i*201**(21-i) for i, c in enumerate(q)) < 0
 
+The [two-sided version](erasure-join.md#a-bound-from-forty-observations)
+reaches h=40 and improves this to β>2.622027.
+
 Run `python3 -m unittest test_erasure_polynomials`. Tests compare
 the two record languages, ordinary and paired counts on actual
 rows, the independent terminal cone, both integer transfer

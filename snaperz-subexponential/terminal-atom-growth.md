@@ -12,7 +12,7 @@ at most h+1.
 **Theorem.** The number a_n of directed [N atoms](terminal-atoms.md)
 of width n on the full domain satisfies
 
-    lim_n a_n^(1/n) = β,              2.5125 < β ≤ 4.
+    lim_n a_n^(1/n) = β,              2.622027 < β ≤ 4.
 
 Each of the four classes given by internal or external, top or
 lower has this same limit. In particular an algorithm constructing
@@ -175,7 +175,9 @@ constant first, are
 The polynomial is negative at 100/247, so V_16 has radius
 strictly below 100/247. This proves β>2.47. The
 [degree-21 calculation](erasure-polynomials.md#improving-the-atom-lower-bound)
-uses D_20 to give the stronger β>2.5125. The Catalan bound
+uses D_20 to give β>2.5125. The
+[forward and inverse calculation](erasure-join.md#a-bound-from-forty-observations)
+uses D_39 to give β>2.622027. The Catalan bound
 gives β≤4. Although the numerator counts before division by C
 are nonnegative, **the differences of D need not be**. At degree
 eleven D_(h−1)−D_h has coefficient −1 for h=242,...,245.

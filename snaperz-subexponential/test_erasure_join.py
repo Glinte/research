@@ -45,6 +45,23 @@ class JoinTest(TestCase):
         for h in range(12):
             self.assertEqual(join(h, min(8, 11-h)), direct[h:h+9])
 
+    def test_bound(self):
+        source = Path(__file__).with_name("results") / "erasure-join.csv"
+        data = [tuple(map(int, row.split(","))) for row in source.read_text().splitlines()]
+        self.assertEqual(len(data), 41)
+        for h, row in enumerate(data):
+            self.assertEqual((row[:2], len(row)), ((h, 1), h+2))
+            self.assertTrue(all(c <= 0 for c in row[2:]))
+        for h, layer in enumerate(levels(16)):
+            self.assertEqual(data[h][1:], layer[(0,)*h])
+        h, *coefficients = data[-1]
+
+        def scaled(b):
+            return sum(c*1000000**i*b**(h-i) for i, c in enumerate(coefficients))
+
+        self.assertLess(scaled(2622027), 0)
+        self.assertGreater(scaled(2622028), 0)
+
     @skipUnless(shutil.which("g++"), "needs a C++17 compiler")
     def test_scanner(self):
         source = Path(__file__).with_name("erasure_join.cpp")

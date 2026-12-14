@@ -96,6 +96,34 @@ extensions of the failed prefix. The implementation uses
 32-bit polynomial entries in the forward table and 64-bit sums,
 checking both bounds.
 
+## A bound from forty observations
+
+The [coefficient table](results/erasure-join.csv) has one line
+per length h from 0 to 40. Each line starts with h, followed by
+the coefficients of \(\delta_h\) from degree zero through h.
+All the nonconstant entries in this range are nonpositive.
+At \(h=40\) the polynomial is negative at \(1000000/2622027\)
+and positive at \(1000000/2622028\). Since \(1/\delta_{40}\)
+counts rows covered through inverse time 39, this proves
+
+\[
+                         \beta > 2.622027.
+\]
+
+Reproduce the full calculation and check the overlap with a
+different split using
+
+    g++ -O3 -std=c++17 erasure_join.cpp -o /tmp/snaperz-join
+    /tmp/snaperz-join 27 13 | cmp - results/erasure-join.csv
+    /tmp/snaperz-join 28 9 > /tmp/snaperz-join-37
+    head -38 results/erasure-join.csv | cmp - /tmp/snaperz-join-37
+
+The first calculation took about 23 minutes and the second
+about two minutes in the original run. The [small tests](test_erasure_join.py)
+read the saved table, check through h=16 by the direct forward
+calculation, and evaluate both signs using integers. They also
+run the two algorithms at different splits through h=16.
+
 ## What changes of sign would imply
 
 Let \(\gamma=\limsup E_n^{1/n}\) for the

@@ -308,7 +308,8 @@ after [two independent removals](terminal-lifts.md). At width 69, the
 Only two need the full width. Knowing an atom and the sizes of both
 removed parts does not determine the next atom. Over all starting
 rows the [atom alphabet grows exponentially](terminal-atom-growth.md).
-Its exact rate β exceeds 2.5125. One can [characterize 1/β](erasure-law.md)
+Its exact rate β [exceeds 2.622027](erasure-join.md#a-bound-from-forty-observations).
+One can [characterize 1/β](erasure-law.md)
 as the largest possible leading deletion probability under a
 stationary law with a specified conditional distribution.
 A [row version](erasure-intervals.md) samples independent prefixes
