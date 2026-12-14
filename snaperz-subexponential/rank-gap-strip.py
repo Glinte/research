@@ -1,12 +1,12 @@
 """Finite checks for the open gap-test strips in rank-gap-strip.md."""
 
-from itertools import product
+from itertools import pairwise, product
 from pathlib import Path
 from runpy import run_path
 
 from local_history_words import Words
 from rank_disjoint import Disjoint
-from rank_visible import Verify, _Left, _Right, _links
+from rank_visible import Verify, _Left, _links, _Right
 
 base = run_path(str(Path(__file__).with_name("rank-positive-strip.py")))
 Column, episodes = base["Column"], base["episodes"]
@@ -243,7 +243,7 @@ def check_packed():
     rows = splices["lap"](42)
     j = 25
     visits = splices["visible"](rows, j)
-    by_drop = {x.drop: (x, y) for x, y in zip(visits, visits[1:])}
+    by_drop = {x.drop: (x, y) for x, y in pairwise(visits)}
     for t, hidden in ((147355, True), (145335, False)):
         x, y = by_drop[t]
         assert x[2:] == (3, 4, 2, 2) and y[2:] == (3, 2, 4, 2)
