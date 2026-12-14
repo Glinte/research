@@ -22,8 +22,10 @@ where \(V_{i-1}\) contains all three projections through layer
 \(i-1\). Take \(f_1=0\). The functions may be arbitrary.
 We can also include in V a fixed number of running totals
 of functions of the projections already recovered. Each
-running total must have at most g distinct values. Either
-orientation of the difference is fine.
+running total is a rational vector with at most g distinct
+values. Use either \(T(t+1)-T(t)=F(V(t))\) or
+\(T(t)-T(t-1)=F(V(t))\) for the projections V recovered
+by that stage.
 
 **Theorem.** The joint word of all the projections and
 running totals has at most \(\operatorname{poly}_b(g)k\)
@@ -52,7 +54,8 @@ margins much larger than H. A constant number of margins of
 size \(O(H)\) can be discarded. We need the following
 repetition property with parameter D.
 
-* For any linear recurrence of order \(1\le r\le 8H\) with
+* For any scalar constant-coefficient linear recurrence
+  of order \(1\le r\le 8H\) with
   nonzero extreme coefficients satisfied by one of the
   templates on the interior, at most Dr different r-words
   occur there.
