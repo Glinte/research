@@ -467,3 +467,57 @@ g++ -std=c++17 -O3 rank_mask_powers.cpp -o /tmp/powers
 Each line gives the cut, number of zeros, score, witnessing
 zero index, length and period. The last three fields are zero
 for a score of one.
+
+## Simultaneous breaks and the open examples
+
+Another way to use the result is to keep both failures of
+periodicity on the **same** subintervals. Enlarge each selected
+subinterval by B zero indices to either side. The enlarged
+intervals are still disjoint. On every one of them, neither X
+nor its reversal \(F(q)=X(-q)\) has **any** of the periods
+\(p,2p,\ldots,sp\). In fact the same is true with the least
+period of C or \(C_*\) on the containing interval in place of
+p (use \(b\ge1\) for the latter). One can include this condition
+in the single-mask test by requesting s such subintervals.
+One can also keep the short ending requirement on the F
+witnesses. It is useful to keep these requirements together.
+
+For example, the [seven-site device](rank-mask-device.md)
+allows exponentially many simultaneous conflicts and forces
+exponential predictor cost. On its indicated left cuts the
+simultaneous break requirement above costs only \(O(n)\),
+even for arbitrary choices of its input bits. This statement
+uses the physical incoming F and preceding run X there, as
+the open example has its own origin of reflection.
+
+Indeed write \(j=l-J\in[-2m,-m]\) in the device coordinates.
+There are 47 holes in **each** block of either kind by the
+[finite check](test_rank_mask_device.py). With L blocks on
+each side let \(H=47L\). The gap stream g on hole indices
+modulo \(2H\) is 47-periodic throughout \([0,H)\), since the
+two A blocks have identical hole schedules. At cut j there
+are two consecutive mask zeros for each hole u. In that
+order the readings are
+\[
+             X=(g_{u-1}-2,0),\qquad F=(g_{j-u-1}-2,0)
+\]
+by the [rigid extension](rank-mask-device.md#extending-the-input-to-the-left).
+X is 94-periodic where \(u-1\) lies on the A side, and F
+is 94-periodic where \(j-u-1\) lies there. At \(j=0\) the
+two arcs cover all but at most one hole. Translation of one
+arc by j leaves at most \(|j|+1\) holes uncovered.
+
+For \(s\ge94\), a subinterval contained in either arc fails
+the simultaneous break requirement, since period 94 also
+gives period \(94p\). Hence each qualifying subinterval must
+contain an uncovered position or cross one of the four arc
+boundaries. There can be at most \(2(|j|+1)+4\) disjoint such
+subintervals. This excludes the exponential test on those cuts.
+
+Conversely, the [arbitrary shift construction](rank-mask-lag-shifts.md)
+can make simultaneous ordinary observations simple and still
+have high reflected scores. Its rigid interior supplies no short
+endings for widths w smaller than the distance to the right
+boundary. All its incoming paths continue through the rigid
+sites with unchanged positive amounts. These examples separate
+the two issues and leave the joint growth problem open.

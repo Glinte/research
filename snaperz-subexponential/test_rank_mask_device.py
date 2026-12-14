@@ -61,7 +61,7 @@ def test_reflected_tiles():
         assert a[:20] == b[:20] and a[-20:] == b[-20:]
         assert reflect(b) == a
         tiles.extend([a, b])
-        check(b)
+        assert len(check(b)[0]) == 47
     assert check(tiles[0]) == check(tiles[2])
     holes = check(tiles[0])[0]
     assert len(holes) == 47 and holes[24] == 118
