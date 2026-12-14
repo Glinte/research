@@ -156,6 +156,24 @@ class VisibleTests(unittest.TestCase):
         # interiors and the whole reflected sum stay the same.
         self.assertFalse(verify.centered_check(elapsed, block(3, 3), a))
 
+    def test_product_fallbacks(self):
+        tails, tapes, _, _ = lap(14)
+        _, verify, data = setup(14, tapes)
+        verify.last.certify = verify.centered.certify = lambda *args: None
+        check = verify.product.certify
+        calls = []
+
+        def second_only(*args):
+            calls.append(args)
+            return check(*args) if len(calls) % 2 == 0 else None
+
+        with patch("rank_visible._pair", return_value=None):
+            for attempt in (check, second_only):
+                verify.product.certify = attempt
+                for t in (58, 59, len(tails)-1):
+                    self.assertEqual(verify.prefix(data, t).tails, tails[t])
+        self.assertEqual(len(calls), 6*13)
+
     def test_paired_grammar(self):
         w = Words()
         word = [1, 2, 2, 1, 0, 0, 0]

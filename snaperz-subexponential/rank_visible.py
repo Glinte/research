@@ -9,6 +9,7 @@ from level_history import Check
 from local_history import Predictor, inverse
 from rank_disjoint import Disjoint
 from rank_positive import Positive, _scan
+from rank_product_sum import ProductSum
 from rank_relation import Relation
 
 
@@ -155,6 +156,14 @@ def _masked_last(last):
     return max(0, last)
 
 
+def _minus_one(value):
+    return value-1
+
+
+def _negate(value):
+    return -value
+
+
 def _pair(w, left, right, budget):
     """Build the exact paired word or give up after this many prediction rounds."""
     n = w.size[left]
@@ -286,6 +295,7 @@ class Verify(Check):
         self.gaps = Disjoint(self.w, self.scale)
         self.last = Relation(self.w, self.scale, _last_discharge)
         self.centered = Relation(self.w, self.scale, self.centered_test)
+        self.product = ProductSum(self.w, self.scale)
 
     def centered_test(self, a, runs, amounts):
         if runs < 0 or amounts < 0:
@@ -320,12 +330,22 @@ class Verify(Check):
             g = self.image(right.last, _masked_last)
             return match(self.w, self.image(pair, _masked_hit), last, g).length == n
         pair = _pair(self.w, d.visible_absence, many, self.scale)
-        if pair is None:
-            # On a true lap these two discharge summaries are reversals.
-            # See rank-visible-amount.md for the single-pair bound.
-            return self.centered_check(right.elapsed, q.weights, d.visible_absence)
         elapsed, _ = self.totals(right.elapsed)
-        return match(self.w, elapsed, last, self.image(pair, _masked_absence)).length == n
+        if pair is not None:
+            return match(self.w, elapsed, last, self.image(pair, _masked_absence)).length == n
+        # On a true lap these two discharge summaries are reversals.
+        # See rank-visible-amount.md for the single-pair bound.
+        ok = self.centered_check(right.elapsed, q.weights, d.visible_absence)
+        if ok is not None:
+            return ok
+        # The same two products can also be checked without constructing
+        # either paired grammar. Only difficult pair factors are charged.
+        ok = self.product.certify(d.visible_absence, many, elapsed, last)
+        if ok is not None:
+            return ok
+        g = self.image(right.last, _masked_last)
+        return self.product.certify(self.image(left.hits, _minus_one), many,
+                                    g, self.image(last, _negate))
 
     def same(self, a, b):
         _check(self.w.equal(a, b))
