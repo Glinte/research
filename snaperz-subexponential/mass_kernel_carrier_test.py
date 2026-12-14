@@ -1,0 +1,54 @@
+from itertools import product
+from unittest import TestCase
+
+from eroding_prefix import ErasureClassifier
+from mass_kernel_carrier import language, transfer, undo, witness
+from queue_cycles import step
+from snaperz import states
+
+
+def reverse_code(x, n):
+    bits = []
+    for _ in range(n):
+        bit, x = step(x, 0)
+        bits.append(bit)
+    return tuple(reversed(bits)), x
+
+
+class CarrierTest(TestCase):
+    def test_width_and_language(self):
+        rows = [()]
+        erasure = ErasureClassifier()
+        for n in range(10):
+            if n:
+                rows.extend(states(n))
+            seen = set()
+            for x in rows:
+                word, residual = reverse_code(x, n)
+                seen.add(word)
+                self.assertEqual(undo(residual, word), x)
+            self.assertEqual(seen, language(n))
+            for word in product((0, 1), repeat=n):
+                u = witness(word)
+                self.assertEqual(u is not None, word in seen)
+                if u is not None:
+                    self.assertLessEqual(len(u), word.count(0))
+                    x = undo(u, word)
+                    self.assertEqual(erasure.classify(x)[0], 0)
+                    self.assertEqual(reverse_code(x, n), (word, u))
+
+    def test_longer_than_window(self):
+        for x in states(7):
+            word, _ = reverse_code(x, 24)
+            u = witness(word)
+            self.assertIsNotNone(u)
+            self.assertEqual(reverse_code(undo(u, word), 24), (word, u))
+        self.assertIsNone(witness((1,)*25+(1, 0, 0, 1, 0)))
+
+    def test_growth(self):
+        self.assertEqual(tuple(len(language(i)) for i in range(17)), (
+            1, 2, 4, 8, 16, 31, 59, 110, 202, 365, 653, 1154, 2025,
+            3521, 6084, 10431, 17782,
+        ))
+        self.assertLess(100**128*transfer(1, 1), 173**128)
+        self.assertLess(transfer(173, 100), 240**128)
