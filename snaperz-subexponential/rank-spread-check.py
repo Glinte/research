@@ -86,6 +86,7 @@ def witness():
 
     covers(start, stop, n, n)
     previous = start
+    prefixes = set()
     for low in times:
         high = low+2*length
         assert previous <= low and high <= stop
@@ -95,6 +96,10 @@ def witness():
             covers(s, s+length, 34, 33)
             counts.append(sum(s <= t <= s+length-k for t in marked))
             assert counts[-1]*2**d >= count
+        for row in rows[low:high]:
+            prefix = row[:34]
+            assert prefix not in prefixes
+            prefixes.add(prefix)
         suffix = [row[34:] for row in rows[low:high]]
         assert len(set(suffix[:5])) == 5 and suffix[5:] == suffix[:-5]
         print(low, *counts, suffix[0])

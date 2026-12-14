@@ -238,6 +238,84 @@ gives (1), using \(\log_2 K=O(d)\) and
 \(\log_2 n=O(d+n/d)\). For smaller d the trivial bound
 \(\log_2 B\le2n\) suffices.
 
+## Distinct projected rows throughout the pairs
+
+With the earliest-occurrence convention we may impose another
+restriction in (1). For each pair J take **only the ranks in the
+common range of the two covers**. Require their projected rows
+to be different at all outputs of all selected J, even when
+comparing arbitrary offsets within one or two pairs. Also impose
+this separately on the exclusive left parts using their common
+range, then separately on the exclusive right parts. Write D
+for the maximum m in this stricter test, using at least one.
+Then
+\[
+                           D\le H_d\le8D.
+\]
+Consequently the repeated pairs in one enclosing interval on the
+exponential subsequence can also have all these restrictions.
+
+To prove this, consider any one of the three lists of disjoint
+intervals. Each interval has a fresh start whose word lies
+entirely in it. All use the same prefix of the ranks of I and
+the same sites \([s,y]\) with \(y\le r\). Use the normalized
+prefix rows on their isolated orbit. Each row specifies its whole
+orbit by the deterministic and invertible sweep. In isolation
+one may pad with sufficiently many zeros since a covered
+component is [Catalan](mass-kernel-rank.md#two-simultaneous-maxima).
+The site word at j can be read from these ranks alone since the
+exterior sites are empty.
+
+First suppose \(y<r\). Extend each interval within I to the
+maximal stretch on which site \(y+1\) stays empty. Mass on its
+left within the enclosing component stays fixed, so the selected
+prefix evolves in isolation on the whole stretch. At least one
+end of the stretch abuts a visit to \(y+1\) in I since every
+site through r is visited.
+
+The stretches are excursions of this autonomous prefix strictly
+below \(y+1\) in physical coordinates, possibly clipped at the
+ends of I. In the forward direction the first activation after
+the stretch requires a push into the empty site from its left.
+The prefix alone would therefore reach that site on that step.
+In reverse the first activation is exactly receipt of a positive
+excess from the left. This proves the assertion also for the
+previous visit. It is the same [excursion
+argument](rank-prefix-excursions.md#why-entire-lists-can-be-erased)
+at a fixed site threshold throughout.
+
+No prefix row repeats within a stretch, since the isolated
+cycle reaches the threshold at least once. Group all intervals
+whose stretch contains the first output of I into one class.
+Put the rest into another class. In the latter class every
+stretch starts immediately after a threshold visit and only
+the last can be clipped at its end. If two such stretches
+share a projected row, invert the autonomous dynamics to the
+previous threshold visit. They have the same start on that
+orbit. The first stretch is complete, so it contains the whole
+projected history of the second. This contradicts freshness at
+j in the second stretch. Thus each class has distinct projected
+rows throughout.
+
+If \(y=r\), the prefix is the entire enclosing component.
+Let P be its isolated period. Every fresh start on I occurs
+in its first P outputs, since a later one has a copy P ticks
+earlier there. At most one of the disjoint intervals can extend
+past the first P outputs. If the list has at least two members,
+drop it if necessary and retain at least half the list. For a
+list of one, the default score one already suffices.
+
+Taking the larger class or retaining the intervals inside the
+first period costs a factor of at most two at each of the three
+steps. If a singleton is reached the bound already follows.
+This proves the claimed factor eight. In particular at the split
+choose the last output of the left exclusive part as a center.
+The projected rows of these centers lie either on different
+isolated cycles or more than \(2\lfloor T/2^d\rfloor-2\)
+steps apart in both directions. The neighborhoods of radius
+\(\lfloor T/2^d\rfloor-1\) are inside the corresponding J
+and have disjoint projected rows.
+
 ## Checks and a nonempty omitted suffix
 
 The [checker](rank-spread-check.py) takes every interval of
@@ -267,6 +345,8 @@ The counts meet the required minimum of 664. Thus \(H_4\ge 3\).
 | 110592 | 1234 | 1241 | 34, 35, 36 |
 
 The omitted suffix runs through the same five-cycle in three
-different phases. The example verifies a lower bound only.
+different phases. All 24576 rows projected onto the first 34
+ranks are different, so the stricter score D is at least three
+here as well. The example verifies a lower bound only.
 
     python3 rank-spread-check.py
