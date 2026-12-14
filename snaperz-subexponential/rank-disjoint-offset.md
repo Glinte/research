@@ -154,3 +154,96 @@ at cost q. Indeed give each original target a failing
 residue in x coordinates. The two failures of the direct
 test on that residue persist on enlarging the interval to
 \([0,2k)\). Group by that residue alongside the templates.
+
+## More than two words
+
+For the [finite alphabet scanner](rank-disjoint.md#arbitrary-local-constraints-on-a-fixed-number-of-words)
+let \(W_1,\ldots,W_r\) be the actual inputs, \(r\ge2\),
+with individual factor ratios \(E_i\). Use any hereditary
+direct test and define F as before for joint difficult
+k-words. The following extension takes no additional
+annotations. All fields required by the relation must be
+included in the inputs.
+
+Use one stretch \([-16k,16k)\) and one of two choices
+of radii \((a,b)=(12,10)\) or \((4,2)\). Take
+\(J=[-ak,ak)\), \(I=[-bk,bk)\). Choose one anchor l and
+one other word i. Use a list of shift vectors with the
+all-zero vector included and each coordinate in
+\([-2k,2k]\), subject to the following tests.
+
+* The anchor never shifts. The shifts of i are distinct
+  and nonnegative. Every nonzero difference between these
+  shifts, taken in absolute value, is a period of neither
+  the anchor nor i on I.
+* For each vector s the tuple \((W_j(t+s_j))_{j=1}^r\) on
+  J occurs in the original joint word. It is difficult
+  on \([0,2k)\).
+
+Take H to be the maximum list length with minimum one.
+Then for an absolute constant c,
+\[
+               F\le c^r H^{r-1} \prod_{i=1}^r E_i .             \tag{2}
+\]
+Thus for four tapes, such as the two incident collision
+masks and their two reflected readings, large difficult
+ratios with small individual ratios still force many
+**jointly witnessed** shifts of one tape relative to
+another. The other two shifts are allowed to vary. If
+the two readings for one cut move by different amounts,
+the conclusion need not describe motion of a physical
+suffix. The two-cut result above keeps those fields together.
+
+### Proof of (2)
+
+Use centered windows of length \(34k\) in the template
+argument to fix one template per tape on \([-16k,16k)\).
+There are at most \(c_0^r\prod E_i\) groups and \(O(k)\)
+boundary starts. Within one group let \(u_j\in[0,k)\) be
+the target coordinate on tape j. Let \(p_j\) be its template's
+least period on \([-8k,8k)\), and let l maximize \(p_j\).
+As in the [ordered template argument](rank-spread-rectangle.md#composing-the-offset-comparisons),
+reduce coordinates only where the corresponding periodic
+windows supply the needed margins.
+
+* If \(p_l\ge k\) take \(z_j=u_j\) for all j and use the
+  larger radii.
+* If \(p_l<k\) take \(z_j=u_j\bmod p_j\) and use the
+  smaller radii.
+
+Use center \(t-z_l\) for a target originally at t, and put
+\(e_j=z_l-z_j\). Relative to this center the j-th template
+is read at coordinate \(v-e_j\) at local tick v. This holds
+on J **and for two additional k-tick margins**. Indeed the
+true coordinate is \(v+u_j-z_l\). In the first case these
+agree immediately. In the second both coordinates are in
+\([-8k,8k)\) and differ by a multiple of \(p_j\).
+
+For fixed \(i\ne l\), split the occurring \(e_i\) into
+negative and nonnegative bins. In each bin select one
+witness for each distinct residue modulo \(p_i\). Take
+the stretch from the witness with largest selected \(e_i\)
+and write its vector as \(e^0\). For each witness use
+\(s_j=e^0_j-e_j\). The coordinate formula reproduces
+the witness on J, and the original difficult target starts
+at \(z_l\in[0,k)\).
+
+Two selected values of \(e_i\) differ by less than
+\(\min(k,p_l)\) in absolute value, since every \(z_j\)
+lies in \([0,\min(k,p_l))\). Their positive difference
+is not divisible by \(p_i\). It cannot be a period of
+either template on \([-8k,8k)\). For i the only case to
+check is \(p_i<k\), where a period below k would identify
+two rotations of the primitive \(p_i\)-block and hence
+be a multiple of \(p_i\). With the larger radii both
+tested template intervals fit inside I. With the smaller
+radii each tape on I contains at least two full periods
+and has the same primitive block up to rotation. This
+gives the required failures of periodicity there too.
+
+Each bin therefore gives at most H residues. Specify
+\(z_l\) and, for every other i, \(e_i\bmod p_i\) among
+at most \(2H\) choices. This fixes each \(u_i\bmod p_i\)
+and hence every target word. There are at most
+\(k(2H)^{r-1}\) possibilities in the group. Summation gives
+(2).
