@@ -1,7 +1,9 @@
 import unittest
 
 from carry_return_basis import Node
-from carry_return_halt import Layers, Visits, exact_visits, first_hit, packed
+from carry_return_halt import Layers, Visits, exact_visits, first_hit, packed, trial
+from carry_return_union import Trial, default_tag
+from carry_return_xor import discrepancy
 from facilitated_sweep import gaps, idle_count, layers, scheduled
 from snaperz import states, sweep
 from test_carry_return_xor import add_path
@@ -75,6 +77,16 @@ class HaltTests(unittest.TestCase):
             self.assertEqual(Layers(n).forward(r.witness)[1:], r.witness[1:])
             ordinary = packed(n, ordinary=True)
             self.assertEqual((ordinary.period, ordinary.epsilon), (r.period, r.epsilon))
+
+    def test_partial(self):
+        system = Visits(13, 2)
+        t = Trial(set(), default_tag)
+        hit, split = trial(t, system)
+        self.assertIsNone(split)
+        self.assertEqual((hit[0], t.insertions), (128, 109))
+        later = discrepancy(t.start, t.end, system.root, system)
+        self.assertEqual(later.phase, 137)
+        self.assertTrue(later.excess)
 
 
 if __name__ == "__main__":
