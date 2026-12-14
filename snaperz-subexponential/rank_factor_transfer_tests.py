@@ -32,13 +32,41 @@ def context(word, start, length):
     return tuple(word[j % len(word)] for j in range(start, start+length))
 
 
+def long_cost(records):
+    """Keep earlier unmatched runs and compare both ends by literal slices."""
+    active = []
+    removed = 0
+    for record in sorted(records, key=lambda x: -len(x[2])):
+        match = None
+        for side in (0, 1):
+            step = 1 if not side else -1
+            word = record[2][::step]
+            candidates = [(u[2][::step], j) for j, u in enumerate(active)
+                          if u[side] == record[side]]
+            bad = [v for v in candidates if v[0][:len(word)] != word]
+            if bad:
+                match = (min(bad) if min(bad) == min(candidates) else max(bad))[1]
+                break
+        if match is None:
+            active.append(record)
+        else:
+            del active[match]
+            removed += 2
+    best = (0, 1)
+    for k in range(1, max((len(x[2]) for x in records), default=0)+1):
+        d = len({v[a:a+k] for _, _, v in records for a in range(len(v)+1-k)})
+        if d*best[1] > best[0]*k:
+            best = d, k
+    return removed, *best
+
+
 def census(rows, radius):
     words = list(zip(*map(messages, rows)))
     yield "head", len(rows), *factors(words[0])
     for i in range(1, len(words)-1):
         left = words[i-1]
         groups = defaultdict(Counter)
-        text = []
+        records = []
         intervals = long = ticks = 0
         a = 0
         while a < len(left):
@@ -53,13 +81,14 @@ def census(rows, radius):
             if b-a > radius:
                 long += 1
                 ticks += b-a
-                text.extend((*profile, 2))
+                records.append((context(left, a-radius, radius),
+                                context(left, b, radius), profile))
             else:
                 key = b-a, context(left, a-radius, b-a+2*radius)
                 groups[key][profile] += 1
             a = b
         errors = sum(sum(c.values())-max(c.values()) for c in groups.values())
-        yield i, intervals, left.count(1), long, ticks, errors, *factors(tuple(text))
+        yield i, intervals, left.count(1), long, ticks, errors, *long_cost(records)
 
 
 def decode(left, marks, n):

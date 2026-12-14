@@ -4,6 +4,7 @@
 #include <charconv>
 #include <iostream>
 #include <map>
+#include <set>
 #include <stdexcept>
 #include <string_view>
 #include <tuple>
@@ -56,9 +57,78 @@ List names(List word, int radius) {
 
 using Column = std::vector<unsigned char>;
 
+// A suffix contributes one new factor at each length greater than its
+// preceding LCP and no greater than the distance to the next separator.
+Peak pool_peak(const List& text, int site) {
+    Peak best{site};
+    const int n = int(text.size());
+    List sa = suffix_array(text, 4), rank(n), change(n+1);
+    for (int r = 0; r < n; ++r) rank[sa[r]] = r;
+    int common = 0, end = 0;
+    for (int i = 0; i < n-1; ++i) {
+        int j = sa[rank[i]-1];
+        while (text[i+common] == text[j+common]) ++common;
+        if (end < i) end = i;
+        while (text[end] != 3) ++end;
+        if (common < end-i) {
+            ++change[common+1];
+            --change[end-i+1];
+        }
+        if (common) --common;
+    }
+    int count = 0;
+    for (int k = 1; k < n; ++k) {
+        count += change[k];
+        Peak candidate{site, count, k};
+        if (best < candidate) best = candidate;
+    }
+    return best;
+}
+
+struct Interval {
+    int left, right;
+    Column prefix, suffix;
+};
+
+using Group = std::set<std::pair<Column, int>>;
+
+int conflict(const Group& group, const Column& word) {
+    if (!group.empty()) {
+        for (auto record : {&*group.begin(), &*group.rbegin()})
+            if (!std::equal(word.begin(), word.end(), record->first.begin()))
+                return record->second;
+    }
+    return -1;
+}
+
+// Remove both ends of a maximal matching. Among longer surviving profiles,
+// incompatibility with a given prefix is visible at a lexicographic extreme.
+int exempt(std::vector<Interval>& runs) {
+    std::stable_sort(runs.begin(), runs.end(), [](const auto& a, const auto& b) {
+        return a.prefix.size() > b.prefix.size();
+    });
+    std::map<int, Group> left, right;
+    int count = 0;
+    for (int j = 0; j < int(runs.size()); ++j) {
+        const auto& v = runs[j];
+        int k = conflict(left[v.left], v.prefix);
+        if (k < 0) k = conflict(right[v.right], v.suffix);
+        if (k >= 0) {
+            const auto& u = runs[k];
+            left[u.left].erase({u.prefix, k});
+            right[u.right].erase({u.suffix, k});
+            count += 2;
+        } else {
+            left[v.left].insert({v.prefix, j});
+            right[v.right].insert({v.suffix, j});
+        }
+    }
+    return count;
+}
+
 struct Count {
     int intervals = 0, hidden = 0;
-    int long_count = 0, long_ticks = 0, errors = 0;
+    int long_count = 0, long_ticks = 0, errors = 0, exemptions = 0;
     Peak ratio{0};
 };
 
@@ -70,6 +140,7 @@ Count measure(const Column& left, const Column& here, const Column& right,
     const List id = names(std::move(word), radius);
     using Key = std::tuple<int, int, int>;
     std::map<Key, std::map<Column, int>> groups;
+    std::vector<Interval> runs;
     Count result;
     List pooled;
     // The packed input at zero cannot be in a 01 interval.
@@ -82,15 +153,17 @@ Count measure(const Column& left, const Column& here, const Column& right,
         while (t < p && !left[t] && here[t]) ++t;
         ++result.intervals;
         result.hidden += t-a;
+        int before = id[(a+p-radius%p)%p], after = id[t%p];
+        Column marks;
+        for (int b = a; b < t; ++b) marks.push_back(!right[b]);
         if (t-a > radius) {
             ++result.long_count;
             result.long_ticks += t-a;
-            for (int b = a; b < t; ++b) pooled.push_back(1+!right[b]);
+            runs.push_back({before, after, marks, Column(marks.rbegin(), marks.rend())});
+            for (int mark : marks) pooled.push_back(1+mark);
             pooled.push_back(3);
         } else {
-            Column marks;
-            for (int b = a; b < t; ++b) marks.push_back(!right[b]);
-            ++groups[{t-a, id[(a+p-radius%p)%p], id[t%p]}][marks];
+            ++groups[{t-a, before, after}][marks];
         }
     }
     for (const auto& entry : groups) {
@@ -102,7 +175,8 @@ Count measure(const Column& left, const Column& here, const Column& right,
         result.errors -= most;
     }
     pooled.push_back(0);
-    result.ratio = peak(pooled, site);
+    result.exemptions = exempt(runs);
+    result.ratio = pool_peak(pooled, site);
     return result;
 }
 
@@ -138,6 +212,7 @@ void run(int n, int radius, int cap) {
         Count r = measure(columns[i-1], columns[i], columns[i+1], i, radius);
         std::cout << i << ' ' << r.intervals << ' ' << r.hidden << ' '
                   << r.long_count << ' ' << r.long_ticks << ' ' << r.errors << ' '
+                  << r.exemptions << ' '
                   << r.ratio.d << ' ' << r.ratio.k << '\n';
     }
 }
