@@ -435,6 +435,60 @@ class LocalHistory(unittest.TestCase):
 
         self.compare_profiles(trace, "profiles")
 
+    def test_wall(self):
+        from carry_return_stars import CENTER, FALL, RESUME
+        from rank_history import D, F, J, U
+        from test_carry_return_histograms import trace as histograms
+        from test_carry_return_stars import trace as active
+        from test_carry_return_stills import trace as movements
+
+        def project(c, sampled):
+            if not c.block:
+                return c.idle, 0, F, F, F, c.first
+            parts = dict(c.block)
+            center = parts.get(CENTER)
+            up = center.size() if center else 0
+            starts_up = center and center.kind == RESUME
+            v = center.first if starts_up else next(v for v, p in c.block if p.kind == FALL)
+            child = F if v not in parts else D if parts[v].first == CENTER else J
+            opening = U if starts_up else child
+            end = parts.get(c.branch-int(sampled))
+            last = D if c.right else J if end and end.last != CENTER else U
+            return c.idle, up, opening, child, last, c.first
+
+        for n in range(1, 16):
+            words = None
+            for samples in ((), range(0, n, 3), range(n)):
+                for trace in (active, movements, histograms):
+                    path, data = trace(n, samples)
+                    step = {}
+                    for i in range(1, n):
+                        v = (0,)*(1+sum(j > i for j in samples))
+                        key = (i, v) if trace == active else (i, v, 0)
+                        step[i] = [project(c, i+1 in samples) for c in data.get(key, ())]
+                    if words is None:
+                        words = step
+                    self.assertEqual(step, words)
+            length = len(path)-2
+            for cap, rank in ((0, None), (11, n//2+1), (length, None)):
+                cmd = [self.exe, "--wall", str(n), str(cap)]
+                if rank:
+                    cmd.append(str(rank))
+                out = subprocess.check_output(cmd, text=True).splitlines()
+                steps = min(cap, length)
+                status = "lap" if length == steps else "cap"
+                self.assertEqual(out[:2], [f"{status} {steps}", "rank visits d k"])
+                maximum = Fraction(0)
+                for i, line in zip([rank-1] if rank else range(n), out[2:-1], strict=True):
+                    k = sum(p[i] == i and path[t+1][i] == i-1 for t, p in enumerate(path[:steps]))
+                    d, size = peak(tuple(words.get(i, [])[:k]))
+                    self.assertEqual(tuple(map(int, line.split())), (i+1, k, d, size))
+                    maximum = max(maximum, Fraction(d, size))
+                name, _, d, k, ratio = out[-1].split()
+                self.assertEqual(name, "wall")
+                self.assertEqual(Fraction(int(d), int(k)), maximum)
+                self.assertAlmostEqual(float(ratio), float(maximum))
+
     def test_active_profiles(self):
         from test_carry_return_stars import trace
 

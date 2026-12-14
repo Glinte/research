@@ -240,6 +240,66 @@ void rank_sweep(const List& p, List& next, List& motion) {
     }
 }
 
+// Position i is the sole depth-zero profile of rank i. A visit starts
+// with D and ends with U, with only F between them. The next rank,
+// when present, stays on one star until the U tick (excluded).
+struct WallVisit {
+    int start = -1, up = 0, opening = F, child = F, last = F;
+    bool fresh = true;
+    std::map<std::array<int, 6>, int> codes;
+    List text;
+
+    void update(int i, int t, const List& p, const List& next, const List& motion) {
+        if (!i) return;
+        fresh |= motion[i-1] == D || motion[i-1] == U;
+        if (p[i] == i && motion[i] == U) {
+            std::array<int, 6> letter{t-start-1, up, opening, child, last, i > 1 && fresh};
+            text.push_back(codes.emplace(letter, int(codes.size())+1).first->second);
+            fresh = false;
+        }
+        if (next[i] != i) return;
+        if (motion[i] == D) {
+            start = t;
+            up = 0;
+            opening = child = last = F;
+        }
+        if (i+1 == int(p.size())) return;
+        last = motion[i+1];
+        if (t == start) opening = last;
+        if (last == U) ++up;
+        else if (child == F) child = last;
+    }
+};
+
+void wall(int width, int cap, int first, int stop) {
+    constexpr int batch = 8;
+    Peak best{first+1};
+    for (int base = first; base < stop; base += batch) {
+        int end = std::min(stop, base+batch);
+        std::vector<WallVisit> visits(end-base);
+        List p(width), next(width), motion(width, F);
+        int t = 0;
+        for (;;) {
+            rank_sweep(p, next, motion);
+            if (!next.back() || t == cap) break;
+            for (int i = base; i < end; ++i) visits[i-base].update(i, t, p, next, motion);
+            ++t;
+            p.swap(next);
+        }
+        if (base == first)
+            std::cout << (!next.back() ? "lap " : "cap ") << t << "\nrank visits d k\n";
+        for (int i = base; i < end; ++i) {
+            auto& text = visits[i-base].text;
+            text.push_back(0);
+            auto p = peak(text, i+1);
+            if (best < p) best = p;
+            std::cout << i+1 << ' ' << text.size()-1 << ' ' << p.d << ' ' << p.k << '\n';
+        }
+    }
+    std::cout << std::setprecision(12) << "wall " << best.site << ' ' << best.d << ' '
+              << best.k << ' ' << double(best.d)/best.k << '\n';
+}
+
 struct StarPart {
     int kind = -1, first = -1, last = -1;
     std::map<int, int> counts;
@@ -1025,7 +1085,7 @@ int main(int argc, char** argv) {
                               opt == "--before" ? RankMode::before : RankMode::both;
         const bool sampled = opt == "--histograms" || opt == "--stills" ||
                              opt == "--stars" || opt == "--profiles";
-        const bool particles = sampled || opt == "--ranks" || mode != RankMode::both;
+        const bool particles = sampled || opt == "--ranks" || opt == "--wall" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
         const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" || opt == "--digits";
@@ -1036,7 +1096,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars | --stills | --histograms] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
@@ -1053,6 +1113,7 @@ int main(int argc, char** argv) {
         else if (active) gates(width, cap, first+1, stop+1, opt != "--gates", opt == "--branches");
         else if (binary) paths(width, cap, first, stop);
         else if (sampled) profiles(width, step, cap, first, stop, opt);
+        else if (opt == "--wall") wall(width, cap, first, stop);
         else if (particles) ranks(width, cap, first, stop, mode);
         else if (levels) measure<true>(width, cap, first, stop, split);
         else measure<false>(width, cap, first, stop);
