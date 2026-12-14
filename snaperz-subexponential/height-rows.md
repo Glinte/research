@@ -30,6 +30,10 @@ With uniform s these j-i+1 recovered bits are independent and fair.
 For i>=2 even **m_j-m_i+1 paired bits** suffice, sampling the
 starting phase uniformly among odd phases.
 
+[Section 11](#11-saving-two-paired-bits-per-gap) saves two
+paired bits per intervening gap. The corresponding entropy
+bound in (4) improves to 1/(2(g−2)).
+
 This is an information requirement on the columns at a closely
 spaced series of doublings. For instance, suppose that along a
 family of branches the length-L blocks of those paired columns
@@ -719,3 +723,94 @@ are available in the corresponding F_r, proving the joint
 entropy bound. For fixed m, uniform is the unique maximizer
 of entropy on the compact probability simplex, giving the
 total variation assertion.
+
+## 11. Saving two paired bits per gap
+
+Take any two positive saturated levels, D levels apart. Use
+the phase convention in Section 4. In the binary column just
+after the earlier saturation write y_i for the bit at phases
+2i+1 and 2i+2. Write z for the analogous column after the later
+saturation. There may be any number of intermediate saturations.
+
+**Theorem.** The following window suffices to determine y_i.
+
+    z_i, z_(i+1), ..., z_(i+D−2).
+
+Thus k+1 such bits at the same phase across successive distances
+D_1,...,D_k use a single window of length 1+sum_j(D_j−2)
+in the top paired column. In the stationary law this improves
+the lower bound on h in (4) to
+
+    h ≥ 1/(2(g−2)).
+
+### Following the rightmost possible dependence
+
+Write C for the column immediately above the lower binary one.
+At s=2i+2 we have C_s=2y_i, and at every odd phase C is one
+by the lift formula. In particular D cannot be two, since
+saturation of C would require an identically zero y. Thus
+L=D−2 is at least two. Write S for the upper saturation, so
+C is obtained by L predecessor steps from S.
+
+It suffices to prove that if C_s=0, the entire computation of
+this zero finishes within the supplied window. Indeed an
+unfinished computation will then certify y_i=1.
+
+For computing b_j from a one level above, draw a dependency
+to every inspected a_u as in Section 3. Its index plus height
+is at most j+b_j+2. Equality is possible only at the very
+last inspection and only on a strict rise. More explicitly
+the scanned entries have the form
+
+    a_j = ... = a_(u−1) = v,      a_u > v.
+
+On such a step to equality, if b_j is itself a strict rise
+from b_(j−1), then
+
+    b_(j−1) = a_j − [a_j>a_(j−1)] ≤ v = a_(u−1).
+
+Indeed a flat step from a_(j−1) to a_j would force b to drop
+there. Thus the heights just **before** the successive rises
+on a path of equalities cannot decrease.
+
+Suppose a dependency path from the specified zero to S attains
+equality at every step. The first step must inspect 0 then 1
+at s and s+1, since b_s=0 in the formula of Section 3. The last
+rise in S must be from zero by saturation. Hence the second
+step must also rise from zero. Call the column reached there c.
+Its inspection starts at s+1, so c_(s+1)=0. Its predecessor
+has value zero at s by the first inspection. In (1) this
+requires c_s=1, impossible since s is even and c is at an
+odd level. This argument also applies at L=2.
+
+Consequently every required entry S_j has j+S_j<s+2L. Both
+sides are even, giving j+S_j≤s+2L−2. When using the upper binary
+column to compute S_j the first change ends at j+S_j+1,
+since either direction of a binary change contributes zero
+in the formula of Section 3. No phase beyond s+2L−1 is needed.
+This is exactly the first phase of the last available pair.
+
+### Consequences
+
+The [implementation](mass_kernel_markers.py) doubles z on a
+given interval, discards the first and last bits and takes
+D−1 ordinary truncated predecessor steps. From the first
+position on read alternate heights as twice the desired bits.
+Fill unfinished entries at the right with ones in the **bit**
+output. Composing the resulting windows proves the multiple-gap
+claim. The [tests](mass_kernel_markers_test.py) check paired
+columns of period through eight in the first forty predecessor
+steps and positive saturation levels through level 470 on two
+singleton branches.
+
+For the entropy bound, condition on D in the notation of
+Section 5, and use the parity bit to start at an odd phase.
+This bit has zero phase entropy and can be supplied by Section
+10. The k+1 marker bits to recover are independent and fair.
+The entropy rate of the paired sequence is twice that of the
+original binary sequence at these gaps. Indeed a block of
+2n binary entries is given by n paired entries up to the
+parity bit and one endpoint, and the two parity classes differ
+by a shift. Apply the argument of Section 5 with window length
+1+R_k−2k and mean gap g−2 in the paired sequence. Dividing by
+two gives the stated bound.
