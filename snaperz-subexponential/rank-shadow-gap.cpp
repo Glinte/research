@@ -47,6 +47,7 @@ int listed(int m, int k, int start) {
 void certificate() {
     Row a(128, 1), b(160, 1), c(224, 1);
     std::vector<Row> rows(225);
+    Row hits(225);
     for (int n = 1; n <= 224; ++n) rows[n] = Row(n, 1);
     std::vector<int> last(162);
     std::vector<Row> tails(162);
@@ -70,6 +71,7 @@ void certificate() {
             erase_one(c);
             for (int n = 3; n <= 224; ++n) sweep(rows[n]);
         }
+        for (int n = 3; n <= 224; ++n) hits[n] += rows[n].back();
         for (int m = 3; m <= 161; ++m) {
             const Row& x = rows[m];
             if (!x.back()) continue;
@@ -80,8 +82,10 @@ void certificate() {
                 const Row& y = rows[n];
                 if (!y[m] || !std::equal(x.begin(), x.end(), y.begin())) continue;
                 tails[m].push_back(n-m);
-                if (m%32 == 18 && m >= 114 && n == m+6 && t == 3618)
+                if (m%32 == 18 && m >= 114 && n == m+6 && t == 3618) {
+                    check(hits[m] == 394 && hits[n] == 349);
                     check(Row(y.begin()+m, y.end()) == Row({5,1,0,0,0,0}));
+                }
             }
         }
     }

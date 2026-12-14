@@ -69,6 +69,14 @@ class TestTransfer(unittest.TestCase):
         self.assertIn((False, False, True), cases)
 
     def test_six(self):
+        w = (5,1,0,0,0,0)
+        orbit = [w]
+        while len(orbit) < 14:
+            orbit.append(sweep(orbit[-1]))
+        self.assertEqual(len(set(orbit)), 14)
+        self.assertEqual(sweep(orbit[-1]), w)
+        self.assertEqual(retiming_word(w), orbit[3])
+        self.assertEqual([i for i, x in enumerate(orbit) if x[-1]], [4, 6, 8])
         for m in (114, 146, 242):
             sample = six(m)
             for z in range(1, 16):
