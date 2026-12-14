@@ -5,6 +5,7 @@ from defect_front import front
 from rank_cover import contacts, step
 from rank_gap_finite import finite
 from rank_gap_products import Copy, copies
+from rank_release_dual import back
 
 
 LEFT = ((0,)*18+(18,)*6+(20,)*8+(22,)*4+(28,)*4+(30,)*2+(34,)*2)
@@ -49,6 +50,13 @@ def certificate():
     check(front(piles(initial)) is None)
     check(piles(initial)[:17] == (18,)+(0,)*16)
     x = LEFT
+    seen = 0
+    for _ in range(205):
+        x = back(x)
+        check(x[-1] < 43)
+        seen |= contacts(x)
+    check(seen == (1 << 44)-2)
+    x = LEFT
     sample = []
     mark = 0
     seen = 0
@@ -73,7 +81,7 @@ def certificate():
     used = set()
     for t in range(CLOSE):
         check(not t or y != RIGHT)
-        if t >= FROM:
+        if FROM <= t <= LAST:
             used.update(y)
         y = step(y)
     check(used == set(range(48)))
