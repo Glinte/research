@@ -198,3 +198,31 @@ The [tests](rank_gap_ladder_tests.py) expand every path
 through width 21 to check the three profiles independently,
 including the exterior phases, and replay the width-35
 copies and distinct surrounding right rows by direct sweeps.
+
+## Charging only pairs far apart in phase
+
+The bounds also work if one **ignores** two copies differing
+by a modest rotation of the intervening strip. Fix \(k\ge0\).
+At the first output of each copy read the positions of ranks
+\(w(x)+1,\ldots,w(z)\) in absolute coordinates. Keep the
+pair only if the two rows are more than k isolated sweeps
+apart in either direction, including the case of different
+isolated orbits. This restriction applies to B, \(B_{J,r}\)
+or \(B_r\). In the bounds above replace \(R_d\) by
+\[
+                        R_d(2k+1)^b .
+\]
+Indeed, each path segment within a bin with lower endpoint
+above the new span threshold gives a different strip row,
+as seen from that endpoint in its fixed top. Any two such
+rows are at distance at most k in one direction. There are
+at most \(2k+1\) choices by fixing one row. Give the
+index of this path for each visited bin. This proves the
+modification throughout, including in the window bound.
+
+Thus if \(\log(2k+1)=o(d)\), the phase condition leaves
+the asymptotic assertions unchanged. Even for
+\(k=2^{\lfloor c d\rfloor}\) the additional cost in (1)
+is at most \(c n+O(c d+n/d)\) bits. A long repeated pair
+on one and the same short isolated cycle would not suffice
+for this version.
