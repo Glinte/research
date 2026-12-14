@@ -173,3 +173,99 @@ Run the finite checks with
     python3 rank-shadow-tail.py
     g++ -O3 -std=c++17 rank_shadow.cpp -o /tmp/snaperz-shadow
     /tmp/snaperz-shadow
+
+## Uniform comparison with the shorter period
+
+For **all** \(m\ge3,\ k\ge1\) write
+\(R=(L+m-3)/p_m\). Then \(R\le10\), with equality only at
+\((m,k)=(18,24),(18,37)\). More precisely,
+
+* for \(m\ge19\) one has \(R<1\) outside the six-particle family
+  above and \(R\le2\) inside it,
+* for \(m<19\) one has \(R\le2\) except at \(m=10,18\),
+  where the upper bounds are 4 and 10 respectively.
+
+For \(m\ge64\) outside the family use
+\(p_m\ge m+877222\) and \(L\le366883\).
+At \(m=50\) use \(p_m=439822\) and \(L\le366649\).
+For the remaining smaller widths the [checker](rank-shadow-tail.py)
+compares all \(1\le k\le38\) literally, using the shorter period
+capped at 2048 as a lower bound. In all cases L is at most 5116,
+so the [short comparison formula](rank-shadow.md#classification-from-the-all-one-phase)
+covers every larger k. Inside the family the theorem gives
+\(R\le2\) since \(p_m>m+453\).
+
+In the early case R is a positive integer equal to
+\((p_n-k)/p_m\). Even at 10 and 18 this is at most two,
+by the [finite early cases](rank-shadow.md#finishing-the-classification).
+Thus at **every** early return
+\[
+                        p_n=p_m+k\quad\text{or}\quad p_n=2p_m+k.
+\]
+Above \(m=18\) such an extension cannot itself be extended
+early. Its new width is 24 modulo 32, whereas all remaining
+possible bases are 18 modulo 32.
+
+## Testing an early return from half the shorter terminal walk
+
+Take even \(m\ge4\), even \(k=2d>0\), \(n=m+k\).
+The [function early](rank-shadow-tail.py) accepts just these
+widths and a concatenation grammar of the \(M=p_m/2\) signed
+increments of the shorter **last ordinary particle** from
+packed through the midpoint. It returns the exact larger
+period, midpoint bit and physical pulse count in the early
+case. Otherwise it returns no result, certifying that the
+comparison cannot supply an early return. A numerical equality
+between periods alone would not ensure agreement of the prefix.
+
+Use larger row \(q=d+u\) at shorter row u. Sweep the
+first \(d-1\) larger rows from packed. This leaves the shorter
+prefix packed, ready for its idle row zero. There cannot yet
+have been a larger idle row since \(p_n/2\ge n-1>d\).
+With \(Y_u\) the shorter terminal position and
+\(\delta_u=Y_u-Y_{u-1}\), take \(Y_0=0,\ \delta_0=-1\).
+The last shorter mark before and after row u has positions
+\[
+        a-1+Y_u-[\delta_u=1],\qquad
+        a-1+Y_u-[\delta_{u+1}=-1].
+\]
+This follows from the [paired retiming](paired-history.md#the-binary-walks)
+and the last rank gate, which places the penultimate particle
+at the smaller of the old and new terminal sites. The active
+left endpoints have parity \(a+Y_u\). Thus each input letter
+\(\delta_{u+1}\) suffices for one larger row with state
+\(Y_u,\delta_u\) and the extra marks.
+
+1. Process the given half-word to handle rows \(u=0,\ldots,M-1\).
+   Test the idle prefix row M. If the tail is also idle, the full
+   period is \(2(d+M)=k+p_m\).
+2. Otherwise process the same half-word in reverse with signs
+   flipped, beginning at the state **before** row M. These are
+   the next M increments by terminal reflection. They cover
+   rows \(M,\ldots,2M-1\). Test the idle prefix row \(2M\).
+   If the tail is idle, the full period is \(2(d+2M)=k+2p_m\).
+3. Stop without a result on any prefix disagreement or if the
+   second idle test fails.
+
+No other shorter row in these ranges is idle, by the
+[paired stopping rule](paired-layers.md) and reflection.
+A shorter idle row cannot itself cause a disagreement since
+the last shorter mark stays put. Thus a successful test gives
+the **first** larger idle row. The same stopping rule supplies
+the midpoint bit from the last mark and row parity.
+
+For correctness in both directions, a successful test at q
+implies matching through q. The later-return inequality would
+require \(p_n\ge2q_*>2q\), where \(q_*\) is the first marked
+row after \(d-1\). Thus the return is early. Conversely an
+early return has its first disagreement at
+\(q_*=p_n-(d-1)>p_n/2\) and its midpoint at one of the
+two tested rows by the uniform ratio bound. Hence the test
+must reach and detect that midpoint.
+
+The implementation caches both directions by grammar rule
+and entering state. For a grammar of size g its cost is
+\(\operatorname{poly}(n)\,g\,\binom{3n/2}{d}\) bit work.
+The script checks every even pair through \(n=32\) against
+literal periods and prefix comparisons. Neither the shorter
+period nor its grammar is free when counting from n alone.
