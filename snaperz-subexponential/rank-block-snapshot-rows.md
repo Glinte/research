@@ -158,6 +158,53 @@ gaps cover at least k ticks. Pay for at most B offsets
 and \(\binom{n+14u}{14u}\) initial rows. Dividing by k
 and taking logs proves (1).
 
+## The same improvement for clipped binary tests
+
+For the [clipped two-direction snapshots](rank-mask-snapshots.md)
+let \(s=\lceil\log_2(B+1)\rceil\). Replace each \(L_{ia}\)
+in the row statistic by the mean of \(\log_2(2E)\) over
+the binary probes for that interval. Alternatively use
+\(\log_2(2Q_{ia})\) when more than three quarters of its
+probes have score at most \(Q_{ia}\). Call the resulting
+statistic \(\sigma_B\). Then
+\[
+                            Bs\sigma_B=o(n)
+\]
+also suffices for deterministic subexponential counting.
+
+Indeed let \(L_{ia}\) now measure the full clipped interval
+word, including the gap. It is bounded by an absolute
+constant times s times that interval's probe statistic by
+the [binary observation bound](rank-charge-star.md#a-sharp-fraction-of-binary-linear-observations).
+Thus \(\rho_{2B}=O(s\sigma_B)\), since two lists of
+\(B+1\) cuts cover \(2B+1\) consecutive cuts. The interval
+identity in (3) uses XOR in each orientation and retains
+the common gap. Consequently the preceding center and
+neighbor argument applies with lists of \(2B+1\) cuts.
+
+Take \(8(B+1)\le u\le n/32\). On the left use the same
+range of starts if \(h\ge8u\), taking the middle cut as l.
+Otherwise take \(l=0\) and omit that list. On the right
+use the previous range if \(n-h\ge8u\), taking its middle
+cut as r, and otherwise take \(r=n\) and omit that list.
+At least one list remains, none crosses the spatial seam,
+and \(r-l\le16u\). The complete chosen lists on k samples
+have at most
+\[
+               k\,2^{O(\log n+B(n/u)^2s\sigma_B)}
+\]
+readings including the designations. Consecutive differences
+recover the clipped piles on each required neighborhood.
+Apply [clipped replay](rank-mask-snapshots.md#from-interval-projections-to-strips)
+on \(k+n+1\) samples to count adjacent mask k-words, including
+the initial strip row and prefix mass. This gives
+\[
+ \log_2\max_h E(M_h,M_{h+1})
+     =O\left(u\log(2n/u)+B(n/u)^2s\sigma_B\right).
+\]
+Choose u as for (1) with \(s\sigma_B\) in place of
+\(\rho_B\) and use the [two-edge counter](rank-local-pairs.md).
+
 ## What interval scores alone can hide
 
 The local maximum in (2) detects an obstruction to replacing
