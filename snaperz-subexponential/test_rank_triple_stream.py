@@ -2,7 +2,7 @@
 
 from itertools import product
 
-from rank_triple_stream import crossing, encode, step
+from rank_triple_stream import crossing, encode, replay_strip, step
 from test_rank_birth_mixed import catalan_cycles
 from test_rank_block_mass import lap
 
@@ -61,3 +61,39 @@ def test_three_disagreements_on_packed_lap():
         block = rows[t : t + 4]
         assert [crossing(x, 19) for x in block] == [0, -2, 0, 0]
         assert [crossing(x, 20) for x in block] == answer
+
+
+def test_replay_across_the_seam():
+    for n in (*range(4, 14), 21, 22, 27, 28):
+        rows = lap(n)
+        period = len(rows)
+        k = 2 * n + 5
+
+        def triple(t, i, lap_rows=rows, size=period, limit=n):
+            row = lap_rows[t % size]
+            return int(i + 1 < limit and all(row[i - 1 : i + 2]))
+
+        for width in (4,) if n % 2 else (2, 4):
+            for a in range(1, n - width + 1):
+                left = a + width - 1
+                rights = range(left + 1, n + 1) if n < 14 else {left + 1, n}
+                for r in rights:
+                    for s in (period - n, (a * r + 37) % period):
+                        row = rows[s % period]
+                        direct = [
+                            [triple(t, i) for i in (*range(a, left + 1), r)]
+                            for t in range(s, s + k)
+                        ]
+                        reflected = [triple(-2 - s - u, a) for u in range(k + n)]
+                        replay = replay_strip(
+                            n,
+                            sum(row[:a]),
+                            row[a:r],
+                            r < n and row[r] > 0,
+                            triple(s - 1, a),
+                            direct,
+                            reflected,
+                        )
+                        for t, result in zip(range(s, s + k + 1), replay, strict=True):
+                            actual = rows[t % period]
+                            assert result == (sum(actual[:left]), actual[left:r])

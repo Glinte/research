@@ -124,4 +124,15 @@ check all Catalan starts through width nine, packed starts
 through width 24, the sharp example, and the pair graph
 for every input length with counter capped at 25.
 
+For an end-to-end reconstruction use `replay_strip` in the
+same module. It takes the initial mass before a, initial
+piles on \([a,r)\), the right support and one previous triple
+at a. For k transitions supply the simultaneous triples at
+a through l and at r, plus \(k+n\) reflected samples
+\(T_a(-2-t)\) starting with the same t. It returns \(P_l\)
+and all piles in \([l,r)\) on all \(k+1\) rows. The tests
+include every eligible strip through width 13 and selected
+strips through width 28, crossing the return and restarting
+at other phases. Both versions use the same clock scan.
+
     python3 -m pytest -q test_rank_triple_stream.py
