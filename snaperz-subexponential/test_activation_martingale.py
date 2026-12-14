@@ -75,6 +75,48 @@ class ActivationMartingaleTest(TestCase):
             self.assertEqual(sum(Fraction(d-l+2, 2**(l+1))
                                  for l in range(1, d+1)), Fraction(d, 2))
 
+    def test_bad_suffix_charge(self):
+        covered = {x for x, times in self.times.items() if inf not in times}
+        stops = {x for x, times in self.times.items()
+                 if inf not in times[:-1] and times[-1] == inf}
+        geometric = Counter()
+        random = Counter()
+        for u in covered:
+            r = degree(u)-1
+            if r < 2:
+                continue
+            found = False
+            for c in range(1, min(self.cap-cost(u), r.bit_length()-1)+1):
+                for v in words(c):
+                    if u+v not in covered and not found:
+                        self.assertIn(u+v, stops)
+                        geometric[u+v] += 2**c
+                        found = True
+        for z in stops:
+            for j in range(1, len(z)):
+                u = z[:j]
+                self.assertIn(u, covered)
+                if 2*(len(z)-j) <= degree(u)-1:
+                    random[z] += 1
+            self.assertLessEqual(geometric[z], 4*degree(z))
+            self.assertLessEqual(random[z], degree(z))
+        self.assertTrue(geometric and random)
+
+    def test_covered_prefix_series(self):
+        # Coefficients by total cost before setting the cost variable to 1/2.
+        covered = Counter({(0, 0): 1})
+        extended = Counter()
+        for x, times in self.times.items():
+            if inf not in times:
+                covered[cost(x), degree(x)-1] += 1
+            if inf not in times[:-1]:
+                extended[cost(x), degree(x)] += 1
+        expected = Counter()
+        for (c, r), count in covered.items():
+            for j in range(self.cap-c):
+                expected[c+1+j, r+j] += count
+        self.assertEqual(extended, expected)
+
     def test_cost_series(self):
         # Use t^(width+mass) in place of the critical probability.
         # B counts all covered rings, weighted by s^excess / width.
