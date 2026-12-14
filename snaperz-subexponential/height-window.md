@@ -33,6 +33,7 @@ The [single-vertex conversion](#11-one-vertical-list-is-one-box-history)
 connects the two graphs directly. The
 [first-return test](#12-loss-at-the-first-binary-return) partitions
 all complementary words by their unique first lift duration.
+Sections 13–14 below study the ranks that remain zero during a lift.
 
 There is an extra case at 50 outside the dyadic tree. For a finite
 cyclic binary word y with complementary halves, form the column
@@ -1406,3 +1407,91 @@ Section 10 also holds with the dyadic rate of Q_g. Equivalently,
 for subexponential growth of all cyclic singleton words it
 suffices that the minimum first lift duration in (14) tend
 to infinity as the power of two dividing m tends to infinity.
+
+## 13. Splitting at ranks that stay zero
+
+Use the [circular Fuss ranks](cyclic-fuss.md) at threshold two.
+The lift from C(y) to the next saturation starts with the binary
+profile y and takes g−1 inverse rank sweeps. Include y as time 1,
+so saturation is at time g. All rank labels in this section use
+the circular convention of that note, removing the phase shift in
+its equation (4). In particular **fixed** means at the same rank,
+without requiring a fixed physical phase.
+
+Call a rank fixed at zero if its value is zero at all times 1
+through g. When such ranks exist, split y immediately before
+each one. Write K for the maximum permitted distance between
+successive fixed zeros. If none exist the test fails.
+
+**Finite reduction.** For every K an algorithm using exp(O(K))
+bit work constructs a finite list of durations g and dictionaries
+of blocks of length at most K. Every nonconstant y passing the
+test and **not periodic under forward G** has a listed duration.
+All its blocks belong to the dictionary for g. Conversely one
+can recognize the exact products by intersecting sets of times
+as described below. There is no cutoff on g or on the number of
+blocks.
+
+This applies to every binary profile visited above the singleton
+root, since it descends under G to the all-zero exit. It also
+applies to any primitive y with complementary halves, since its
+very first G step reduces primitive period.
+
+### The finite orbit of one block
+
+For each binary word w beginning with a zero, of length 2 through
+K, start the [finite sweep](fuss-sweep.md) at positions 2j−w_j.
+Iterate its inverse until one of two events occurs.
+
+* The last depth becomes zero. Call this a leak and exclude
+  that instant and everything later.
+* The initial state returns. Repeat this finite list forever.
+
+The finite sweep is a permutation, so the procedure terminates.
+On the retained part record all times g≥2 at which the state is
+saturated, meaning every positive depth equals the preceding
+depth plus two. Record also the first time at which every
+noninitial rank has been positive at least once.
+
+To see why this works, consider a circular forward sweep with
+a zero at rank i both before and after the sweep. The preceding
+input rank must be positive. Otherwise equality would make the
+output at i at least two. Thus the cut before i is a strict drop,
+and zero does not trigger a copy at the preceding rank. Both
+statements hold at every fixed cut. In particular no block of
+length one occurs. All the forward steps in the strip restrict
+to the finite sweeps on the separate blocks. Reading backwards
+proves that a genuine block never leaks through the required
+inverse steps. Every rank internal to that block must have been
+positive by g since the split uses **all** fixed zeros.
+
+Conversely concatenate any such finite lists through a common
+time g of saturation. On every forward step the positive last
+depths give the required strict drops. Hence the circular rule
+agrees throughout. For a nonconstant product y the first
+saturation occurs at g precisely when the lists have no earlier
+common saturation. This uses all the individual saturation
+times, including times before the last internal rank was first
+positive. The fixed cuts are exactly the prescribed ones if
+every internal rank was positive at some time through g.
+
+If every block comes from a repeating list, using a common
+multiple of its periods gives a forward cycle through y.
+At least one block must therefore leak eventually in the finite
+reduction. Its retained times supply a finite list of possible
+g. For each of these g add all the other eligible blocks, testing
+repeating lists by remainders. There are fewer than 2^K words
+to examine and at most binom(3K,K) finite states per orbit by
+counting weakly increasing position lists. This proves the
+work bound.
+
+The [implementation](mass_kernel_seams.py) includes a direct check
+of the cuts. For example the primitive complementary word
+
+    100110111011001000
+
+has g=216 and splits into 011 and 001000100110111. Both fixed
+zeros survive even though the two halves complement each other.
+There need not be a fixed zero at all, as seen at 000111 and
+g=25. Run `python3 -m unittest mass_kernel_seams_test` for direct
+comparisons on small rings.
