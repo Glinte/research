@@ -571,45 +571,49 @@ the rules determine the factor, proving the cubic bound.
 
 ### A local limitation of the merge
 
-The cubic factor bound is sharp if we only enforce individual
-sweeps on the two particles and allow fresh exterior positions at
-each tick. This is a local example. The exterior changes keep it
-from proving any lower bound on a genuine packed trajectory.
+The cubic factor bound is sharp for a controlled suffix. Keep the
+last three particle positions continuously across sweeps, allowing
+a fresh Catalan completion on the left at each tick. Even **all**
+the ordinary and four-symbol words of these three particles can
+have d(k)=O(k) while the vertex gives Ω(k³) factors. The changes
+on the left keep this from proving a lower bound on a packed lap.
 
-Use ranks 6 and 7 in width eight at vertex (9,6), so x=3. Start
-each block at (X,Y)=(3,4). For bits a,b,c prescribe X's motions
+Use ranks 9,10,11 in width eleven at vertex (17,10), so x=7.
+Start each block at (Z,X,Y)=(6,7,8). For bits a,b,c prescribe
+X's motions
 
-    U (UD)^b D J D (UD)^a U U J (UDJ)^c D.
+    D U (D J U)^a U U D F^b U D F^(1-b) U D D D U U J
+    U^(4+c) D^(4+c) J D.
 
-Set the first four positions to zero. Set the fifth to 0,1,3 for
-X−[motion U] equal to 1,2,3 respectively. Set the eighth to five,
-except use four on the D just after the first J if a=0. All rows
-are Catalan. The [eight direct checks](test_rank_path_transfer.py)
-give the prescribed motions, the same final pair (3,4) and the
+Set t=X−[motion U]−2[motion F]. Choose p=Z−1 if t=Z−1,
+p=Z−2 if t=Z<X, and p=Z otherwise. Set the first eight positions
+to 0 followed by seven ones for p=0, and otherwise to 9−p zeros
+followed by 1 through p−1. The [eight direct checks](test_rank_path_transfer.py)
+give Catalan inputs, output positions p,t at ranks 8 and 9,
+the prescribed motions and final triple (6,7,8). They give the
 following output lists. Subscripts on motions are starting gaps.
 
-    X at 3       U_1 J_0 D_1 (D_2)^a U_0
-    A_3          O V (B V)^b
-    Y at 3       D_2 U_2 (F_2 U_2)^c D_2
-    tiles        100 (000 100)^b 010 111 (110)^(1+a) 101 (001 101)^c 011.
+    X at 7       D_1 (D_2)^a U_2 D_2 U_0
+    A_7          N V B V^(1+b) B V^(2-b) B V
+    Y at 7       U_0 (F_0)^(7+2c) U_0 D_0
+    tiles        (110)^(1+a) 100 000 (100)^(1+b) 000 (100)^(2-b)
+                 000 100 010 110 101 (001)^(7+2c) 101 011.
+
+The checks also verify that each other word on the three ranks
+depends on at most one of a,b,c.
 
 Choose a,b,c to be one at multiples of q,q+1,2q+1 respectively,
 zero elsewhere, for q>=2. Use the product of those three coprime
-periods as the number of blocks. Each source word has just one
+periods as the number of blocks. Each source word has at most one
 exceptional block per period, so its d(k) is O(k) uniformly in q.
 Indeed factors avoiding that block come from the constant repeated
 pattern, and only O(k) starting residues can encounter it.
 
-Take k=11(2q+1). Every full factor starting at a block boundary
+Take k=24(2q+1). Every full factor starting at a block boundary
 contains 2q+1 complete blocks, readable by their 011 terminators.
 Their marks give all three residues of the starting block, hence
 its index. This gives Ω(q³) distinct factors and a ratio Ω(q²).
-The three individual source grammars have size O(log q) by doubling.
-
-If b stays zero and we use q(2q+1) blocks, the same argument gives
-Ω(q²) factors. Now **all** the ordinary and four-symbol words at
-both ranks have d(k)=O(k). The same eight checks show that at b=0
-each such word depends on at most one of a and c.
+All the individual source grammars have size O(log q) by doubling.
 
 ## Checks and measurements
 

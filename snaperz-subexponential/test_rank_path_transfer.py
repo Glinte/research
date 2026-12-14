@@ -115,40 +115,50 @@ class TileTransfer(unittest.TestCase):
     def test_three_local_inputs(self):
         blocks = {}
         for a, b, c in product(range(2), repeat=3):
-            x, y = 3, 4
-            motions = "U" + "UD"*b + "DJD" + "UD"*a + "UUJ" + "UDJ"*c + "D"
+            z, x, y = 6, 7, 8
+            motions = ("DU" + "DJU"*a + "UUD" + "F"*b + "UD" + "F"*(1-b)
+                       + "UDDDUUJ" + "U"*(4+c) + "D"*(4+c) + "JD")
             words, tiles = {}, []
-            for t, m in enumerate(motions):
-                fifth = (0, 0, 1, 3)[x-(m == "U")]
-                eighth = 4 if t == 3+2*b and not a else 5
-                positions = (0, 0, 0, 0, fifth, x, y, eighth)
+            for m in motions:
+                target = x-(m == "U")-2*(m == "F")
+                p = z-1 if target == z-1 else z-2 if target == z < x else z
+                prefix = (0,)+(1,)*7 if p == 0 else (0,)*(9-p) + tuple(range(1, p))
+                positions = prefix + (z, x, y)
+                self.assertEqual(len(positions), 11)
+                self.assertEqual(tuple(sorted(positions)), positions)
+                self.assertTrue(all(0 <= q <= i for i, q in enumerate(positions)))
                 after, visits = rank_history.sweep(positions)
-                self.assertEqual(visits[5, x].move, {"U": U, "D": D, "J": J}[m])
+                self.assertEqual(after[7:9], (p, target))
+                self.assertEqual(visits[9, x].move, {"U": U, "D": D, "J": J, "F": F}[m])
                 for key, letter in rank_history.arc_letters(visits, True).items():
-                    if key[0] in (5, 6):
+                    if key[0] >= 8:
                         words.setdefault(key, []).append(letter)
                 ones = {i+j for i, j in enumerate(positions)}
-                bits = tuple(int(i in ones) for i in range(16))
+                bits = tuple(int(i in ones) for i in range(22))
                 _, events = path_history.sweep(bits)
-                if (9, 6) in events:
-                    tiles.append("".join(map(str, events[9, 6])))
-                x, y = after[5:7]
-            self.assertEqual((x, y), (3, 4))
-            expected = (["100"] + ["000", "100"]*b + ["010", "111"] + ["110"]*(1+a)
-                        + ["101"] + ["001", "101"]*c + ["011"])
+                if (17, 10) in events:
+                    tiles.append("".join(map(str, events[17, 10])))
+                z, x, y = after[8:]
+            self.assertEqual((z, x, y), (6, 7, 8))
+            expected = (["110"]*(1+a) + ["100", "000"] + ["100"]*(1+b) + ["000"]
+                        + ["100"]*(2-b) + ["000", "100", "010", "110", "101"]
+                        + ["001"]*(7+2*c) + ["101", "011"])
             self.assertEqual(tiles, expected)
-            self.assertEqual([(v.move, v.right) for v in words[5, 3]],
-                             [(U, 1), (J, 0), (D, 1)] + [(D, FAR)]*a + [(U, 0)])
-            self.assertEqual(words[5, 3, "arc"], [OUTER, VISIT] + [BLANK, VISIT]*b)
-            self.assertEqual([v.move for v in words[6, 3]], [D, U] + [F, U]*c + [D])
-            self.assertTrue(all(v.right == FAR for v in words[6, 3]))
-            if not b:
-                blocks[a, c] = words
+            self.assertEqual([(v.move, v.right) for v in words[9, 7]],
+                             [(D, 1)] + [(D, FAR)]*a + [(U, FAR), (D, FAR), (U, 0)])
+            self.assertEqual(words[9, 7, "arc"],
+                             [NESTED, VISIT, BLANK] + [VISIT]*(1+b)
+                             + [BLANK] + [VISIT]*(2-b) + [BLANK, VISIT])
+            self.assertEqual([v.move for v in words[10, 7]], [U] + [F]*(7+2*c) + [U, D])
+            blocks[a, b, c] = words
         for key in set().union(*blocks.values()):
-            def independent(h):
-                return all(v.get(key) == blocks[a ^ (h == 0), c ^ (h == 1)].get(key)
-                           for (a, c), v in blocks.items())
-            self.assertTrue(independent(0) or independent(1))
+            changes = set()
+            for bits, words in blocks.items():
+                for i in range(3):
+                    other = tuple(v ^ (i == j) for j, v in enumerate(bits))
+                    if words.get(key) != blocks[other].get(key):
+                        changes.add(i)
+            self.assertLessEqual(len(changes), 1, key)
 
 
 if __name__ == "__main__":
