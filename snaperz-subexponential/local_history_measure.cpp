@@ -373,6 +373,7 @@ struct ProfileColumn {
         List word;
         int previous = -1;
         std::vector<List> levels{};
+        List stamps{};
     };
     int width;
     std::vector<Node> nodes;
@@ -381,7 +382,8 @@ struct ProfileColumn {
     std::map<int, StarPart> block;
     std::map<List, int> active_codes;
     std::size_t current = 0;
-    int run = 0, prior = J;
+    std::map<int, List> bands;
+    int run = 0, prior = J, neighbor_run = 0;
     bool run_first = false, explicit_run = false;
 
     ProfileColumn(int n, int i, int samples) : width(n), nodes{{0, i, -1, {}}} {
@@ -456,7 +458,7 @@ struct ProfileColumn {
         } else if (motion[i] != F) {
             if (run) first = run_first;
             explicit_run |= i > 1 && motion[i-1] == F;
-            int tag = explicit_run ? run : -std::min(run, 2);
+            int tag = (explicit_run ? 1 : -1)*std::min(run, 2);
             int left = tag < 0 ? (prior == D)-(motion[i] == D) : 2;
             int delay = v.opened < 0 ? 0 : recent[i]+1-v.opened;
             int idle = t-recent[i]-1-run;
@@ -472,11 +474,21 @@ struct ProfileColumn {
                     if (part.last == -2) part.last = -4+shift;
                 }
                 part.append(u, key);
+                if (idle) {
+                    const auto& counts = bands[u];
+                    key.push_back(int(counts.size()));
+                    key.insert(key.end(), counts.begin(), counts.end());
+                }
             }
             v.word.push_back(active_codes.emplace(std::move(key), int(active_codes.size())).first->second);
             for (int q = 1; q <= run; ++q) {
-                if (q > int(v.levels.size())) v.levels.emplace_back();
-                List code{tag, left, child, shift, int(q < run)};
+                if (q > int(v.levels.size())) {
+                    v.levels.emplace_back();
+                    v.stamps.push_back(-1);
+                }
+                bool mark = q >= 2 && tag > 0 && v.stamps[q-1] <= recent[i-1];
+                v.stamps[q-1] = t;
+                List code{tag, left, child, shift, int(q < run), int(mark)};
                 int z = active_codes.emplace(std::move(code), int(active_codes.size())).first->second;
                 v.levels[q-1].push_back(z);
             }
@@ -486,8 +498,20 @@ struct ProfileColumn {
             if (motion[i] == U) rise(branch);
             else current = v.parent;
             block.clear();
-            run = 0;
+            run = neighbor_run = 0;
+            bands.clear();
             explicit_run = false;
+        }
+        int j = i+1;
+        if (j < width && motion[j] == J) {
+            if (++neighbor_run >= 2) {
+                int u = sampled[drop[j]]-sampled[j+1];
+                auto& counts = bands[u];
+                if (int(counts.size()) < neighbor_run-1) counts.push_back(0);
+                ++counts[neighbor_run-2];
+            }
+        } else {
+            neighbor_run = 0;
         }
         add_step(i, motion, r, sampled, limit, drop);
     }

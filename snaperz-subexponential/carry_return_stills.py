@@ -5,6 +5,7 @@ from itertools import pairwise
 from typing import NamedTuple
 
 from carry_return_profiles import (
+    child,
     initial,
     invalid_letter,
     left_node,
@@ -32,10 +33,12 @@ from carry_return_stars import (
 )
 from rank_history import END, FAR, D, F, J, Prefix, U, Visit
 
-# A HOLD in an idle group has its real multiplicity. A mark in a group
+# A HOLD in an idle group starts a run and LONG counts its second tick.
+# Higher threshold counts are kept in the group's bands. A mark in a group
 # without idles represents one whole run, with length difference -1, 0 or 1.
 MARK = -4
 MARKS = MARK-1, MARK, MARK+1
+LONG = -6
 
 
 class Move(NamedTuple):
@@ -47,9 +50,9 @@ class Move(NamedTuple):
     idle: int
     first: bool
     block: tuple
-    # Positive is an explicit run during a left idle group.
-    # Otherwise store minus the run length capped at two.
+    # Length capped at two, positive exactly during a left idle group.
     tag: int
+    bands: tuple = ()
 
 
 def shift(previous, c):
@@ -69,9 +72,9 @@ def child_part(previous, c):
     if not c.tag:
         return contribution(previous, c) if c.move == D else None
     target = HOLD if c.tag > 0 else MARK+shift(previous, c)
-    count = max(c.tag, 1)
+    counts = ((LONG, 1), (HOLD, 1)) if c.tag == 2 else ((target, 1),)
     kind = FALL if previous.move == U else SAME
-    part = Part(kind, target, target, ((target, count),))
+    part = Part(kind, target, target, counts)
     if c.move == D:
         part = combine(part, Part(SAME, CENTER, CENTER, ((CENTER, 1),)))
     return c.first, part
@@ -104,7 +107,9 @@ def invalid_pair(i, node, sampled, last):
             return 1
         if c.idle and (c.tag or previous.move != U or c.move not in (U, END)):
             return 1
-        if c.tag < -2 or (c.tag and (last or c.right == FAR)):
+        if abs(c.tag) > 2 or (c.tag and (last or c.right == FAR)):
+            return 1
+        if c.bands and (last or not c.idle or not c.block):
             return 1
         if c.move != END:
             if c.move not in (U, D) or invalid_letter(i, node, sampled, last)(c):
@@ -142,7 +147,19 @@ def invalid_pair(i, node, sampled, last):
                 return 1
         end = CENTER if c.right else c.branch-int(sampled)
         if c.idle:
-            if not star(c.block, start, kind, end, c.idle+1):
+            if tuple(sorted(dict(c.bands).items())) != c.bands:
+                return 1
+            length = c.idle+1
+            for u, band in c.bands:
+                if not band or u not in dict(c.block):
+                    return 1
+                prev = dict(dict(c.block)[u].counts).get(LONG, 0)
+                for k in band:
+                    if not 0 < k <= prev:
+                        return 1
+                    length -= k
+                    prev = k
+            if not star(c.block, start, kind, end, length, (HOLD, LONG)):
                 return 1
         elif not simple(c, start, kind, end, packed):
             return 1
@@ -165,6 +182,7 @@ class Shape(NamedTuple):
 class Rung(NamedTuple):
     shape: Shape
     more: bool
+    first: bool = False
 
 
 def base(previous, c):
@@ -186,9 +204,9 @@ def shape(c):
 def bad_tag(q):
     def check(c):
         t = c.shape.tag
-        if t > 0:
-            return 1 if t < q or c.more != (t > q) else None
-        return 1 if t != -min(q+int(c.more), 2) else None
+        if c.first and (q < 2 or t != 2):
+            return 1
+        return 1 if abs(t) != min(q+int(c.more), 2) else None
     return check
 
 
@@ -200,6 +218,30 @@ def send(v, delta):
 @cache
 def take(delta):
     return lambda c: c.more if c.shape.left == delta else None
+
+
+def band_item(c):
+    """A retained J run, with counts for this and the following threshold."""
+    if c.shape.tag == 2:
+        return c.first, Part(0, 0, 0, ((0, 1), (1, int(c.more))))
+    return None
+
+
+def totals(part):
+    return tuple(k for _, k in part.counts)
+
+
+@cache
+def band_at(u, q):
+    def project(c):
+        if not c.idle or u not in dict(c.block):
+            return None
+        n2 = dict(dict(c.block)[u].counts).get(LONG, 0)
+        amounts = (n2,) + dict(c.bands).get(u, ()) + (0,)
+        if q <= len(amounts) and amounts[q-2]:
+            return amounts[q-2:q]
+        return None
+    return project
 
 
 def flatten(data):
@@ -291,7 +333,7 @@ class Verify(StarVerify):
             run[i] = rest-idle[i]
             if run[i] > len(row)-1-i:
                 return None
-            tag = run[i] if idle[i-1] else -min(run[i], 2)
+            tag = (1 if idle[i-1] else -1)*min(run[i], 2)
             v = nodes[i]
             first = False
             if run[i] and i > 1:
@@ -306,9 +348,44 @@ class Verify(StarVerify):
         rest = self.residual(flatten(data), nodes, ends, (center_part, child_part))
         if rest is None:
             return None
-        return {i: c._replace(block=rest[i]) for (i, _), c in ends.items()}, run
+        endings = {i: c._replace(block=rest[i]) for (i, _), c in ends.items()}
+        # A marked chunk at threshold q is pending precisely when the
+        # previous threshold predicts a positive count for this group.
+        # Starting at LONG, recover each next count from the last chunk.
+        starts = set()
+        for i in range(1, len(row)-1):
+            bands = []
+            for u, part in rest[i]:
+                need = dict(part.counts).get(LONG, 0)
+                if not need or u == CENTER:
+                    continue
+                v = child(nodes[i][int(i+1 in self.samples):], u)
+                counts, q = [], 2
+                while need:
+                    if q > len(row)-2-i:
+                        return None
+                    z = data.get((i+1, v, q), 0)
+                    if v == nodes[i+1] and endings[i+1].tag == 2 and run[i+1] >= q:
+                        if need == 1:
+                            starts.add((i+1, q))
+                        r = Rung(Shape(2, None, None), q < run[i+1], need == 1)
+                        z = self.w.join(z, self.w.letter(r))
+                    groups = self.chunks.read(self.maps.image(z, band_item))
+                    if not groups:
+                        return None
+                    a, b = totals(self.w.at(groups, self.w.size[groups]-1))
+                    if a != need:
+                        return None
+                    if b:
+                        counts.append(b)
+                    need, q = b, q+1
+                if counts:
+                    bands.append((u, tuple(counts)))
+            if bands:
+                endings[i] = endings[i]._replace(bands=tuple(bands))
+        return endings, run, starts
 
-    def check_levels(self, data, nodes, endings, run):
+    def check_levels(self, data, nodes, endings, run, starts):
         """Match all nonempty rungs of each translated pair of run lengths."""
         w, image = self.w, self.maps.image
         give, receive = {}, {}
@@ -334,10 +411,20 @@ class Verify(StarVerify):
                     u = v.count(v[0])-1
                     for d in (-1, 0, 1):
                         receive[i-1, a, u, d, q] = image(tier, take(d))
+                    if q >= 2:
+                        groups = self.chunks.read(image(tier, band_item))
+                        if groups is None:
+                            return False
+                        source = primary.get((i-1, a), 0)
+                        if a == nodes[i-1]:
+                            source = w.join(source, w.letter(endings[i-1]))
+                        if not w.equal(image(groups, totals), image(source, band_at(u, q))):
+                            return False
                 q += 1
                 following = data.get((i, v, q), 0)
                 if endpoint and q <= run[i]:
-                    following = w.join(following, w.letter(Rung(last.shape, q < run[i])))
+                    r = Rung(last.shape, q < run[i], (i, q) in starts)
+                    following = w.join(following, w.letter(r))
                 if following and (q > len(nodes)-1-i or image(following, bad_tag(q))):
                     return False
                 if not w.equal(image(tier, continued), image(following, shape)):
@@ -376,10 +463,10 @@ class Verify(StarVerify):
         terminal = self.pending(used, row, nodes, total)
         if terminal is None:
             return None
-        endings, run = terminal
+        endings, run, starts = terminal
         if not self.check_edges(flatten(used), nodes, endings, invalid_pair, receive_down):
             return None
-        if not self.check_levels(used, nodes, endings, run):
+        if not self.check_levels(used, nodes, endings, run, starts):
             return None
         return Prefix(row, added)
 
@@ -401,7 +488,7 @@ class Movements(ActiveProfiles):
         data = {key: h.data for key, h in self.histories.items()}
         stack = stacks(n, data)
         recent = verify.recent(data, n)
-        endings, run = verify.pending(data, row, nodes, max(recent))
+        endings, run, starts = verify.pending(data, row, nodes, max(recent))
         events = {}
         for i in range(1, n):
             v = nodes[i]
@@ -421,10 +508,10 @@ class Movements(ActiveProfiles):
                     delay = recent[i]-time+1
                 if i > 1 and not run[i]:
                     first = first or time < recent[i-1]
-            tag = run[i] if left == F else e.tag
-            m = Move(*c._replace(delay=delay), e.idle, first, e.block, tag)
+            tag = min(run[i], 2) if left == F else e.tag
+            m = Move(*c._replace(delay=delay), e.idle, first, e.block, tag, e.bands)
             events[i, v, 0] = m
             profile = base(previous, m).shape
             for q in range(1, run[i]+1):
-                events[i, v, q] = Rung(profile, q < run[i])
+                events[i, v, q] = Rung(profile, q < run[i], (i, q) in starts)
         return after, events

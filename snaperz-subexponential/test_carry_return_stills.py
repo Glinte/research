@@ -3,7 +3,7 @@
 import unittest
 
 from carry_return_stars import CENTER, FALL, HOLD, RESUME, RISE, SAME
-from carry_return_stills import MARK, Move, Movements, Rung, Shape, Verify
+from carry_return_stills import LONG, MARK, Move, Movements, Rung, Shape, Verify
 from local_history_words import Words
 from rank_history import D, F, J, U
 from snaperz import reference_count, sweep
@@ -33,8 +33,10 @@ def trace(n, samples, laps=1):
 
     def group(i, start, stop, idle, run):
         if i+1 == n:
-            return (), None
+            return (), None, ()
         steps = {}
+        bands = {}
+        streak = 0
         ticks = range(max(0, start), stop)
         ties = sum(motions[t][i+1] == J for t in ticks)
         target = None
@@ -42,6 +44,7 @@ def trace(n, samples, laps=1):
             m = motions[t][i+1]
             if m == F:
                 continue
+            streak = streak+1 if m == J else 0
             v = label(path[t], i+1, samples)
             u = CENTER if m == U else v.count(v[0])-1
             if m == J and not idle:
@@ -49,17 +52,28 @@ def trace(n, samples, laps=1):
                     continue
                 target = u, ties-run
                 a = MARK+ties-run
+            elif streak == 2:
+                a = LONG
+            elif streak > 2:
+                band = bands.setdefault(u, [])
+                if streak-2 > len(band):
+                    band.append(0)
+                band[streak-3] += 1
+                continue
             else:
                 a = branch(t, i+1) if m == U else CENTER if m == D else HOLD
             kind = SAME
             if t == start:
                 kind = RISE if motions[t][i] == U else FALL if gap(t, i) == 1 else RESUME
             steps.setdefault(u, (kind, []))[1].append(a)
-        return block(steps), target
+        parts = tuple((v, p._replace(last=HOLD) if p.last == LONG else p)
+                      for v, p in block(steps))
+        return parts, target, tuple((v, tuple(b)) for v, b in sorted(bands.items()))
 
     data = {}
     for i in range(1, n):
         seen = {}
+        levels = {}
         previous = -1
         for t, moves in enumerate(motions):
             m = moves[i]
@@ -78,16 +92,21 @@ def trace(n, samples, laps=1):
                 first = v not in seen or any(motions[k][i-1] in (U, D)
                                              for k in range(seen[v]+1, t-run+1))
             complex_run = i > 1 and run and any(motions[k][i-1] == F for k in range(t-run, t+(m == D)))
-            tag = run if complex_run else -min(run, 2)
-            steps, target = group(i, previous, t, idle, run)
-            c = Move(m, gap(t, i), gap(t+1, i), delay, branch(t, i), idle, first, steps, tag)
+            tag = (1 if complex_run else -1)*min(run, 2)
+            steps, target, bands = group(i, previous, t, idle, run)
+            c = Move(m, gap(t, i), gap(t+1, i), delay, branch(t, i), idle, first,
+                     steps, tag, bands)
             data.setdefault(key, []).append(c)
             if run:
                 left = None
                 if not complex_run:
                     left = int(previous >= 0 and motions[previous][i] == D)-int(m == D)
                 for q in range(1, run+1):
-                    d = Rung(Shape(tag, left, target), q < run)
+                    begin = q >= 2 and complex_run and (
+                        (v, q) not in levels or any(motions[k][i-1] in (U, D)
+                                                    for k in range(levels[v, q], t-run+1)))
+                    levels[v, q] = t
+                    d = Rung(Shape(tag, left, target), q < run, begin)
                     data.setdefault((i, v, q), []).append(d)
             previous = seen[v] = t
     return path, data
@@ -180,3 +199,28 @@ class VerifyTests(unittest.TestCase):
         data[key][:2] = b, a
         bad = {k: w.build(seq) for k, seq in data.items()}
         self.assertIsNone(check.prefix(6, bad, len(path)-1, False))
+
+    def test_idle_groups(self):
+        n = 13
+        path, data = trace(n, ())
+        w = Words()
+        check = Verify(w, ())
+        offers = {key: w.build(seq) for key, seq in data.items()}
+        self.assertEqual(check.prefix(n, offers, len(path)-1, False).positions, path[-1])
+        errors = {}
+        for key, seq in data.items():
+            for j, c in enumerate(seq):
+                if key[2] >= 2 and c.shape.tag == 2:
+                    errors[c.first] = key, j, c._replace(first=not c.first)
+                elif not key[2] and c.bands:
+                    errors["missing"] = key, j, c._replace(bands=())
+        self.assertEqual(set(errors), {False, True, "missing"})
+        for key, j, replacement in errors.values():
+            seq = data[key]
+            bad = {**offers, key: w.build(seq[:j]+[replacement]+seq[j+1:])}
+            self.assertIsNone(check.prefix(n, bad, len(path)-1, False))
+        # A partial group can have only the first few runs at a threshold.
+        for t in range(1, len(path)-1):
+            if any(path[t][i] == path[t-1][i] == path[t][i-1] and
+                   path[t][i-1] >= path[t][i-2]+2 for i in range(2, n)):
+                self.assertEqual(check.prefix(n, offers, t).positions, path[t])
