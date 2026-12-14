@@ -4,6 +4,13 @@
 
 Several approaches bound the work of finding a period from n.
 
+The [phase table](../phase-rows.md) assigns each state its first
+visit time. The algorithm learns these times and chooses a grouping
+of the cells and a sweep order that minimize the largest table width.
+The [data](../phase-rows.md#measurements-by-literal-enumeration) show
+the benefit of grouping neighboring cells and the smaller gains from
+changing the gate order.
+
 The [local history counter](../local-history.md) needs only a bound on
 individual sites. Count the different length-k substrings of one site's
 occupancy history over a lap, excluding the root. Divide by k and take

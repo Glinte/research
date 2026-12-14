@@ -97,6 +97,27 @@ the rank is only k. The packed data are less encouraging. At
 even the best common digit tree has the worst-case rank for its
 word length. These are finite calculations.
 
+## Learning first visit times from the state
+
+The [phase counter](phase-rows.md) learns a table whose input is
+the whole state. For a block of cells list all possible assignments
+outside the block, each marked by elapsed time since the first visit
+to that block value. Block values with identical lists can share
+a label. Group neighboring cells by an ordered binary tree and
+let d be the largest number of labels at a node.
+
+The counter discovers an optimal tree and [gate order](phase-rows.md#searching-all-fixed-gate-orders-at-once)
+in **poly(n,d)** bit work from n alone. The simpler prefix version
+uses the original gate order and groups cells left to right.
+
+    from phase_rows import packed
+    print(packed(13).period)
+
+At [width 31](phase-rows.md#measurements-by-literal-enumeration)
+the prefix table needs 35705 labels, the best interval tree 8786,
+and optimizing both tree and order gives 8782. A subexponential
+bound on the label count remains open.
+
 ## Counting visits by a particle to a position
 
 The [particle visit counter](rank-history.md) stores a separate

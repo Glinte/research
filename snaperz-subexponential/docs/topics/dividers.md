@@ -107,7 +107,7 @@
 - Audit · [`head_observation_audit.py`](../../head_observation_audit.py)
 - Data · [`erodible-head-observation.json`](../../results/erodible-head-observation.json), [`head-observation-audit.json`](../../results/head-observation-audit.json)
 
-## [The canonical countdown forces pairs of prime powers into one frequency](../../head-spectrum.md)
+## [The canonical countdown forces triples of prime powers into one frequency](../../head-spectrum.md)
 
 - Code · [`head_spectrum.py`](../../head_spectrum.py)
 - Tests · [`test_head_spectrum.py`](../../test_head_spectrum.py)

@@ -452,3 +452,69 @@ widths three through nine a literal check gives the same optimum
 with the ordinary gate order as with the best profile, respectively
 3, 4, 6, 7, 10, 12 and 13. Whether changing the gate order gives
 a large saving in this particular problem is open.
+
+## Measurements by literal enumeration
+
+The [measurement](phase_measure.cpp) lists all states of a lap.
+It can calculate \(d_{**}\) without enumerating all the profiles.
+Use this only to study the growth parameter. The discovery
+algorithms above do not require these data.
+
+For a fixed interval \([i,j)\) at two proper cuts, set \(d=h_j-h_i\).
+Take the first \(d\) steps inside the interval to increase the height,
+the remaining ones flat, and take flat profiles outside the interval.
+Measure all phases relative to the left endpoint's height \(h_i\).
+The left exterior therefore comes from time \(t\), the right exterior
+from time \(t+d\). For intervals reaching an end use a flat profile
+and measure time relative to the sole proper endpoint. These choices
+are valid because the independent exterior permutations can be
+performed with the head offset free, after rotating time accordingly.
+In detail, extend the proof of raising a profile to permit raising
+cut one too, using the fixed zero mass on its left. Compare with
+the profile constant at \(h_i\) to the left and at \(h_j\) to the
+right before subtracting the common offset. This comparison still
+fixes both boundaries.
+
+For each assignment to the interval make the chronological list
+of exterior values paired with the cyclic gaps to the next entry.
+Equality of these lists, starting at their first visits, is exactly
+equality of normalized rows. Shifting the origin one step rotates
+just the list containing that time. A rolling hash selects candidate
+matches and all matches are checked entry by entry. In particular
+the number of distinct rows changes by at most one per unit of
+common shift. For a prefix or suffix there is only one exposed
+endpoint, so the change from the ordinary order is at most \(n-2\)
+for \(n\ge2\). For a general interval the relative shift \(d\)
+may also change.
+
+| Width | Period | Prefix | Suffix | Best interval tree | Best with gate order |
+|---:|---:|---:|---:|---:|---:|
+| 11 | 64 | 23 | 25 | 21 | 20 |
+| 16 | 466 | 120 | 121 | 71 | 71 |
+| 19 | 936 | 181 | 283 | 99 | 94 |
+| 24 | 942 | 234 | 336 | 114 | 114 |
+| 28 | 7520 | 1725 | 1645 | 432 | 424 |
+| 31 | 115318 | 35705 | 31814 | 8786 | 8782 |
+| 35 | 201661 | 76299 | 74963 | 24964 | |
+| 37 | 386156 | 200714 | 199143 | 66444 | |
+| 45 | 729889 | 569634 | 570857 | 281947 | |
+| 50 | 439822 | 197433 | 205906 | 73498 | |
+| 69 | 1125011 | 557615 | 568820 | 329456 | |
+
+At width eleven the optimal tree width decreases from 21 to
+20 after the first four gate heights zero are followed by
+1, 2, 2, 2, 2, 2. Thus gate order can help. The difference is
+small in these examples. A blank entry means unmeasured.
+
+Compile with C++17 and give a cap on the number of states.
+For example,
+
+    g++ -O3 -std=c++17 phase_measure.cpp -o /tmp/phase_measure
+    /tmp/phase_measure 31 120000 --orders
+    /tmp/phase_measure 69 1200000
+
+The program retains the lap, prefix and suffix classes and working
+arrays in memory. Width 69 used about 840 MiB. The [checks](test_phase_measure.py)
+include direct enumeration of all 512 order profiles at width 11.
+The measured widths concern exact additive phase tables. They give
+no lower bound for membership alone or for counting without phases.

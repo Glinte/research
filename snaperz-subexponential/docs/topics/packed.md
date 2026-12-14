@@ -24,8 +24,8 @@
 
 ## [Discovering the phase of a state from its possible endings](../../phase-rows.md)
 
-- Code · [`phase_layout.py`](../../phase_layout.py), [`phase_rows.py`](../../phase_rows.py), [`phase_trees.py`](../../phase_trees.py)
-- Tests · [`test_phase_layout.py`](../../test_phase_layout.py), [`test_phase_rows.py`](../../test_phase_rows.py), [`test_phase_trees.py`](../../test_phase_trees.py)
+- Code · [`phase_layout.py`](../../phase_layout.py), [`phase_measure.cpp`](../../phase_measure.cpp), [`phase_rows.py`](../../phase_rows.py), [`phase_trees.py`](../../phase_trees.py)
+- Tests · [`test_phase_layout.py`](../../test_phase_layout.py), [`test_phase_measure.py`](../../test_phase_measure.py), [`test_phase_rows.py`](../../test_phase_rows.py), [`test_phase_trees.py`](../../test_phase_trees.py)
 
 ## [Recovering a full lap from individual site periods](../../site-periods.md)
 
