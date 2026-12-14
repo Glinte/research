@@ -62,6 +62,10 @@
 - Code · [`wall_returns.py`](../../wall_returns.py)
 - Tests · [`test_wall_returns.py`](../../test_wall_returns.py)
 
+## [How many markings can one chain of pulls carry?](../../wall-unary.md)
+
+- Tests · [`test_wall_unary.py`](../../test_wall_unary.py)
+
 ## [Counting physical transfers in a fixed time window](../../wall-window.md)
 
 - Code · [`wall_totals.py`](../../wall_totals.py), [`wall_window.cpp`](../../wall_window.cpp), [`wall_window.py`](../../wall_window.py)

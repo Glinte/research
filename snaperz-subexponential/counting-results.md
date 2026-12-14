@@ -175,6 +175,16 @@ At n=69 the largest ratio is 42178/13, about 3244, on visits by
 particle 32 to site 24. The rank merge bound below implies this
 criterion. Its relation to the site criterion on packed laps is open.
 
+The [excursion bound](rank-fringes.md) starts from the motion
+of the last particle. While a particle waits, its left neighbor
+can make a hidden excursion. At either parity the cost is
+polynomial in n, a chosen radius R, the number of constant
+intervals where prediction from the two ends fails, and the
+pooled substring ratio of the top motion and excursions longer
+than R. At width 35 and radius 140, setting aside 16 intervals
+suffices for the predictions. The growth of the exception count
+and substring ratio remains open.
+
 The [sampled version](carry-return-stars.md) records extra information
 about particles on the right, separating visits to the same position.
 The work is polynomial in n, the largest ratio and the number of

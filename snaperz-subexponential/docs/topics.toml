@@ -3,8 +3,9 @@
 [packed]
 title = "Packed periods and recursive rank cuts"
 notes = """
-local-history idle-history additive-history time-tensor phase-rows phase-series site-periods level-history* path-history path-potential path-locality rank-history local-history-* rank-merge counting-results layer-clock paired-layers parity-layers event-clock
-rank-cover rank-cover-* rank-release-* rank-* facilitated-sweep gap-walks gap-peaks gap-transfer subset-* necklace-rotations parallel-relaxations
+local-history idle-history additive-history time-tensor phase-rows phase-series site-periods level-history* path-history path-potential path-locality rank-history local-history-* rank-merge counting-results layer-clock
+paired-layers paired-clamp paired-erasure-bound paired-autonomy paired-boundary parity-layers event-clock
+rank-cover rank-cover-* rank-release-* pruned-forest rank-fringes rank-* facilitated-sweep gap-walks gap-peaks peak-clock-obstruction gap-transfer subset-* necklace-rotations parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """
 

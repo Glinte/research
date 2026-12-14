@@ -111,6 +111,21 @@
 - Code · [`paired_layers.py`](../../paired_layers.py)
 - Tests · [`test_paired_layers.py`](../../test_paired_layers.py)
 
+## [The fastest boundary supply on the paired tape](../../paired-clamp.md)
+
+- Code · [`paired_clamp.py`](../../paired_clamp.py)
+- Tests · [`test_paired_clamp.py`](../../test_paired_clamp.py)
+
+## [Every proper clamped return is a smaller erasure clock](../../paired-erasure-bound.md)
+
+- Tests · [`test_paired_erasure_bound.py`](../../test_paired_erasure_bound.py)
+
+## [Additive summaries of the paired tape at a single width](../../paired-autonomy.md)
+
+- Tests · [`test_paired_autonomy.py`](../../test_paired_autonomy.py)
+
+## [Position-dependent conservation laws see only insulated prefixes](../../paired-boundary.md)
+
 ## [A four-site binary rule for every width](../../parity-layers.md)
 
 - Code · [`parity_layers.py`](../../parity_layers.py)
@@ -160,6 +175,16 @@
 
 - Tests · [`test_rank_release_speed.py`](../../test_rank_release_speed.py)
 
+## [Counting even laps from the last particle and exceptional excursions](../../pruned-forest.md)
+
+- Code · [`pruned_forest.py`](../../pruned_forest.py)
+- Tests · [`test_pruned_forest.py`](../../test_pruned_forest.py)
+
+## [Predicting a hidden excursion from either end of a peak](../../rank-fringes.md)
+
+- Code · [`rank_fringes.py`](../../rank_fringes.py)
+- Tests · [`test_rank_fringes.py`](../../test_rank_fringes.py)
+
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 
 - Code · [`rank_contour.py`](../../rank_contour.py)
@@ -199,6 +224,10 @@
 
 - Code · [`gap_peaks.py`](../../gap_peaks.py)
 - Tests · [`test_gap_peaks.py`](../../test_gap_peaks.py)
+
+## [A timing obstruction for separate peak words](../../peak-clock-obstruction.md)
+
+- Tests · [`test_peak_clock_obstruction.py`](../../test_peak_clock_obstruction.py)
 
 ## [An all-width transfer on prefix increments](../../gap-transfer.md)
 
