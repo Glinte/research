@@ -18,7 +18,9 @@ and if so recover a witness and the exact packed count, in polynomial
 bit work in n, D and the table size. For the full count take
 \(b=2n+1\). A uniformly constructible family of successful tables
 of subexponential size would suffice. The existence of such a
-family remains open.
+family remains open. A [locality bound](path-locality.md) rules
+out sums of interactions of sublinear order on Dyck bits or prefix
+parities.
 
 ## A directed walk
 
