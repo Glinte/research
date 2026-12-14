@@ -2,7 +2,7 @@ import unittest
 
 from arithmetic_return_family import inverse_sweep
 from rank_strip_entropy import advance, collisions, isolated_units, restore
-from snaperz import states
+from snaperz import states, sweep
 
 
 def excess(row):
@@ -74,3 +74,28 @@ class StripEntropy(unittest.TestCase):
                 x = inverse_sweep(x)
                 if x == root:
                     break
+
+    def test_isolated_square_readings(self):
+        examples = (
+            ("60002000200110", "41102000200110", 16, 1, 0, (48, 52)),
+            ("40202020000110", "80200000000110", 16, 5, 1, (51, 55)),
+            ("20402000000110", "21131000000110", 24, 1, 0, (39, 46)),
+            ("60002001102020", "21131001102020", 24, 1, 0, (86, 88)),
+        )
+        for first, second, period, edge, tick, bounds in examples:
+            words = []
+            for digits in (first, second):
+                row = x = tuple(map(int, digits))
+                masks = []
+                for _ in range(period):
+                    self.assertFalse(isolated_units(x))
+                    masks.append(collisions(x))
+                    x = sweep(x)
+                self.assertEqual(row, x)
+                words.append(masks)
+            a, b = words
+            self.assertTrue((a[tick] ^ b[tick]) >> edge & 1)
+            distances = [(u ^ v).bit_count() for u, v in zip(a, b, strict=True)]
+            lengths = [sum(distances[(s + t) % period] for t in range(2*sum(row) + 1))
+                       for s in range(period)]
+            self.assertEqual((min(lengths), max(lengths)), bounds)

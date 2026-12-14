@@ -321,6 +321,33 @@ assignments have the required multiplicity by the
 deletion before compression. This proves the theorem
 after decreasing c.
 
+### Two finite examples
+
+Take the four [packed copies](rank-gap-products.md#packed-examples)
+in each of widths 54 and 58. In each case one bit in
+each strip suffices to realize all four binary patterns.
+Number sites from zero, use edge j for the collision
+at sites \(j-1,j\), and count time from the first output
+of each copy. The last column gives the minimum and maximum
+number of different bits between the two alternatives
+in any \(2m+1\) consecutive masks, where m is the strip
+mass. These particular pairs need no U bits.
+
+| Width | Rank interval | Sites | Edge | Time | Differences |
+|---:|:---|:---|---:|---:|---:|
+| 54 | 31–42 | 26–39 | 27 | 0 | 48–52 |
+| 54 | 43–54 | 40–53 | 45 | 1 | 51–55 |
+| 58 | 35–44 | 30–43 | 31 | 0 | 39–46 |
+| 58 | 45–58 | 44–57 | 45 | 0 | 86–88 |
+
+We measured the first rows by direct sweeps to the
+cited starting times. The [local check](test_rank_strip_entropy.py)
+uses those fixed initial rows and replays each strip
+at all phases of the indicated common period, 16 or 24.
+The [whole-copy replay](rank_gap_products.py) checks
+independence and the fixed prefix on the original lap.
+These small squares illustrate the readings only.
+
 ## Robust independent readings with linear total information
 
 A different form gives \(\Omega(n)\) independent bits if
