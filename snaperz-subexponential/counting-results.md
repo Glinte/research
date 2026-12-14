@@ -83,6 +83,15 @@ short periodic group on the right. Exponential support complexity
 would force many such meetings at multiple scales in the same
 interval, each contributing fresh words.
 
+The [tree bound](rank-spread-tree.md) strengthens this to a
+binary tree of nested meetings. At each split two stretches
+visit the very same sites and involve the very same particles.
+Exponential complexity would require linearly many levels
+with matching ranges across each level. Even a growing subtree
+where all omitted particles share a [common short period](rank-spread-period.md)
+would be necessary. At width 37 a three-level example has the
+last three particles repeating every five ticks below the root.
+
 ## Two collision bits per site suffice at every width
 
 At each tick, write one bit on each edge. It is one precisely
@@ -128,6 +137,34 @@ At width 69, [all sites and lengths](rank-local-pairs.md#measuring-the-remaining
 give \(D_{\rm pair}\) below 7934 on a lap of 1,125,011 ticks. At
 width 43 it exceeds 37,000. These measurements leave the growth
 rate open.
+
+### Can we bound each edge independently?
+
+Let E be the same ratio for one edge at a time. Two simple
+histories can become complicated together if the same two
+patterns recur at many different **timing offsets**. The
+[offset test](rank-offsets.md) makes this precise. Choose one
+pattern per edge. Count the different small offsets at which
+they occur together, requiring the surrounding histories to
+match too. Ignore copies with another identical pattern very
+close by. The maximum is at most two through width 42 and
+reaches three at width 45. A subexponential bound on this
+maximum and on E would suffice.
+
+We can restrict the test to [visible drops](rank-offset-drops.md),
+where one occupied site empties just after a collision on
+its right. Three close offsets force more visible drops at
+short intervals. At even widths each offset difference is
+a period of the drop pattern in the middle of the window.
+
+There are now two possibilities for exponential growth of
+the pair ratio. An individual edge could have exponential
+complexity. Otherwise one fixed pair of patterns must meet
+at exponentially many offsets on **both sides of every split**
+in the tree above. [Both cases](rank-offset-forest.md) force
+exponentially many disjoint trees of logarithmic height with
+matching motion of the omitted particles. Neither case has
+been ruled out on packed laps.
 
 ## Counting distinct substrings at one site
 
@@ -219,6 +256,17 @@ uses separate binary words, with the growth bound still open. One
 useful [addition theorem](additive-history.md) lets three separately
 compressed integer words satisfying A+B=C be combined and checked
 in polynomial time. Independent words need not combine cheaply.
+
+The [positive gain counter](rank-single-reflect.md) checks
+individual collision masks with separate records of particle
+gains and episode totals. At even widths a [split verifier](rank-single-reflect-even.md)
+needs just the masks and two separate records per occupied
+episode. An [alternative](rank-single-even.md) marks selected
+ticks on each mask. A [one-column example](rank-single-reflect-obstruction.md)
+obeys the local update, contact and reflection constraints yet
+has simple individual masks and exponentially complicated
+pairs. The example leaves open whether packed laps can
+exhibit that separation.
 
 The [support pair bound](support-repeat.md) costs **poly(n,D,K)**
 where D measures separate adjacent support pairs and K counts

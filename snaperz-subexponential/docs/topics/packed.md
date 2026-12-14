@@ -523,6 +523,14 @@
 
 ## [Two neighboring collision masks suffice at every width](../../rank-local-pairs.md)
 
+## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
+
+## [The same two displaced patterns throughout a forest of particle interactions](../../rank-offset-forest.md)
+
+## [When do two simple edge histories become complicated together?](../../rank-offsets.md)
+
+- Code · [`rank-offsets.cpp`](../../rank-offsets.cpp)
+
 ## [A bound on the period from the first component alone and repeated prefixes](../../rank-prefix-duration.md)
 
 - Code · [`rank_prefix_duration.cpp`](../../rank_prefix_duration.cpp)
@@ -571,6 +579,22 @@
 - Code · [`rank_siblings.py`](../../rank_siblings.py)
 - Tests · [`test_rank_siblings.py`](../../test_rank_siblings.py)
 
+## [Episode lengths from single collision masks at even width](../../rank-single-even.md)
+
+- Code · [`rank-single-even-check.py`](../../rank-single-even-check.py)
+
+## [Checking only positive gains against single collision masks](../../rank-single-reflect.md)
+
+- Code · [`idle_edges.py`](../../idle_edges.py), [`rank-single-reflect-check.py`](../../rank-single-reflect-check.py), [`rank-single-reflect.py`](../../rank-single-reflect.py)
+
+## [A verifier with separate first and last discharges at even width](../../rank-single-reflect-even.md)
+
+- Code · [`idle_edges.py`](../../idle_edges.py), [`rank-single-reflect-even-check.py`](../../rank-single-reflect-even-check.py), [`rank-single-reflect-even.py`](../../rank-single-reflect-even.py)
+
+## [A local obstruction to aligning the two episode words](../../rank-single-reflect-obstruction.md)
+
+- Code · [`rank-single-reflect-obstruction.py`](../../rank-single-reflect-obstruction.py)
+
 ## [How far can isolation alone bound an individual profile?](../../rank-source-grafting.md)
 
 - Tests · [`rank_source_grafting_tests.py`](../../rank_source_grafting_tests.py)
@@ -587,6 +611,12 @@
 ## [Many covers inside one trajectory with a short periodic suffix](../../rank-spread-pairs.md)
 
 - Code · [`rank-spread-check.py`](../../rank-spread-check.py)
+
+## [A common period on all the omitted suffixes of a cover tree](../../rank-spread-period.md)
+
+- Code · [`rank-spread-example.py`](../../rank-spread-example.py)
+
+## [A binary tree of equal covers with common ranges at each level](../../rank-spread-tree.md)
 
 ## [The entire orbit partition from a sparse alternating matrix](../../rank-surface.md)
 
