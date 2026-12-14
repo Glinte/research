@@ -134,8 +134,12 @@ class Product(Check):
         nodes = [(word, start-2*k) for word in (left, left, right, right)]
         return visit(nodes, 8*k)
 
-    def certify(self, left, right, terms=(), scale=1):
-        """Certify A*B + sum(terms) = 0 everywhere with identical key words."""
+    def certify(self, left, right, terms=(), scale=1, *, fallback=None):
+        """Certify A*B + sum(terms) = 0 everywhere with identical key words.
+
+        A fallback may prove the identity directly on one inconclusive
+        interval. Such a proof never contributes a row to the sum basis.
+        """
         if type(scale) is not int or scale < 1:
             raise ValueError('positive integral scale required')
         w = self.w
@@ -150,6 +154,8 @@ class Product(Check):
         if n <= 2048:
             return all(w.at(left, j)[1]*w.at(right, j)[1] +
                        sum(w.at(z, j) for z in roots[2:]) == 0 for j in range(n))
+        if fallback and fallback(roots, 0, n, scale):
+            return True
         x, y = left, right
         for radius in range(2):
             if radius:
@@ -158,8 +164,8 @@ class Product(Check):
             if any(a[t] is None and b[t] is None for t in a):
                 continue
             local = Check(w)
-            x = local.image(x, lambda z: z[1]*(b[z[0]] or 0))
-            y = local.image(y, lambda z: z[1]*a[z[0]] if b[z[0]] is None else 0)
+            x = local.image(x, lambda z, b=b: z[1]*(b[z[0]] or 0))
+            y = local.image(y, lambda z, a=a, b=b: z[1]*a[z[0]] if b[z[0]] is None else 0)
             if len(roots) == 4:
                 for i, j in ((2, 3), (3, 2)):
                     if w.equal(x, self.image(roots[i], _negate)):
@@ -200,6 +206,9 @@ class Product(Check):
                         if not local[group]:
                             continue
                     elif not self._stable(left, right, origin, k, scale):
+                        if fallback and fallback(roots, u, k, scale):
+                            skip = True
+                            break
                         return False
                     certified.add(group)
                 skip = not _field_update(bases, group, offsets, False)
