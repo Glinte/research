@@ -73,12 +73,13 @@ struct Result {
     int a = 0, b = 0, shift = 0;
 };
 
-// On each period-d interval trim c*d letters from both ends and ask if
-// at least one annotation has period q*d there for some q <= c.
+// On each period-d interval trim c*d letters from both ends. In each
+// piece at least one annotation must have period q*d for some q <= c.
 inline Result repeat_scale(const vector<int>& word, const vector<int>& left,
-                           const vector<int>& right) {
+                           const vector<int>& right, int pieces = 1) {
     if (left.size() != word.size() || right.size() != word.size())
         throw std::invalid_argument("annotation length mismatch");
+    if (pieces < 1) throw std::invalid_argument("expected a positive piece count");
     const int n = word.size();
     if (n < 4) return {};
     Blocks blocks(word), a(left), b(right);
@@ -94,15 +95,22 @@ inline Result repeat_scale(const vector<int>& word, const vector<int>& left,
                 int end = blocks.right(seam+d, d)+d;
                 while (3LL*worst.scale*d < end-start) {
                     int lo = start+worst.scale*d, hi = end-worst.scale*d;
-                    bool ok = false;
-                    for (int q = 1; q <= worst.scale; ++q) {
-                        int p = q*d;
-                        if (a.right(lo, p) >= hi-p || b.right(lo, p) >= hi-p) {
-                            ok = true;
-                            break;
+                    // A suffix of a legal piece stays legal. Greedily take
+                    // the longest legal prefix at each cut.
+                    for (int j = 0; j < pieces && lo < hi; ++j) {
+                        int stop = lo;
+                        for (int q = 1; q <= worst.scale && stop < hi; ++q) {
+                            int p = q*d;
+                            if (hi-lo <= p) {
+                                stop = hi;
+                                break;
+                            }
+                            stop = std::max(stop, a.right(lo, p)+p);
+                            if (stop < hi) stop = std::max(stop, b.right(lo, p)+p);
                         }
+                        lo = stop;
                     }
-                    if (ok) break;
+                    if (lo >= hi) break;
                     worst = {worst.scale+1, start+1, end, d};
                 }
                 seam = ((end-d)/d+1)*d;
