@@ -1,0 +1,88 @@
+"""Check the sparse indicator maximum against literal binary factor sets."""
+
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+from snaperz import reference_count
+from test_carry_return_patterns import trace
+from test_local_history_measure import peak
+
+
+def expected(n, b, site=None):
+    p = reference_count(n)['period']
+    frames, _ = trace(n, b, p)
+    groups = {}
+    for t, frame in enumerate(frames):
+        for j, pat in frame:
+            if site is None or j == site:
+                code = sum(int(c) << i for i, c in enumerate(pat))
+                groups.setdefault((j, code), []).append(t)
+    d, k, winner = 0, 1, None
+    for key in sorted(groups, key=lambda x: (x[0], -len(groups[x]), x[1])):
+        text = [0]*p
+        for i in groups[key]:
+            text[i] = 1
+        a, b0 = peak(tuple(text))
+        if a*k > d*b0:
+            d, k, winner = a, b0, key
+    j, code = winner
+    pat = f'{code:0{b}b}'[::-1]
+    return f'{n} {b} {p} {len(groups)} {d} {k} {j} {pat} {len(groups[winner])}\n'
+
+
+@unittest.skipUnless(shutil.which('g++'), 'C++17 compiler required')
+class Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        tmp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(tmp.cleanup)
+        cls.binary = Path(tmp.name)/'patterns'
+        subprocess.run(['g++', '-std=c++17', '-O2',
+                        Path(__file__).with_name('carry_return_pattern_measure.cpp'),
+                        '-o', cls.binary], check=True)
+
+    def test_literal(self):
+        for n in range(2, 13):
+            for b in sorted({3, max(3, n), 2*n}):
+                out = subprocess.check_output([self.binary, str(n), str(b)], text=True)
+                self.assertEqual(out, expected(n, b))
+        for b in (3, 5, 11):
+            out = subprocess.check_output([self.binary, '16', str(b), '466', '10'], text=True)
+            self.assertEqual(out, expected(16, b, 10))
+
+    def test_boundaries(self):
+        for args in ('8 2', '8 17', '8 5 29', '8 5 30 12', '33 65'):
+            proc = subprocess.run([self.binary, *args.split()], capture_output=True)
+            self.assertNotEqual(proc.returncode, 0)
+        out = subprocess.check_output([self.binary, '32', '64', '6590'], text=True)
+        self.assertEqual(out.split()[2:7], ['6590', '6590', '2', '1', '0'])
+
+    def test_dense_and_sparse(self):
+        # Compare with ordinary suffix arrays on every short binary word,
+        # including words with a suffix terminating at an internal trie node.
+        binary = self.binary.with_name('sparse')
+        subprocess.run(['g++', '-std=c++17', '-O2', '-I', Path(__file__).parent,
+                        '-x', 'c++', '-', '-o', binary], input=r'''
+            #include "carry_return_sparse.h"
+            using namespace snaperz::complexity;
+            int main() {
+                for (int n = 0; n <= 14; ++n) {
+                    for (int mask = 0; mask < (1 << n); ++mask) {
+                        List bits(n+1), ones;
+                        for (int i = 0; i < n; ++i) {
+                            bits[i] = 1+((mask >> i)&1);
+                            if (bits[i] == 2) ones.push_back(i);
+                        }
+                        auto a = peak(bits, 0), b = sparse_peak(ones, n, 0);
+                        if (a.d != b.d || a.k != b.k) return 1;
+                    }
+                }
+                int n = std::numeric_limits<int>::max()-2;
+                auto c = sparse_peak({0, n/2, n-1}, n, 0);
+                return c.d != 2 || c.k != 1;
+            }
+        ''', text=True, check=True)
+        subprocess.run([binary], check=True)
