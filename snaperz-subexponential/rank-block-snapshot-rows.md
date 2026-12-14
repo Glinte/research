@@ -157,3 +157,60 @@ gap, since the rest of that gap and the next \(k-1\)
 gaps cover at least k ticks. Pay for at most B offsets
 and \(\binom{n+14u}{14u}\) initial rows. Dividing by k
 and taking logs proves (1).
+
+## What interval scores alone can hide
+
+The local maximum in (2) detects an obstruction to replacing
+\(\rho_B\) by the plain mean in a proof that counts complete
+outside lists. Even with Catalan rows in one paired sector,
+one can have \(B\mu=o(n)\) while **every** list of B successive
+piles has exponential joint score on the sample clock.
+This construction has free sample rows. The packed update
+between them is a separate restriction, so the example leaves
+the corresponding packed question open.
+
+Take \(B=8m,\ n=B^2,\ m\ge4\), and use a constant gap tag B.
+Put \(p=2^{n/4},\ q=p+1\) and on the cyclic sample clock of
+length pq use the bits
+\[
+               \alpha(j)=[p\mid j],\qquad \beta(j)=[q\mid j].
+\]
+Start each row with all ones. At each site congruent to
+\(2m\) modulo B replace six successive sites by
+\[
+                 (3+2\alpha,3-2\alpha,0,0,0,0).
+\]
+At starts congruent to \(6m\) make the same replacement with
+\(\beta\). The replacements are disjoint, preserve total mass,
+and keep all prefixes at least their lengths. Their aligned
+pairs are odd positive pairs or pairs of zeros. Every B
+consecutive sites include both kinds of start, so they read
+both phases. Each q-word of the two bits determines the
+starting residues modulo p and q. This gives pq different
+q-words and score at least p.
+
+The only varying prefix masses occur at cuts immediately
+after a replacement's first site. Call the two sets of
+such cuts A and C, each of size \(n/B\). Unless one endpoint
+is in A and the other in C, an interval mass reads at most
+one pulse train and has score at most two. Indeed a shorter
+factor than its period has at most one pulse and longer
+factors have at most the period many starts modulo that
+period.
+
+Every interval joining A and C reads \(\alpha-\beta\) up
+to sign, scale and translation. Only q starts out of pq
+have a simultaneous pulse in their q-word. On the others
+the signs recover both trains, giving score at least
+\((pq-q)/q=p-1\). The log score is therefore \(\Theta(n)\).
+It follows that
+\[
+      \mu=O(1+n/B^2)=O(1),\qquad
+      \rho_B=\Theta(n/B).
+\]
+Indeed a cut in A or C has \(n/B\) expensive partners,
+and every list of \(B+1\) cuts meets both sets. Thus
+\(B\rho_B=\Theta(n)\), exactly the scale that (2) excludes.
+In contrast, fixing both input bits to zero gives bounded
+\(\rho_B\) at the same widths, so (2) holds while the
+earlier \(B^2\mu=o(n)\) test still fails.
