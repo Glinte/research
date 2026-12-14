@@ -46,13 +46,13 @@ The finite range above has \(c_h=1\) throughout. The number of
 visible rows at the largest mass in the same graph is then
 \(d^{k+1}/(k+1)!+O_h(d^k)\).
 
-**Growing cut.** If the same kind of descent to wall 16 exists at
-infinitely many heights h using only \(O(h)\) mass, the relaxed
-label count is exponential along a sequence with \(N=O(h)\).
-The proof also works for descent through a linear number of
-levels ending at any minimum-mass address of positive initial
-duration. Neither hypothesis has been established for an infinite
-sequence. A further question is what survives at \(d=o(h)\).
+**Growing cut.** The proof also works for descent ending at any
+minimum-mass address of positive initial duration. A
+[repeating 32-wall descent](prefix-blocks.md) now gives such a
+certificate through a linear number of levels at \(N=O(h)\).
+For every fixed positive ratio of hidden to visible width the
+projected label count grows exponentially. Whether this holds
+at \(d=o(h)\) remains open.
 
 ## A path that can be lifted
 
