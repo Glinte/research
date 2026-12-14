@@ -935,11 +935,11 @@ with literal lifts. Run
 ## 9. What exponential growth would force on these rings
 
 **Theorem.** Suppose λ>0 as defined in Section 6. Put
-u(d)=ceil(log₂(d+4))−2. There exists one 53≤g≤1/(2λ)
+u(d)=2 ceil(log₂ d). There exists one 53≤g≤1/(2λ)
 such that
 
     lim_(n→∞) log(1+P_g(n!)) / n! ≥ 2/(2/λ−2−u(2g))
-                                  ≥ 2λ/(2−7λ) > 0.           (7)
+                                  ≥ λ/(1−8λ) > 0.            (7)
 
 In particular there are primitive binary sources of widths 2m
 with arbitrarily large powers of two dividing m, all losing period
@@ -961,7 +961,7 @@ For any finite set A of at least two integers put c equal to
 the largest c_g over positive differences of members of A.
 Then
 
-    λ ≤ max(1/(2|A|), 2c/(2+7c)).                            (8)
+    λ ≤ max(1/(2|A|), c/(1+8c)).                             (8)
 
 This would suffice for subexponential growth if one could take
 |A| arbitrarily large and c arbitrarily small at the same time.
@@ -1047,7 +1047,7 @@ origin and recentering at the next marker. Let D be their gap
 sequence, in ordinary levels. Write h(D) for the phase entropy
 per ordinary phase of the binary marker column at fixed gaps.
 It is the same at all the markers almost surely. By
-[Section 15 of the height rows](height-rows.md#15-two-earlier-pairs),
+[Section 16 of the height rows](height-rows.md#16-comparing-the-first-different-rank),
 
     E(1/h(D)) ≤ 2 E D_0 − 2 − E u(D_0),    E D_0 ≤ 1/λ.     (9)
 
@@ -1113,7 +1113,7 @@ event 2h(D)≤a_g since the minimum occurs somewhere. So
 
     2/a_g ≤ E(1/h(D) | min_j D_j=2g) ≤ 2/λ−2−u(2g).
 
-Since u(106)=5, this proves (7).
+Since u(106)=14, this proves (7).
 
 For (8) condition first on 2h(D)>c whenever this event has
 positive probability. The sets M_j+2A at the successive marker
@@ -1125,7 +1125,7 @@ even sites gives
 
 Taking conditional expectations and letting k grow shows
 E D_0≥2|A| under this conditioning. On the other event of
-positive probability, (9) gives E D_0≥1/c+7/2. If c=0 that
+positive probability, (9) gives E D_0≥1/c+8. If c=0 that
 event has probability zero. The unconditional mean is at least
 the smaller bound, and is at most 1/λ, proving (8).
 
@@ -1152,7 +1152,7 @@ finite,
 
 then for some integer 53≤g≤L−1,
 
-    b_g ≥ 2/(4L−6−u(2g)) ≥ 2/(4L−11).
+    b_g ≥ 2/(4L−6−u(2g)) ≥ 1/(2L−10).
 
 Thus proving b_g=0 for every fixed g would make both excesses
 grow faster than log n. The same condition would bound the
