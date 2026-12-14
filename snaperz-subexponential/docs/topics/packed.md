@@ -25,7 +25,7 @@
 ## [Counting from visits by one particle to one position](../../rank-history.md)
 
 - Code · [`rank_history.py`](../../rank_history.py)
-- Tests · [`test_rank_history.py`](../../test_rank_history.py)
+- Tests · [`test_rank_history.py`](../../test_rank_history.py), [`test_rank_path_transfer.py`](../../test_rank_path_transfer.py)
 
 ## [Exponentially many rank endpoints with subexponential site histories](../../local-history-feedback.md)
 
@@ -175,6 +175,11 @@
 
 - Code · [`carry_return_centers.py`](../../carry_return_centers.py)
 - Tests · [`carry_return_centers_test.py`](../../carry_return_centers_test.py)
+
+## [A countdown for circular lifts and finite inverse sweeps](../../carry-return-counter.md)
+
+- Code · [`carry_return_counter.py`](../../carry_return_counter.py)
+- Tests · [`carry_return_counter_test.py`](../../carry_return_counter_test.py)
 
 ## [Excluding return times by moving ranks in one eroding prefix](../../carry-return-layers.md)
 
