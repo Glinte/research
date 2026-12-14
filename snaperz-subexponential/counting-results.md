@@ -208,7 +208,13 @@ least L with \(R_L\le L\) subexponential would suffice.
   on visible episodes](rank-wait-positive.md), with one
   integer per wait. Bounding both
   [pattern scores](local-history-measure.md#separating-the-wait-list)
-  suffices for F.
+  suffices for F. A [rounded gap test](rank-wait-rounded.md)
+  allows some silent waits to go unmarked, at the cost of
+  labeling certain one-tick gaps and transfers.
+  Alternatively keep [two unmarked numerical lists](rank-wait-two-lengths.md)
+  of wait lengths and occupied durations, including zero
+  waits. Then only a subset of single-hit collisions needs
+  a mark. At even widths no marks remain in this version.
 * **Verification.** At [59 sampled widths](rank-product-windows.md#measurements-and-checks),
   including all widths through 48, both checks passed with
   \(R_{16}=1\). On some stretches the hidden discharge
@@ -625,6 +631,17 @@ positive-entropy component of a packed limit would require
 [changes of message aligned on arbitrarily many edges](rank-native-census.md).
 The longest such alignment in the sample spans four edges.
 
+There is a [restriction on all such sources of entropy](rank-native-excess.md)
+in stationary limits at even widths. If on 28 consecutive
+rows every interval has at most four more particles than
+sites, every fixed finite group of sites has periodic
+motion almost surely on that event. This uses a
+[finite height calculation](rank-native-height.md) with
+period 60. A [quantitative bound](rank-native-excess-scale.md)
+gives a finite interval size at which five excess particles
+must occur with positive probability for a given positive
+entropy rate.
+
 Suppose all but \(o(n)\) edges have subexponential individual
 ratios. If \(D_{\rm pair}\) still grows exponentially along a
 subsequence, many pairs must change their offsets during
@@ -717,6 +734,17 @@ all observed on the lap and all difficult on the same interval.
 Three readings determine the fourth up to polynomially many
 choices, so two relative offsets suffice for this bound.
 Both growth questions remain open.
+
+The [nested repetition counter](rank-power-clock.md) can
+omit more windows from that charge. Each of the four records
+may consist of repeated pieces whose contents are themselves
+repetitions, with independent periods and some edits.
+The counter [finds the repetitions](rank-power-words.md)
+and uses [integer equations](rank-power-box.md) to check
+whether forbidden letters can ever fall on the same tick.
+On [eleven open columns](rank-power-strip.md) this removes
+an exponential charge to difficult factors. That example
+does not extend to a packed lap.
 
 A bound on E will require information from across the
 row. Leaving even the last one percent of sites open
@@ -1440,7 +1468,7 @@ prefixes must share one exponentially long bit history. The
 first differing particle can be studied by locating the times
 when its follower separates from it.
 
-Three exact counters start with just n. Each would run in
+Several exact counters start with just n. Each would run in
 subexponential time if M and one further cost are subexponential.
 The [prefix counter](rank-gap-queries.md) needs the factor ratio
 at one site on the tail of one gap, maximized over sites and gaps.
@@ -1452,6 +1480,19 @@ endpoints in one group. At n=69 no such group visits more than
 5686 distinct rows during its block. [Predicting ranks on paths](rank-gap-exposure.md)
 bounds this cost by the number of incorrect predictions. The
 growth of M and these local costs is open.
+
+The [strip counter](rank-strip-queries.md) needs only a
+polynomial number of calls per productive type. Each call
+advances an isolated group of particles to a deadline or
+the first time the last particle reaches a specified height.
+The [collision algorithm for these calls](rank-clip-clock.md)
+works from any Catalan row. It reverses time while preserving
+the last particle's position, so it can check the height
+limit throughout a copy. This localizes the nested repetition
+bound to the right of a free prefix cut, on the part of its
+gap after all lower cuts have met. Scores are computed on
+each such interval separately. A subexponential bound on
+these scores and on M is still needed for this route.
 
 There is a [test for repeated prefixes](rank-gap-products.md#the-cost-of-the-merge-counter-from-just-a-pair)
 that restricts the remaining cost to pairs of vertices.

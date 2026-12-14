@@ -10,7 +10,9 @@ stretches independently at each site. At every width it suffices to
 bound how well each site's [two collision bits](rank-local-pairs.md)
 compress over time. A [second counter](rank-mask-clock.md) predicts
 each edge separately and pays for the combinations that are hard
-to verify. At even widths, [marking certain collisions](rank-positive.md)
+to verify. Its [nested repetition check](rank-power-clock.md)
+allows each edge to repeat groups of runs on independent periods.
+At even widths, [marking certain collisions](rank-positive.md)
 on each edge also suffices. One marking can be replaced by a
 [check on one-tick piles](rank-singletons.md).
 
@@ -47,6 +49,12 @@ with the index modulo 16. The growth rates remain open.
 
 The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
+We can also [combine the two approaches](rank-clip-clock.md).
+The [prefix counter](rank-strip-queries.md) calls the collision
+counter on isolated groups of particles. Each call stops at
+a deadline or the first time the group reaches a specified site.
+The cost bound now needs collision data only on portions of free
+gaps, together with the size of the graph of productive prefixes.
 
 [Problem and small examples](review/problem.md) · [Research guide](docs/README.md) · [Notes by topic](docs/topics/README.md)
 

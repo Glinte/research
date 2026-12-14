@@ -310,6 +310,11 @@
 
 ## [Distinct middle words force independent rows](../../rank-block-span.md)
 
+## [Two collision clocks for a strip with an arbitrary starting row](../../rank-clip-clock.md)
+
+- Code · [`rank_clip_clock.py`](../../rank_clip_clock.py)
+- Tests · [`test_rank_clip_clock.py`](../../test_rank_clip_clock.py)
+
 ## [A burst of charges on a sublinear time scale](../../rank-clock-bursts.md)
 
 - Code · [`rank-clock-bursts.py`](../../rank-clock-bursts.py)
@@ -686,6 +691,17 @@
 - Code · [`rank_native_collision.py`](../../rank_native_collision.py)
 - Tests · [`test_rank_native_collision.py`](../../test_rank_native_collision.py)
 
+## [An excess test for positive entropy in a native limit](../../rank-native-excess.md)
+
+- Tests · [`test_rank_native_excess.py`](../../test_rank_native_excess.py)
+
+## [A finite spatial scale for the native excess test](../../rank-native-excess-scale.md)
+
+## [Low height forces periodic motion in the native sectors](../../rank-native-height.md)
+
+- Code · [`rank_native_height.py`](../../rank_native_height.py)
+- Tests · [`test_rank_native_height.py`](../../test_rank_native_height.py)
+
 ## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
 
 ## [The same two displaced patterns throughout a forest of particle interactions](../../rank-offset-forest.md)
@@ -702,6 +718,25 @@
 ## [Moving singletons separate marked masks from pairs](../../rank-positive-strip.md)
 
 - Code · [`rank-positive-strip.py`](../../rank-positive-strip.py)
+
+## [Can several nested repetitions hit the same tick?](../../rank-power-box.md)
+
+- Code · [`rank_power_box.py`](../../rank_power_box.py)
+- Tests · [`test_rank_power_box.py`](../../test_rank_power_box.py)
+
+## [Counting with independent nested repetitions on the collision clocks](../../rank-power-clock.md)
+
+- Code · [`rank_power_clock.py`](../../rank_power_clock.py)
+- Tests · [`test_rank_power_clock.py`](../../test_rank_power_clock.py)
+
+## [A separation on eleven open columns](../../rank-power-strip.md)
+
+- Code · [`rank-column-left-check.py`](../../rank-column-left-check.py)
+
+## [Find and compare nested repetitions on separate clocks](../../rank-power-words.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_power_words.py`](../../rank_power_words.py)
+- Tests · [`test_rank_power_words.py`](../../test_rank_power_words.py)
 
 ## [Synchronizing two compressed words by a variable-length prefix code](../../rank-prefix-code.md)
 
@@ -893,6 +928,11 @@
 - Code · [`rank_strip_entropy.py`](../../rank_strip_entropy.py)
 - Tests · [`test_rank_strip_entropy.py`](../../test_rank_strip_entropy.py)
 
+## [Counting with clipped powers of connected strips](../../rank-strip-queries.md)
+
+- Code · [`rank_strip_queries.py`](../../rank_strip_queries.py)
+- Tests · [`test_rank_strip_queries.py`](../../test_rank_strip_queries.py)
+
 ## [Delaying the entire suffix at a fixed tick rate](../../rank-support-offset.md)
 
 - Code · [`rank-support-offset.py`](../../rank-support-offset.py)
@@ -955,6 +995,10 @@
 
 ## [Only conflicts inside long repetitions can obstruct prediction](../../rank-wait-powers.md)
 
+## [Hiding silent waits with a rounded gap clock](../../rank-wait-rounded.md)
+
+- Code · [`rank-wait-rounded.py`](../../rank-wait-rounded.py)
+
 ## [Locating the positive waits on the sender's list](../../rank-wait-sender.md)
 
 - Code · [`rank-wait-sender.py`](../../rank-wait-sender.py)
@@ -962,6 +1006,10 @@
 ## [One numerical wait list on the longer visible episodes](../../rank-wait-subsequence.md)
 
 - Code · [`rank-wait-subsequence.py`](../../rank-wait-subsequence.py)
+
+## [Two unmarked lists suffice with one sparse bit on collisions](../../rank-wait-two-lengths.md)
+
+- Code · [`rank-wait-two-lengths.py`](../../rank-wait-two-lengths.py)
 
 ## [Repetition from ordered site updates on either side of a moving wall](../../rank-wall.md)
 
