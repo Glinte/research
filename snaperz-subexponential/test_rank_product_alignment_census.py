@@ -52,6 +52,38 @@ def histories(columns, j, modulus):
     return keys, a, b
 
 
+def window_histories(columns, j, modulus, mode):
+    left, site, right = columns[j - 1 : j + 2]
+    data = packed["events"](left, site, right)
+    keys, a, b = [], [], []
+    tick = 0
+    last_long = None
+    reflected = mode.startswith("--reflected")
+    for i, event in enumerate(data):
+        m, z, u, transfer = event.visible
+        start = tick + z
+        hidden = any(site[tick:start])
+        tick = start + m
+        other = event.a + site[start]
+        if reflected:
+            m, other = other, m
+        if m > 1:
+            Z = -1 if last_long is None else z + last_long
+            last_long = 0
+        else:
+            Z = -2
+            if last_long is not None:
+                last_long += z + 1
+        keys.append((m, z, other > 1, Z, i % modulus))
+        if mode.endswith("gaps"):
+            a.append(hidden)
+            b.append(u)
+        else:
+            a.append(event.a)
+            b.append(event.i if u and transfer else 1)
+    return keys, a, b
+
+
 @unittest.skipUnless(shutil.which("g++"), "C++17 compiler required")
 class ProductCensus(unittest.TestCase):
     @classmethod
@@ -133,3 +165,41 @@ class ProductCensus(unittest.TestCase):
             if not rows[s - 1][j] and (row[j] > 1 or row[j] and row[j + 1])
         ]
         self.assertEqual((t, u), (births[i], births[k]))
+
+    def test_windows(self):
+        for mode in ("--amounts", "--gaps", "--reflected-amounts", "--reflected-gaps"):
+            widths = range(2, 20)
+            result = subprocess.check_output(
+                [self.exe, mode, "--modulus", "2", *map(str, widths)], text=True
+            )
+            for n, line in zip(widths, result.splitlines(), strict=True):
+                rows = packed["reference"]["lap"](n)
+                columns = [bytes(c) for c in zip(*rows, strict=True)] + [
+                    bytes(len(rows))
+                ]
+                data = [window_histories(columns, j, 2, mode) for j in range(1, n)]
+                width, p, count, _, scale, *_ = map(int, line.split())
+                self.assertEqual(
+                    (width, p, count), (n, len(rows), sum(len(x[0]) for x in data))
+                )
+                self.assertEqual(scale, max(least(*site) for site in data))
+
+    def test_changing_direction(self):
+        for mode, scales in (("--amounts", [1, 2]), ("--reflected-amounts", [2, 1])):
+            lines = subprocess.check_output(
+                [self.exe, mode, "36", "40"], text=True
+            ).splitlines()
+            for n, line, expected in zip((36, 40), lines, scales, strict=True):
+                _, _, _, j, scale, i, k, shift, *_ = map(int, line.split())
+                self.assertEqual(scale, expected)
+                if scale == 1:
+                    continue
+                rows = packed["reference"]["lap"](n)
+                columns = [bytes(c) for c in zip(*rows, strict=True)]
+                word, a, b = window_histories(columns, j, 1, mode)
+                self.assertEqual(abs(i - k), shift)
+                self.assertEqual(
+                    word[i - shift : i + shift + 1], word[k - shift : k + shift + 1]
+                )
+                self.assertNotEqual(a[i], a[k])
+                self.assertNotEqual(b[i], b[k])

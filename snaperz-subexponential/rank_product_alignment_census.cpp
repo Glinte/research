@@ -108,11 +108,18 @@ Result measure(const vector<int>& word, const vector<int>& a, const vector<int>&
 
 using Column = vector<uint8_t>;
 
+enum class Mode { support, gaps, amounts, reflected_gaps, reflected_amounts };
+
 Result site(const Column& left, const Column& center, const Column& right,
-            int modulus, int& first, int& second, int64_t& count) {
+            int modulus, Mode mode, int& first, int& second, int64_t& count) {
     std::map<std::array<int,5>, int> ids;
     vector<int> word, a, b, births;
-    int previous = 0, last_long = -1;
+    int previous = 0, last_long = -1, hidden = 0;
+    const bool reflected = mode == Mode::reflected_gaps || mode == Mode::reflected_amounts;
+    const bool gaps = mode == Mode::gaps || mode == Mode::reflected_gaps;
+    // On the reflected duration list the clock is artificial and can
+    // temporarily differ from tick time. The episode order stays fixed.
+    int clock = 0;
     for (int t = 0; t < int(center.size());) {
         if (!center[t]) {
             ++t;
@@ -125,17 +132,26 @@ Result site(const Column& left, const Column& center, const Column& right,
             ++t;
         }
         int initial = right[start] > 0;
-        if (!initial && center[start] == 1) continue;
+        if (!initial && center[start] == 1) {
+            hidden = 1;
+            continue;
+        }
         int m = t-start;
         int transfer = center[t-1] > 1;
         int z = start-previous;
-        int Z = m == 1 ? -2 : last_long < 0 ? -1 : start-last_long;
+        int mirror = m-hits+center[start];
+        int duration = reflected ? mirror : m;
+        int tag = mode == Mode::support ? 2*initial+transfer : int((reflected ? m : mirror) > 1);
+        clock += z;
+        int Z = duration == 1 ? -2 : last_long < 0 ? -1 : clock-last_long;
+        clock += duration;
         previous = t;
-        if (m > 1) last_long = t;
-        std::array<int,5> key{m,z,2*initial+transfer,Z,int(word.size())%modulus};
+        if (duration > 1) last_long = clock;
+        std::array<int,5> key{duration,z,tag,Z,int(word.size())%modulus};
         word.push_back(ids.emplace(key, int(ids.size())).first->second);
-        a.push_back(m-hits);
-        b.push_back(!(initial && transfer) || discharges > 1);
+        a.push_back(gaps ? hidden : m-hits);
+        b.push_back(gaps ? initial : !(initial && transfer) || discharges > 1);
+        hidden = 0;
         births.push_back(start);
     }
     count += int(word.size());
@@ -147,7 +163,7 @@ Result site(const Column& left, const Column& center, const Column& right,
     return r;
 }
 
-void packed(int n, int modulus) {
+void packed(int n, int modulus, Mode mode) {
     if (n < 1 || n > 255) throw std::invalid_argument("width outside 1..255");
     vector<Column> columns(n+1);
     vector<int> x(n);
@@ -173,7 +189,7 @@ void packed(int n, int modulus) {
     int best = 0, time_a = 0, time_b = 0;
     for (int j = 1; j < n; ++j) {
         int first = 0, second = 0;
-        Result r = site(columns[j-1], columns[j], columns[j+1], modulus, first, second, count);
+        Result r = site(columns[j-1], columns[j], columns[j+1], modulus, mode, first, second, count);
         if (r.scale > worst.scale) {
             worst = r;
             best = j;
@@ -203,11 +219,20 @@ int main(int argc, char** argv) {
         }
     } else {
         int i = 1, modulus = 1;
-        if (argc > 2 && std::string(argv[1]) == "--modulus") {
-            modulus = std::stoi(argv[2]);
-            if (modulus < 1) throw std::invalid_argument("positive modulus required");
-            i = 3;
+        Mode mode = Mode::support;
+        if (argc > i) {
+            std::string arg = argv[i];
+            if (arg == "--gaps") mode = Mode::gaps;
+            if (arg == "--amounts") mode = Mode::amounts;
+            if (arg == "--reflected-gaps") mode = Mode::reflected_gaps;
+            if (arg == "--reflected-amounts") mode = Mode::reflected_amounts;
+            if (mode != Mode::support) ++i;
         }
-        for (; i < argc; ++i) packed(std::stoi(argv[i]), modulus);
+        if (argc > i+1 && std::string(argv[i]) == "--modulus") {
+            modulus = std::stoi(argv[i+1]);
+            if (modulus < 1) throw std::invalid_argument("positive modulus required");
+            i += 2;
+        }
+        for (; i < argc; ++i) packed(std::stoi(argv[i]), modulus, mode);
     }
 }
