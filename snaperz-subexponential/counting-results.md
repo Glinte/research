@@ -92,6 +92,11 @@ period approaches the full sector rate. In that case the
 history of any interval of \(o(n)\) ranks through \(O(n)\)
 ticks has Shannon entropy \(o(n)\) under a uniform packed
 phase. This leaves open how many rare histories occur.
+For full exponential growth at even widths a separate
+[attachment test](paired-launch.md) requires a ratio above
+2.4069 of delayed attachments to observed shorter tapes, for
+arbitrarily large shorter sizes. The ratio is taken over
+distinct tapes from recursive splits on packed laps.
 
 There is a [stopping test](rank-mask-transport.md) for reading
 the current at an edge from a finite past of ordinary masks.
@@ -134,6 +139,19 @@ final bit. This gives bounds on individual masks, and
 recovers adjacent pairs using ordinary joint scores at
 distances two through six. Whether an average over ordinary
 comparisons suffices remains open.
+
+There is a [necessary pattern](rank-mask-passages.md) if
+ordinary comparisons are simple on average but the adjacent
+score is exponential. On any fixed strip width, exponentially
+many disjoint windows must have **identical masks** and
+currents at the middle cut that are pairwise exponentially
+far apart in edit distance. This must occur at almost every
+cut in an interval of linear width. Each difference follows
+a pile across the strip. Exponentially many stretches must
+have exponentially large least periods, even when collision
+ticks are deleted. The [width 49 example](rank-mask-centered.md)
+hides 52 current differences in 555 ticks, but both currents
+repeat every 21 ticks there.
 
 One can also skip distance two at both parities. The
 [branch count](rank-mask-branching.md) uses ordinary

@@ -123,6 +123,11 @@
 
 - Tests · [`test_paired_critical.py`](../../test_paired_critical.py)
 
+## [A numerical threshold for delayed attachments on packed laps](../../paired-launch.md)
+
+- Code · [`paired_launch.py`](../../paired_launch.py)
+- Tests · [`test_paired_launch.py`](../../test_paired_launch.py)
+
 ## [Binary walks and changing the direction of prediction](../../paired-history.md)
 
 - Code · [`paired_history.cpp`](../../paired_history.cpp)
@@ -828,6 +833,10 @@
 
 - Tests · [`test_rank_mask_branching.py`](../../test_rank_mask_branching.py)
 
+## [A centered flux ambiguity at width 49](../../rank-mask-centered.md)
+
+- Tests · [`test_rank_mask_centered.py`](../../test_rank_mask_centered.py), [`test_rank_mask_centered_packed.py`](../../test_rank_mask_centered_packed.py)
+
 ## [Predicting only single collision bits in both directions](../../rank-mask-clock.md)
 
 - Code · [`rank-mask-clock.py`](../../rank-mask-clock.py), [`rank_mask_clock.py`](../../rank_mask_clock.py), [`rank_relation.py`](../../rank_relation.py)
@@ -857,6 +866,11 @@
 ## [Counting from separate delayed parities of collision masks](../../rank-mask-parity.md)
 
 - Tests · [`test_rank_mask_parity.py`](../../test_rank_mask_parity.py)
+
+## [Large codes of currents behind identical collision masks](../../rank-mask-passages.md)
+
+- Code · [`rank_mask_passages.py`](../../rank_mask_passages.py)
+- Tests · [`test_rank_mask_passages.py`](../../test_rank_mask_passages.py)
 
 ## [Reading a missing birth bit at a later discharge](../../rank-mask-relay.md)
 
