@@ -103,6 +103,28 @@ class _Head(NamedTuple):
     sent: int
 
 
+class _Centered(NamedTuple):
+    weight: int
+
+
+def _centered_scan(words, modulus, *, reflected):
+    """Sum interior weights and double the first C run or last transfer."""
+    @_scan(words, _Centered)
+    def scan(letter, state):
+        value, drop = letter
+        if drop:
+            if state is None:
+                return None, _Centered(-1)
+            extra = 2*(value-1) if reflected else 0
+            return None, _Centered((state+extra) % modulus)
+        if state is None:
+            total = 1 if reflected else 2*value-1
+        else:
+            total = state+value
+        return total % modulus, _Centered(None)
+    return scan
+
+
 def _links(letter, after):
     u, nxt, hit, _ = letter
     return u, nxt, hit, after[2]
@@ -166,6 +188,10 @@ class Verify(Check):
         self.n = n
         self.scale = 0
         self.refine()
+        modulus = 2*n+1
+        self.reduce_absence = lambda a: a % modulus
+        self.center_runs = _centered_scan(words, modulus, reflected=False)
+        self.center_amounts = _centered_scan(words, modulus, reflected=True)
 
         @_scan(words, _Incoming)
         def incoming(letter, state):
@@ -259,6 +285,20 @@ class Verify(Check):
         self.scale = max(1, 2*self.scale)
         self.gaps = Disjoint(self.w, self.scale)
         self.last = Relation(self.w, self.scale, _last_discharge)
+        self.centered = Relation(self.w, self.scale, self.centered_test)
+
+    def centered_test(self, a, runs, amounts):
+        if runs < 0 or amounts < 0:
+            return runs == amounts == -1
+        # Half the unreduced discrepancy is q+b-1-gamma, strictly
+        # smaller in magnitude than this odd modulus.
+        return (runs+amounts-2*a) % (2*self.n+1) == 0
+
+    def centered_check(self, elapsed, weights, absence):
+        a = self.image(absence, self.reduce_absence)
+        runs = self.center_runs(elapsed)[1].weight
+        amounts = self.center_amounts(weights)[1].weight
+        return self.centered.certify(a, runs, amounts)
 
     def totals(self, node):
         first, rest, tail = self.sums(node)
@@ -281,7 +321,9 @@ class Verify(Check):
             return match(self.w, self.image(pair, _masked_hit), last, g).length == n
         pair = _pair(self.w, d.visible_absence, many, self.scale)
         if pair is None:
-            return False
+            # On a true lap these two discharge summaries are reversals.
+            # See rank-visible-amount.md for the single-pair bound.
+            return self.centered_check(right.elapsed, q.weights, d.visible_absence)
         elapsed, _ = self.totals(right.elapsed)
         return match(self.w, elapsed, last, self.image(pair, _masked_absence)).length == n
 

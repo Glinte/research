@@ -121,6 +121,41 @@ class VisibleTests(unittest.TestCase):
                 self.assertEqual(verify.prefix(data, t).tails, tails[t])
         self.assertEqual(len(calls), 6*13)
 
+    def test_centered_fallback(self):
+        tails, tapes, _, _ = lap(14)
+        w, verify, data = setup(14, tapes)
+        verify.last.certify = lambda *args: None
+        with patch("rank_visible._pair", return_value=None):
+            for t in (58, 59):
+                self.assertEqual(verify.prefix(data, t).tails, tails[t])
+            with patch.object(verify.centered, "certify", wraps=verify.centered.certify) as scan:
+                self.assertEqual(verify.prefix(data, len(tails)-1).tails, tails[-1])
+        self.assertEqual(len(scan.call_args_list), 13)
+        for call in scan.call_args_list:
+            a, runs, amounts = call.args
+            k = w.size[a]
+            for i in range(k):
+                self.assertEqual(w.at(a, i), w.at(a, k-1-i))
+                self.assertEqual(w.at(runs, i), w.at(amounts, k-1-i))
+
+    def test_centered_large_absence(self):
+        w = Words()
+        verify = Verify(w, 8)
+        count = 1 << 40
+        interior = repeat(w, w.letter((2, 0)), count)
+
+        def block(first, final):
+            body = w.join(w.letter((first, 0)), interior)
+            return w.join(body, w.letter((final, 1)))
+
+        # h=b=2, both end C runs of length two, unit interior transfers.
+        elapsed = block(3, 0)
+        a = w.letter(4+2*count)
+        self.assertTrue(verify.centered_check(elapsed, block(4, 2), a))
+        # Shift one unit from the first transfer to the last. Labels,
+        # interiors and the whole reflected sum stay the same.
+        self.assertFalse(verify.centered_check(elapsed, block(3, 3), a))
+
     def test_paired_grammar(self):
         w = Words()
         word = [1, 2, 2, 1, 0, 0, 0]
