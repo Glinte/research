@@ -532,6 +532,16 @@ endpoints in one group. At n=69 no such group visits more than
 bounds this cost by the number of incorrect predictions. The
 growth of M and these local costs is open.
 
+There is a [test for repeated prefixes](rank-gap-products.md#the-cost-of-the-merge-counter-from-just-a-pair)
+that restricts the remaining cost to pairs of vertices.
+Look for two copies of the same x inside a larger z. On each
+copy the extra particles in z must finish a cycle. In addition
+some larger enclosing vertex must have at least the square of
+the duration of z in distinct states on its right. Let B be
+the longest x passing both tests, using one if none passes.
+Then \(\log J\le4\log B+O(\sqrt{n\log(nM)})\). Neither
+growth bound is proved.
+
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase
 at successive contacts, even with the past of the exposed prefix
@@ -543,7 +553,9 @@ construction on those groups. For subexponential J it suffices to
 bound the largest prefix count in any one selected interval at
 each fixed depth. The bound can depend on the depth. Following
 the recursion to the end and pooling equal labels gives a second
-test within a polynomial factor of J.
+test within a polynomial factor of J. The maximum possible
+[depth](rank-gap-depth.md) is \(O(n/\log n)\). Some connected
+trajectories with empty terminal attain this order.
 
 One can now test only exponentially spaced samples. On each pair
 of adjacent time blocks keep the first connected group and cover
@@ -560,7 +572,11 @@ For the [support counter](support-mirror.md) one can
 if every individual occupancy indicator on
 their isolated cycle has period below the cube root of 2K.
 In particular the combined period of many short clocks need
-not be charged.
+not be charged. The [factor test](rank-gap-simple.md) goes
+further. Even a long-period block can be discarded if it
+contains few different words at the site and length being
+tested. A bound on the number of representatives needed for
+the remaining words is equivalent to the site support criterion.
 
 A [reduced permutation](rank-gap-kernel.md)
 gives an equivalent alphabet bound on the kernel section. The
@@ -581,7 +597,11 @@ bound. The exponential base is still greater than one.
 For endpoints witnessed within polynomially many ticks the
 [finite contact bound](rank-gap-capacity.md) saves a factor
 of \(\exp(n^{1-o(1)})\) over the sector bound. Longer waits between
-contacts are still possible.
+contacts are still possible. To approach the sector bound
+within a factor \(\exp(c n^{1/4})\) for sufficiently small c,
+the witnesses would need to contain
+[every small isolated phase](rank-gap-tail.md) repeatedly
+across both space and time.
 
 Related reductions explain how much freedom there is in choosing
 which interactions to count.

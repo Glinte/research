@@ -310,6 +310,11 @@
 - Code · [`rank_gap_capacity.py`](../../rank_gap_capacity.py)
 - Tests · [`rank_gap_capacity_tests.py`](../../rank_gap_capacity_tests.py)
 
+## [How long a branch can keep most of its duration](../../rank-gap-depth.md)
+
+- Code · [`rank_gap_depth.py`](../../rank_gap_depth.py)
+- Tests · [`rank_gap_depth_tests.py`](../../rank_gap_depth_tests.py)
+
 ## [One gap at a time suffices for rank counting](../../rank-gap-descent.md)
 
 - Code · [`rank_merge_measure.cpp`](../../rank_merge_measure.cpp)
@@ -355,6 +360,11 @@
 - Code · [`rank_gap_peaks.py`](../../rank_gap_peaks.py)
 - Tests · [`rank_gap_peaks_tests.py`](../../rank_gap_peaks_tests.py)
 
+## [Independent choices inside one packed orbit](../../rank-gap-products.md)
+
+- Code · [`rank_gap_products.cpp`](../../rank_gap_products.cpp), [`rank_gap_products.py`](../../rank_gap_products.py)
+- Tests · [`rank_gap_products_tests.py`](../../rank_gap_products_tests.py), [`test_rank_gap_products_native.py`](../../test_rank_gap_products_native.py)
+
 ## [Constructing prefix covers with queries on single gap tails](../../rank-gap-queries.md)
 
 - Code · [`rank_gap_queries.py`](../../rank_gap_queries.py)
@@ -369,6 +379,16 @@
 
 - Code · [`rank_gap_sensors.py`](../../rank_gap_sensors.py)
 - Tests · [`rank_gap_sensors_tests.py`](../../rank_gap_sensors_tests.py)
+
+## [Discarding sampled blocks with simple site words](../../rank-gap-simple.md)
+
+- Code · [`rank_gap_simple.py`](../../rank_gap_simple.py)
+- Tests · [`rank_gap_simple_tests.py`](../../rank_gap_simple_tests.py)
+
+## [Large endpoint counts require every small isolated phase](../../rank-gap-tail.md)
+
+- Code · [`rank_gap_tail.py`](../../rank_gap_tail.py)
+- Tests · [`rank_gap_tail_tests.py`](../../rank_gap_tail_tests.py)
 
 ## [Only the hidden particles on the leaf intervals remain](../../rank-gap-tapes.md)
 
