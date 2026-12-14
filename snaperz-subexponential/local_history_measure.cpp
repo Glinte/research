@@ -755,6 +755,30 @@ void read_incident(const Incident& word, List& text, bool opposite, bool right) 
     }
 }
 
+// Keep the previous episode's selection bit through the following gap.
+// On its drop record R and default F=r=0. Complete the record only if the
+// next birth occurs in this lap. At birth x' = 1+x*right-left, so a
+// one-tick episode is exactly a birth with left present and right absent.
+struct SingletonTrace {
+    bool occupied = false, selected = false;
+
+    void tick(bool left, bool s, bool right, List& full, List& sparse) {
+        if (s && !occupied) {
+            if (selected) {
+                const bool singleton = left && !right;
+                const bool r = !left && full.back() == 2;
+                full.back() += 2*singleton;
+                sparse.back() = 1 + 2*singleton + r;
+            }
+            selected = !left;
+        } else if (!s && occupied && selected) {
+            full.push_back(1 + right);
+            sparse.push_back(1);
+        }
+        occupied = s;
+    }
+};
+
 // These words include the initial root. As in other modes the cap counts
 // additional nonroot rows. Report the actual number of input ticks here.
 void idle(int n, int cap, int first, int stop, std::string_view mode) {
@@ -763,13 +787,14 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     const bool masks = mode == "--masks", gaps = masks || mode == "--gaps";
     const bool digits = mode == "--digits", collisions = mode == "--collisions";
     const bool opposite = mode == "--opposite", positive = mode == "--positive";
-    const bool complete = opposite || positive;
-    if (positive && n % 2) throw std::invalid_argument("--positive requires even width");
-    const bool direct = gaps || digits || collisions || complete;
+    const bool singletons = mode == "--singletons", incident_words = opposite || positive;
+    if ((positive || singletons) && n % 2)
+        throw std::invalid_argument("--positive and --singletons require even width");
+    const bool direct = gaps || digits || collisions || incident_words || singletons;
     DigitPeaks digit_best;
     digit_best.fill(RankPeak{{first}, -1});
     RankPeak top{{first}, -1};
-    const std::string_view names = opposite ? "V" : positive ? "AC" :
+    const std::string_view names = opposite ? "V" : positive ? "AC" : singletons ? "Rr" :
                                    collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     Peak marked{first};
     std::array<Peak, fields> best;
@@ -778,6 +803,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
         const int size = std::min(batch, stop-base);
         std::vector<std::array<List, fields>> data(size);
         std::array<Incident, batch> incident;
+        std::array<SingletonTrace, batch> traces;
         std::array<std::unordered_map<std::uint64_t, int>, batch> codes;
         List x(n), y(n), c(size), h(size);
         x[0] = n;
@@ -793,7 +819,11 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 const int i = base+j;
                 const bool l = i && x[i-1], s = x[i], u = i+1 < n && x[i+1];
                 auto& w = data[j];
-                if (complete) {
+                if (singletons) {
+                    traces[j].tick(l, s, u, w[0], w[1]);
+                    continue;
+                }
+                if (incident_words) {
                     incident[j].push_back(s ? hit_a*l + hit_c*u + episode*(i > 0) : 0);
                     continue;
                 }
@@ -850,7 +880,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
             else x.swap(y);
             ++ticks;
         } while (x[0] != n && ticks <= cap);
-        if (complete && x[0] != n)
+        if ((incident_words || singletons) && x[0] != n)
             throw std::invalid_argument("row cap too small for a complete packed lap");
         if (base == first) {
             std::cout << (x[0] == n ? "lap " : "cap ") << ticks << "\nsite";
@@ -886,9 +916,11 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 continue;
             }
             if (positive) mark_positive(incident[j]);
+            // The return root can expose a final drop, never a new birth.
+            if (singletons) traces[j].tick(false, false, false, data[j][0], data[j][1]);
             for (std::size_t k = 0; k < names.size(); ++k) {
-                auto& text = complete ? scratch : data[j][k];
-                if (complete) read_incident(incident[j], text, opposite, k == 1);
+                auto& text = incident_words ? scratch : data[j][k];
+                if (incident_words) read_incident(incident[j], text, opposite, k == 1);
                 text.push_back(0);
                 const Peak local = peak(text, base+j);
                 std::cout << ' ' << local.d << ' ' << local.k;
@@ -1173,9 +1205,10 @@ int main(int argc, char** argv) {
         const bool particles = sampled || opt == "--ranks" || opt == "--wall" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
+        const bool singletons = opt == "--singletons";
         const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" ||
                             opt == "--digits" || opt == "--collisions" ||
-                            opt == "--opposite" || opt == "--positive";
+                            opt == "--opposite" || opt == "--positive" || singletons;
         if (levels || particles || binary || active || hidden) {
             --argc;
             ++argv;
@@ -1183,16 +1216,17 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars | --stills | --histograms] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --opposite | --positive | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --opposite | --positive | --singletons | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;
         const int cap = argc >= 3+sampled ? parse(argv[2+sampled]) : limit;
-        const int first = argc == 4+sampled ? parse(argv[3+sampled])-int(particles || binary || active) : 0;
+        const int first = argc == 4+sampled ? parse(argv[3+sampled])-int(particles || binary || active)
+                                          : int(singletons);
         if (width < 1 || width > 32768 || cap > limit)
             throw std::invalid_argument("width or row cap out of range");
         const int indices = binary ? 2*width : width-active;
-        if (first < 0 || first >= indices)
+        if (first < int(singletons) || first >= indices)
             throw std::invalid_argument("site, rank or index out of range");
         const int stop = argc == 4+sampled ? first+1 : indices;
         if (hidden) idle(width, cap, first, stop, opt);
