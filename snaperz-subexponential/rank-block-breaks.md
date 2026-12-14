@@ -245,3 +245,13 @@ The ambiguity bounds for \((A,U),(A,V),(U,V)\) are
 \(nE,nE,(n+1)F\), respectively. Formula (3), with
 \(\min(E,F)\le E\), now gives \(O((n+1)^2 F E^3)\).
 Returning to nonwrapping scores proves (1).
+
+## Checks
+
+The [replay and first-disagreement test](test_rank_block_breaks.py)
+checks both threshold rules and both clock directions for every
+block and starting tick through width 13. It changes the origin
+so that the reflection uses a shifted c, and compares all pairs
+of starts to check the required first disagreements.
+
+    python3 -m unittest test_rank_block_breaks
