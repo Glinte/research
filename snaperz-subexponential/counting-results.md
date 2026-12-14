@@ -56,6 +56,28 @@ The [comparisons](local-history.md) operate on compressed
 strings, so a long match can be checked in one operation on
 those strings. At this small width direct simulation is faster.
 
+### A short route from repeats to a time bound
+
+On each edge record a one when both neighboring sites are
+occupied and a zero otherwise. At each site read its two
+edges together. At width 21, site 10 reads `00 01 11 10 00`
+on inverse ticks 45 through 49. Count each different stretch
+of length k just once at that site, however often it occurs. Divide
+by k and take the largest result over sites and lengths,
+calling it \(D_{\rm pair}\).
+
+The [two-edge theorem](rank-local-pairs.md) proves that
+the [support history counter](support-mirror.md) takes
+polynomial work in n and \(D_{\rm pair}\). The counter
+discovers the repeats itself.
+The score bounds how much it will have to learn, so we
+can analyze the score on the complete lap without having
+to generate that lap first. Proving
+\(\log D_{\rm pair}=o(n)\) would finish this approach.
+The 49-tick example illustrates the copying step. The proof
+that just two collision bits suffice to bound its cost also
+uses the reflection symmetry of the packed lap.
+
 ### What the current counter has to prove
 
 The [all-width counter](rank-flux-visible.md) splits a site's
@@ -586,6 +608,22 @@ at a length proportional to n, the same argument gives
 linear edit distance on linear windows and
 [positive temporal entropy](rank-spread-code.md#a-stationary-limit-of-packed-windows)
 in a stationary limit sampled from the packed laps.
+
+The [block rank bound](rank-block-rigidity.md) gives another
+test on individual edges. When the single records are simple
+but adjacent pairs are exponentially complex, cut each record
+into equal blocks and stack them as matrix rows. On linearly
+many consecutive edges the rows must have exponential rank
+at a common band of linearly many consecutive dyadic lengths,
+even with exponentially many edits per row. The proof uses
+the [linear independence of shifted windows](rank-block-span.md).
+
+For short windows, a [specific infinite trajectory family](rank-native-collision.md)
+can carry one independent bit per 24 ticks at every edge while
+keeping the cumulative current bounded. Its appearance as a
+positive-entropy component of a packed limit would require
+[changes of message aligned on arbitrarily many edges](rank-native-census.md).
+The longest such alignment in the sample spans four edges.
 
 Suppose all but \(o(n)\) edges have subexponential individual
 ratios. If \(D_{\rm pair}\) still grows exponentially along a
@@ -1460,6 +1498,15 @@ across many copies or a small subset of its collision edges
 must distinguish many different phases. Only sufficiently
 large prime powers in the periods of these blocks contribute
 to the second possibility.
+
+By [counting overlapping groups of particles](rank-strip-capacity.md)
+we can also allow arbitrary periods. Under the small graph
+hypothesis, an exponential period forces many copies of a
+complete excursion with the same motion of the particles
+just beyond the changing strip. Here the copies can occur
+in different larger excursions. A subexponential bound on
+their number at every fixed ratio of strip to buffer widths
+would suffice along with the small graph hypothesis.
 
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase

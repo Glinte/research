@@ -303,6 +303,13 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [A whole band of ranks survives changes of timing](../../rank-block-rigidity.md)
+
+- Code · [`rank_block_rigidity.py`](../../rank_block_rigidity.py)
+- Tests · [`test_rank_block_rigidity.py`](../../test_rank_block_rigidity.py)
+
+## [Distinct middle words force independent rows](../../rank-block-span.md)
+
 ## [A burst of charges on a sublinear time scale](../../rank-clock-bursts.md)
 
 - Code · [`rank-clock-bursts.py`](../../rank-clock-bursts.py)
@@ -669,6 +676,16 @@
 
 ## [Only gaps with a multiple discharge on each side](../../rank-multiple-gaps.md)
 
+## [Can the native shift occur in a packed window limit?](../../rank-native-census.md)
+
+- Code · [`rank-native-census.cpp`](../../rank-native-census.cpp)
+- Tests · [`test_rank_native_census.py`](../../test_rank_native_census.py)
+
+## [A critical native shift visible on every single collision edge](../../rank-native-collision.md)
+
+- Code · [`rank_native_collision.py`](../../rank_native_collision.py)
+- Tests · [`test_rank_native_collision.py`](../../test_rank_native_collision.py)
+
 ## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
 
 ## [The same two displaced patterns throughout a forest of particle interactions](../../rank-offset-forest.md)
@@ -855,6 +872,11 @@
 ## [Independent visits at both ends of a fixed time delay](../../rank-spread-visit.md)
 
 - Code · [`rank-spread-visit.py`](../../rank-spread-visit.py)
+
+## [Overlapping tests for repeated excursions with an unchanged buffer](../../rank-strip-capacity.md)
+
+- Code · [`rank_strip_capacity.py`](../../rank_strip_capacity.py)
+- Tests · [`test_rank_strip_capacity.py`](../../test_rank_strip_capacity.py)
 
 ## [Synchronizing the next ranks at repeated excursions](../../rank-strip-clocks.md)
 
