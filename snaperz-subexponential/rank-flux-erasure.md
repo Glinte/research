@@ -8,6 +8,11 @@ after certain transitions. This leaves two checks on
 visible episodes. The schedule for both checks can now
 omit u.
 
+The [window counter](rank-product-windows.md) bounds the
+cost of those checks. For prediction we can also
+[separate the wait lengths](rank-flux-erasure-split.md)
+and keep just a [subsequence of them](rank-wait-subsequence.md).
+
 ## A score using waits and two length tests
 
 Use [the collision notation](rank-flux-tokens.md#results)

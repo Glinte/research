@@ -28,6 +28,17 @@ in some cases. Its cost depends on the resulting score E and
 how much context is needed to compare nearby repeated schedules.
 The smallest scale worked at [all 59 widths tested](rank-product-alignment-census.md)
 when the schedule included the episode index modulo four.
+
+The [window counter](rank-product-windows.md) lets different
+parts of a copy use different checks. It needs a bound on
+[the patterns used for prediction](rank-flux-erasure.md)
+and on the [checks that remain difficult](rank-window-delays.md).
+For prediction it suffices to study a marked collision mask
+and a [short list of waits](rank-wait-subsequence.md) separately.
+The simpler schedules in this counter passed both checks at
+[all 59 sampled widths](rank-product-windows.md#measurements-and-checks)
+with the index modulo 16. The growth rates remain open.
+
 The [rank merge theorem](rank-merge.md)
 gives another sufficient condition in terms of particle contacts.
 

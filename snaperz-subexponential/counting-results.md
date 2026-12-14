@@ -151,6 +151,55 @@ without building the groups. We found \(L=1\) at [59 widths](rank-product-alignm
 including every width through 48. A proof still has to
 control both E and L as n grows.
 
+### What if only a few stretches are hard to check?
+
+The [window counter](rank-product-windows.md) lets each
+stretch pass a separate test. It can use short periods,
+align nearby repetitions using either of two schedules
+or reuse a previously checked pair of inputs. A stretch
+that still resists verification gets split in half. This
+matters when a few exceptions would otherwise force
+the whole lap to use a large scale.
+
+There are two checks across a boundary. If an isolated
+particle occupied a gap, the site on the right must be
+empty at the start of the next visible episode.
+The other check verifies how many particles crossed on
+the last transfer. Each involves two records that may
+have been copied from different times.
+
+Write F for the [prediction score](rank-flux-erasure.md).
+For a trial scale L, count distinct pairs of input patterns
+on stretches still difficult for one check, divide by the
+stretch length and maximize over powers of two, sites and
+checks. Call the result \(R_L\), with a minimum of one.
+The work is polynomial in \(n,F,L,R_L\), **including
+discovery of the copies from n alone**. Proving F and the
+least L with \(R_L\le L\) subexponential would suffice.
+
+* **Prediction.** We can [separate the wait lengths](rank-flux-erasure-split.md)
+  from the collisions. On each edge mark the first tick of
+  each collision run with two bits. Did the receiver wait
+  before the first hit? Was its episode visible and longer
+  than one tick? At even widths both bits follow from the
+  run length. Separately keep a [numerical wait list](rank-wait-subsequence.md)
+  on just the longer visible episodes. Bounding both
+  [pattern scores](local-history-measure.md#separating-the-wait-list)
+  suffices for F. Even keeping only the positive entries
+  with [one extra bit each](rank-wait-subsequence.md#only-one-optional-zero-per-positive-wait)
+  works.
+* **Verification.** At [59 sampled widths](rank-product-windows.md#measurements-and-checks),
+  including all widths through 48, both checks passed with
+  \(R_{16}=1\). On some stretches the hidden discharge
+  pattern has a [quadratic period bound](rank-schedule-period.md).
+  Other [chains of episodes](rank-schedule-period-chains.md)
+  can share one or two discharge marks even across long gaps.
+  If prediction stays subexponential and the required scale
+  grows exponentially, then [many different shifts](rank-window-delays.md)
+  must preserve both schedules and the number of particles
+  to the left on the same stretch. The final transfer amount
+  can still shift separately. Neither growth bound is proved.
+
 ### Separating the gap check
 
 Another sufficient route trades some labels for
@@ -1332,6 +1381,14 @@ must occur in a history only \(o(n)\) particles wider.
 In fact [almost every phase](rank-gap-ladder.md#almost-every-phase-must-participate)
 of an exponentially long stretch must participate in
 simultaneous choices on many narrow strips.
+
+The [collision decoder](rank-strip-entropy.md) recovers
+all pile sizes above one after \(2m-3\) inverse updates
+on a periodic strip of \(m\ge2\) particles. Under the
+[productive graph and strip size assumptions](rank-strip-entropy.md#a-counting-test-strictly-to-the-left-of-the-observed-site),
+short observations on the left of a free cut recover
+the exponential growth rate of the two-mask score from
+first occurrences on its right.
 
 Across different erodible starts, a [chain of twelve-particle
 groups](rank-gap-branch.md) allows independent choices of phase

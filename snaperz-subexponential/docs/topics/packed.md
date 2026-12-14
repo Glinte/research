@@ -380,6 +380,14 @@
 
 - Code · [`rank-flux-blocks.py`](../../rank-flux-blocks.py)
 
+## [Predicting without the initial right support at most first hits](../../rank-flux-erasure.md)
+
+- Code · [`rank-flux-erasure-strips.py`](../../rank-flux-erasure-strips.py), [`rank-flux-erasure.py`](../../rank-flux-erasure.py)
+
+## [Separating a wait list from the first-hit history](../../rank-flux-erasure-split.md)
+
+- Code · [`rank-flux-erasure-split.py`](../../rank-flux-erasure-split.py)
+
 ## [Paying for a discharge flag only where both readings vary](../../rank-flux-multi.md)
 
 - Code · [`rank-flux-multi.py`](../../rank-flux-multi.py), [`rank_flux_multi.py`](../../rank_flux_multi.py)
@@ -725,6 +733,11 @@
 - Code · [`rank_product_sum.py`](../../rank_product_sum.py)
 - Tests · [`test_rank_product_sum.py`](../../test_rank_product_sum.py)
 
+## [Reuse a product even when the schedule changes](../../rank-product-windows.md)
+
+- Code · [`local_history_words.py`](../../local_history_words.py), [`rank_product_windows.py`](../../rank_product_windows.py), [`rank_window_visible.py`](../../rank_window_visible.py)
+- Tests · [`test_rank_product_windows.py`](../../test_rank_product_windows.py), [`test_rank_window_visible.py`](../../test_rank_window_visible.py)
+
 ## [Ordered endpoints and the exact nesting depth](../../rank-queues.md)
 
 - Code · [`rank_queues.py`](../../rank_queues.py)
@@ -733,6 +746,14 @@
 ## [Repeated pairs of full covers with new factors on both sides](../../rank-rate.md)
 
 - Code · [`rank-rate.py`](../../rank-rate.py)
+
+## [A short period for hidden discharges on a strip of unit gaps](../../rank-schedule-period.md)
+
+- Code · [`rank-schedule-period.py`](../../rank-schedule-period.py)
+
+## [One or two discharge marks for an entire chain](../../rank-schedule-period-chains.md)
+
+- Code · [`rank-schedule-period-chains.py`](../../rank-schedule-period-chains.py)
 
 ## [How long do the first m minus one particles agree?](../../rank-shadow.md)
 
@@ -821,6 +842,11 @@
 
 - Code · [`rank-spread-visit.py`](../../rank-spread-visit.py)
 
+## [Distinguishing isolated strips by their unlabelled collisions](../../rank-strip-entropy.md)
+
+- Code · [`rank_strip_entropy.py`](../../rank_strip_entropy.py)
+- Tests · [`test_rank_strip_entropy.py`](../../test_rank_strip_entropy.py)
+
 ## [Delaying the entire suffix at a fixed tick rate](../../rank-support-offset.md)
 
 - Code · [`rank-support-offset.py`](../../rank-support-offset.py)
@@ -867,6 +893,10 @@
 
 ## [Three simultaneous shifts forced by the visible mark](../../rank-visible-triangle.md)
 
+## [One numerical wait list on the longer visible episodes](../../rank-wait-subsequence.md)
+
+- Code · [`rank-wait-subsequence.py`](../../rank-wait-subsequence.py)
+
 ## [Repetition from ordered site updates on either side of a moving wall](../../rank-wall.md)
 
 - Code · [`rank_wall.py`](../../rank_wall.py)
@@ -886,6 +916,8 @@
 
 - Code · [`rank_window_arcs.py`](../../rank_window_arcs.py)
 - Tests · [`rank_window_arcs_tests.py`](../../rank_window_arcs_tests.py)
+
+## [The two clocks must admit the same delays](../../rank-window-delays.md)
 
 ## [One majority row per adjacent pair of time blocks](../../rank-window-majority.md)
 

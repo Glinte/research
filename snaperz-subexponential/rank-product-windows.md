@@ -99,6 +99,10 @@ count in deterministic
 bit work. Any L gives a bound. In particular it would
 suffice to prove that F and the least L with \(R_L\le L\)
 are subexponential in n. Both questions remain open.
+The [wait list criterion](rank-wait-subsequence.md)
+splits the first question into two separate scores.
+The [common delay theorem](rank-window-delays.md)
+restricts how the second bound could fail.
 
 Each test passes to subintervals. Renumbering an interval
 merely rotates the index classes, and a schedule keeps

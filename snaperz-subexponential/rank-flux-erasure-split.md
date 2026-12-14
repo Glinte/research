@@ -6,6 +6,11 @@ bound a list of wait lengths. The list needs one bit
 on ordinary episodes. Even at odd widths it need not
 contain the lengths of any silent waits.
 
+The [subsequence theorem](rank-wait-subsequence.md)
+further reduces this list to unmarked waits on Q
+episodes, or one bit for each positive retained wait
+alongside its length.
+
 ## Two inputs
 
 Take the packed lap in inverse time and use the
