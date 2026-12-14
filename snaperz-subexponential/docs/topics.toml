@@ -4,8 +4,8 @@
 title = "Packed periods and recursive rank cuts"
 notes = """
 local-history idle-history additive-history time-tensor phase-rows phase-series site-periods level-history* path-history path-potential path-locality rank-history local-history-* rank-merge counting-results layer-clock
-paired-layers paired-clamp paired-erasure-bound paired-autonomy paired-boundary parity-layers event-clock
-rank-cover rank-cover-* rank-release-* pruned-forest rank-fringes rank-* facilitated-sweep gap-walks gap-peaks peak-clock-obstruction gap-transfer subset-* necklace-rotations parallel-relaxations
+paired-layers paired-clamp binary-clamp paired-erasure-bound paired-exits paired-autonomy paired-boundary parity-layers event-clock
+rank-cover rank-cover-* rank-release-* pruned-forest rank-fringes rank-anchors rank-peak-bits rank-* facilitated-sweep gap-walks gap-peaks peak-clock-obstruction gap-transfer subset-* necklace-rotations parallel-relaxations
 canonical-period-bounds canonical69-shared-wait carry-return-*
 """
 
@@ -187,6 +187,7 @@ payload-sweep-surgery = "payload-surgery"
 finite-polynomial-group-obstruction = "polynomial-group-model"
 prefix-completion-jumps = "prefix-completion"
 pulse-lift-register = "pulse-lift-wait"
+rank-peak-bits = "rank-peak-census"
 return-terminal-cocycle = "return-terminal-clock"
 root-return-circuits = "root-return"
 seven-boundary-corner-transfers = "seven-boundary-numeric"

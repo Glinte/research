@@ -116,9 +116,19 @@
 - Code · [`paired_clamp.py`](../../paired_clamp.py)
 - Tests · [`test_paired_clamp.py`](../../test_paired_clamp.py)
 
+## [Extremal boundary bits on the binary tape](../../binary-clamp.md)
+
+- Code · [`binary_clamp.py`](../../binary_clamp.py)
+- Tests · [`test_binary_clamp.py`](../../test_binary_clamp.py)
+
 ## [Every proper clamped return is a smaller erasure clock](../../paired-erasure-bound.md)
 
 - Tests · [`test_paired_erasure_bound.py`](../../test_paired_erasure_bound.py)
+
+## [Reading all erasure events from a paired orbit](../../paired-exits.md)
+
+- Code · [`controlled_peak.py`](../../controlled_peak.py), [`paired_exits.py`](../../paired_exits.py)
+- Tests · [`test_paired_exits.py`](../../test_paired_exits.py)
 
 ## [Additive summaries of the paired tape at a single width](../../paired-autonomy.md)
 
@@ -184,6 +194,16 @@
 
 - Code · [`rank_fringes.py`](../../rank_fringes.py)
 - Tests · [`test_rank_fringes.py`](../../test_rank_fringes.py)
+
+## [Grouping ambiguous plateaus by one nearby particle](../../rank-anchors.md)
+
+- Code · [`rank_anchors.py`](../../rank_anchors.py)
+- Tests · [`test_rank_anchors.py`](../../test_rank_anchors.py)
+
+## [Counting with one bit on a short peak](../../rank-peak-bits.md)
+
+- Code · [`rank_peak_bits.py`](../../rank_peak_bits.py), [`rank_peak_census.py`](../../rank_peak_census.py)
+- Tests · [`test_rank_peak_bits.py`](../../test_rank_peak_bits.py)
 
 ## [A single-cycle scan with an initial interval for every terminal suffix](../../rank-contour.md)
 

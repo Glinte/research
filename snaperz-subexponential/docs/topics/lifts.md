@@ -22,6 +22,11 @@
 - Code · [`pulse_lift_clock.py`](../../pulse_lift_clock.py)
 - Tests · [`pulse_lift_clock_tests.py`](../../pulse_lift_clock_tests.py)
 
+## [Reflecting a shortest controlled path at any row](../notes/pulses/pulse-lift-dual.md)
+
+- Code · [`pulse_lift_dual.py`](../../pulse_lift_dual.py)
+- Tests · [`pulse_lift_dual_tests.py`](../../pulse_lift_dual_tests.py)
+
 ## [Appending a particle by rotating level crossings](../notes/pulses/pulse-lift-extension.md)
 
 - Code · [`pulse_lift_extension.py`](../../pulse_lift_extension.py)

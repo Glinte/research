@@ -185,6 +185,21 @@ than R. At width 35 and radius 140, setting aside 16 intervals
 suffices for the predictions. The growth of the exception count
 and substring ratio remains open.
 
+The [sparse rank bound](rank-anchors.md) uses individual position
+histories at spaced ranks to cover long excursions. It can group
+many prediction failures when a nearby rank repeats a short word.
+At width 31, two intervals with period three at rank 27 cover
+170 flagged plateaus at rank 25.
+
+The [short peak counter](rank-peak-bits.md) uses adjacent position
+paths and one bit per short peak. At even widths it suffices to
+bound the individual position histories of the even ranks and the
+extra bit lists. Each peak has three possible outcomes. Within
+a group the bit can be predicted from one side with at most as
+many errors as occurrences of the rarest outcome. At width 50,
+grouping peaks by the preceding 50 positions leaves 169 exceptions
+across 192,086 groups. The work bound charges for the groups as well.
+
 The [sampled version](carry-return-stars.md) records extra information
 about particles on the right, separating visits to the same position.
 The work is polynomial in n, the largest ratio and the number of
@@ -392,6 +407,16 @@ width [pairing particles](paired-layers.md) packs two layers into
 one row. At odd width a [parity encoding](parity-layers.md)
 implements a layer by Boolean operations. Work is O(np) bit
 operations with O(n) working bits.
+
+The [best unrestricted boundary supply](binary-clamp.md) at a
+proper binary cut gives at most packed erasure time. At even
+widths the [paired exit list](paired-exits.md) recovers every
+ordinary deletion time from individual site queries. The
+[descending jump counter](docs/notes/pulses/pulse-lift-dual.md)
+accounts for the entire additional time in the actual period
+using first hits on fewer ranks. At width 50 the first jump
+accounts for 2,372 of 439,822 sweeps and the next 42 account for
+the rest. The number of jumps and cost of these hits remain open.
 
 For a first visit in either direction from an arbitrary state use
 the [event counter](event-clock.md). It returns an ordinary row
