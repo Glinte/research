@@ -15,6 +15,9 @@ identified. It is the number of visited subsets minus n+1.
 
 [Implementation](subset_promotion.py) · [Tests](test_subset_promotion.py)
 
+The [Boolean trade](subset-trade.md) gives shorter subsets of the
+packed lap with all the directed moves and the correct balances.
+
 ## Promotion
 
 Use values 1 through n and write [i] for the first i values. The code

@@ -83,6 +83,21 @@ divisibility chain. The [prefix alignment bound](carry-return-alignment.md)
 gives the full period at the first 29 sites when present, at every
 site for n through 52, and throughout a [growing logarithmic prefix](giant-activation.md).
 
+For the [gap and tie words](carry-return-ties.md) or the
+[two parity words](carry-return-patterns.md#two-parity-bits-per-gate),
+the [stride counter](carry-return-strides.md) learns a sampling
+interval separately for each word. With maximum interval M and
+maximum substring ratio Z on the separate residue classes it takes
+poly(n,M,Z) bit work, with no supplied intervals.
+
+At each rank the [set of permutation values already seen](subset-promotion.md)
+walks on a tree. Its visit totals determine all neighboring pair
+totals. At every multiple of 16 from 32 onwards, [deleting 264
+phases](subset-trade.md) keeps exactly the same directed moves
+available, their parities, the balance in both directions and the
+terminal count. Thus minimizing the number of phases under these
+constraints can give a wrong period.
+
 ## Learning linear combinations of time histories
 
 The [binary rank counter](time-tensor.md#the-packed-counter) groups
@@ -296,6 +311,9 @@ rows the [atom alphabet grows exponentially](terminal-atom-growth.md).
 Its exact rate β exceeds 2.5125. One can [characterize 1/β](erasure-law.md)
 as the largest possible leading deletion probability under a
 stationary law with a specified conditional distribution.
+The [same rate](erasure-traffic.md) counts width-n rows that
+erase within n log n sweeps, and 1/β is the threshold in input
+odds above which a randomly driven queue grows at least linearly.
 The [deletion recurrence](erasure-polynomials.md) computes the
 diagonal activation counts through width n in O(1.47^n poly(n))
 work for fixed allowance.
