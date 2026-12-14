@@ -69,6 +69,23 @@ ticks directly and copied 1,137, with a longest copy of
 73 ticks. It recovered the same period of 1,874 and the
 physical count of 3,728 pulses.
 
+Here is the longest copy in ordinary particle counts.
+For each of the 73 rows from tick 1,680 through 1,752,
+take the first 16 sites from a row 936 ticks earlier
+and the last five from a row 1,400 ticks earlier.
+
+| Sites | Earlier rows that give the same piles |
+|---|---|
+| 0 through 15 | 744 through 816 |
+| 16 through 20 | 280 through 352 |
+
+Neither earlier row gives the entire new row. In fact
+this split works for 172 rows. The counter discovers
+shorter copies on its own separate lists. The
+[replay test](test_rank_visible.py) checks the split
+and assembles the 73-tick extension on every list
+from pieces already available at tick 1,680.
+
 Why should this help? One collision record gives the lengths
 of the final parts of occupied runs. A symmetry of the packed
 lap gives the arriving piles from those same lengths in

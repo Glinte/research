@@ -311,6 +311,35 @@ class FluxTests(unittest.TestCase):
     test_discovery = VisibleTests.test_discovery
     test_compressed_repetitions = VisibleTests.test_compressed_repetitions
 
+    def test_width_21_copy(self):
+        """Replay the example in counting-results.md using only earlier pieces."""
+        tails, tapes, counts, parity = lap(21, waits=True)
+        rows = [tuple(site.x for site in row) for row in tails[:-1]]
+        self.assertEqual(len(set(rows)), len(rows))
+        for i in range(172):
+            self.assertEqual(rows[1680+i], rows[744+i][:16] + rows[280+i][16:])
+        self.assertNotEqual(rows[1852], rows[916][:16] + rows[452][16:])
+
+        # The scalar lap finds witnesses for each tape independently.
+        # The verifier gets only the prefix and slices of that prefix.
+        w = Words()
+        verify = FluxVerify(w, 21)
+        while verify.scale < 16:
+            verify.refine()
+        data = {}
+        for key, tape in tapes.items():
+            end = counts[1680][key]
+            part = tape[end:counts[1753][key]]
+            prefix = w.build(tape[:end])
+            data[key] = prefix
+            if part:
+                start = next(i for i in range(end-len(part)+1) if tape[i:i+len(part)] == part)
+                data[key] = w.join(prefix, w.slice(prefix, start, start+len(part)))
+        frame = verify.prefix(data, 1753)
+        self.assertEqual(frame.tails, tails[1753])
+        self.assertEqual(frame.parity, parity[1753])
+        self.assertEqual(frame.counts, counts[1753])
+
     def test_waiting_gap_fallback(self):
         tails, tapes, _, _ = lap(15, waits=True)
         _, verify, data = setup(15, tapes, FluxVerify)
