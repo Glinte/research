@@ -247,3 +247,45 @@ at most \(2H\) choices. This fixes each \(u_i\bmod p_i\)
 and hence every target word. There are at most
 \(k(2H)^{r-1}\) possibilities in the group. Summation gives
 (2).
+
+### Sharp dependence on the number of shifts
+
+For general input words even the difficult ratio can need
+the power \(r-1\) in (2). Fix r and any direct-test budget
+L, each independent of a growing integer m. Put
+\[
+        d=L!+1,\qquad q_i=r!L!(m+i)+1,\qquad p_i=dq_i
+                \qquad(1\le i\le r).
+\]
+On tape i repeat two ones per period \(p_i\), at positions
+0 and d except on tape 2 where the positions are 1 and
+\(1+d\). Forbid simultaneous ones on all r tapes. There
+is no conflict since the first two have different residues
+modulo d. Each individual ratio is at most three. For length
+below its period, a nonzero factor sees at least one of
+two pulses at a specified offset. At longer lengths there
+are at most \(p_i\) rotations.
+
+Take the smallest dyadic k above
+\((L+3)L\max_i p_i\). Every such window is difficult for
+the finite alphabet scanner, and for r equal to two also
+for the binary scanner. Indeed any stride from 1 through
+L is coprime to every \(p_i\). In each residue it thus
+samples at least \(L+3\) full periods of a cyclic word
+with two ones. The ones are not equally spaced, since their
+separation has additive order \(q_i>2\) modulo \(p_i\)
+even after decimation. The zeros cannot be equally spaced
+either, since \(p_i-2\) does not divide \(p_i>4\).
+Both letters therefore exceed the gap-run budget in every
+residue.
+
+The \(q_i\) are pairwise coprime since each is coprime to
+\(r!L!\) and their differences divide \((r!L!)^2\).
+The joint period is \(d\prod q_i\), since each two-pulse
+word is primitive. Take the input at least this long plus
+k. The k-windows distinguish all joint phases, so
+\(F=\Omega(m^{r-1})\). Meanwhile H is at most
+\(\max p_i=O(m)\). Two shifts agreeing modulo the shifted
+tape's period would fail the period restriction. This
+shows sharpness for a fixed budget on general words only,
+leaving the packed problem open.
