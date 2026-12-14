@@ -4,12 +4,12 @@ from frontier_circuit import Circuit
 from frontier_six import compile_six, increment
 from frontier_six_register import RIGHT
 from local_history_seams import PRICE, size
-from rank_gap_depth import certificate, chain, flagged
-from terminal_front import SPAN, clock, counter_gap, observe, tape
+from rank_gap_depth import chain, flagged
+from terminal_front import SPAN, clock, counter_gap, observe, spacing_certificate, tape
 
 
 def test_sizes_and_probe():
-    assert certificate()
+    assert spacing_certificate()
     for b in (2, 5, 12):
         c = clock(flagged(b))
         old = chain(b)
@@ -106,3 +106,15 @@ def test_known_endpoint_time():
             state = marked.apply(state)
             assert state[0] == (j == schedule.hold)
         assert state[1+2*schedule.m] == bit
+
+
+def test_stretched_clock():
+    for b in (2, 5, 12):
+        c = clock(flagged(b))
+        d = clock(flagged(b), c.k**2)
+        assert d.k-d.q == c.k-c.q
+        assert d.k > (d.k-d.q)**2
+        assert d.first+d.span < d.turn
+        assert d.span == SPAN+3*d.extra
+        assert (d.span-SPAN) % 111 == 0
+        assert d.first+d.span+d.gap(1 << b) == d.first+(d.application << b)

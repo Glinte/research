@@ -1,19 +1,38 @@
 """Circuit predicates and the first threshold return of the last rank."""
 
 from dataclasses import dataclass
+from itertools import product
+from math import lcm
 
 from frontier_circuit import Circuit, check_bits
 from frontier_six import compile_six, instructions
 from frontier_six_register import RIGHT
-from local_history_feedback import MARKER
-from local_history_seams import PRICE, SPACING, check, size
+from local_history_feedback import MARKER, REGISTER
+from local_history_seams import PRICE, SPACING, check, positive, size, zeros
 from local_history_spectrum import port
 from period_spectrum import counter, data
-from rank_gap_depth import FLIP
+from rank_gap_depth import FLIP, certificate
 
 
 # Offset of the last hit relative to the first in a single active marker.
 SPAN = 14*111+47
+STRIDE = lcm(*range(1, 501))//3
+
+
+def spacing_certificate():
+    """Check that the 1626 post-injection sweeps include a complete lap."""
+    check(certificate())
+    words = [MARKER, FLIP]+[port(*p) for p in product(range(2), repeat=3)]
+    for z in REGISTER:
+        for word in words:
+            x = z
+            for delay, a in zip(word[::2], word[1::2]):
+                x, _, trace = positive(zeros(x, delay), a)
+                # The last injection and the next 500 sweeps.
+                check(trace[a-1] in trace[a:a+500])
+                if word == MARKER and z == REGISTER[0]:
+                    check(trace[a-1] == trace[a-1+111])
+    return True
 
 
 def observe(circuit, initial, indices=None, targets=None):
@@ -65,9 +84,9 @@ def tape(marked, state):
             yield port(p.lane, p.nonlinear, x)
 
 
-def cost(word):
+def cost(word, extra=0):
     letters, mass = size(word)
-    return PRICE*letters+mass
+    return (PRICE+3*extra)*letters+mass
 
 
 @dataclass(frozen=True)
@@ -76,6 +95,7 @@ class Clock:
     q: int               # one plus the last site reached
     passes: int
     turn: int            # ordinary sweeps per tape pass
+    extra: int           # spacing in excess of 541
 
     @property
     def application(self):
@@ -84,17 +104,24 @@ class Clock:
     @property
     def first(self):
         """First hit measured from the start of a marked application."""
-        return cost(port(1, False, 0))+cost(FLIP)+self.q
+        return cost(port(1, False, 0), self.extra)+cost(FLIP, self.extra)+self.q
+
+    @property
+    def span(self):
+        return SPAN+3*self.extra
 
     def gap(self, distance):
         """Last hit to the next first hit, given the circuit return distance."""
         if type(distance) is not int or distance <= 0:
             raise ValueError("positive distance required")
-        return distance*self.application-SPAN
+        return distance*self.application-self.span
 
 
-def clock(marked):
+def clock(marked, stretch=0):
     """Exact sizes without expanding the pass or the width."""
+    if type(stretch) is not int or stretch < 0:
+        raise ValueError("use a nonnegative integer stretch")
+    extra = stretch*STRIDE
     letters = mass = count = 0
     for word in (FLIP, MARKER, FLIP):
         length, weight = size(word)
@@ -105,8 +132,9 @@ def clock(marked):
         count += copies
         letters += copies*length
         mass += copies*weight
-    i = (SPACING+1)*(letters-1)
-    return Clock(i+letters-1+mass+10, i+13, 1+count//2, PRICE*letters+mass)
+    i = (SPACING+1+extra)*(letters-1)
+    turn = (PRICE+3*extra)*letters+mass
+    return Clock(i+letters-1+mass+10, i+13, 1+count//2, turn, extra)
 
 
 def counter_gap(bits, modulus):
