@@ -5,6 +5,14 @@ retraction take? We can compute the exact answer. A general algorithm
 taking `exp(o(n))` bit operations remains open.
 
 **Start with [the counting results and remaining bounds](counting-results.md).**
+One way to finish the time bound is to study a
+[random interval of neighboring sites](rank-block-mass.md).
+Record just its total number of particles on each tick.
+It suffices to show that for every positive constant c,
+the fraction of intervals whose pattern score exceeds
+exp(c n) tends to zero. This works at every width, and
+the algorithm needs no random samples.
+
 The [history counter](support-mirror.md) discovers and checks repeated
 stretches independently at each site. At every width it suffices to
 bound how well each site's [two collision bits](rank-local-pairs.md)
@@ -35,6 +43,8 @@ The [window counter](rank-product-windows.md) lets different
 parts of a copy use different checks. It needs a bound on
 [the patterns used for prediction](rank-flux-erasure.md)
 and on the [checks that remain difficult](rank-window-delays.md).
+We can also [group episodes by their timing](rank-power-windows.md)
+and verify repetitions independently in each group.
 For prediction it suffices to study a marked collision mask
 and the [positive visible wait lengths](rank-wait-positive.md)
 separately. A [local test](rank-wait-context.md) can dispense

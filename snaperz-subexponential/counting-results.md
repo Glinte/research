@@ -78,6 +78,28 @@ The 49-tick example illustrates the copying step. The proof
 that just two collision bits suffice to bound its cost also
 uses the reflection symmetry of the packed lap.
 
+### A route through typical groups of sites
+
+Take an interval of neighboring sites and write down just its
+particle total at each tick. Use the same score, counting
+distinct stretches of length k and dividing by k. For every
+fixed positive c, suppose the fraction of intervals scoring
+above \(\exp(cn)\) tends to zero. The [interval mass theorem](rank-block-mass.md)
+shows that this alone gives subexponential counting at all
+widths.
+
+The reason is conservation. Split a short block in half.
+The [addition theorem](additive-history.md) lets us combine
+the histories of the two halves cheaply if those histories
+and their sum all compress well. The starting piles give
+the flow across the middle. Changes to the two totals then
+give the two exterior flows, so we can replay the entire
+block. There are only subexponentially many possible starting
+lists on a block of sublinear width. An unusually complicated
+site would therefore force complicated totals in many
+overlapping blocks. Proving the required frequency bound
+remains open.
+
 ### What the current counter has to prove
 
 The [all-width counter](rank-flux-visible.md) splits a site's
@@ -215,6 +237,10 @@ least L with \(R_L\le L\) subexponential would suffice.
   of wait lengths and occupied durations, including zero
   waits. Then only a subset of single-hit collisions needs
   a mark. At even widths no marks remain in this version.
+  At all widths [two inter-drop counts](rank-hit-counts.md)
+  and site support also suffice. A [ten-site open strip](rank-hit-counts-strip.md)
+  shows how the missing marks can carry information even
+  when the unmarked records are simple.
 * **Verification.** At [59 sampled widths](rank-product-windows.md#measurements-and-checks),
   including all widths through 48, both checks passed with
   \(R_{16}=1\). On some stretches the hidden discharge
@@ -229,6 +255,11 @@ least L with \(R_L\le L\) subexponential would suffice.
   removes that shift by charging only changes in waits on
   multiple discharges within a repeated schedule. Neither
   growth bound is proved.
+  The [nested repetition test](rank-power-windows.md) can
+  group episodes by the timing fields common to both
+  schedules. In each group only the two product operands
+  need repetition bounds. The [summands](rank-power-sum.md)
+  can have arbitrary patterns in their separate grammars.
 
 ### Can prediction use the collision masks alone?
 
@@ -1493,6 +1524,22 @@ bound to the right of a free prefix cut, on the part of its
 gap after all lower cuts have met. Scores are computed on
 each such interval separately. A subexponential bound on
 these scores and on M is still needed for this route.
+
+One [restriction on large M](rank-strip-lifts.md) compares
+prefixes across packed widths. If instantaneous prefixes
+and the continuations of a fixed excursion are few, then
+exponential M forces many successive choices of histories
+on disjoint groups to the right of that excursion.
+
+At even widths the [twenty-cut theorem](rank-native-columns.md)
+gives a [local height condition](rank-clip-columns.md)
+for the collision scores, also applicable to full laps.
+On an isolated group in the alternating sectors, a long
+enough stretch at [height at most four](rank-native-wall.md)
+forces period dividing 12. A [pile bound of five](rank-native-cap.md)
+through \(214m+181\) consecutive rows of width m forces
+period dividing 180. Long queries outside these classes
+must repeatedly exceed the corresponding bounds.
 
 There is a [test for repeated prefixes](rank-gap-products.md#the-cost-of-the-merge-counter-from-just-a-pair)
 that restricts the remaining cost to pairs of vertices.

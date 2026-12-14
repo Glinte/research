@@ -303,6 +303,11 @@
 
 - Code · [`rank-ambiguity.cpp`](../../rank-ambiguity.cpp)
 
+## [A typical interval mass suffices for exact counting](../../rank-block-mass.md)
+
+- Code · [`rank_block_mass.cpp`](../../rank_block_mass.cpp)
+- Tests · [`test_rank_block_mass.py`](../../test_rank_block_mass.py)
+
 ## [A whole band of ranks survives changes of timing](../../rank-block-rigidity.md)
 
 - Code · [`rank_block_rigidity.py`](../../rank_block_rigidity.py)
@@ -314,6 +319,10 @@
 
 - Code · [`rank_clip_clock.py`](../../rank_clip_clock.py)
 - Tests · [`test_rank_clip_clock.py`](../../test_rank_clip_clock.py)
+
+## [Clipped counting from short spatial intervals of low height](../../rank-clip-columns.md)
+
+- Tests · [`test_rank_clip_columns.py`](../../test_rank_clip_columns.py)
 
 ## [A burst of charges on a sublinear time scale](../../rank-clock-bursts.md)
 
@@ -647,6 +656,14 @@
 - Code · [`rank_group.py`](../../rank_group.py)
 - Tests · [`test_rank_group.py`](../../test_rank_group.py)
 
+## [Counting hits touching a right collision](../../rank-hit-counts.md)
+
+- Code · [`rank-hit-counts.py`](../../rank-hit-counts.py)
+
+## [A silent wait can hide the single-hit mark on ten open sites](../../rank-hit-counts-strip.md)
+
+- Code · [`rank-hit-counts-strip.py`](../../rank-hit-counts-strip.py)
+
 ## [Separating the isolated waits from the transfers](../../rank-isolated.md)
 
 - Code · [`rank-isolated-check.py`](../../rank-isolated-check.py)
@@ -681,6 +698,11 @@
 
 ## [Only gaps with a multiple discharge on each side](../../rank-multiple-gaps.md)
 
+## [Every native Catalan cycle with piles at most five has period dividing 180](../../rank-native-cap.md)
+
+- Code · [`rank_native_cap.py`](../../rank_native_cap.py)
+- Tests · [`test_rank_native_cap.py`](../../test_rank_native_cap.py)
+
 ## [Can the native shift occur in a packed window limit?](../../rank-native-census.md)
 
 - Code · [`rank-native-census.cpp`](../../rank-native-census.cpp)
@@ -690,6 +712,11 @@
 
 - Code · [`rank_native_collision.py`](../../rank_native_collision.py)
 - Tests · [`test_rank_native_collision.py`](../../test_rank_native_collision.py)
+
+## [A time record inside twenty low native cuts](../../rank-native-columns.md)
+
+- Code · [`rank_native_columns.py`](../../rank_native_columns.py)
+- Tests · [`test_rank_native_columns.py`](../../test_rank_native_columns.py)
 
 ## [An excess test for positive entropy in a native limit](../../rank-native-excess.md)
 
@@ -701,6 +728,11 @@
 
 - Code · [`rank_native_height.py`](../../rank_native_height.py)
 - Tests · [`test_rank_native_height.py`](../../test_rank_native_height.py)
+
+## [A fixed left boundary forces period twelve at low height](../../rank-native-wall.md)
+
+- Code · [`rank_native_wall.py`](../../rank_native_wall.py)
+- Tests · [`test_rank_native_wall.py`](../../test_rank_native_wall.py)
 
 ## [Many offsets force frequent visible drops](../../rank-offset-drops.md)
 
@@ -732,6 +764,16 @@
 ## [A separation on eleven open columns](../../rank-power-strip.md)
 
 - Code · [`rank-column-left-check.py`](../../rank-column-left-check.py)
+
+## [A nonlinear target for a sum of arbitrary grammar words](../../rank-power-sum.md)
+
+- Code · [`rank_power_sum.py`](../../rank_power_sum.py)
+- Tests · [`test_rank_power_sum.py`](../../test_rank_power_sum.py)
+
+## [Repeated subsequences in the visible counter](../../rank-power-windows.md)
+
+- Code · [`rank_power_windows.py`](../../rank_power_windows.py)
+- Tests · [`test_rank_power_windows.py`](../../test_rank_power_windows.py)
 
 ## [Find and compare nested repetitions on separate clocks](../../rank-power-words.md)
 
@@ -927,6 +969,11 @@
 
 - Code · [`rank_strip_entropy.py`](../../rank_strip_entropy.py)
 - Tests · [`test_rank_strip_entropy.py`](../../test_rank_strip_entropy.py)
+
+## [Propagating productive prefixes to shorter packed laps](../../rank-strip-lifts.md)
+
+- Code · [`rank_strip_lifts.py`](../../rank_strip_lifts.py)
+- Tests · [`test_rank_strip_lifts.py`](../../test_rank_strip_lifts.py)
 
 ## [Counting with clipped powers of connected strips](../../rank-strip-queries.md)
 
