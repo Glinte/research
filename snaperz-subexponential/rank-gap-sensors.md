@@ -77,6 +77,79 @@ In the last two examples shifting by d preserves all proper
 retimed letters and changes every full one. These examples use
 ordinary cyclic observations, with no finite boundary tags.
 
+## A smaller alphabet bound and a width oracle
+
+For the packed lap write U for the number of unpruned event types
+as in [indexed discovery](rank-gap-extract.md). Write \(\sigma\)
+for the [ordinary marked alphabet](rank-gap-word.md) and K for
+the retimed one. Then
+\[
+        \max(K,\sigma)\le U\le(n-1)\min(K,\sigma).
+\]
+The first inequality holds because both alphabets use events.
+For the second take any event on cut a with witness \((r,t]\)
+and width b. Give a and either the ordinary widest label at t
+or a widest retimed label in the witness. The supplied label
+gives a prefix row at one output i in the witness, using its
+[intrinsic age](rank-gap-leaves.md#last-leaves-and-their-ages)
+for a retimed label. Its width c is at least b. In the retimed
+case cut c stays free over the whole witness by the
+[widest label property](rank-gap-leaves.md#the-widest-label-protects-the-entire-factor).
+In the ordinary case isolation before t need not hold at c.
+
+On the isolated c-particle orbit find the last a-contact
+strictly before i and the first one at or after i. They give r
+and t relative to i. Indeed the first b particles reproduce the
+whole witness including the preceding row at r. If \(b<c\),
+particle \(b+1\) stays fixed on the witness and cut b stays
+free even on this truncated orbit. For a backwards step from
+a free output this follows by the
+[inverse rule](rank-gap-descent.md#a-closing-row-recovers-the-preceding-gap).
+For a forward step the first b update in isolation and the next
+particle stays fixed by its distance from the left neighbor.
+Thus the first untouched cut in the recovered witness identifies
+b, defaulting to c. Reading the first b positions at t recovers
+the event. This is a counting argument, with no runtime bound on
+the isolated replay.
+
+For constructing the productive graph one can replace the
+last-contact queries of indexed discovery by the **single width**
+\(w(i,j)\) of the first component on a requested window, in
+addition to row access. Write \(L_a(t)\) for the latest contact
+through t and \(m_b(t)=\min_{a<b}L_a(t)\). Retain only events
+at a with \(L_a(t-1)<m_a(t-1)\), taking the empty minimum as
+infinity. Every cut-one event survives. Any event with even one
+child survives, since all earlier cuts meet strictly after its
+previous contact and strictly before its tick. So this early
+filter preserves every productive path and is closed under parents.
+It can keep extra events. The ordinary final pruning still applies.
+
+In the indexed search for width-b children after s, let the current
+level be \(d=\max(s,m_b(t_{\rm old}))\). Find the next increase
+at t by the test \(w(d+1,t)\ge b\). Bisect for the new value
+\(m=m_b(t)\), the largest i with \(w(i,t)\ge b\).
+To recover the retained cuts read the constant stretches of
+\[
+                   x\longmapsto w(x+1,t-1),\qquad d\le x<m ,
+\]
+using width one on the empty interval. The function is nonincreasing.
+Its value is a exactly for
+\(L_a(t-1)\le x<m_a(t-1)\), with a below b. Thus each stretch's
+first x is the event's previous contact, except that a stretch
+starting at \(x=s>0\) must be discarded if \(w(s,t-1)=a\).
+In that case the true preceding contact was before s. All valid
+cuts are recovered since \(L_a(t-1)\ge m_b(t-1)\) for \(a<b\).
+
+The [implementation](rank_gap_sensors.py) bisects to the end of
+each stretch. Every increase except possibly the first has a
+retained event at the first cut attaining the old minimum.
+Each retained type has intrinsic previous-contact distance by
+isolated recovery, so child-list sharing still applies. The
+indexed builder's proof therefore gives \(O(n^2 U)\) width queries
+and \(O(nU)\) row queries in total, with polynomial additional
+work per type. Neither a cheap width oracle nor a subexponential
+alphabet on the packed inputs is assumed to exist here.
+
 ## Two initial scanners delay the first component
 
 Use the [spectrum scanner](local-history-spectrum.md#2-a-counter-and-its-active-marker)
@@ -215,7 +288,10 @@ nonzero shift by a multiple of d preserves all selected histories.
 
 The [tests](rank_gap_sensors_tests.py) compare the decoder with
 the nearest-contact rule through packed width 14 and on the
-three isolated cycles. They verify the instruction certificate,
+three isolated cycles. They decode all unpruned events both
+ways through width 15 and compare the width-only search with
+every retained event occurrence through width 19. They also
+verify the instruction certificate,
 the two rotated stream encodings, the marker offsets and the
 integer ambiguity bounds. The large examples use compressed
 scanner descriptions. No exponential lap is enumerated.

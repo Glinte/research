@@ -6,12 +6,70 @@ import unittest
 from local_history_seams import size
 from local_history_spectrum import certificate, clock
 from rank_cover import contacts
-from rank_gap_leaves import cycle, leaf_path, retimed
-from rank_gap_sensors import (CASES, delay, delay_tape, hidden, isolate, projection,
-                              statistics)
+from rank_gap_leaves import cycle, leaf_path, leaf_row, retimed
+from rank_gap_root import Event, graph
+from rank_gap_sensors import (CASES, decode, delay, delay_tape, hidden, isolate,
+                              projection, statistics, visible_interval)
+from rank_gap_widths import ages
+from rank_gap_word import marks, widest
 
 
 class SensorTests(unittest.TestCase):
+    def test_decoders(self):
+        extra = 0
+        for n in range(2, 16):
+            lap = cycle((0,)*n)
+            rows = lap[1:]+lap[:1]
+            labels = [retimed(lap, t+1) for t in range(len(rows))]
+            for t, events in enumerate(marks(rows)):
+                for a, (r, y) in events.items():
+                    self.assertEqual(decode(widest(events), a), Event(a, y))
+                    v = max(labels[r+1:t+1], key=lambda x: len(x.row))
+                    self.assertEqual(decode(leaf_row(v), a), Event(a, y))
+                    extra += len(v.row) > len(y)
+        self.assertGreater(extra, 0)
+
+    def test_width_queries(self):
+        extra = 0
+        for n in range(2, 20):
+            lap = cycle((0,)*n)
+            p = len(lap)
+            f = ages(lap)
+
+            def width(i, j):
+                self.assertLessEqual(i, j)
+                return sum(d <= j-i for d in f[j % p])
+
+            def row(t):
+                return lap[t % p]
+
+            wanted = []
+            last = [0]*n
+            for t, events in enumerate(marks(lap[1:]+lap[:1]), 1):
+                for a, (r, y) in events.items():
+                    if a == 1 or min(last[1:a]) > last[a]:
+                        wanted.append((Event(a, y), t, r+1))
+                for a in range(1, n):
+                    if contacts(row(t)) >> a & 1:
+                        last[a] = t
+            actual = set()
+            todo = list(visible_interval(n, 0, 4**n, width, row, True))
+            self.assertEqual(todo, [item for item in wanted if len(item[0].row) == n])
+            while todo:
+                v, t, s = todo.pop()
+                actual.add((v, t, s))
+                if t-s > 1:
+                    kids = list(visible_interval(v.cut, s, t-1, width, row))
+                    self.assertEqual(kids, [(x, h, r) for x, h, r in wanted
+                                            if s <= r < h < t and len(x.row) == v.cut])
+                    todo.extend(kids)
+            self.assertEqual(actual, set(wanted))
+            retained = {v for v, _, _ in actual}
+            productive = graph(n)[0].keys()
+            self.assertTrue(productive <= retained)
+            extra += len(retained-productive)
+        self.assertGreater(extra, 0)
+
     def test_paths(self):
         for orbit in [cycle((0,)*n) for n in range(2, 15)]+[isolate(c) for c in CASES]:
             p = len(orbit)

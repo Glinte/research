@@ -7,7 +7,9 @@ from frontier_six import compile_six
 from local_history_feedback import MARKER
 from local_history_spectrum import build, clock, port
 from period_spectrum import counter
-from rank_gap_leaves import retimed
+from rank_cover import contacts
+from rank_gap_leaves import cycle, retimed
+from rank_gap_root import Event
 from rank_gap_widths import CASES, ages, isolate, period
 
 
@@ -49,6 +51,77 @@ def projection(rows):
         labels = tuple(rows[(t+r) % len(rows)][:b] for _, b, _, r in path if b < n)
         out.append((profile, path, labels))
     return out
+
+
+def decode(row, a):
+    """Unpruned event at cut a whose witness contains the indicated output.
+
+    The supplied prefix must cover the entire event and be isolated over
+    its witness. This literal decoder is only for the alphabet bound.
+    """
+    orbit = cycle(row)
+    p = len(orbit)
+    mask = 1 << a
+    r = next(j for j in range(-1, -p-1, -1) if contacts(orbit[j]) & mask)
+    t = next(j for j in range(p) if contacts(orbit[j]) & mask)
+    seen = 0
+    for j in range(r+1, t+1):
+        seen |= contacts(orbit[j])
+    b = next((i for i in range(1, len(row)) if not seen >> i & 1), len(row))
+    return Event(a, orbit[t][:b]) if a < b else None
+
+
+def visible_interval(b, s, end, width, row, root=False):
+    """Events retained by the strict-record test on (s,end].
+
+    width(i,j) gives the first component width on inclusive outputs i..j.
+    Each answer records its preceding contact too. Set end = u-1 for
+    children of a parent at u. At the root end can exceed the period.
+    """
+    level = t = s
+    while t < end:
+        lo, hi = t, t+1
+        while width(level+1, hi) < b:
+            if hi == end:
+                return
+            lo, hi = hi, min(end, t+2*(hi-t))
+        while lo+1 < hi:
+            mid = (lo+hi)//2
+            if width(level+1, mid) < b:
+                lo = mid
+            else:
+                hi = mid
+        t = hi
+        lo, hi = level+1, t+1
+        while lo+1 < hi:
+            mid = (lo+hi)//2
+            if width(mid, t) >= b:
+                lo = mid
+            else:
+                hi = mid
+        new = lo
+        x = row(t)[:b]
+        group = []
+        while level < new:
+            a = width(level+1, t-1) if level < t-1 else 1
+            lo, hi = level, new
+            while lo+1 < hi:
+                mid = (lo+hi)//2
+                if mid == t-1:
+                    value = 1
+                else:
+                    value = width(mid+1, t-1)
+                if value >= a:
+                    lo = mid
+                else:
+                    hi = mid
+            # The first block can have started before s.
+            if level != s or not s or width(s, t-1) > a:
+                group.append((Event(a, x), t, level))
+            level = lo+1
+        yield from reversed(group)
+        if root and not x[-1]:
+            return
 
 
 def statistics(case):
