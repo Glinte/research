@@ -1,8 +1,9 @@
 // One reverse sweep census of the packed through-mass schedules.
-// See wall-interior.md. No wall recursion or address table is required.
+// See wall-interior.md and wall-schedule.md. No wall recursion is required.
 #include <algorithm>
 #include <charconv>
 #include <cstdint>
+#include <deque>
 #include <iostream>
 #include <limits>
 #include <map>
@@ -55,12 +56,11 @@ struct Layer {
     }
 };
 
-void census(int n) {
-    if (n < 2) throw std::invalid_argument("width must be at least two");
+template <class Visit>
+Count scan(int n, Visit visit) {
     std::vector<int> row(n);
     row.front() = n;
-    std::vector<Layer> layer(n);
-    Count period = 0, heads = 0;
+    Count period = 0;
     for (Count tick = 1; ; ++tick) {
         int mass = n;
         for (int h = n-1; h > 0; --h) {
@@ -69,12 +69,8 @@ void census(int n) {
             if (left && !right) {
                 // Pull at time -tick. Use one interval [-period-h,-h)
                 // per cut, so child lists never straddle the endpoints.
-                if (left > 1 && tick > Count(h) && (!period || tick-period <= Count(h))
-                        && (h == 1 || !layer[h].pending.empty())) {
-                    if (h == 1) ++heads;
-                    Id node = layer[h].close(mass, layer[h-1]);
-                    if (h < n-1) layer[h+1].pending.push_back(node);
-                }
+                if (left > 1 && tick > Count(h) && (!period || tick-period <= Count(h)))
+                    visit(h, mass);
                 right = left-1;
                 left = 1;
             } else if (left) {
@@ -84,10 +80,21 @@ void census(int n) {
             mass -= right;
         }
         if (!period && row.front() == n) period = tick;
-        if (period && tick-period == Count(n-1)) break;
+        if (period && tick-period == Count(n-1)) return period;
         if (tick == std::numeric_limits<Count>::max())
             throw std::overflow_error("lap exceeds the counter range");
     }
+}
+
+void census(int n) {
+    std::vector<Layer> layer(n);
+    Count heads = 0;
+    Count period = scan(n, [&](int h, int mass) {
+        if (h != 1 && layer[h].pending.empty()) return;
+        if (h == 1) ++heads;
+        Id node = layer[h].close(mass, layer[h-1]);
+        if (h < n-1) layer[h+1].pending.push_back(node);
+    });
 
     Count states = 0, minimized = 0, edges = 0;
     std::size_t width = 0, min_width = 0;
@@ -133,19 +140,149 @@ void census(int n) {
               << edges << ' ' << minimized << ' ' << width << ' ' << min_width
               << ' ' << full.number << ' ' << tree.number << std::endl;
 }
+
+// Each exact vector key is mass followed by (tree ID, repetition count)
+// pairs in reverse chronological order. Odd IDs have a head descendant.
+using Key = std::vector<Count>;
+
+// Width 47 already has six million different trees. Pack each key using
+// positive varints and a zero terminator, with one offset per table slot.
+// Hashes select probes only. Compare the entire key on every match.
+class TreeTable {
+    std::deque<unsigned char> data{0};
+    std::vector<unsigned char> scratch;
+    std::vector<Id> slots = std::vector<Id>(16);
+    std::size_t used = 0;
+
+    template <class Bytes>
+    static Count hash(const Bytes& bytes, std::size_t i = 0) {
+        Count x = 1;
+        while (bytes[i]) x = (x ^ bytes[i++])*1099511628211ULL;
+        x = (x ^ (x >> 30))*0xbf58476d1ce4e5b9ULL;
+        x = (x ^ (x >> 27))*0x94d049bb133111ebULL;
+        return x ^ (x >> 31);
+    }
+
+    void put(Count value) {
+        while (value >= 128) {
+            scratch.push_back((value%128)+128);
+            value >>= 7;
+        }
+        scratch.push_back(value);
+    }
+
+    bool matches(Id id) const {
+        std::size_t offset = id >> 1;
+        for (auto byte : scratch)
+            if (byte != data[offset++]) return false;
+        return true;
+    }
+
+    void grow() {
+        std::vector<Id> next(2*slots.size());
+        for (Id id : slots) {
+            if (!id) continue;
+            auto i = hash(data, id >> 1)%next.size();
+            while (next[i]) i = (i+1)%next.size();
+            next[i] = id;
+        }
+        slots.swap(next);
+    }
+
+public:
+    std::pair<Id, bool> intern(const Key& key, bool positive) {
+        scratch.clear();
+        put(key[0]);
+        for (std::size_t k = 1; k < key.size(); k += 2) {
+            put(2*key[k]+(key[k+1] != 1));
+            if (key[k+1] != 1) put(key[k+1]);
+        }
+        scratch.push_back(0);
+        if (used*100 >= slots.size()*83) grow();
+        auto i = hash(scratch)%slots.size();
+        while (slots[i]) {
+            if (matches(slots[i])) return {slots[i], false};
+            i = (i+1)%slots.size();
+        }
+        if (data.size() > std::numeric_limits<Id>::max()/2)
+            throw std::overflow_error("too many key bytes at one cut");
+        slots[i] = Id(2*data.size()+positive);
+        data.insert(data.end(), scratch.begin(), scratch.end());
+        ++used;
+        return {slots[i], true};
+    }
+};
+
+struct ForestLayer {
+    Key pending{0};
+    bool positive = false;
+    TreeTable types;
+    void add(Count id) {
+        positive |= (id%2 == 1);
+        if (pending.size() >= 3 && pending[pending.size()-2] == id) {
+            ++pending.back();
+        } else {
+            pending.push_back(id);
+            pending.push_back(1);
+        }
+    }
+};
+
+void forest(int n) {
+    std::vector<ForestLayer> layer(n);
+    Count positive = 0, other = 0, runs = 0, zero_runs = 0, all = 0;
+    Count root = 0, root_mass = 0;
+    Count period = scan(n, [&](int h, int mass) {
+        auto& current = layer[h];
+        current.pending[0] = mass;
+        bool live = h == 1 || current.positive;
+        auto [id, fresh] = current.types.intern(current.pending, live);
+        if (fresh) {
+            if (live) ++positive;
+            else ++other;
+            for (std::size_t i = 1; i < current.pending.size(); i += 2) {
+                ++runs;
+                if (current.pending[i]%2 == 0) ++zero_runs;
+                all += current.pending[i+1];
+            }
+        }
+        current.pending.resize(1);
+        current.positive = false;
+        if (h < n-1) {
+            layer[h+1].add(id);
+        } else {
+            if (root != id) {
+                root = id;
+                ++runs;
+                if (root%2 == 0) ++zero_runs;
+            }
+            ++all;
+        }
+        if (h == 1) root_mass += mass;
+    });
+    for (const auto& entry : layer)
+        if (entry.pending.size() != 1) throw std::logic_error("incomplete forest");
+    if (period != root_mass) throw std::logic_error("failed head duration check");
+    std::cout << n << ' ' << period << ' ' << positive << ' ' << other
+              << ' ' << all << ' ' << runs << ' ' << zero_runs << std::endl;
+}
 }  // namespace
 
 int main(int argc, char** argv) {
     try {
-        if (argc < 2) throw std::invalid_argument("supply one or more widths");
-        for (int j = 1; j < argc; ++j) {
+        bool trees = argc > 1 && std::string_view(argv[1]) == "--forest";
+        int first = trees ? 2 : 1;
+        if (argc <= first) throw std::invalid_argument("supply one or more widths");
+        for (int j = first; j < argc; ++j) {
             int n = 0;
             std::string_view input = argv[j];
             const auto end = input.data()+input.size();
             auto [ptr, error] = std::from_chars(input.data(), end, n);
             if (error != std::errc{} || ptr != end)
                 throw std::invalid_argument("invalid width");
-            census(n);
+            if (n < 2) throw std::invalid_argument("width must be at least two");
+            if (trees) forest(n);
+            else census(n);
         }
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';

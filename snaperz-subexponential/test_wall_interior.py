@@ -2,7 +2,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from itertools import combinations_with_replacement, product
+from itertools import combinations_with_replacement, groupby, product
 from pathlib import Path
 
 from peak_gap_code import decode, encode
@@ -67,6 +67,18 @@ def schedule_stats(n):
             branching(info[3] for info in layer.values()))
 
 
+def forest_stats(n):
+    wall = Schedule()
+    trees, roots = wall.forest(n)
+    positive = []
+    for h, _, word in trees:
+        positive.append(h == 1 or any(positive[j] for j in word))
+    lists = [roots]+[x.children for x in trees]
+    runs = [i for word in lists for i, _ in groupby(word)]
+    return (n, wall.count(n).period, sum(positive), len(trees)-sum(positive),
+            sum(map(len, lists)), len(runs), sum(not positive[i] for i in runs))
+
+
 class InteriorTest(unittest.TestCase):
     def test_physical_return_counter(self):
         for n in range(1, 25):
@@ -102,6 +114,10 @@ class InteriorTest(unittest.TestCase):
             output = subprocess.check_output([program, *map(str, widths)], text=True)
             rows = [tuple(map(int, line.split())) for line in output.splitlines()]
             self.assertEqual(rows, [schedule_stats(n) for n in widths])
+            output = subprocess.check_output([program, "--forest", *map(str, widths)],
+                                             text=True)
+            rows = [tuple(map(int, line.split())) for line in output.splitlines()]
+            self.assertEqual(rows, [forest_stats(n) for n in widths])
 
     def test_lower_pulls_and_countdowns(self):
         wall = Stacks()

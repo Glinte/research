@@ -254,3 +254,35 @@ in the child lists, one list per type, and the root list.
 Run `python3 -m unittest test_wall_interior` to compare
 the physical queries, the clocks and the reconstructed columns
 with complete packed laps through width 24.
+
+## Longer laps
+
+The [reverse sweep census](wall_schedule_measure.cpp) also
+measures the forest directly. In the
+[aligned windows](wall-interior.md#measuring-without-constructing-wall-addresses)
+retain all child symbols. At each pull intern its through
+mass and complete reversed child list, comparing exact keys.
+The low bit of each identifier indicates whether the tree
+has a head descendant. Store repeated symbols with their
+multiplicities. This takes one ordinary lap and \(n-1\)
+extra sweeps.
+
+The last column counts runs of identical zero-delay symbols
+in the child lists, including the root list and using each
+type's rule once. Each such run takes \(O(n)\) binary grammar
+rules by doubling. Thus it gives an upper bound on Z up to
+a polynomial factor. It may exceed the best grammar size.
+
+| n | Period | Positive V | Other types | List symbols | List runs | Zero runs |
+|---:|---:|---:|---:|---:|---:|---:|
+| 35 | 201,661 | 3,685 | 34,132 | 132,800 | 74,672 | 70,610 |
+| 43 | 2,232,314 | 58,801 | 706,323 | 2,445,702 | 1,467,508 | 1,404,305 |
+| 47 | 21,589,350 | 550,939 | 5,834,808 | 23,119,003 | 13,161,194 | 12,569,148 |
+| 50 | 439,822 | 10,882 | 88,767 | 538,265 | 279,014 | 267,354 |
+| 69 | 1,125,011 | 23,012 | 255,603 | 1,396,598 | 861,411 | 837,115 |
+
+    g++ -O3 -std=c++17 wall_schedule_measure.cpp -o /tmp/wall-schedules
+    /tmp/wall-schedules --forest 35 43 47 50 69
+
+The unit tests compare every output column to a separately
+constructed forest through width 22 and at 26, 30 and 34.
