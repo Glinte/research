@@ -113,8 +113,7 @@ number of groups proves the lemma.
 
 ## Application to collision histories
 
-Use the [local gain notation and synchronization](rank-local-gains.md)
-at a fixed site j from 1 to n−2. Number the runs of \(M_j\)
+Fix a site j from 1 to n−2. Number the runs of \(M_j\)
 ones in order from zero. On run i write
 
 * \(R_i\) for the length of the preceding gap of \(M_j\) zeros, including any
@@ -132,56 +131,72 @@ ones in order from zero. On run i write
 Use cyclic indices in the identities below, writing
 \(\bar i=r-1-i\) for r runs. Set
 \[
-   Q_i=[b_i>1](1-[a_i=1]),\quad
    T_i=\begin{cases}\text{last bit of }w_i&g_i=1,\\
                         [b_i=1]&g_i=0,\end{cases}
    \quad V_i=T_{\bar i}.
 \]
 In the lemma use these cores as K and take
 \[
-    B_i=(R_i,b_i,Q_i),\quad U_i=u_i,
+    B_i=(R_i,b_i),\quad U_i=u_i,
     \qquad X_i=d_i,\quad Y_i=V_i.
 \]
-Here B denotes a run record, separate from the tick mask called
-B in the local gain calculation. All three required grammars
-have size polynomial in n and D.
+All three required grammars have size polynomial in n and D.
 
-1. The [addition in the local gain proof](rank-local-gains.md#the-synchronization)
-   gives \((R,b,Q,K)\) jointly, **before** its ambiguity test.
+1. The pair \((M_j,M_{j+1})\) gives \((R,b,K)\) by
+   [splitting the grammar at run boundaries](rank-ambiguity.md#from-the-joint-record-to-the-period).
+   Use the [factor bound](local-history.md#4-bounding-the-number-of-phrases)
+   to get the initial grammar. Each K is a slice of a gap word,
+   so the polynomially many distinct K values have short names
+   and polynomial-size grammar expansions.
 2. The preceding mask pair \((M_{j-1},M_j)\) supplies
-   \((R,b,Q,d)\) since \([a_i=1]=[d_i=1]\) by the
-   [short gap decoder](rank-gain.md#which-part-of-the-gap-is-occupied).
-   At site one a and d vanish. The distance d can be counted
-   at grammar joins just like R, retaining the distance after
-   the last one on an unfinished gap.
+   \((R,b,d)\) by the same construction. Count d at grammar
+   joins just like R, retaining the distance after the last
+   one on an unfinished gap.
 3. Reversal of the run word of \((M_j,M_{j+1})\) supplies
-   \((K,V)\) since \(K_i\) is the reversal of \(K_{\bar i}\).
+   \((K,V)\) since \(K_i\) is the reversal of \(K_{\bar i}\)
+   by [reflection on units](rank-gap-odd.md#an-erased-clock).
 
-To check both decoding conditions, at a run with no gain use
-\(u_i=Q_i\). At a run with a gain one can simply use
-\(u_i=V_i\) if the third reading is available. If instead
-using the second, observe that
+Both decoders read backward, starting with the one bit of u
+immediately after the interval. Use cyclic indices at the seam.
+Thus c equal to two suffices on every interval.
+
+**Using d.** The rules are
 \[
-                 u_i+u_{i+1}=|K_i|+2-d_i
-                        \qquad(g_i=1).
+  u_i=\begin{cases}
+       [b_i>1](1-[d_i=1]) & g_i=0,\\
+       |K_i|+2-d_i-u_{i+1} & g_i=1 .
+      \end{cases}
 \]
-Indeed a gain implies \(a_i>0\), so \(a_i=d_i\) by the same
-gap decoder. The time from first gain through first \(M_j\)
-hit inclusive equals \(a_i+u_i\). It also equals
-\(|K_i|+2-T_i\), since there is at most one trailing zero
-after gains. And \(T_i=u_{i+1}\) on a gain. This proves the
-formula. Scan backward from the single bit immediately after
-the interval. Thus c equal to two suffices on every interval.
+Indeed by the [gap decoder](rank-gain.md#which-part-of-the-gap-is-occupied),
+\(a_i=1\) exactly when \(d_i=1\), and any positive a equals d.
+At site one both a and d vanish. If no gain occurred, the first
+formula is the [preceding column rule](rank-local-gains.md#which-transfers-can-the-preceding-column-see).
+If a gain occurred then \(a_i>0\), and the time from the first
+gain through the first \(M_j\) hit inclusive equals \(a_i+u_i\).
+It also equals \(|K_i|+2-T_i\), since there is at most one trailing
+zero after gains. The final bit \(T_i\) then equals \(u_{i+1}\).
+This gives the second formula.
 
-The lemma and the [factor-to-grammar bound](local-history.md#4-bounding-the-number-of-phrases)
-give a polynomial-size grammar of \((R,b,Q,K,u)\). On gains
-read \(T_i=u_{i+1}\) by one-letter lookahead. Recover w by
-appending \(1-T_i\) zeros to K and padding on the left to R.
-Off the gains w is all zeros. Thus the original run names and
-all final transfer bits are available jointly. Each K name has
-a polynomial-size expansion from the original mask grammar.
-Expand the records back to ticks with the transfer bit at each
-run end, rotating to the lap origin.
+**Using V.** The rules are
+\[
+  u_i=\begin{cases}
+       V_i-[b_i=1]+u_{i+1} & g_i=0,\\
+       V_i & g_i=1 .
+      \end{cases}
+\]
+Use the [transfer difference](rank-gain.md#a-difference-from-two-readings-of-the-same-word)
+\(u_{i+1}-u_i=T_i-V_i\). Off gains T is known from b, and
+on gains T equals the outgoing transfer bit \(u_{i+1}\).
+
+The lemma and the factor-to-grammar bound give a polynomial-size
+grammar of \((R,b,K,u)\). On gains read \(T_i=u_{i+1}\) by
+one-letter lookahead. Recover w by appending \(1-T_i\) zeros
+to K and padding on the left to R. Off the gains w is all zeros.
+Thus the original run names and all final transfer bits are
+available jointly. Expand the records back to ticks with each
+transfer bit at its run end, rotating to the lap origin.
+This direct proof does not require the separate addition or
+ambiguity test in the [local gain argument](rank-local-gains.md).
 
 The [transfer decoder](rank-gain.md#resolving-marks-with-transfers-in-the-preceding-column)
 now supplies the missing support at every site from two onward.
@@ -189,3 +204,14 @@ The head is always positive and site one's support is \(M_1\).
 The [separate support and collision criterion](rank-gap-odd.md#when-the-support-word-is-already-available)
 gives the claimed cost, including discovery of all predictions.
 The proof uses the true histories only to bound their size.
+
+## Checks
+
+The [checker](rank-local-gains.cpp) compares each of the two
+backward recurrences against the actual transfer bit at every
+record on packed laps through width 45. The numeric score it
+prints is for the earlier ambiguity test. The proof here needs
+neither its value nor a bound on its growth.
+
+    g++ -std=c++17 -Wall -Wextra -pedantic -O3 rank-local-gains.cpp -o /tmp/pairs
+    /tmp/pairs --all $(seq 2 45)

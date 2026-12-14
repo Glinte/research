@@ -13,12 +13,15 @@ void restrict_to_starts(const std::vector<Tick>& ticks, int j, Runs& w) {
     const Bits a = Bits(1) << (j-1), b = a << 1, c = b << 1;
     int start = p;
     while (!(ticks[start-1].mask & b)) --start;
-    int record = 0, first = p, last = -p, length = 0;
+    int record = 0, first = p, final_gain = -p, last = -p, length = 0;
     for (int i = start-p; i < start; ++i) {
         Bits mask = ticks[i < 0 ? i+p : i].mask;
         if (!(mask & b)) {
             if (mask & a) last = i;
-            if (mask & c) first = std::min(first,i);
+            if (mask & c) {
+                first = std::min(first,i);
+                final_gain = i;
+            }
             continue;
         }
         ++length;
@@ -30,6 +33,15 @@ void restrict_to_starts(const std::vector<Tick>& ticks, int j, Runs& w) {
         q[record] = length > 1 && !unit;
         d[record] = gain[record] && length > 1 && h-first+1 != 2;
         if (gain[record]) require(unit == (h-first+1 == 2));
+        // The two backward recurrences of rank-local-pairs.md have
+        // access to the outgoing bit at an interval's right boundary.
+        int distance = last == -p ? 0 : h-last-1;
+        int incoming = w.eta[record ? record-1 : r-1];
+        int outgoing = w.eta[record];
+        int from_d = gain[record] ? final_gain-first+3-distance-outgoing
+                                  : int(length > 1 && distance != 1);
+        int from_v = w.reflected[record]+(gain[record] ? 0 : outgoing-int(length == 1));
+        require(from_d == incoming && from_v == incoming);
         ++record;
         first = p;
         last = -p;
