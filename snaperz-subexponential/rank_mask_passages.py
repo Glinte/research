@@ -29,6 +29,24 @@ def passage(masks, edge, width, time):
     return None
 
 
+def crossing(masks, edge, width, time):
+    """Continue the witnessed path across the same width beyond the edge."""
+    earlier = passage(masks, edge, width, time)
+    if not earlier:
+        return None
+    j = edge
+    path = list(earlier)
+    for t in range(time+1, len(masks)-1):
+        if not witness(*masks[t-1:t+2], j):
+            return None
+        path.append((t, j))
+        if j == edge+width-1:
+            return tuple(path)
+        if not (masks[t] >> (j+1)) & 1:
+            j += 1
+    return None
+
+
 def current(row, edge):
     """Flux across an internal edge in inverse time."""
     a = row[edge-1]
@@ -63,29 +81,38 @@ def competing_phases(rows, edge, width, past):
     return _competing(rows, masks, edge, width, past)
 
 
-def _competing(rows, masks, edge, width, past):
+def _competing(rows, masks, edge, width, past, *, centered=False):
     if not 1 <= width < edge < len(rows[0]):
         raise ValueError("the observed mask strip must fit")
     shift = edge - width - 1
-    bits = width + 2
+    bits = width + 2 + (width if centered else 0)
     take = (1 << bits) - 1
-    keep = (1 << (bits * (past + 2))) - 1
+    future = past if centered else 1
+    keep = (1 << (bits * (past + future + 1))) - 1
     key = 0
     first = {}
     examples = {}
-    for t in range(-past-1, len(rows)):
-        letter = (masks[(t+1) % len(rows)] >> shift) & take
+    for t in range(-past-future, len(rows)):
+        letter = (masks[(t+future) % len(rows)] >> shift) & take
         key = ((key << bits) | letter) & keep
         if t < 0 or (masks[t] >> edge) & 1:
             continue
-        old = first.setdefault(key, t)
+        context = key
+        if centered:
+            last = rows[(t+future-1) % len(rows)]
+            context = (key, tuple(bool(v) for v in last[edge:edge+width]))
+        old = first.setdefault(context, t)
         if old != t and current(rows[old], edge) != current(rows[t], edge):
-            examples.setdefault(key, (old, t))
+            examples.setdefault(context, (old, t))
     return list(examples.values())
 
 
-def widest(rows, past=None):
-    """Return maximum ambiguous width and one (edge, phase, phase) witness."""
+def widest(rows, past=None, *, centered=False):
+    """Return maximum ambiguous width and one (edge, phase, phase) witness.
+
+    With centered=True use the same time and site margins on the right,
+    plus the terminal supports of the width sites to the right of the edge.
+    """
     from rank_strip_entropy import collisions
 
     n = len(rows[0])
@@ -95,8 +122,8 @@ def widest(rows, past=None):
     best = 0
     example = None
     for edge in range(n-1, 1, -1):
-        while best + 1 < edge:
-            pairs = _competing(rows, masks, edge, best+1, past)
+        while best + 1 < edge and (not centered or edge+best+1 <= n):
+            pairs = _competing(rows, masks, edge, best+1, past, centered=centered)
             if not pairs:
                 break
             best += 1

@@ -94,3 +94,36 @@ def test_translated_mismatches():
             for d, (u, v) in zip(shifts, alternatives(q, a, b, shifts)):
                 assert word[u+b] == word[v+a]
                 assert word[u+d] != word[u+b] or word[v+d] != word[v+a]
+
+
+def test_two_sided_passages():
+    from rank_mask_passages import crossing
+    from support_wave import background
+
+    n = 48
+    rows = []
+    for start in (4, 5):
+        row = [background(n-1, 0, i) for i in range(n)]
+        row[start] += 2
+        history = [tuple(row)]
+        for _ in range(60):
+            history.append(inverse_sweep(history[-1]))
+        rows.append(history)
+    x, y = rows
+    masks = list(map(collisions, x))
+    assert masks == list(map(collisions, y))
+    edge = 20
+    times = [t for t in range(25, 36)
+             if current(x[t], edge) != current(y[t], edge)]
+    assert len(times) == 2
+    for b in range(1, 12):
+        select = ((1 << (2*b+2)) - 1) << (edge-b-1)
+        for t in times:
+            difference = current(x[t], edge) - current(y[t], edge)
+            path = crossing([m & select for m in masks], edge, b, t)
+            assert path and path[0][1] == edge-b and path[-1][1] == edge+b-1
+            assert (t, edge-1) in path and (t+1, edge) in path
+            for u, j in path:
+                assert x[u][j] and y[u][j]
+                assert x[u][j]-y[u][j] == difference
+    assert widest(lap(27), centered=True) == (0, None)
