@@ -111,3 +111,37 @@ alphabet loss is necessary. A cycle of A different letters
 has score A, while any binary reading on this cycle has
 score \(O(A/\log_2 A)\) for \(A\ge2\) by the bound
 \(N_Y(k)\le\min(2^k,A)\).
+
+## Small descriptions of the binary rule
+
+For a fixed encoding of the windows by w bits, one may take
+all multilinear polynomials of degree at most
+\(\lfloor\log_2(2H)\rfloor\) in these bits over the binary field,
+with independent uniform coefficients including the constant.
+Their values at any \(2H\) distinct inputs are independent.
+Indeed any nonempty set annihilating the sums of all monomials
+through degree d has at least \(2^{d+1}\) points. For degree zero
+the size is even. For greater d split on a coordinate with both
+values. Each side annihilates through degree \(d-1\), by multiplying
+with that coordinate or its complement. This proves the claim
+by induction and excludes any linear dependence of the evaluation
+rows. For w polynomial in H this family uses
+\(\exp(O(\log^2(2H)))\) random bits per rule.
+
+A polynomial number of bits suffices with a small increase in
+failure probability. XOR H independent functions. Each first
+uses a random binary matrix with \(b=\lceil\log_2(8H^2)\rceil\)
+rows to map the input bits to b bits, then looks up a fair
+independent bit per address. For a fixed set of at most \(2H\)
+windows, a matrix is injective there except with probability
+at most \(\binom{2H}2 2^{-b}\le1/4\). If at least one matrix
+is injective, condition on all the matrices and use its table
+to get independent fair bits on the set. Thus replace the
+per-comparison failure bound \(2^{-H/2}\) in (1) by
+\(2^{-H/2}+4^{-H}\). The same additive term works before
+the union bound in (3).
+
+The [checks](test_rank_charge_hash.py) test the local periods
+and extensions through binary period eight, enumerate every
+assignment of bits to windows through period six, and include
+an exit after more than eighty matching shifts.
