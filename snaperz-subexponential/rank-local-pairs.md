@@ -215,3 +215,40 @@ neither its value nor a bound on its growth.
 
     g++ -std=c++17 -Wall -Wextra -pedantic -O3 rank-local-gains.cpp -o /tmp/pairs
     /tmp/pairs --all $(seq 2 45)
+
+## Measuring the remaining parameter
+
+The [substring counter](local_history_measure.cpp) measures D on
+the entire inverse lap, including the initial root. It also reports
+E, the analogous maximum for a single edge. Each line for site j
+uses the pair centered there for D and just its left edge for E.
+The [tests](test_local_history_measure.py) compare both with literal
+substring sets on reversed forward laps.
+
+    g++ -O3 -std=c++17 local_history_measure.cpp -o /tmp/local-history
+    /tmp/local-history --collisions 69
+
+The table gives the maximizing zero-based site and the exact
+numerator and denominator of each ratio.
+
+| Width | Period | D for two edges | E for one edge |
+|---:|---:|---:|---:|
+| 21 | 1874 | 10 · 338/14 | 10 · 361/18 |
+| 29 | 11279 | 22 · 2170/14 | 22 · 2703/22 |
+| 31 | 115318 | 23 · 29738/22 | 23 · 29602/27 |
+| 36 | 37586 | 24 · 3483/21 | 25 · 3857/28 |
+| 37 | 386156 | 24 · 153187/26 | 24 · 147144/32 |
+| 39 | 705972 | 24 · 326058/27 | 24 · 327114/34 |
+| 42 | 185444 | 26 · 70838/30 | 26 · 68414/36 |
+| 43 | 2232314 | 24 · 1158393/31 | 25 · 1142029/38 |
+| 45 | 729889 | 24 · 366409/28 | 24 · 346844/33 |
+| 50 | 439822 | 28 · 136943/33 | 27 · 136951/41 |
+| 69 | 1125011 | 28 · 269749/34 | 27 · 263492/41 |
+
+For instance at width 69, site 28 has 1,124,978 possible starts
+for a 34-tick window but only 269,749 different windows. Even
+the worst ratio over all sites and lengths is below 7934.
+Width 43 already exceeds 37,000. These finite values do not
+give a growth law. Projection gives \(E\le D\). The theorem
+needs the joint pair bound, and the measurements do not show
+that a bound on E would suffice.

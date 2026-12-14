@@ -1,6 +1,6 @@
 // Literal factor complexity on a packed lap. See local-history-measure.md,
 // idle-history.md, carry-return-gaps.md, rank-history.md, path-history.md,
-// mass-kernel-positions.md and carry-return-routes.md.
+// mass-kernel-positions.md, carry-return-routes.md and rank-local-pairs.md.
 #include <algorithm>
 #include <array>
 #include <charconv>
@@ -712,11 +712,12 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
     constexpr int batch = 6;
     constexpr int fields = 6;
     const bool masks = mode == "--masks", gaps = masks || mode == "--gaps";
-    const bool digits = mode == "--digits";
+    const bool digits = mode == "--digits", collisions = mode == "--collisions";
+    const bool direct = gaps || digits || collisions;
     DigitPeaks digit_best;
     digit_best.fill(RankPeak{{first}, -1});
     RankPeak top{{first}, -1};
-    const char* names = gaps ? "DCRAHW" : "VTEFKB";
+    const std::string_view names = collisions ? "DE" : gaps ? "DCRAHW" : "VTEFKB";
     std::array<Peak, fields> best;
     best.fill(Peak{first});
     for (int base = first; base < stop; base += batch) {
@@ -729,7 +730,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
         do {
             if (ticks == std::numeric_limits<int>::max()-1)
                 throw std::invalid_argument("lap too long for suffix array");
-            if (!gaps && !digits) {
+            if (!direct) {
                 y = x;
                 inverse(y);
             }
@@ -737,6 +738,12 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 const int i = base+j;
                 const bool l = i && x[i-1], s = x[i], u = i+1 < n && x[i+1];
                 auto& w = data[j];
+                if (collisions) {
+                    // D reads both incident edges together. E reads the left edge.
+                    w[0].push_back(1 + 2*(l && s) + (s && u));
+                    w[1].push_back(1 + (l && s));
+                    continue;
+                }
                 if (digits) {
                     if (s && !u) {
                         w[0].push_back(2*h[j]+l);
@@ -770,7 +777,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                     w[0].push_back(1+4*core+2*gap+give);
                     if (!s || !u) w[2].push_back(1+4*s+2*u+give);
                 }
-                if (!gaps && !digits && s && !u) {
+                if (!direct && s && !u) {
                     const auto t = triple(l, c[j], h[j]-c[j]);
                     w[1].push_back(codes[j].try_emplace(t, int(codes[j].size())+1).first->second);
                     w[3].push_back(1+2*c[j]+l);
@@ -780,7 +787,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 c[j] = s && u ? c[j]+!l : 0;
                 h[j] = s && u ? h[j]+1 : 0;
             }
-            if (gaps || digits) inverse(x);
+            if (direct) inverse(x);
             else x.swap(y);
             ++ticks;
         } while (x[0] != n && ticks <= cap);
@@ -792,8 +799,8 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 for (auto k : digit_names)
                     std::cout << " " << k << "_bit " << k << "_d " << k << "_k";
             } else {
-                for (int k = 0; k < fields; ++k)
-                    std::cout << " " << names[k] << "_d " << names[k] << "_k";
+                for (char name : names)
+                    std::cout << " " << name << "_d " << name << "_k";
             }
             std::cout << '\n';
         }
@@ -816,7 +823,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
                 std::cout << '\n';
                 continue;
             }
-            for (int k = 0; k < fields; ++k) {
+            for (std::size_t k = 0; k < names.size(); ++k) {
                 auto& text = data[j][k];
                 text.push_back(0);
                 const Peak local = peak(text, base+j);
@@ -832,7 +839,7 @@ void idle(int n, int cap, int first, int stop, std::string_view mode) {
             digit_best[k].print(digit_names.substr(k, 1));
         return;
     }
-    for (int k = 0; k < fields; ++k) {
+    for (std::size_t k = 0; k < names.size(); ++k) {
         auto [site, d, length] = best[k];
         std::cout << names[k] << ' ' << site << ' ' << d << ' ' << length << ' '
                   << std::setprecision(14) << double(d)/length << '\n';
@@ -1098,7 +1105,8 @@ int main(int argc, char** argv) {
         const bool particles = sampled || opt == "--ranks" || opt == "--wall" || mode != RankMode::both;
         const bool binary = opt == "--paths";
         const bool active = opt == "--gates" || opt == "--active" || opt == "--routes" || opt == "--branches";
-        const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" || opt == "--digits";
+        const bool hidden = opt == "--idle" || opt == "--gaps" || opt == "--masks" ||
+                            opt == "--digits" || opt == "--collisions";
         if (levels || particles || binary || active || hidden) {
             --argc;
             ++argv;
@@ -1106,7 +1114,7 @@ int main(int argc, char** argv) {
         if (sampled && (argc < 3 || argc > 5))
             throw std::invalid_argument("usage: measure [--profiles | --stars | --stills | --histograms] width sample-step [max-nonroot-rows [rank]]");
         if (!sampled && (argc < 2 || argc > 4))
-            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
+            throw std::invalid_argument("usage: measure [--levels | --split | --idle | --collisions | --gaps | --masks | --digits | --ranks | --wall | --close | --before | --arcs | --blanks | --paths | --gates | --active | --routes | --branches] width [max-nonroot-rows [site-rank-or-index]]");
         const int width = parse(argv[1]);
         const int limit = std::numeric_limits<int>::max()-1;
         const int step = sampled ? parse(argv[2]) : 0;

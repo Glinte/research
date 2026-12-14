@@ -210,6 +210,31 @@ class LocalHistory(unittest.TestCase):
         for i in (0, 1, 23, n-1):
             self.compare(n, rows, 100, i)
 
+    def test_collisions(self):
+        for n in [*range(1, 21), 24]:
+            rows = [(n,) + (0,)*(n-1)] + forward_lap(n)
+            cmd = [self.exe, "--collisions", str(n)]
+            sites = range(n)
+            status = "lap"
+            if n == 24:
+                cmd.extend(["57", "8"])
+                rows, sites, status = rows[:58], [8], "cap"
+            out = subprocess.check_output(cmd, text=True).splitlines()
+            self.assertEqual(out[:2], [f"{status} {len(rows)}", "site D_d D_k E_d E_k"])
+            expected = []
+            for i in sites:
+                pair = tuple((i > 0 and x[i-1] > 0 and x[i] > 0,
+                              i+1 < n and x[i] > 0 and x[i+1] > 0) for x in rows)
+                edge = tuple(left for left, _ in pair)
+                expected.append((i, *peak(pair), *peak(edge)))
+            self.assertEqual([tuple(map(int, line.split())) for line in out[2:-2]], expected)
+            for j, name, line in zip((1, 3), "DE", out[-2:]):
+                row = max(expected, key=lambda a: Fraction(a[j], a[j+1]))
+                label, i, d, k, ratio = line.split()
+                self.assertEqual(label, name)
+                self.assertEqual((int(i), int(d), int(k)), (row[0], row[j], row[j+1]))
+                self.assertAlmostEqual(float(ratio), row[j]/row[j+1], places=7)
+
     def test_idle(self):
         for n in list(range(1, 21))+[24]:
             rows = [(n,)+(0,)*(n-1)] + forward_lap(n)
