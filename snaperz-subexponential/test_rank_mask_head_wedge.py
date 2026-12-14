@@ -32,7 +32,8 @@ def check_cycle(rows, paired=False):
                 if head - s < n:
                     assert not row[head - s]
             total_weight += head + sum(
-                max(0, head - margin * (2**r - 1) - 1) for r in range(1, n.bit_length() + 1)
+                max(0, head - margin * (2**r - 1) - 1)
+                for r in range(1, n.bit_length() + 1)
             )
             sum_heads = reserved = head
             tags = set()

@@ -17,7 +17,9 @@ on all inverse section trajectories. Just take one return, whose
 two endpoints coincide. The same applies if only letters above a
 fixed threshold contribute. A width-dependent additive allowance
 independent of the number of periods also fails by repetition.
-A bound specifically for the packed lap remains open.
+The [window bound](rank-mask-head-wedge.md) limits the mean
+to \(O(n/\log n)\) on all cycles through this section.
+A constant bound specifically for the packed lap remains open.
 
 First build an auxiliary cycle with head ramp \(1,2,\ldots,p\).
 Then replace the first two piles with eighteen piles, preserving the
