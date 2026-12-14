@@ -136,6 +136,72 @@ The low-visit rule uses the isolated forward sweep instead.
 This costs a factor two on the two code counts. Every tick has
 one of the two margins on an interval longer than \(2T\).
 
+## Dispensing with the anchor histories
+
+There is a third test that works even if the anchors themselves
+have complicated motion. Number the rectangle's w particles
+locally. Choose once per rectangle a list
+\(e_1,\ldots,e_{w-1}\in\{0,1\}\), for example all zeros or all
+ones. At each tested tick t choose **arbitrary** sample times
+\(0\le s_i\le T\), one for each rank. Put
+\[
+ x_i=P_{c+i}(t+s_i)-P_{c+1}(t),\qquad
+ v_i=|s_i-s_{i+1}-e_i|.
+\]
+Use the test if
+\[
+      \sum_{i<w}v_i\le V,\qquad
+      \#\{i<w:x_i\ne x_{i+1}\}\le F.
+\]
+For example with zero baseline, different consecutive blocks
+of particles may be sampled at their own times. The first cost
+is then the sum of absolute jumps in time between blocks. The
+second cost counts the changes of site within the resulting
+list, including changes between blocks. The test allows widely
+separated piles and does not require the last particle to come
+close to the first.
+
+To include this option add to the second argument of the maximum
+in (1) the term
+\[
+   (T+1)\binom{n+V}{V}6^V
+     \sum_{f=0}^F 2^f\binom nf \binom{n+2V}{f}.             \tag{2}
+\]
+It is subexponential if \(\log(T+1)+V+F=o(n)\), with no W
+requirement for this option. There is only one factor \(T+1\)
+regardless of the number of particle blocks.
+
+To prove this encode \(s_1\) and the signed differences from
+the chosen list e, costing at most
+\((T+1)\binom{n+V}{V}2^V\). For each i one has
+\[
+                       x_i\le x_{i+1}+v_i .
+\]
+Indeed at time \(t+s_{i+1}+e_i\) the section inequalities
+give the comparison exactly, and rank i has unit speed.
+The total of the negative increments in absolute value
+is at most V. As \(x_1=0\) and \(x_w<n\), all the increments
+together have absolute sum at most \(n+2V\). Give the f
+positions where they are nonzero and the signs and positive
+magnitudes there. This gives the sum in (2).
+
+Undo the gates in the same order as before, using isolation
+at the two exteriors. At a neighboring pair with offsets
+\(s=s_i,\ u=s_{i+1}\), only the following values could be
+unavailable, specifying times relative to t.
+
+* If \(s<u\), the later sample on the right may require the
+  left position at times \(s+1,\ldots,u\).
+* If \(s>u+1\), the later sample on the left may require the
+  right position at times \(u+1,\ldots,s-1\).
+
+Supply those positions as unit-speed moves from the known
+sample. There are at most \(v_i\) moves at the pair, which
+gives the remaining \(3^V\) in (2). Now every gate is determined,
+so the initial row is unique. The [checks](rank_gap_peaks_tests.py)
+include all assignments of four possible sample times on each
+Catalan start through width five.
+
 ## Applying this only to the last short witness
 
 For the [merge bound](rank-gap-bands.md#accounting-for-all-short-witnesses-together)
