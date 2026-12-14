@@ -29,6 +29,9 @@ The open suffix has no update requirement. This is an obstruction
 to using only the listed properties to bound the packed ratios.
 It gives no lower bound for genuine packed laps.
 
+For \(d\le(1/2-\eta)n\) we can even impose the
+[full-row reflection and several orbit invariants](#imposing-the-full-row-reflection).
+
 ## Joining paths of different widths
 
 Write \(X_h\) for the packed inverse lap at width h with period
@@ -192,6 +195,118 @@ For large s this exceeds the multiplicity bound. We can assign
 the completions injectively, avoiding the reserved rows, with
 no changes to any tested identity.
 
+## Imposing the full-row reflection
+
+Suppose \(d\le(1/2-\eta)n\). In addition to the two exact ramps,
+both prefix updates, both clock rules, particle occurrences and
+distinctness, require the following equality of **full rows**
+for the particle reflection D.
+\[
+                         D X(t)=X(1-n-t).                         \tag{2}
+\]
+We can still attain simultaneously on \(1\le j\le d\)
+\[
+                 \log_2 g(M_j)\ge c(n-2d)-O_\eta(\sqrt n).
+\]
+There are three choices of c, with cumulative requirements.
+
+| c | Additional requirement on every row |
+|---|---|
+| 2 | Both known prefix colors are zero and the row belongs to the [sixteen-cell suspension](section-prefix-recognizer.md) |
+| 1 | The row is also [erodible](eroding-prefix-invariant.md) |
+| \(1/2\) | At even n the row is also in the correct [alternating sector](local-score-obstruction.md#1-a-cube-with-exactly-one-canonical-vertex) for its tick |
+
+### Matching whole rows at an offset
+
+Put \(a=d+1,\ b=2a,\ S=n-b,\ \lambda=\lfloor\sqrt S\rfloor\).
+First do the construction at cut b in place of d. Use **even**
+source widths \(m,m+2\) from \([\max(18,b+2),b+\lambda]\).
+Multiplying the consecutive ratios on just these even widths
+gives a choice with \(p_{m+2}/p_m\le 2^{O_\eta(\sqrt n)}\).
+Use \(k=\lfloor cS-6\sqrt S\rfloor\). The binary construction
+still works, since Q begins with \(m+2-j\) collisions and P has
+at most \(m-j\) consecutively. Seek the first \(m+1-j\)
+consecutive collisions each time.
+
+Call the preliminary list W. We keep its first b piles and both
+outer ramps. Complete it so that
+\[
+        W(1-n+b-t)=C_{b+1}W(t),\qquad C_{b+1}=D_n A_n^b.          \tag{3}
+\]
+Here \(A_n\) is the ordinary sweep. The outer path through the
+root, on \([1-n,b]\), already obeys (3) and is closed under the
+time pairing. All the inner paths have even source periods by
+sector alternation. Thus \(T-n\) is even. The other ticks, in
+\((b,T-n+1)\), pair an even tick t with the odd tick
+\(T+1-n+b-t\). Their source times have the same parities as the
+ticks, since L occurs at even b and R at odd \(p_h-h+1\).
+
+At each such even t take its actual arriving source row \(x=X_h(r)\)
+and append a Catalan tail v of width \(n-h\). Use (3) to obtain the
+partner row. By [factorization at a balanced cut](peak-gap-reflect.md#two-words-sharing-one-particle),
+\[
+ \begin{aligned}
+ C_{b+1}(x\Vert v)
+      &=A_n^{h-b} C_{h+1}(x\Vert v)\\
+      &=A_n^{h-b}\big(X_h(1-r)\Vert D_{n-h}v\big).
+ \end{aligned}
+\]
+The first b piles of this result agree with the first b of
+\(X_h(1-r-h+b)\), since \(h-b\) ordinary sweeps cost only
+\(h-b\) additional input piles. This is precisely the required
+partner on the reflected path, including the common observations
+at joins. Equation (3) in the reverse direction follows by
+involutivity. Both rows have the root colors and suspension
+membership since the two concatenations start with at least
+seventeen cells of a packed row and the properties are sweep
+invariants.
+
+For \(c=2\) take arbitrary Catalan tails. For \(c=1\) take any
+concatenation of roots, which preserves erodibility by
+[root appending](erodible-power-rank.md#1-appending-a-root-preserves-the-erasure-core).
+Erodibility of the partner follows since both A and D preserve it
+by [reverse erasure](reverse-erasure.md#1-reflection-of-an-erasure).
+
+For \(c=1/2\) and even n, append only roots of even widths.
+At the even tick the source is staggered, ending in zero. Each
+appended even root preserves that sector. At the partner the
+displayed concatenation before the final sweeps is aligned.
+Indeed \(X_h(1-r)\) is aligned and \(D v\) is aligned. For the
+latter, induct on the number of roots. With an initial even root
+of width l the same balanced factorization gives
+\[
+              D(R_l\Vert z)=A^l(X_l(1)\Vert D z).
+\]
+Aligned words concatenate and the number of sweeps is even.
+The partner therefore stays aligned through its \(h-b\) sweeps.
+
+In the three cases there are at least
+\(2^{c(S-\lambda)-O(\log n)}\) choices for v, by Catalan
+counting or by compositions of \(n-h\) or \((n-h)/2\).
+For any one first-b prefix the earlier multiplicity bound is
+\(O(k2^k4^\lambda+n)\). This is smaller than the choice count,
+so choose distinct even representatives avoiding the reserved
+outer path. The partners are then distinct and avoid it too.
+An even representative cannot equal an odd partner because their
+heads have opposite parities, already forced by the projected
+even-width sources.
+
+### Centering the reflection
+
+Finally set
+\[
+                         X(t)=A_n^a W(t+a).
+\]
+This preserves distinctness and the stated invariants, with the
+correct sector because the time shift and sweep count agree.
+Equation (3) and \(D A^a=A^{-a}D\) give (2). The true outer path
+is preserved on \([1-n,a]\). At every tick the first a piles
+are exactly the original observed ones, since a ordinary steps
+use only the first \(2a=b\) piles and agree there with the
+preliminary construction on the required shrinking prefix.
+These \(d+1\) piles suffice for all the original claims through
+edge d, including both update directions and the factor bound.
+
 ## Checks
 
 The [scalar checker](rank-clock-head.py) tests 825 lists through
@@ -199,6 +314,8 @@ width 13 on 450,547 edge ticks, checking both updates, pair
 emissions, rank retiming and the triangular bound. At width 17
 it also constructs distinct completions and checks the factor
 lower bound for four-bit blocks at each \(1\le d\le6\), with
-\(m=d+2\).
+\(m=d+2\). It checks (2) directly on width 21, 24 and 32
+examples, including the alternating sectors at both even widths
+and the suspension predicate on the width 32 example.
 
     python3 rank-clock-head.py
