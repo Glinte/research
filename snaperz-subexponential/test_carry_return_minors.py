@@ -40,6 +40,14 @@ class MatchingTests(unittest.TestCase):
         self.assertIsNone(lift(matrix, limit=0))
         self.assertEqual(MatchingMinors(lift_limit=0).orders(matrix), (a+1, 0))
 
+    def test_self_reduction(self):
+        gap = 1 << 450
+        a = ((gap+1, 0, 0), (gap+1, 1, 0), (gap, 0, gap+2))
+        b = ((None, 1, None), (0, 0, 0), (gap, None, 0))
+        for matrix, at_one in ((a, False), (b, True)):
+            self.assertIsNone(lift(matrix, at_one, limit=16, history=False))
+            self.assertEqual(lift(matrix, at_one, limit=16), gap)
+
     def test_phase_count(self):
         from phase_series import packed
         from snaperz import reference_count

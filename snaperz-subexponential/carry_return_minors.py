@@ -177,7 +177,7 @@ def leading(row, at_one):
     return order, next(iter(row.values()))
 
 
-def lift(matrix, at_one=False, *, work=None, limit=None):
+def lift(matrix, at_one=False, *, work=None, limit=None, history=True):
     """Reduce leading column masks. Return None if a supplied budget is exceeded."""
     n = len(matrix)
     rows = []
@@ -197,6 +197,7 @@ def lift(matrix, at_one=False, *, work=None, limit=None):
         total += h
 
     pivots = {}
+    past = [{} for _ in range(n)]
     while todo:
         if total > degree:
             return inf
@@ -207,7 +208,17 @@ def lift(matrix, at_one=False, *, work=None, limit=None):
         steps += 1
         if limit is not None and steps > limit:
             return None
+        # A previous version of this row differs by frozen pivot rows
+        # and a unit multiplier. A strictly positive shift therefore
+        # cancels the leading bit while preserving the determinant order.
         b, pivot = pivots[col]
+        if history:
+            old = past[i].get(col)
+            if old is not None and old[0] < h:
+                b, pivot = old
+                if work is not None:
+                    work["history_steps"] += 1
+            past[i][col] = h, rows[i]
         shift = h-b
         if at_one:
             # Multiply by (1+z)^shift using only set bits in shift.
@@ -299,12 +310,13 @@ class MatchingMinors(Minors):
         else:
             cap = 8*len(block)**2 if self.lift_limit is None else self.lift_limit
             if cap:
-                for matrix in (block, tuple(zip(*block))):
-                    value = lift(matrix, at_one, work=self.work, limit=cap)
-                    if value is not None:
-                        self.work["lifted"] += 1
-                        self.solved[block, at_one] = value
-                        return
+                for history in (True, False):
+                    for matrix in (block, tuple(zip(*block))):
+                        value = lift(matrix, at_one, work=self.work, limit=cap, history=history)
+                        if value is not None:
+                            self.work["lifted"] += 1
+                            self.solved[block, at_one] = value
+                            return
             self.work["eliminations"] += 1
             self.work["elimination_size"] = max(self.work["elimination_size"], len(block))
             f = determinant(block, self.work)
