@@ -231,3 +231,70 @@ def largest_fibre(mass, frames):
         base = tuple(background(m+1, 0, j) for j in range(m))
         sites = (0,) + tuple(1 + 3*i//2 for i in range(k-1))
     return Fibre(best, base + (0,) * (mass-m), sites, mass-m)
+
+
+def paired_count(rule, mass):
+    """Count even-sector ring inputs for a finite or periodic summary."""
+    if type(mass) is not int or mass < 0:
+        raise ValueError("nonnegative mass required")
+    x = rule.source
+    n = len(x)
+    if n % 2:
+        raise ValueError("need even ring width")
+    # Either orientation fixes all parities. The all-occupied and
+    # all-empty masks allow both orientations with identical parities.
+    patterns = set()
+    for parity in (0, 1):
+        need = [0] * n
+        for i in range(parity, n, 2):
+            j = (i+1) % n
+            if x[i] and not x[j]:
+                break
+            need[i] = need[j] = int(x[i] > 0)
+        else:
+            patterns.add(tuple(need))
+
+    total = 0
+    slots = sum(j >= 0 for j in rule.destination)
+    for need in patterns:
+        extra = mass - sum(x)
+        for i, value in enumerate(x):
+            if value % 2 != need[i]:
+                if rule.destination[i] < 0:
+                    break
+                extra -= 1
+        else:
+            if extra % 2 == 0:
+                total += distributions(extra//2, slots)
+    return total
+
+
+def paired_bounds(mass, frames):
+    """Lower and upper bounds on the largest ordinary even-sector fibre."""
+    if (type(mass) is not int or type(frames) is not int or
+            min(mass, frames) < 1 or mass % 2):
+        raise ValueError("need positive even mass and positive frame count")
+    remaining = max(0, mass-frames)
+    lower = max(comb(remaining-u, u) for u in range(remaining//2+1))
+    order = max(0, (2*mass-frames-1)//4)
+    upper = max(lower, comb(order, order//2))
+    return lower, upper
+
+
+def paired_corridor(bits):
+    """Return a paired Catalan row, site and number of identical support frames.
+
+    In inverse time the selected site reads bit i as height 2+2*bits[i]
+    at tick 12*i. Every bit word of the given length gives the same masks.
+    """
+    bits = tuple(bits)
+    if not bits or any(bit not in (0, 1) for bit in bits):
+        raise ValueError("need a nonempty binary message")
+    d = len(bits)
+    x = [2, 0]
+    for i in range(13*d):
+        j = 7*d-i
+        b = bits[j] if 0 <= j < d else 0
+        x.extend((2+2*b, 5-2*b, 3, 0))
+    x.extend([0]*(sum(x)-len(x)))
+    return tuple(x), 2+28*d, 12*d

@@ -332,3 +332,169 @@ for every length through separation with direct enumeration on
 both ordinary rows and rings through mass eight. They also check
 (1) through width ten and the explicit maximizing families through
 width 36.
+
+## The even sectors
+
+Use the [pairing rule](defect-front.md) from the even packed
+trajectory. On an even ring allow either phase of the same rule,
+pairing across the seam when necessary. A legal pair is (0, even)
+or (odd, odd). The inverse ring tick exchanges the two pairings.
+Indeed on two successive pairs (a,b),(c,d), when c>0 the updated
+middle pair has both entries odd if b>0, and is (0,c+1) otherwise.
+When c=0 it is (0,0) for b=0 and (1−[a>0],b−1) otherwise.
+
+Unless the whole mask is constant in space, the last positive
+site before a zero fixes the orientation since it must be second
+in its pair. The mask then fixes all parities. The all-positive
+mask requires every entry odd, and the empty mask has just one
+realization. Thus the same counting algorithm works on paired
+rings. Reject a forbidden support or a forced parity mismatch,
+round each free minimum up if necessary and distribute the remaining
+mass in units of two. Use `paired_count` on a finite or periodic
+summary.
+
+### Sharp counts for the first part of the ordinary horizon
+
+Let C_pair(M,h) be the largest number of width-M ordinary rows
+in the two even sectors sharing h support masks. For M even set
+
+    L = max binom(u+v,u) over u,v >= 0 with 2u+v <= M−h,
+    R = floor((2M−h−1)/4),
+    U = binom(R,floor(R/2)).
+
+Use one for an empty range or negative R. Then
+
+    L <= C_pair(M,h) <= max(L,U).                              (2)
+
+In particular `paired_bounds` gives the **exact count** whenever
+L >= U. For any fixed c below
+
+    (4 log phi − 2 log 2)/(4 log phi − log 2) = 0.43724...,
+    phi = (1+sqrt(5))/2,
+
+this includes all h <= cM for sufficiently large M. Indeed summing
+the candidates of total cost exactly M−h gives the Fibonacci count
+of compositions into ones and twos. Maximizing loses at most a
+polynomial factor. Compare with U <= 2^R.
+
+For the lower bound start with M−2u ones followed by zeros and
+add u pairs of units on the first v+1 marks. These rows obey
+the aligned pairing and the marks survive h frames by (1).
+
+For the upper bound take the coordinatewise minimum z of any
+ambiguous family with common masks. Let its mass be m=M−2u.
+It has the common parities and masks. Append a zero and use the
+ring argument. All differences from z are even extras on the k
+surviving marks. If one never moves, its prefix gains h−1 units
+and the other marks still need one each. Thus m >= h+k−1,
+giving the bound L with v=k−1. For h=2 this inequality also
+holds when all move, as their initial values must then be at
+least two.
+
+Otherwise h >= 3 and every surviving mark moves at least once.
+At positive sites the initial Q values all have the same parity.
+Indeed a positive first site of a pair ends an odd prefix mass
+and a second site ends an even one. In staggered alignment the
+head itself has even mass. Q gaps of two cannot occur between
+surviving marks that move, by the proof of (1). Thus the gaps
+are at least four. Within any parking block of z the same bound
+holds, since subtracting the preceding offset preserves differences.
+The appended zero is a separator since all suffixes of z have
+mass at most their length. With b surviving marks in a block of
+width l, the last Q starts at least at 1+4(b−1) and ends at most
+at 2l−1. So 2l >= h+4b−3. Summing over occupied blocks with
+survivors gives 2m >= h+4k−3. Consequently u+k−1 <= R,
+giving U. This leaves the exact longer-horizon counts open.
+
+### A signal inside identical complete masks
+
+For every d >= 1 there are 2^d staggered Catalan states of width
+130d+2 with **the same 12d complete masks**, yet different
+occupancy words at a single site. This holds even in the
+[stopped basin](peak-gap-stopped.md).
+
+Use the constructor `paired_corridor`. Start with 20, then 13d
+blocks numbered from zero of the form
+
+    (2+2b, 5−2b, 3, 0).
+
+For block 7d−j put b equal to message bit j, for j=0,...,d−1.
+Use zero elsewhere and pad the state with zeros to its mass.
+Each block meets the prefix bounds, and every initial interior
+zero is filled on the first inverse step. This proves the basin
+claim.
+
+In the bi-infinite version all choices follow the same
+[rigid zero motion](ring-transport.md). The zeros move one place
+left. A positive site carries the label given by its value plus
+one if the preceding site is empty. The label moves one place
+right whenever a zero passes it, hence four places in 12 ticks.
+Consequently site 2+28d at time 12j reads 2+2b for bit j.
+
+For the boundary check, the only initially varying positions in
+block-region coordinates are between 24d+4 and 28d+1 inclusive.
+Every output at time t < 12d that can depend on one of them
+looks back no farther than 2t sites from this range, by the
+radius-one rule. That entire interval is inside the 52d sites of
+the blocks. Thus the infinite calculation applies to every
+potentially differing output. This obstruction concerns local
+reconstruction in the paired sectors. It does not show that the
+packed trajectory visits the examples.
+
+### The excess controls all perpetual marks
+
+For a nonconstant periodic paired ring of mass M=N+r, let k be
+the number of free sites of its periodic support summary. If k>0,
+then k <= r. In fact the same bound holds on a paired observation
+word of h >= 3N−2 frames whose last mask is not all positive.
+
+A surviving mark of value one after the initial frame has a
+positive left neighbor. If it stayed, the previous value was one
+and the left neighbor was positive and remained so. If it moved,
+the old value was two, necessarily with zero left neighbor, so
+the vacated site got one. Such a mark can no longer gain or move
+while remaining alive. Further, N−1 consecutive stays force the
+entire ring positive at their start. Positivity on the right of
+a staying mark can persist k ticks only if the required chain
+of neighbors was already present, since a positive site with
+positive left neighbor survives exactly when its right neighbor
+is positive. The all-positive ring would remain fixed.
+
+Thus the k marks have height at least two at times 1 through h−N.
+Subtract one from all of them at time one. The reduced trajectory
+keeps the same supports over these h−N frames and still carries
+k live marks. If M−k<N, each such mark would live inside an
+ordinary block of width at most N−1 for at most 2N−3 frames by
+(1). Since h−N >= 2N−2 this is impossible.
+
+This applies to the least paired realization too. Thus for r>=1
+the number of paired realizations at excess r of any such history
+is bounded by
+
+    max binom(u+k−1,u) over k >= 1, u >= 0, 2u+k <= r.
+
+A unique realization also meets this bound. Its exponential rate
+in r is phi. For exact cost r the sum counts compositions of r−1
+into ones and twos. Allowing smaller costs cannot increase the
+maximum since one can always increase k.
+
+Both the mark bound and the exponential rate are attained. Repeat
+
+    0031021304
+
+d times. One inverse step shifts the word right by three sites,
+so the support has period ten. Direct composition over ten steps
+gives unrestricted minimum (0021011203)^d and free sites
+2,5,7,9 in each copy. Their extras rotate by two places. The
+least paired row is the displayed starting row, with k=r=4d.
+Adding u pairs of units arbitrarily on these marks gives exactly
+binom(u+4d−1,u) paired realizations at excess r=4d+2u.
+Taking k a multiple of four costs at most a polynomial factor in
+the optimum for large even r. Indeed a maximizing k of exact
+cost r is even, and if necessary one can lower it by two and
+increase u by one, changing the binomial by at most a factor
+r². At k=2 make the opposite adjustment.
+
+The tests cover the ordinary bounds through width 12, ring
+counts through width six and mass ten, all messages through five
+bits, and the ten-site rotation and its counts through ten copies.

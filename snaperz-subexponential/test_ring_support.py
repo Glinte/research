@@ -3,7 +3,10 @@ from math import comb
 import unittest
 
 from ring_dynamics import ring_inverse
-from ring_support import Impossible, Support, largest_fibre, lifetime
+from ring_support import (Impossible, Support, largest_fibre, lifetime,
+                          paired_bounds, paired_corridor, paired_count)
+from local_score_obstruction import sector, good_pair
+from itertools import product
 from snaperz import states
 from cut_reflection import inverse_sweep
 from support_history import support
@@ -166,6 +169,70 @@ class RingSupportTests(unittest.TestCase):
                     x[i] += witness.extras
                     rule.advance(tuple(x) + (0,))
                     self.assertTrue(all(sum(x[:j]) >= j for j in range(1, m+1)))
+
+    def test_paired_corridor(self):
+        for d in range(1, 6):
+            expected = None
+            for bits in product(range(2), repeat=d):
+                x, site, h = paired_corridor(bits)
+                self.assertEqual(len(x), 130*d+2)
+                self.assertEqual(sector(x), 1)
+                self.assertEqual(sum(x), len(x))
+                masks = []
+                for t in range(h):
+                    masks.append(bytes(support(x)))
+                    if t % 12 == 0:
+                        self.assertEqual(x[site], 2+2*bits[t//12])
+                    x = inverse_sweep(x)
+                if expected is not None:
+                    self.assertEqual(masks, expected)
+                expected = masks
+
+    def test_paired_ordinary_maxima(self):
+        for m in range(2, 13, 2):
+            groups = [defaultdict(int) for _ in range(2*m)]
+            for x in states(m):
+                if sector(x) is None:
+                    continue
+                key = 0
+                for g in groups:
+                    key = (key << m) + sum(1 << i for i, a in enumerate(x) if a)
+                    g[key] += 1
+                    x = inverse_sweep(x)
+            for h, g in enumerate(groups, 1):
+                lower, upper = paired_bounds(m, h)
+                self.assertLessEqual(lower, max(g.values()))
+                self.assertGreaterEqual(upper, max(g.values()))
+
+    def test_paired_ring_counts(self):
+        for n in (2, 4, 6):
+            for m in range(0, 11, 2):
+                counts = defaultdict(int)
+                for x in compositions(m, n):
+                    if any(all(good_pair(x[i], x[(i+1) % n])
+                               for i in range(s, n, 2)) for s in (0, 1)):
+                        word, y = follow(x, 3*n-2)
+                        counts[word] += 1
+                for word, count in counts.items():
+                    rule = Support.word(word)
+                    self.assertEqual(paired_count(rule, m), count)
+                    if not all(word[-1]):
+                        k = sum(j >= 0 for j in rule.destination)
+                        self.assertLessEqual(k, max(0, m-n))
+
+    def test_perpetual_pairs(self):
+        for d in range(1, 11):
+            x = tuple(map(int, "0031021304")) * d
+            word, y = follow(x, 10)
+            self.assertEqual(x, y)
+            self.assertEqual(len(set(word)), 10)
+            loop = Support.word(word).periodic()
+            self.assertEqual(loop.source, tuple(map(int, "0021011203")) * d)
+            free = [i for i, j in enumerate(loop.destination) if j >= 0]
+            self.assertEqual(free, [i for i in range(10*d) if i % 10 in (2, 5, 7, 9)])
+            self.assertEqual([loop.destination[i] for i in free], free[2:]+free[:2])
+            for u in range(9):
+                self.assertEqual(paired_count(loop, 14*d+2*u), comb(u+4*d-1, u))
 
     def test_rejections(self):
         a = Support.frame([1, 0])
