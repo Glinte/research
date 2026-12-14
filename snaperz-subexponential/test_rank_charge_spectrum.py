@@ -68,3 +68,29 @@ class SpectrumTests(TestCase):
                         a, p, i, *stats = map(int, line.split())
                         self.assertEqual((a, p), (n, len(rows)))
                         self.assertEqual(stats, literal(words, i, width), (n, width, i))
+                if n < 3:
+                    continue
+                i, j = 1, n - 1
+                if n >= 6:
+                    i, j = n // 3, 2 * n // 3
+                out = subprocess.check_output(
+                    [exe, "--birth-pair", str(n), str(i), str(j)], text=True
+                )
+                modes = ["signed", "positive", "reflected"]
+                for line, mode in zip(out.splitlines(), modes, strict=True):
+                    fields = line.split()
+                    self.assertEqual(tuple(map(int, fields[:4])), (n, len(rows), i, j))
+                    self.assertEqual(fields[4], mode)
+                    a, b = words[i], words[j]
+                    if mode == "reflected":
+                        b = b[::-1]
+                    pairs = zip(a, b, strict=True)
+                    if mode == "signed":
+                        delta = [x - y for x, y in pairs]
+                    else:
+                        delta = [max(0, x) - max(0, y) for x, y in pairs]
+                    self.assertEqual(
+                        list(map(int, fields[5:])),
+                        literal([delta] * n, 0, 1),
+                        (n, mode),
+                    )

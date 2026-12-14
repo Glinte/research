@@ -133,3 +133,48 @@ and can run out of memory earlier.
 The [spectrum test](test_rank_charge_spectrum.py) enumerates
 exact cyclic factor classes independently for widths 2 through
 18 and all legal starts of groups of one, seven and eight sites.
+
+## Comparing positive birth differences
+
+Use the [distant pair test](rank-birth-differences.md) with
+\(i=1\). The three readings below are \(u_i-u_j\),
+\(B_i-B_j\), and \(B_i-\bar B_j\) with reflection about the
+transition from tick \(-1\) to zero. All scores here are cyclic.
+
+| n | j | Reading | \(N(2n)\) | Short peak | Long peak |
+|---:|---:|---|---:|---:|---:|
+| 43 | 16 | Signed | 8443 | 8443/86 | 1805400/2342 |
+| 43 | 16 | Positive | 4281 | 4281/86 | 1959657/2776 |
+| 43 | 16 | Reflected | 5509 | 1295/20 | 1979183/2777 |
+| 43 | 17 | Signed | 1955912 | 1255346/27 | 1955912/86 |
+| 43 | 17 | Positive | 1942978 | 1385624/37 | 1942978/86 |
+| 43 | 17 | Reflected | 1947628 | 1395594/36 | 1947628/86 |
+| 52 | 16 | Signed | 5454 | 4518/86 | 1170954/3286 |
+| 52 | 16 | Positive | 3191 | 3191/104 | 1133613/3319 |
+| 52 | 16 | Reflected | 3646 | 511/14 | 1126646/3254 |
+| 52 | 17 | Signed | 1191155 | 861867/54 | 1191155/104 |
+| 52 | 17 | Positive | 1174025 | 915015/66 | 1174025/104 |
+| 52 | 17 | Reflected | 1177319 | 922821/64 | 1177319/104 |
+
+For both widths the positive comparisons at j equal to 16
+have their highest scores at lengths above 2,700. Moving to
+17 puts all four peaks within 66 ticks. At width 43 each
+positive comparison involving site 17 already distinguishes
+over 87 percent of all starts by length 86. Thus the change
+at the [sixteen-zero section](rank-section-capacity.md)
+persists after removing all negative births. These selected
+pairs say little about the average over the full width.
+
+The pair mode reads both event lists in increasing observation
+time, reversing the second list and replacing t by \(p-1-t\)
+for the reflected comparison. It skips zero differences.
+The columns before the event count are now n, p, i, j and the
+reading name. The remaining columns have the same meaning as
+above. The [literal checks](test_rank_charge_spectrum.py)
+also test all three modes on one pair per width from 3 to 18.
+
+    for n in 43 52; do
+        for j in 16 17; do
+            /tmp/charge-spectrum --birth-pair "$n" 1 "$j"
+        done
+    done

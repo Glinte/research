@@ -115,12 +115,12 @@ Scores scores(const Events& events, int p, int cutoff) {
     return result;
 }
 
-int lap(int n, int first, int end, std::vector<Events>& sites) {
+int lap(int n, int first, int end, std::vector<Events>& sites, int stride = 1) {
     List x(n+1), birth(n), charge(n);
     x[0] = n;
     int p = 0;
     do {
-        for (int i = first; i < end; ++i) {
+        for (int i = first; i < end; i += stride) {
             if (!x[i] && x[i-1] > 1) {
                 charge[i] = 1-x[i-1];
                 birth[i] = p;
@@ -173,9 +173,55 @@ int number(std::string_view s) {
     auto [ptr, error] = std::from_chars(s.data(), end, x);
     return ptr == end && error == std::errc{} ? x : -1;
 }
+
+// For the two positive comparisons reflect transitions by t -> -1-t.
+// The signed comparison provides a baseline on exactly the same lap.
+Events difference(const Events& a, const Events& b, int p, bool positive, bool reflect) {
+    Events out;
+    size_t i = 0, j = 0;
+    while (i < a.size() || j < b.size()) {
+        int first = i < a.size() ? a[i].t : p;
+        size_t k = j;
+        int second = p;
+        if (j < b.size()) {
+            if (reflect) k = b.size() - 1 - j;
+            second = reflect ? p - 1 - b[k].t : b[k].t;
+        }
+        int tick = std::min(first, second);
+        int left = 0, right = 0;
+        if (first == tick) left = a[i++].value;
+        if (second == tick) {
+            right = b[k].value;
+            ++j;
+        }
+        int d = positive ? std::max(0, left) - std::max(0, right) : left - right;
+        if (d) out.push_back({tick, d});
+    }
+    return out;
+}
+
+int pair_scores(int n, int i, int j) {
+    if (n < 3 || n > 32768 || i < 1 || i >= j || j >= n) {
+        std::cerr << "usage: rank-charge-spectrum --birth-pair n i j  (1 <= i < j < n)\n";
+        return 2;
+    }
+    std::vector<Events> sites(n);
+    const int p = lap(n, i, j + 1, sites, j - i);
+    const char* labels[] = {"signed", "positive", "reflected"};
+    for (int kind = 0; kind < 3; ++kind) {
+        const auto v = difference(sites[i], sites[j], p, kind > 0, kind == 2);
+        auto [count, a, b] = scores(v, p, 2*n);
+        std::cout << n << ' ' << p << ' ' << i << ' ' << j << ' ' << labels[kind]
+                  << ' ' << v.size() << ' ' << count << ' ' << a.d << ' ' << a.k
+                  << ' ' << b.d << ' ' << b.k << '\n';
+    }
+    return 0;
+}
 }  // namespace
 
 int main(int argc, char** argv) {
+    if (argc == 5 && std::string_view(argv[1]) == "--birth-pair")
+        return pair_scores(number(argv[2]), number(argv[3]), number(argv[4]));
     const int n = argc >= 3 ? number(argv[1]) : 0;
     const int width = argc >= 3 ? number(argv[2]) : 0;
     const int first = argc == 4 ? number(argv[3]) : 1;
