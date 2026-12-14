@@ -4,11 +4,11 @@ from random import Random
 import unittest
 
 from carry_return_profiles import (
-    Record, TreeWalks, Verify, branches, child, parent, profiles, recorded,
+    ProfileHistories, Record, TreeWalks, Verify, branches, child, parent, profiles, recorded,
 )
 from local_history_words import Words
 from rank_history import D, F, J, U
-from snaperz import states, sweep
+from snaperz import reference_count, states, sweep
 
 
 def particles(x):
@@ -165,3 +165,32 @@ class VerifyTests(unittest.TestCase):
         p = len(path)-1
         answer = check.prefix(n, offers, p*(1 << 32)-3, False)
         self.assertEqual(answer.positions, path[-4])
+
+
+class CountTests(unittest.TestCase):
+    def test_discovery(self):
+        counter = ProfileHistories()
+        copied = 0
+        for n in range(1, 13):
+            for samples in ((), range(0, n, 2), range(n)):
+                self.assertEqual(counter.packed(n, samples), reference_count(n))
+                copied += counter.work.copied
+                path, records = trace(n, samples)
+                w = counter.words
+                for key, seq in records.items():
+                    if key[1] == label(path[-2], key[0], samples):
+                        seq = seq[:-1]
+                    x = counter.histories[key].data if key in counter.histories else 0
+                    self.assertTrue(w.equal(x, w.build(seq)), (n, samples, key))
+        self.assertGreater(copied, 0)
+
+    def test_invalid(self):
+        counter = ProfileHistories()
+        for n, subset in ((0, ()), (2, {2}), (5, {-1}), (3, {0.5})):
+            with self.assertRaises(ValueError):
+                counter.packed(n, subset)
+
+    def test_all_samples(self):
+        counter = ProfileHistories()
+        self.assertEqual(counter.packed(15), reference_count(15))
+        self.assertGreater(counter.work.longest, 1)

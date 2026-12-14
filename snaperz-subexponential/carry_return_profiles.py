@@ -4,8 +4,10 @@ from functools import cache
 from typing import NamedTuple
 
 from level_history import Check as Projections
+from local_history import Predictor, Work
+from local_history_words import Words
 from rank_history import (
-    D, END, F, FAR, J, U, RULE, Prefix, Timings, Visit, Walks, invalid, near_in,
+    D, END, F, FAR, J, U, RULE, Prefix, RankHistories, Timings, Visit, Walks, invalid, near_in,
     near_out, nested_time, not_head, not_last, receive_down, receive_up, send_up,
     sweep, tie_in, tie_out,
 )
@@ -339,3 +341,63 @@ class Verify:
             give[key] = w.slice(x, 0, w.size[x]-1)
         return all(w.equal(give.get(key, 0), take.get(key, 0))
                    for key in give.keys() | take.keys())
+
+
+class ProfileHistories(RankHistories):
+    """Use the ordinary rank predictor with the sampled node verifier."""
+
+    def literal(self, row):
+        after, records = recorded(row, self.verify.samples)
+        w = self.words
+        for key, visit in records.items():
+            history = self.histories.get(key)
+            if not history:
+                continue
+            x = history.data
+            prior = w.at(x, w.size[x]-1)
+            if prior.move == U and prior.right == FAR:
+                i, node = key
+                origin = (i,)*len(node)
+                stacks = {v: h.data for (j, v), h in self.histories.items() if j == i}
+                before = self.verify.walks.exits(stacks, node, w.size[x]-1, origin)
+                delay = sum(w.size[y] for y in stacks.values()) - sum(before.values())
+                records[key] = visit._replace(delay=delay)
+        return after, records
+
+    def packed(self, n, samples=None):
+        """Use all ranks by default. An empty sample recovers position visits."""
+        if type(n) is not int or n < 1:
+            raise ValueError("positive width required")
+        self.words = Words()
+        self.verify = Verify(self.words, range(n) if samples is None else samples)
+        if any(type(s) is not int or s < 0 or s >= n for s in self.verify.samples):
+            raise ValueError("samples must be zero-based ranks")
+        self.histories = {}
+        self.work = Work()
+        row = (0,)*n
+        while True:
+            after, records = self.literal(row)
+            if not after[-1]:
+                break
+            self.work.rounds += 1
+            result = self.propose(row, after, records)
+            if result is not None:
+                row, exhausted = result
+                if exhausted:
+                    continue
+                after, records = self.literal(row)
+                if not after[-1]:
+                    break
+                self.work.conflicts += 1
+            for key, c in records.items():
+                if key not in self.histories:
+                    self.histories[key] = Predictor(self.words)
+                self.histories[key].put(c)
+            row = after
+            self.work.literals += 1
+
+        period = self.work.copied + self.work.literals + 1
+        last = self.histories.get((n-1, (0,)))
+        visits = (self.words.size[last.data] if last else 0) + (row[-1] == n-1)
+        epsilon = visits % 2 if n > 1 else 0
+        return dict(period=period, epsilon=epsilon, pulses=(1+epsilon)*period-n+1)
