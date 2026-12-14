@@ -74,6 +74,25 @@ the second output. We now have **both**
 \]
 No pile amounts need to be propagated between samples.
 
+For direct replay from the clipped row, the threshold d is
+sharp for every \(d\ge2\). Set \(n=d+(d\bmod2)\) and take
+the packed root for even d or its first inverse successor
+for odd d. Thus the row is \((d,0^{d-1})\) or
+\((1,d,0^{d-1})\). The moving pile advances right for
+\(d-1\) ticks, losing one each time. Its immediate left
+support starts at \(d\bmod2\) and flips on each advance,
+since the vacated site retains a singleton exactly when
+its left neighbor was empty. On the final tick of the gap
+the last two sites are occupied. Starting with \(d-1\)
+in place of d instead leaves the last site empty. This
+example allows a decoder with extra information such as
+the total mass to distinguish the inputs.
+
+The [implementation](rank_mask_snapshots.py) works from
+interval readings against a common reference. Its
+[tests](test_rank_mask_snapshots.py) include both orientations,
+gaps across the time seam and this example through d = 100.
+
 ## From interval projections to strips
 
 Write \(L_{ia}=\log_2(2 E(Z_{[i,a)}))\) for distinct cuts,

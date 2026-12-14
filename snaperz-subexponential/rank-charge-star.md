@@ -60,6 +60,10 @@ comparisons, hence everywhere by its period q. The extensions
 now agree on a full common period. Thus
 \(pd\le N((X,Z),2p)\le 2pE(X,Z)\).
 
+The [finite check](test_rank_mask_snapshots.py) tests both
+inequalities on all pairs of binary words of common length
+up to six for \(3k\) up to that length.
+
 This argument controls entire \(3k\)-blocks, including
 their margins. It avoids any loss for the choice of the
 neighbor's period.
