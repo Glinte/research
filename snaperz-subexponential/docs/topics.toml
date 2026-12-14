@@ -138,7 +138,7 @@ notes = """
 spectral-matrix-embeddings algebraic-matrix-* algebraic-settling-* canonical-spectral-*
 monomial-* rational-readout-* polynomial-power-* finite-polynomial-*
 unit-increment-* potential-* approximate-* amplified-*
-sweep-tail-group gate-group-* uniform-invertible-* uniform-spectral-* linear-orbit-*
+sweep-tail-group gate-group-* ramp-invariants uniform-invertible-* uniform-spectral-* linear-orbit-*
 scalar-fibre-* fibre-* tree-charge-* pair-charge-* pair-marginal-*
 """
 
