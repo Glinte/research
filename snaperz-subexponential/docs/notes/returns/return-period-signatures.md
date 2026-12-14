@@ -73,8 +73,8 @@ The [audit](../../../return_period_sieve_audit.py) and
 2. Independently recompute every physical count through width 40. These
    checks cost 2,264,989 literal sweeps, including midpoint replay, and
    give unconditional finite rejections at 30 of R=1,...,38. The remaining
-   larger-width deductions are conditional on the supplied measurements;
-   their import provenance is in [data/README.md](../../../data/README.md).
+   larger-width deductions use the supplied measurements with the
+   [width 94 correction](../../../data/README.md#length-94-recount).
 3. For the eight survivors, test **all** nonnegative arithmetic parameters
    d,q satisfying the forced sum, without requiring d=2R-1. R=7 and R=15
    fail by residual dimension four. The remaining parameters are uniquely
@@ -92,7 +92,7 @@ The [audit](../../../return_period_sieve_audit.py) and
 The arithmetic parameter test constructs 21,810 small table states across
 1,746 evaluations, charging 438,675 gate evaluations and 343,873 permutation
 entry updates. Those costs are separate from the physical verification.
-The broad data sieve itself needs 341 integer comparisons and zero sweeps.
+The broad data sieve itself needs 338 integer comparisons and zero sweeps.
 Ten focused tests check the inequalities against every permutation through
 dimension three and every possible root-cycle subset at dimension four,
 the uncertain midpoint conversion, parameter exhaustiveness, sparse-data

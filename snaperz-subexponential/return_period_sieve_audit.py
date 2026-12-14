@@ -45,7 +45,7 @@ def audit():
         "source": {"path": "data/pulses-12gt.csv",
                    "sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
                    "measurements": len(supplied),
-                   "provenance": "supplied pulse measurements; independently recomputed here only through width 40"},
+                   "provenance": "supplied measurements with the width 94 recount, independently recomputed here through width 40"},
         "supplied_data_summary": {
             status: [row["removed"] for row in records if row["status"] == status]
             for status in ("rejected_by_periods", "compatible_necessary_conditions", "insufficient_data")},

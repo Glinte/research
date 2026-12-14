@@ -3,9 +3,9 @@
   "model": "arbitrary G_m permutation of C_m with root (m,0,...,0), duration x[0]+c_R for all m>=1",
   "source": {
     "path": "data/pulses-12gt.csv",
-    "sha256": "f2b3f56aaebe8ce078dc30309aef191df27235d56aba94ad75f474ea9f2467c7",
+    "sha256": "52505cbb05e2383aa5851f0ec756c35f9a8b1ac4bc2c05fd6ea4c056336feb0c",
     "measurements": 116,
-    "provenance": "supplied pulse measurements; independently recomputed here only through width 40"
+    "provenance": "supplied measurements with the width 94 recount, independently recomputed here through width 40"
   },
   "supplied_data_summary": {
     "rejected_by_periods": [
@@ -2807,8 +2807,7 @@
         {
           "dimension": 2,
           "target_periods": [
-            1361802670,
-            2723605340
+            2723606350
           ],
           "rejected_base_periods": [
             17471002496858
@@ -2816,15 +2815,14 @@
           "surviving_base_periods": []
         }
       ],
-      "integer_comparisons": 2,
+      "integer_comparisons": 1,
       "orbit_sweeps": 0
     },
     {
       "removed": 93,
       "status": "rejected_by_periods",
       "base_period_candidates": [
-        1361802670,
-        2723605340
+        2723606350
       ],
       "surviving_base_periods": [],
       "checks": [
@@ -2835,13 +2833,12 @@
             14506150350776
           ],
           "rejected_base_periods": [
-            1361802670,
-            2723605340
+            2723606350
           ],
           "surviving_base_periods": []
         }
       ],
-      "integer_comparisons": 4,
+      "integer_comparisons": 2,
       "orbit_sweeps": 0
     },
     {
@@ -8390,7 +8387,7 @@
   ],
   "work": {
     "supplied_data_sieve_orbit_sweeps": 0,
-    "supplied_data_integer_comparisons": 341,
+    "supplied_data_integer_comparisons": 338,
     "independent_literal_sweeps": 2264989,
     "arithmetic_tables": {
       "table_evaluations": 1746,
