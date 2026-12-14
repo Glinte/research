@@ -268,3 +268,30 @@ available at each site.
 The delay and intervals only occur in the necessary condition.
 This proof does not give a procedure to find them without
 reading the lap.
+
+## Two samples per assignment at width 35
+
+Here is a finite example with \(m=1\) and a weaker congruence.
+Use both halves of the ordinary packed lap, splitting after
+output 100830. Put \(s=0\) and \(j=y=r=34\), so the entire row
+is in the common range. Take \(H=24000\). The following t give
+the specified two occupancies, with times numbered from one.
+
+| Site 8 at t | Site 12 at \(t+H\) | First half | Second half |
+|---:|---:|---|---|
+| 0 | 0 | 23027, 45067 | 129507, 138411 |
+| 0 | 1 | 45571, 50619 | 125099, 156891 |
+| 1 | 0 | 24067, 39603 | 124819, 131619 |
+| 1 | 1 | 22995, 23307 | 129787, 154091 |
+
+The first two and last two piles together are \((3,1,0,0)\)
+at the starts and \((2,1,0,0)\) at the ends. Each sample has
+two complete ordered rounds even after removing 100 steps at
+each end. All starts agree modulo eight. This example does
+not enforce the stronger modulus 240 in the theorem.
+The [checker](rank-spread-visit.py) tests the two endpoint
+rows, exact first occurrence against all sites and the passages
+using prefix mass differences. Visiting every site in a round
+ensures every rank contact by the activation rule.
+
+    python3 rank-spread-visit.py
