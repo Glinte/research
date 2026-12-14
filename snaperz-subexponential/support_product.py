@@ -90,12 +90,22 @@ class Product(Check):
         """Certify one constant operand per equal-neighborhood class."""
         self.tests += 1
         w = self.w
+        # A short context often separates all the variable phases inside
+        # this particular window, even if the global test failed.
+        lo, hi = start-2*k, start+6*k
+        x, y = left, right
+        for _ in range(2):
+            x, y = self._context(x), self._context(y)
+        a = self._values(w.slice(x, lo, hi))
+        b = self._values(w.slice(y, lo, hi))
+        if all(a[t] is not None or b[t] is not None for t in a):
+            return True
         if k <= 32:
             # Compare a bounded number of exact neighborhoods directly.
             classes = {}
             s = self.image(left, symbol)
             radius = 300*scale*k
-            for t in range(start-2*k, start+6*k):
+            for t in range(lo, hi):
                 key = w.slice(s, t-radius, t+radius+1)
                 same = next((x for x in classes if w.equal(x, key)), key)
                 a, b = classes.setdefault(same, (set(), set()))
