@@ -4,9 +4,11 @@ from itertools import accumulate, combinations, product
 from unittest import TestCase
 
 from arithmetic_return_family import inverse_sweep
+from defect_front import front
 from mass_kernel_launch import (
     census, covers, exceptions, free_probability, horizon_rows, join, launches,
-    nodes, orbit, reciprocal, records, slack, split, stopping_words, tables, wait_path,
+    nodes, orbit, paired_turn, paired_word, reciprocal, records, slack, split,
+    stopping_words, tables, wait_path,
 )
 from mass_kernel_rank import peak_anchors
 from peak_gap_stopped import settle
@@ -230,3 +232,42 @@ class LaunchTest(TestCase):
                 for word, _ in words:
                     self.assertTrue(all(v >= i for i, v in
                                         enumerate(accumulate(word[:-1]), 1)))
+
+    def test_paired_turn(self):
+        for c, mass in product(range(7), range(13)):
+            before = {(d, mass-d) for d in range(mass+1)}
+            self.assertEqual({paired_turn(c, d, e) for d, e in before}, before)
+            for d, e in before:
+                target = paired_word(paired_turn(c, d, e))
+                for f in range(3):
+                    word = paired_word((c, d, e, f))
+                    self.assertEqual(inverse_sweep(word)[1:3], target)
+
+    def test_paired_words(self):
+        for n, table in enumerate(tables(8), 1):
+            if n % 2:
+                continue
+            expected = [set() for _ in range(6)]
+            m = n//2
+            for stars in combinations(range(n+m), m):
+                letters = [0]*(n+1)
+                for i, j in enumerate(stars):
+                    letters[j-i] += 1
+                for stagger in (False, True):
+                    word = paired_word(letters, stagger)
+                    row = word
+                    used = set()
+                    for layer in expected:
+                        used.update(i for i, v in enumerate(row) if v)
+                        end = next((i for i in range(n+1) if i not in used), None)
+                        if end is not None and sum(word[:end]) == n:
+                            layer.add(word[:end+1])
+                            self.assertEqual(sum(letters[:end+1]), m)
+                        row = inverse_sweep(row)
+            for h, layer in enumerate(expected):
+                actual = set()
+                for word, y in stopping_words(table, h):
+                    if front(tuple(y.count(i) for i in range(n))) is None:
+                        self.assertEqual(word[0] % 2, (y.count(0)+h) % 2)
+                        actual.add(word)
+                self.assertEqual(actual, layer)

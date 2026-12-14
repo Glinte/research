@@ -35,6 +35,8 @@ on all fixed moments of the critical width, of order
 exp(O(sqrt(log(h+2)))). The same scale bounds the
 [history entropy](#critical-geometric-occupancies)
 of any fixed window in the critical geometric process.
+Both estimates extend to a [stationary law on good pairs](#the-paired-sectors)
+associated with the even packed dynamics.
 
 ## Rightmost last cut
 
@@ -811,6 +813,141 @@ half of a successful trial. The first subsequent strict low
 below all first-half sums is a common separator by the proper
 prefix property. This proves (14).
 
+## The paired sectors
+
+We can repeat the bounds with the smaller base of the
+[two even sectors](paired-layers.md). For each pair of sites
+draw independent geometric letters c,d of law
+
+    Pr(c=j)=(1-q) q^j,    j>=0,    0<q<1.
+
+Use independent draws for different pairs. Decode the two
+occupancies as
+
+    (0, 2d)            if c=0,
+    (2c-1, 2d+1)       if c>0.
+
+These are precisely the good pairs. Randomize the alignment
+by an independent fair choice between the two parities. The
+resulting law is stationary in space and time, with mean
+occupancy 2q/(1-q). At q=1/3 the history entropy satisfies
+(13). The finite sweep error satisfies (14) if we allow one
+extra cell on the left to start at a pair boundary.
+
+In this ensemble the stopping words also give a bound for
+ordinary Catalan rows in the even sectors, with a weight on
+their unused sites. Write alpha=sqrt(27/4). For every even
+n>=2 and h>=0,
+
+    sum_(sector y, F(y)<=h) (3/2)^D_h(y)
+        <= C (h+1) alpha^n exp(-c log² n).                  (15)
+
+The sum ranges over both sectors of mass n. In particular
+the bound applies to covers of the whole even packed row by
+any fixed horizon h. It still allows exponential growth in n.
+
+### Stationarity
+
+Use the inverse sweep. The pairing shifts by one site. If
+the next pair begins with compressed letter e, the new pair
+on the old d,e sites has the following compressed letters.
+
+| Condition | New letters |
+|---|---|
+| c=d=0 | 0, e |
+| c+d>0 and e>0 | d+1, e-1 |
+| c>0 and e=0 | 0, d |
+| c=0, d>0 and e=0 | 1, d-1 |
+
+This follows by substituting the decoded letters in the
+[inverse flux formula](bulk-stationary-law.md). The letter
+paired with e does not affect the result. For each fixed c
+this table permutes all d,e of a given total. Indeed at c>0
+the first letter cycles through 0 to d+e, and at c=0 it
+fixes zero and cycles through 1 to d+e. Thus the new pair
+has the product law even conditional on all original letters
+through c. The earlier output pairs are functions of those
+letters. This proves stationarity.
+
+### Finite words
+
+Work at q=1/3. To the right of a separator the raw compressed
+letters are still independent and fresh. If the separator ends
+a pair the next cell starts a pair. If it begins one, its c
+was zero and the next cell is simply 2d. Accordingly use either
+starting alignment on the half-line, permitting a single initial
+even cell. The occupancy at each position depends only on the
+compressed letters through it. The continued zeros needed for
+the stopping rule are a test on the occupancy prefix alone.
+
+For either starting alignment every possible stopping word has
+probability
+
+    (2/3)^W 3^(-M/2).
+
+Indeed the decoded prefix uniquely specifies the initial W
+compressed letters. Their doubled sum is M even for an initial
+unpaired cell or a final zero starting a pair.
+For the word consisting of a single zero the probability is
+2/3. Otherwise M=n is positive and even. Its width is
+n+1-D_h(y) for the corresponding y under the earlier bijection.
+Thus its probability is
+
+    (2/3) alpha^(-n) (3/2)^D_h(y).
+
+Taking both starting alignments gives exactly the rows in (15),
+each once. Indeed padding or dropping zeros to length n keeps the
+pair condition, including the convention of a virtual trailing
+zero. The positive initial occupancy specifies the alignment by
+parity. The n-site inverse dynamics exchanges the two sectors,
+so membership holds equivalently at either end of the window.
+
+### Bounding the mass
+
+For d=D_h>=sqrt(n) log n use W=n+1-d. A prefix of at most
+n+1-sqrt(n) log n compressed letters must have doubled sum
+at least n. This costs exp(-Omega(log² n)) by the same
+exponential estimate as before, now for twice a geometric
+letter of mean 1/2.
+
+For smaller d use the same geometric scales of simultaneous
+maxima as in (12). The interior pieces have zero slack and
+the [sector factor count](mass-kernel-rank.md#counting-the-three-pieces)
+gives O(alpha^m / m^(3/2)) choices at width m. For an outer
+piece of width m use weight (3/2)^delta. The total weighted
+count is O(m alpha^m). To see this, trim to the occupied span
+s=m-delta and align the pairs as in that count, adding at most
+a bounded number of particles and cells. At fixed s each
+extended word has probability at least a constant times
+
+    (2/3)^s 3^(-m/2) = alpha^(-m) (3/2)^delta
+
+under the aligned product of pairs. There are boundedly many
+choices of extensions of the length and boundedly many ways to
+crop back. Sum over s<=m. Only the two outer pieces need this
+estimate, so the extra polynomial factors leave the saving in
+(12) unchanged. This proves (15).
+
+Consequently either starting alignment gives the same tail
+bound as (12) for M. Also W<=M+1. On the full line the
+probability of a specified covering word and offset is at most
+the sum of its two one-sided probabilities, by conditioning on
+the preceding separator and the alignment. This suffices for
+the same boundary word estimates in (13) and (14). In (14)
+take the finite left boundary at a pair start, adding at most
+one extra site. Take the trials at pair starts with L even.
+Their occupancy partial sums differ by at most one from
+the partial sums of twice the compressed letters minus one,
+and coincide at pair ends. The same independent trials argument
+therefore applies.
+
+The alignment need not be supplied. A zero followed by an odd
+letter at adjacent sites forces the second site to start a pair.
+This pattern has positive probability across a pair boundary
+and disjoint two-pair trials are independent. If the original
+window and margins fail to specify an alignment this way we
+may allow an error, at additional probability exp(-Omega(m)).
+
 ## Checks
 
 The [implementation](mass_kernel_launch.py) constructs the basin
@@ -828,6 +965,9 @@ They compare the finite-horizon atoms with the survival
 probabilities and check the slack assignment through h=6
 and width ten. They also compare the inverse stopping words
 with all occupancy compositions through mass seven and h=5.
+The paired checks verify the compressed pair permutations
+through total twelve and both alignments of the stopping words
+through mass eight and h=5.
 
 | n | S_n | W_n |
 |---:|---:|---:|

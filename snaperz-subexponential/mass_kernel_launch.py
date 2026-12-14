@@ -186,6 +186,30 @@ def stopping_words(table, h):
         yield tuple(word), path[0]
 
 
+def paired_word(letters, stagger=False):
+    """Decode a finite occupancy prefix in the stationary paired law."""
+    i = int(stagger)
+    word = [2*letters[0]] if i and letters else []
+    while i < len(letters):
+        odd = int(letters[i] > 0)
+        word.append(2*letters[i]-odd)
+        if i+1 < len(letters):
+            word.append(2*letters[i+1]+odd)
+        i += 2
+    return tuple(word)
+
+
+def paired_turn(c, d, e):
+    """Compressed letters after the inverse sweep across a pair boundary."""
+    if c == d == 0:
+        return 0, e
+    if e:
+        return d+1, e-1
+    if c:
+        return 0, d
+    return 1, d-1
+
+
 def wait_path(x, atlas):
     """Read the unique sequence of appends generating x in the launch walk.
 
