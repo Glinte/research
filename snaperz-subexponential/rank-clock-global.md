@@ -307,3 +307,83 @@ for sufficiently small c. Some choice works as claimed.
 The argument uses the one invertible packed trajectory for
 all axes. It does not impose any rule for composing
 splices whose intervening strips are different.
+
+## The head and moving observation cuts
+
+There is a different strengthening at the head. One common
+collection of windows can be distinguished on **every**
+nonincreasing choice of observed edge, using one collision
+bit per tick. The edge can change at every tick and the
+reader can decide where to split the work between the two
+directions of time.
+
+Fix \(1\le j\le b<n\). Take N distinct k-words on \(M_j\)
+and a packed occurrence t of each. Put \(m=n-j\) and
+\[
+                 t^*=1-t-k-m\pmod p ,
+\]
+where p is the period. There is a subcollection of size
+at least \(N/C_b^2\) on which all the following readings
+are injective. For any \(0\le h\le k\) choose two
+nonincreasing schedules of edges in \([j,b]\). Read
+
+* h ticks from t on the first schedule,
+* \(k-h+m\) ticks from \(t^*\) on the second.
+
+Both scans advance in inverse time, cyclically. The second
+starts on the reflected side. Recover the initial k-word
+from their bits. This works even if each next edge and the
+split are decided from the bits read so far, using a common
+deterministic rule and respecting the schedules.
+
+Indeed retain common strict prefix rows on the first b
+sites at t and separately at \(t^*\). These choices cost
+at most \(C_b^2\). At each step with current edge i, the
+strict prefix through site \(i-1\) advances from its own
+row and the bit \(M_i\). The positive-pile term depending
+on the exterior is precisely \(x_{i-1} M_i\) and an empty
+pile needs no right data. Truncate the next row to the
+next requested prefix. In particular we know \(M_j\)
+on every input tick and \(P_j\) through its update.
+
+The first scan gives the first h letters directly. The
+second scan emits the [reflected mask](rank-mask-clock.md#a-bounded-clock-comparison)
+\(N_j(v)=M_j(-v)\) from clock \(v+n-P_j(v)\) at each
+input tick v. The offset is between zero and m. Hence
+on integer lifts with \(t^*=1-t-k-m\), the emissions
+cover
+\[
+                      [1-t-k,1-t-h).
+\]
+Reversing the result gives the last \(k-h\) target bits.
+For a deterministic adaptive reader with fixed total
+length the same transcript must lead to the same choices,
+proving injectivity as well.
+
+For two different retained occurrences let \(f_i,g_i\)
+be the first offsets of disagreement on \(M_i\), on
+the first and second scan respectively, taking full
+lengths k and \(k+m\). Then
+\[
+ \begin{split}
+       f_b<\cdots<f_j,\qquad g_b<\cdots<g_j,\\
+       f_i+g_i\le k+m-1-2(i-j).
+ \end{split}
+\]
+Indeed at the first discrepancy on \(M_i\) the first
+\(i+1\) sites already differ. This requires an earlier
+discrepancy on \(M_{i+1}\) if \(i<b\). At j the first
+disagreements exist by the all-forward and all-reflected
+decodings. Splitting at \(h=f_j\) forces
+\(g_j<k-f_j+m\), proving the estimate.
+
+Consequently if \(E_j\ge2^{\epsilon n}\) and j is
+sufficiently near the head, one can take \(b-j=\Omega(n)\)
+and at least \(k2^{\Omega(n)}\) distinct starts, by taking
+a maximizing k and b a sufficiently small fixed fraction
+of n. They work for all these schedules simultaneously.
+The stated factor ratio uses no wrap. For constant forward
+schedules its distinct k-words are ordinary factors, and
+at most \(k+m\) starts of the reflected readings can cross
+the seam. This conclusion requires neither a bound on
+other masks nor an assumption on the occupied run lengths.
