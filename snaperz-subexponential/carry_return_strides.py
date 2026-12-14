@@ -289,6 +289,8 @@ class Strides:
     """Packed counter with automatic per-history strides or a fixed partial map."""
 
     history = History
+    word_table = Words
+    sample_table = Sample
 
     def __init__(self, initial_budget=128, circuit=Gaps):
         if type(initial_budget) is not int or initial_budget <= 0:
@@ -345,8 +347,8 @@ class Strides:
     def packed(self, n, strides=None):
         if type(n) is not int or n < 1:
             raise ValueError('positive width required')
-        self.words = Words()
-        self.sample = Sample(self.words)
+        self.words = self.word_table()
+        self.sample = self.sample_table(self.words)
         self.work = Work()
         self.histories = {}
         if n == 1:
