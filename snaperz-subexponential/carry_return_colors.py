@@ -24,16 +24,32 @@ def extend(stack, suffix_length, bits, color):
     return stack
 
 
+def widths(length, b):
+    """Expand a uniform width or validate a sequence ending at the tape boundary."""
+    if type(b) is int:
+        if not 3 <= b <= length:
+            raise ValueError('use a window between three and the tape length')
+        return (b,)*(length-b+1)
+    sizes = tuple(b)
+    if (not sizes or any(type(x) is not int or x < 3 for x in sizes)
+            or len(sizes)-1+sizes[-1] != length
+            or any(abs(x-y) > 1 for x, y in zip(sizes, sizes[1:]))):
+        raise ValueError('use adjacent widths differing by at most one, ending at the boundary')
+    return sizes
+
+
 def sweep(tape, b, color):
     row = list(tape)
     length = len(row)
+    sizes = widths(length, b)
     stacks = [()]*(length+1)
-    for i in range(length-1, b-1, -1):
+    for i in range(length-1, sizes[0]-1, -1):
         stacks[i] = extend(stacks[i+1], length-i-1, tape[i:i+1], color)
     observed = set()
     for j in range(length-2):
-        if j+b <= length:
-            observed.add((j, tuple(row[j:j+b]), stacks[j+b]))
+        if j < len(sizes):
+            end = j+sizes[j]
+            observed.add((j, tuple(row[j:end]), stacks[end]))
         gate(row, j)
     return observed, tuple(row)
 
@@ -41,25 +57,35 @@ def sweep(tape, b, color):
 class Verify(Check):
     def __init__(self, words, n, b, color):
         super().__init__(words)
-        self.b = b
-        self.last = 2*n-b
+        self.sizes = widths(2*n, b)
+        self.length = 2*n
+        self.last = len(self.sizes)-1
         self.color = color
 
+    def virtual(self, offers):
+        return offers.items()
+
+    def limit(self, start):
+        """End of a vertical projection, exclusive."""
+        a, c = max(0, start-2), min(start, self.last)
+        return min(a+self.sizes[a], c+self.sizes[c]-2*(c < self.last))
+
     def equations(self, offers, ticks):
-        w, b, last = self.w, self.b, self.last
+        w, last = self.w, self.last
         across, wrap = {}, {}
-        for (j, pat, stack), x in offers.items():
-            size = last-j
+        for (j, pat, stack), x in self.virtual(offers):
+            size = self.length-j-len(pat)
             if j:
-                longer = extend(stack, size, pat[-1:], self.color)
-                across.setdefault((j, pat[:-1], longer), []).append(x)
+                stop = self.sizes[j-1]-1
+                longer = extend(stack, size, pat[stop:], self.color)
+                across.setdefault((j, pat[:stop], longer), []).append(x)
             if j < last:
                 moved = list(pat)
                 gate(moved, 0)
                 across.setdefault((j+1, tuple(moved[1:]), stack), []).append(self.image(x, neg))
 
             def project(bits, start):
-                end = start+b-2
+                end = self.limit(j+start)-j
                 rest = extend(stack, size, bits[end:], self.color)
                 return j+start, bits[start:end], rest
 
@@ -87,7 +113,7 @@ class Verify(Check):
 
     def after(self, offers, index):
         bits = [None]*self.last
-        for (j, pat, _), x in offers.items():
+        for (j, pat, _), x in self.virtual(offers):
             if self.w.at(x, index):
                 if j == self.last:
                     end = tail(pat)
@@ -111,18 +137,13 @@ class Colors(BinaryClocks):
         self.reset()
         if n == 1:
             return dict(period=1, epsilon=0, pulses=1)
-        if type(b) is not int or not 3 <= b <= 2*n:
-            raise ValueError('use a window between three and the tape length')
-        self.b, self.color = b, color
+        self.b, self.color = widths(2*n, b), color
         tape = (1,)*n+(0,)*n
         self.initial, _ = self.frame(tape)
-        self.verify = Verify(self.words, n, b, color)
+        self.verify = Verify(self.words, n, self.b, color)
         p = self.discover(tape)
-        j = min(2*n-b, 2*n-4)
         epsilon = 0
         if p % 2 == 0:
-            for (i, pat, _), h in self.histories.items():
-                if i == j and self.words.at(h.data, p//2):
-                    epsilon = pat[2*n-2-j]
-                    break
+            data = {k: h.data for k, h in self.histories.items()}
+            epsilon = self.verify.after(data, p//2-1)[-2]
         return dict(period=p, epsilon=epsilon, pulses=(1+epsilon)*p-n+1)

@@ -150,3 +150,40 @@ color rule**. In particular at widths 31 and 35 the displayed parity
 ratios are optimal among all such rules at \(b=3\), even allowing
 arbitrarily many colors. This is a finite obstruction to further
 improvement at that window length.
+
+## Varying the width by site
+
+The same counter accepts widths \(b_0,\ldots,b_J\) with all \(b_j\ge3\),
+\(|b_{j+1}-b_j|\le1\) and \(J+b_J=L\). Write \(e_j=j+b_j\).
+These endpoints never decrease. Keep the same keys at each site using
+its assigned width. The work bound still holds with \(S\) summed over
+the chosen windows.
+
+Across sites \(j,j+1\) compare the \(b_j-1\) bits after dropping
+the leading bit of the moved first window. The second window can be
+up to two bits longer than this overlap. Prepend those bits to its
+unseen suffix stack before comparing.
+
+Across ticks, for \(0\le i\le J+2\), use \(a=\max(0,i-2)\) for
+the incoming window and \(c=\min(i,J)\) for the outgoing window.
+The common interval is
+\[
+             [i,\min(e_a,e_c-2[c<J])).
+\]
+It has positive length. The input before \(i\) uses at most two
+hidden bits, and \(e_c\ge e_a\) leaves at most two after the
+interval. The output hides at most four bits in total, since
+\(b_c-b_a\le c-a\le2\). Thus each side of a projection test has at
+most \((1+q)^4\) preimages, regardless of the widths.
+
+Each incoming window participates and therefore gets exactly one
+active key from the temporal comparisons. Every fresh tape bit at
+position \(i\le J+2\) is forced at window \(a\). Positions beyond
+that are forced at the final window by the comparison starting at
+\(J+2\). For any such bit all earlier windows containing it in their
+untouched part are consecutive by monotonicity of the endpoints.
+The horizontal checks propagate its value to the left along these
+windows. A gate starting before \(i-2\) never changes this bit.
+The first two bits of the first window were forced separately.
+Proceeding to the right now determines every window as in the
+uniform proof, and reading back to the left determines all stacks.

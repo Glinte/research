@@ -63,6 +63,30 @@ class ColorTests(unittest.TestCase):
                     counter = Colors()
                     self.assertEqual(counter.packed(n, b, color), reference_count(n))
 
+    def test_variable_width(self):
+        for sizes in ((3, 4, 5, 6, 6), (7, 6, 5, 4, 4, 5), (5, 4, 3, 4, 5, 4, 4)):
+            n = 5
+            table = Colors()
+            self.assertEqual(table.packed(n, sizes, paint), reference_count(n))
+            tape = (1,)*n+(0,)*n
+            frames = []
+            for _ in range(25):
+                frame, tape = sweep(tape, sizes, paint)
+                frames.append(frame)
+            w = Words()
+            verify = Verify(w, n, sizes, paint)
+            data = encode(w, frames)
+            self.assertEqual(verify.agree(frames[0], data, 25), 25)
+            for i, (key, x) in enumerate(data.items()):
+                bad = i % 25
+                changed = w.build(w.at(x, j) ^ (j == bad) for j in range(25))
+                self.assertEqual(verify.agree(frames[0], {**data, key: changed}, 25), bad)
+
+    def test_bad_widths(self):
+        for sizes in ((), (3, 4), (3, 5, 6), (9, 6, 6), (2, 3, 4, 5)):
+            with self.assertRaises(ValueError):
+                Colors().packed(4, sizes)
+
     def test_errors(self):
         n = 6
         tape = (1,)*n+(0,)*n
