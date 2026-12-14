@@ -234,3 +234,104 @@ it ends. Likewise \(i+2\) cannot drop during the remaining
 e hits at \(i+3\). Thus the episodes used above are
 complete in this case too. This proves the claimed bound
 on drops and finishes the local proof.
+
+## A common subexponential period on most of a row
+
+Let z count the **different sites** charged anywhere on
+the transitions of an interval of L rows. This count can
+be much smaller than the number of charges. Suppose
+\(L\ge12(n+2)\). Trim \(4(n+2)\) rows on either side as
+before, calling the result the core.
+
+There is a period
+\[
+                        D=\exp(O(\sqrt{n\log n}))
+\]
+shared by all but at most \(8(z+1)\) of the physical pile
+histories on the core. More precisely, for each maximal
+uncharged run of sites \([l,r]\), all \(P_i\) for
+\(l+6\le i\le r\) can use D. The core is allowed to be
+shorter than D.
+
+**Proof.** In each such run start with the local proof on
+the first seven sites. Use its constant source or its
+period \(d+2\) in the two-positive case, then continue
+one site at a time all the way to r. At each step the
+period stays the same or can be replaced by a rotation
+period \(\lambda\le n\). Every individual period in this
+construction is at most \(n+2\), so continuation always
+has enough ticks.
+
+The sum of all the periods introduced, counting each
+only at its introduction, is \(O(n)\). Indeed charge
+a rotation period \(\lambda\) to the mean of \(x_i\)
+over the core, where i is the site undergoing the
+rotation. That mean is at least \(\lambda/4\) by the
+complete traversals of \(1,\ldots,\lambda\). Each i
+is used at most once.
+
+For an initial period \(d+2\) at j or \(j+1\), use the
+mean of \(x_{j-1}\). At every tick (1) gives
+\[
+                     x_{j-1}\ge\max(0,d-y_j).
+\]
+On each full episode and following gap, \(y_j\) includes
+\(d,d-1,\ldots,0\), whether the episode is ordinary or
+selected. Thus \(x_{j-1}\) contributes at least
+\(d(d+1)/2\) per \(d+2\) ticks in such a block. Complete
+blocks cover at least half the core, giving a mean at
+least \(d/6\). These sites too are distinct. The means
+of all the piles sum to n. Constant sources cost at
+most n in total.
+
+Take D to be the least common multiple of the introduced
+periods. For \(h=\lceil\sqrt{n\log(2n)}\rceil\), periods
+above h contribute at most \(O((n/h)\log(2n))\) to its
+logarithm. The others contribute \(O(h)\). Indeed for
+\(U(b)=\operatorname{lcm}(1,\ldots,b)\) one has
+\[
+                   U(2b)/U(b)\ \mid\ {2b\choose b}.
+\]
+Each prime power newly appearing in \((b,2b]\) adds
+one copy of its prime, present in the binomial by the
+factorial valuations at that power. Iterate over powers
+of two to bound \(\log U(h)\).
+
+Finally \(x_i=P_{i+1}-P_i\) gives the claimed physical
+histories. Site zero and the z charged sites are exempt,
+as are at most seven sites per uncharged run. This gives
+the stated exception count.
+
+### How many sites must change on the packed lap?
+
+Take any L consecutive rows of the packed orbit without
+a repeated phase, in particular any interval through the
+tick before the first return. Set \(s=\min(n,8(z+1))\).
+Then
+\[
+ \begin{split}
+        L&\le 12(n+2)+\exp(O(\sqrt{n\log n})){n+s\choose s},\\
+   \log L&=O\left(\sqrt{n\log n}
+                 +(z+1)\log\frac{2n}{z+1}\right).
+ \end{split}
+\]
+Indeed at a fixed residue modulo D all nonexempt piles
+agree across the core. The exempt piles have total at
+most n. There are at most the displayed binomial number
+of choices for them, and every full row is distinct.
+
+Thus **every interval with charges confined to \(o(n)\)
+sites has subexponential length**, however often these sites
+are charged. In any interval of length \(2^{\epsilon n}\)
+or more, linearly many sites must each be charged on
+exponentially many separate subintervals. Split into
+blocks of length \(\lfloor 2^{\epsilon n/2}\rfloor\).
+Each complete block needs at least \(c_\epsilon n\)
+different charged sites by the bound. Counting incidences
+gives at least \(c_\epsilon n/2\) sites each charged on
+at least a \(c_\epsilon/2\) fraction of the blocks.
+
+The common period statement uses only the local motion.
+The length estimate uses the actual orbit through its
+lack of repetitions. Neither controls how complicated
+the charges can be when many sites receive them.
